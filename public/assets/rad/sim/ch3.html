@@ -68,12 +68,13 @@ html.vl-solo #vlFS,html.vl-solo #vlLaunch{display:none!important}
 </style>
 <script id="vlGA" async src="https://www.googletagmanager.com/gtag/js?id=G-7Z27Z6GK0C"></script>
 <script id="vlGAcfg">window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments)}gtag("js",new Date());(function(){var t=(document.title||"lab").trim(),solo=!!window.__vlSolo;gtag("config","G-7Z27Z6GK0C",{page_title:"Lab: "+t,page_location:"https://sites.google.com/view/lasers-cha1/lab/"+encodeURIComponent(t)+(solo?"?fs=1":""),cookie_flags:"SameSite=None;Secure"});document.addEventListener("click",function(e){var b=e.target&&e.target.closest&&e.target.closest("button,[role=tab]");if(b)gtag("event","lab_click",{lab:t,control:(b.textContent||"").trim().slice(0,40)})},true);})();</script>
-</head>
+<style id="vlAdd2611">.readout .eq{display:block;font-family:'STIX Two Text',serif;direction:ltr;text-align:left}.readout .eq.ar{direction:rtl;text-align:right;font-family:'IBM Plex Sans Arabic',Tahoma,Arial,sans-serif;font-size:.95rem;line-height:1.75;margin:2px 0}.readout .eq.ar bdi{font-family:'STIX Two Text',serif;font-size:1.05rem}.ctrl label span{flex:1}.btn.sel[aria-pressed="false"]{background:var(--chip);color:var(--ink);border-color:var(--line)}.btn.sel[aria-pressed="true"]{background:var(--ink);color:var(--bg);border-color:var(--ink)}input[type=range]:disabled{opacity:.35}</style></head>
 <body>
 <div class="wrap">
 <header><h1>معمل تفاعل الإشعاع مع المادة</h1><p>الفيزياء الإشعاعية – الوحدة الثالثة. تفاعل الجسيمات المشحونة (α وβ) والجسيمات غير المشحونة (γ والنيوترونات) مع المادة.</p></header>
-<nav class="tabs" role="tablist" aria-label="المعامل"><button role="tab" aria-selected="true" data-t="t1">تفاعلات الفوتونات</button><button role="tab" aria-selected="false" data-t="t2">قمة براغ</button></nav>
+<nav class="tabs" role="tablist" aria-label="المعامل"><button role="tab" aria-selected="true" data-t="t1">تفاعلات الفوتونات</button><button role="tab" aria-selected="false" data-t="t2">قمة براغ</button><button role="tab" aria-selected="false" data-t="t3">تهدئة النيوترونات</button></nav>
 <section class="lab on" id="t1" role="tabpanel"><canvas id="c1" width="1200" height="600" aria-label="مناطق سيادة الظاهرة الكهروضوئية وتشتت كومبتون وإنتاج الأزواج حسب طاقة الفوتون والعدد الذري"></canvas><div class="ctrl"><label>log₁₀ طاقة الفوتون (MeV) <b id="o1e"></b></label><input id="i1e" type="range" min="-2" max="2" step="0.02" value="0"><label>العدد الذري للمادة Z <b id="o1z"></b></label><input id="i1z" type="range" min="1" max="100" step="1" value="26"><div class="readout"><span class="eq" id="r1a"></span><span class="eq" id="r1b"></span><span class="eq" id="r1c"></span><span class="eq" id="r1d"></span></div><div class="task"><h3>سؤال</h3>لماذا تسود الظاهرة الكهروضوئية في المواد الثقيلة والطاقات المنخفضة؟ ما الطاقة الدنيا لإنتاج الأزواج ولماذا؟</div></div></section><section class="lab" id="t2" role="tabpanel"><canvas id="c2" width="1200" height="600" aria-label="فقد الطاقة لجسيم مشحون ثقيل على طول مساره في الماء: قمة براغ"></canvas><div class="ctrl"><div class="row"><button class="btn" type="button" id="kq1">بروتونات</button><button class="btn" type="button" id="kq2">ألفا</button><button class="btn" type="button" id="kq3">فوتونات (للمقارنة)</button></div><label>الطاقة الابتدائية (MeV) <b id="o2e"></b></label><input id="i2e" type="range" min="50" max="250" step="5" value="150"><div class="readout"><span class="eq" id="r2a"></span><span class="eq" id="r2b"></span><span class="eq" id="r2c"></span><span class="eq" id="r2d"></span></div><div class="task"><h3>سؤال</h3>لماذا يودع البروتون معظم طاقته قرب نهاية مساره؟ لماذا يُفضل العلاج بالبروتونات لأورام عميقة قرب أعضاء حساسة؟</div></div></section>
+<section class="lab" id="t3" role="tabpanel"><canvas id="c3" width="1200" height="600" aria-label="طاقة نيوترون سريع بعد تصادمات مرنة متتالية مع نوى مهدئات مختلفة"></canvas><div class="ctrl"><div class="row"><button class="btn sel" type="button" data-a3="1" aria-pressed="true">هيدروجين</button><button class="btn sel" type="button" data-a3="2" aria-pressed="false">ديوتيريوم</button><button class="btn sel" type="button" data-a3="9" aria-pressed="false">بريليوم</button><button class="btn sel" type="button" data-a3="12" aria-pressed="false">كربون</button><button class="btn sel" type="button" data-a3="207" aria-pressed="false">رصاص</button></div><div class="readout"><span class="eq" id="r3a"></span><span class="eq" id="r3b"></span><span class="eq" id="r3c"></span></div><div class="task"><h3>سؤال</h3>لماذا يُهدّأ النيوترون جيدًا بالماء أو البارافين ولا يُهدّأ بالرصاص؟ قارن عدد التصادمات اللازمة في كل مهدئ.</div></div></section>
 <footer>المعامل الافتراضية · إعداد أ.د. نجم الحصيني · قسم الفيزياء، جامعة الطائف</footer>
 </div>
 <script>
@@ -129,7 +130,77 @@ function lab2(){const g=ctx('c2'),E0=sl('i2e','o2e',v=>v.toFixed(0));const Rg=BQ
  const M=frame(g,90,555,1060,510,0,Math.max(Rg*1.25,8),0,1.1,'العمق في الماء (cm)','الجرعة (نسبية)');let mx=0;for(let x=0;x<Math.max(Rg*1.25,8);x+=0.01)mx=Math.max(mx,dose(x));plot(g,M,fn(M,x=>dose(x)/mx,1500),BQ===2?css('--o'):css('--b'),3.5);if(BQ<2)plot(g,M,[[Rg,0],[Rg,1.1]],css('--r'),2,[4,4]);
  R('r2a',['بروتون','ألفا','فوتونات ميغافولتية'][BQ]+'،  E = '+E0+' MeV');R('r2b',BQ<2?'المدى في الماء ≈ '+Rg.toFixed(1)+' cm':'لا مدى محدد: توهين أسي بعد منطقة التراكم');R('r2c','قدرة الإيقاف (بيته): −dE/dx ∝ z²/v²: تزداد مع تباطؤ الجسيم');R('r2d',BQ<2?'قمة براغ: معظم الطاقة قرب نهاية المسار':'الفوتونات تودع جرعة في كل المسار ثم تخرج');}
 
-const LABS={t1:lab1,t2:lab2};
+const NRED=matchMedia("(prefers-reduced-motion: reduce)").matches;
+/* ===== إضافات نوفمبر 2026: أدوات رسم مشتركة ===== */
+const N$=id=>document.getElementById(id);
+const Nc=n=>getComputedStyle(document.documentElement).getPropertyValue(n).trim();
+const Nfill=()=>Nc('--fill')||Nc('--chip');
+const Ng=id=>{const g=N$(id).getContext('2d');g.clearRect(0,0,1200,600);return g;};
+const Nv=(id,out,fmt)=>{const v=+N$(id).value;if(out)N$(out).textContent=fmt?fmt(v):v;return v;};
+const Nset=o=>{for(const k in o)N$(k).value=o[k];};
+const Nnow=()=>NRED?0:performance.now()/1000;
+function Nbidi(s,a,b){return s.replace(/[^؀-ۿ]+/g,m=>{if(!/[A-Za-z0-9Ͱ-Ͽ⁰-₟√∞]/.test(m))return m;let pre='',post='',k=m;const cnt=(t,ch)=>t.split(ch).length-1,P=' :;,.=≈→';
+ for(;;){const c=k[0];if(c===undefined)break;if(P.includes(c)||(c===')'&&cnt(k,')')>cnt(k,'('))||(c==='('&&cnt(k,'(')>cnt(k,')'))){pre+=c;k=k.slice(1);}else break;}
+ for(;;){const c=k[k.length-1];if(c===undefined)break;if(' :;,.'.includes(c)||(c===')'&&cnt(k,')')>cnt(k,'('))||(c==='('&&cnt(k,'(')>cnt(k,')'))){post=c+post;k=k.slice(0,-1);}else break;}
+ return k?pre+a+k+b+post:pre+post;});}
+const Nesc=s=>s.replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;');
+function Nro(id,s){const el=N$(id);if(document.documentElement.lang==='en')s=s.replace(/ ?، ?/g,', ').replace(/ ?؛ ?/g,'; ');if(/[\u0621-\u064A]/.test(s)){el.className='eq ar';el.innerHTML=Nbidi(Nesc(s),'<bdi dir="ltr">','</bdi>');}else{el.className='eq';el.textContent=s;}}
+function Ntx(g,s,x,y,col,al,sz,rtl,bold){if(rtl===undefined)rtl=/[\u0600-\u06FF]/.test(s);if(rtl)s=Nbidi(s,'\u2066','\u2069');g.font=(bold?'bold ':'')+(sz||22)+'px Tahoma, Arial, sans-serif';g.fillStyle=col;g.textAlign=al||'left';g.direction=rtl?'rtl':'ltr';g.fillText(s,x,y);g.direction='ltr';}
+function Nln(g,x0,y0,x1,y1,col,w,d){g.setLineDash(d||[]);g.strokeStyle=col;g.lineWidth=w||2;g.beginPath();g.moveTo(x0,y0);g.lineTo(x1,y1);g.stroke();g.setLineDash([]);}
+function Nar(g,x0,y0,x1,y1,col,w,d){Nln(g,x0,y0,x1,y1,col,w,d);const L=Math.hypot(x1-x0,y1-y0);if(L<6)return;const a=Math.atan2(y1-y0,x1-x0),hh=10+(w||2)*2;g.fillStyle=col;g.beginPath();g.moveTo(x1,y1);g.lineTo(x1-hh*Math.cos(a-.42),y1-hh*Math.sin(a-.42));g.lineTo(x1-hh*Math.cos(a+.42),y1-hh*Math.sin(a+.42));g.closePath();g.fill();}
+function Nwav(g,x0,y0,x1,y1,col,ph,amp,w){const L=Math.hypot(x1-x0,y1-y0);if(L<24)return;const ux=(x1-x0)/L,uy=(y1-y0)/L,A=amp||9;g.beginPath();for(let s=0;s<=L-16;s+=2){const a=A*Math.sin(s/6+(ph||0));const X=x0+ux*s-uy*a,Y=y0+uy*s+ux*a;s?g.lineTo(X,Y):g.moveTo(X,Y);}g.strokeStyle=col;g.lineWidth=w||3;g.stroke();g.fillStyle=col;g.beginPath();g.moveTo(x1,y1);g.lineTo(x1-ux*16-uy*8,y1-uy*16+ux*8);g.lineTo(x1-ux*16+uy*8,y1-uy*16-ux*8);g.closePath();g.fill();}
+function Nlev(g,y,x0,x1,col,w){Nln(g,x0,y,x1,y,col,w||4);}
+const Nsup=e=>String(e).split('').map(ch=>'⁰¹²³⁴⁵⁶⁷⁸⁹'['0123456789'.indexOf(ch)]||(ch==='-'?'⁻':ch)).join('');
+const Nsci=(v,d=2)=>{if(!isFinite(v))return '—';if(v===0)return '0';let e=Math.floor(Math.log10(Math.abs(v)));if(e>=-2&&e<4)return v.toFixed(Math.max(0,d-e));let mt=(v/Math.pow(10,e)).toFixed(d);if(Math.abs(+mt)>=10){e++;mt=(v/Math.pow(10,e)).toFixed(d);}return mt+'×10'+Nsup(e);};
+const Nlam=nm=>nm>=1e6?Nsci(nm/1e6)+' mm':nm>=1e3?Nsci(nm/1e3)+' μm':nm>=1?Nsci(nm)+' nm':Nsci(nm*1e3)+' pm';
+const Ntime=s=>s>=1?Nsci(s)+' s':s>=1e-3?Nsci(s*1e3)+' ms':s>=1e-6?Nsci(s*1e6)+' μs':s>=1e-9?Nsci(s*1e9)+' ns':Nsci(s*1e12)+' ps';
+const Nfreq=f=>f>=1e9?Nsci(f/1e9)+' GHz':f>=1e6?Nsci(f/1e6)+' MHz':f>=1e3?Nsci(f/1e3)+' kHz':Nsci(f)+' Hz';
+const Nlen=m=>m>=1e3?Nsci(m/1e3)+' km':m>=1?Nsci(m)+' m':m>=1e-3?Nsci(m*1e3)+' mm':Nsci(m*1e6)+' μm';
+function Nwl2rgb(l){if(l<380||l>750)return null;const t=[[380,[120,0,200]],[440,[0,0,255]],[490,[0,200,255]],[510,[0,200,0]],[580,[230,200,0]],[645,[255,0,0]],[750,[160,0,0]]];for(let i=0;i<t.length-1;i++)if(l<=t[i+1][0]){const f=(l-t[i][0])/(t[i+1][0]-t[i][0]),a=t[i][1],b=t[i+1][1];return 'rgb('+a.map((v,j)=>Math.round(v+(b[j]-v)*f)).join(',')+')';}return '#a00';}
+/* إطار رسم: يحوّل القيم إلى بكسلات ويرسم المحاور */
+function Nfr(g,o){const Lx=o.logx?Math.log10:(v=>v),Ly=o.logy?Math.log10:(v=>v);const xa=Lx(o.xa),xb=Lx(o.xb),ya=Ly(o.ya),yb=Ly(o.yb);
+ const X=x=>o.x0+(Lx(x)-xa)/(xb-xa)*o.w,Y=y=>o.y0-(Ly(y)-ya)/(yb-ya)*o.h;
+ (o.xt||[]).forEach(t=>{const p=X(t);Nln(g,p,o.y0,p,o.y0-o.h,Nc('--grid'),1);Ntx(g,o.xf?o.xf(t):String(t),p,o.y0+24,Nc('--muted'),'center',17);});
+ (o.yt||[]).forEach(t=>{const p=Y(t);Nln(g,o.x0,p,o.x0+o.w,p,Nc('--grid'),1);Ntx(g,o.yf?o.yf(t):String(t),o.x0-8,p+6,Nc('--muted'),'right',17);});
+ Nln(g,o.x0,o.y0,o.x0+o.w,o.y0,Nc('--muted'),2);Nln(g,o.x0,o.y0,o.x0,o.y0-o.h,Nc('--muted'),2);
+ if(o.xl)Ntx(g,o.xl,o.x0+o.w,o.y0+50,Nc('--muted'),'right',18,o.xr);
+ if(o.yl)Ntx(g,o.yl,o.x0+6,o.y0-o.h-10,Nc('--muted'),'left',18,o.yr);
+ return {X,Y,o};}
+function Npl(g,F,f,a,b,n,col,w,dash,logx){const o=F.o;g.save();g.beginPath();g.rect(o.x0,o.y0-o.h-2,o.w+2,o.h+4);g.clip();g.setLineDash(dash||[]);g.beginPath();let st=false;
+ for(let i=0;i<=n;i++){const x=logx?Math.pow(10,Math.log10(a)+(Math.log10(b)-Math.log10(a))*i/n):a+(b-a)*i/n;const y=f(x);const py=F.Y(y),px=F.X(x);if(!isFinite(py)||!isFinite(px)){st=false;continue;}st?g.lineTo(px,py):g.moveTo(px,py);st=true;}
+ g.strokeStyle=col;g.lineWidth=w||2.5;g.stroke();g.setLineDash([]);g.restore();}
+function Narr(g,F,xs,ys,col,w,dash){const o=F.o;g.save();g.beginPath();g.rect(o.x0,o.y0-o.h-2,o.w+2,o.h+4);g.clip();g.setLineDash(dash||[]);g.beginPath();let st=false;for(let i=0;i<xs.length;i++){const px=F.X(xs[i]),py=F.Y(ys[i]);if(!isFinite(py)){st=false;continue;}st?g.lineTo(px,py):g.moveTo(px,py);st=true;}g.strokeStyle=col;g.lineWidth=w||2.5;g.stroke();g.setLineDash([]);g.restore();}
+function Ndot(g,x,y,r,col){g.fillStyle=col;g.beginPath();g.arc(x,y,r,0,7);g.fill();}
+function Nkey(g,items,x,y){items.forEach((it,i)=>{Nln(g,x-40,y+i*30-7,x-6,y+i*30-7,it[1],4,it[2]);Ntx(g,it[0],x-48,y+i*30,Nc('--ink'),'right',18);});}
+/* أزرار اختيار ضمن مجموعة */
+function Npick(sel,cb){document.querySelectorAll(sel).forEach(b=>b.addEventListener('click',()=>{document.querySelectorAll(sel).forEach(x=>x.setAttribute('aria-pressed',x===b));cb(b);}));}
+/* تكامل معادلات المعدل المعيارية (الزمن بوحدة τc) */
+function Nrate(P,tr,Tt,beta,dt){dt=dt||0.02;const n=Math.round(Tt/dt),stp=Math.max(1,Math.floor(n/900)),t=[],A=[],S=[],Pp=[];let a=0,b=1e-6;
+ for(let i=0;i<n;i++){const tt=i*dt,p=P(tt);a+=dt*(p-a-a*b)/tr;b+=dt*((a-1)*b+beta*a);if(b<0)b=0;if(i%stp===0){t.push(tt);A.push(a);S.push(b);Pp.push(p);}}return {t,A,S,P:Pp};}
+function Npeaks(S,frac){const m=Math.max(...S),pk=[];for(let i=1;i<S.length-1;i++)if(S[i]>S[i-1]&&S[i]>=S[i+1]&&S[i]>frac*m)pk.push(i);return pk;}
+
+/* 3 تهدئة النيوترونات */
+let A3=1,P3=[],S3=0;const E0=2e6,Eth=0.025;
+function mk3(){let s=12345;const r=()=>(s=(s*16807)%2147483647)/2147483647;const al=Math.pow((A3-1)/(A3+1),2);P3=[];for(let k=0;k<5;k++){let E=E0;const p=[E];while(E>Eth&&p.length<4000){E=E*(al+(1-al)*r());p.push(E);}P3.push(p);}S3=Nnow();}
+Npick('[data-a3]',b=>{A3=+b.dataset.a3;mk3();});mk3();
+function lab3(){const g=Ng('c3'),ink=Nc('--ink'),mu=Nc('--muted');
+ const al=Math.pow((A3-1)/(A3+1),2),xi=A3===1?1:1+(A3-1)*(A3-1)/(2*A3)*Math.log((A3-1)/(A3+1)),n=Math.log(E0/Eth)/xi;
+ const nmax=Math.max(...P3.map(p=>p.length-1)),xb=nmax<=30?30:nmax<=150?150:Math.ceil(nmax/500)*500;
+ const F=Nfr(g,{x0:110,y0:530,w:760,h:460,xa:0,xb,ya:-2,yb:7,xt:[0,xb/4,xb/2,3*xb/4,xb],yt:[-2,0,2,4,6],yf:v=>'10'+Nsup(String(v)),xl:'عدد التصادمات',xr:true,yl:'E (eV)'});
+ Npl(g,F,v=>Math.log10(Eth),0,xb,5,Nc('--r'),2,[6,5]);Ntx(g,'طاقة حرارية 0.025 eV',F.X(xb)-6,F.Y(Math.log10(Eth))-10,Nc('--r'),'right',16);
+ Npl(g,F,k=>Math.log10(E0)-k*xi/Math.LN10,0,xb,100,mu,2,[3,5]);
+ const fr=Math.min(1,(Nnow()-S3)/6),cols=[Nc('--o'),Nc('--b'),Nc('--ink'),Nc('--o'),Nc('--b')];
+ P3.forEach((p,j)=>{const m=Math.ceil((p.length-1)*fr);Narr(g,F,p.slice(0,m+1).map((_,i)=>i),p.slice(0,m+1).map(Math.log10),cols[j],2);});
+ const nm=['H','D','Be','C','Pb'][[1,2,9,12,207].indexOf(A3)];
+ Ntx(g,'المهدئ: '+nm+' (A = '+A3+')',1030,120,ink,'center',24);
+ Ntx(g,'أقصى فقد في تصادم واحد: '+((1-al)*100).toFixed(1)+'%',1030,180,Nc('--o'),'center',19);
+ Ndot(g,990,300,12,Nc('--b'));Ndot(g,1070,300,12+Math.min(30,Math.cbrt(A3)*5),mu);Nar(g,930,300,972,300,Nc('--b'),3);Ntx(g,'n',940,280,Nc('--b'),'center',18);
+ Ntx(g,'الخط المنقّط: المتوسط',1030,400,mu,'center',16);Ntx(g,'E = E₀e^(−ξn)',1030,428,mu,'center',17);
+ Nro('r3a','بعد التصادم: αE ≤ E′ ≤ E حيث α = ((A − 1)/(A + 1))² = '+al.toFixed(4));
+ Nro('r3b','متوسط الفقد اللوغاريتمي ξ = '+xi.toFixed(4));
+ Nro('r3c','عدد التصادمات من 2 MeV إلى 0.025 eV: n = ln(E₀/E)/ξ ≈ '+n.toFixed(0));}
+
+const LABS={t1:lab1,t2:lab2,t3:lab3};
 function loop(t){T=reduce?0:t/1000;try{LABS[active]();}catch(e){console.error(e);}requestAnimationFrame(loop);}
 requestAnimationFrame(loop);
 })();
