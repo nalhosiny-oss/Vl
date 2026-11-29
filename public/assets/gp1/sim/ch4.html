@@ -75,11 +75,11 @@ html.vl-solo #vlFS,html.vl-solo #vlLaunch{display:none!important}
   <p>فيزياء عامة 1 – الفصل الرابع. غيّر القيم وراقب النتيجة، ثم أجب عن السؤال أسفل كل معمل.</p>
 </header>
 <nav class="tabs" role="tablist" aria-label="المعامل">
-  <button role="tab" aria-selected="true" data-t="t1">الشغل وزاوية القوة</button>
-  <button role="tab" aria-selected="false" data-t="t2">الزنبرك والقوة المتغيرة</button>
-  <button role="tab" aria-selected="false" data-t="t3">الشغل وطاقة الحركة</button>
-  <button role="tab" aria-selected="false" data-t="t4">القدرة</button>
-  <button role="tab" aria-selected="false" data-t="t5">طاقة الوضع</button>
+  <button role="tab" aria-selected="true" data-t="t1">1. الشغل وزاوية القوة</button>
+  <button role="tab" aria-selected="false" data-t="t2">2. الزنبرك والقوة المتغيرة</button>
+  <button role="tab" aria-selected="false" data-t="t3">3. الشغل وطاقة الحركة</button>
+  <button role="tab" aria-selected="false" data-t="t4">4. طاقة الوضع</button>
+  <button role="tab" aria-selected="false" data-t="t5">5. القدرة</button>
 </nav>
 
 <section class="lab on" id="t1" role="tabpanel">
@@ -118,7 +118,7 @@ html.vl-solo #vlFS,html.vl-solo #vlLaunch{display:none!important}
   </div>
 </section>
 
-<section class="lab" id="t4" role="tabpanel">
+<section class="lab" id="t5" role="tabpanel">
   <canvas id="c4" width="1200" height="600" aria-label="مصعد يرتفع بسرعة ثابتة"></canvas>
   <div class="ctrl">
     <label>الكتلة M (kg) <b id="o4m">1800</b></label><input id="i4m" type="range" min="100" max="2500" step="50" value="1800">
@@ -130,7 +130,7 @@ html.vl-solo #vlFS,html.vl-solo #vlLaunch{display:none!important}
   </div>
 </section>
 
-<section class="lab" id="t5" role="tabpanel">
+<section class="lab" id="t4" role="tabpanel">
   <canvas id="c5" width="1200" height="600" aria-label="كرة بين ارتفاعين ومستوى مرجعي"></canvas>
   <div class="ctrl">
     <label>الكتلة m (kg) <b id="o5m">2.0</b></label><input id="i5m" type="range" min="0.5" max="10" step="0.5" value="2">
@@ -235,7 +235,7 @@ function lab5(){const c=$('c5').getContext('2d'),W=1200,H=600;c.clearRect(0,0,W,
  bar(c,860,yb,h(Ui),css('--b'),70);bar(c,980,yb,h(Uf),css('--ink'),70);bar(c,1110,yb,h(dU),css('--o'),70);
  text(c,'Ui',860,40,css('--b'),'center');text(c,'Uf',980,40,css('--ink'),'center');text(c,'ΔU',1110,40,css('--o'),'center');}
 
-function loop(t){({t1:lab1,t2:lab2,t3:lab3,t4:lab4,t5:lab5})[active](t);requestAnimationFrame(loop);}
+function loop(t){({t1:lab1,t2:lab2,t3:lab3,t5:lab4,t4:lab5})[active](t);requestAnimationFrame(loop);}
 requestAnimationFrame(loop);
 })();
 </script>
