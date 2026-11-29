@@ -67,12 +67,13 @@ html.vl-solo #vlFS,html.vl-solo #vlLaunch{display:none!important}
 </style>
 <script id="vlGA" async src="https://www.googletagmanager.com/gtag/js?id=G-7Z27Z6GK0C"></script>
 <script id="vlGAcfg">window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments)}gtag("js",new Date());(function(){var t=(document.title||"lab").trim(),solo=!!window.__vlSolo;gtag("config","G-7Z27Z6GK0C",{page_title:"Lab: "+t,page_location:"https://sites.google.com/view/lasers-cha1/lab/"+encodeURIComponent(t)+(solo?"?fs=1":""),cookie_flags:"SameSite=None;Secure"});document.addEventListener("click",function(e){var b=e.target&&e.target.closest&&e.target.closest("button,[role=tab]");if(b)gtag("event","lab_click",{lab:t,control:(b.textContent||"").trim().slice(0,40)})},true);})();</script>
-</head>
+<style id="vlAdd2611">.readout .eq.ar{direction:rtl;text-align:right;font-family:'IBM Plex Sans Arabic',Tahoma,Arial,sans-serif;font-size:1rem;line-height:1.75;margin:2px 0}.readout .eq.ar bdi{font-family:'STIX Two Text',serif;font-size:1.08rem}.btn.sel[aria-pressed="true"]{background:var(--ink);color:var(--bg);border-color:var(--ink)}input[type=range]:disabled{opacity:.35}.ctrl select{font:inherit;padding:6px 10px;border:1px solid var(--line);border-radius:8px;background:var(--panel);color:var(--ink)}</style></head>
 <body>
 <div class="wrap">
 <header><h1>معمل الضوء والبصريات</h1><p>فيزياء عامة 1 – الفصل التاسع. غيّر القيم وراقب النتيجة، واستخدم أزرار الأمثلة للتحقق من حلولك.</p></header>
-<nav class="tabs" role="tablist" aria-label="المعامل"><button role="tab" aria-selected="true" data-t="t1">الانعكاس والانكسار</button><button role="tab" aria-selected="false" data-t="t2">المرايا الكرية</button><button role="tab" aria-selected="false" data-t="t3">العدسات</button><button role="tab" aria-selected="false" data-t="t4">العمق الظاهري</button></nav>
+<nav class="tabs" role="tablist" aria-label="المعامل"><button role="tab" aria-selected="true" data-t="t1">الانعكاس والانكسار</button><button role="tab" aria-selected="false" data-t="t2">المرايا الكرية</button><button role="tab" aria-selected="false" data-t="t3">العدسات</button><button role="tab" aria-selected="false" data-t="t4">العمق الظاهري</button><button role="tab" aria-selected="false" data-t="t5">المرآة المستوية</button><button role="tab" aria-selected="false" data-t="t6">طبيعة الضوء</button></nav>
 <section class="lab on" id="t1" role="tabpanel"><canvas id="c1" width="1200" height="600" aria-label="الانعكاس والانكسار عند سطح"></canvas><div class="ctrl"><label>n₁ <b id="o1a">1.00</b></label><input id="i1a" type="range" min="1" max="2.5" step="0.01" value="1"><label>n₂ <b id="o1b">1.47</b></label><input id="i1b" type="range" min="1" max="2.5" step="0.01" value="1.47"><label>زاوية السقوط θ₁ <b id="o1t">40.0°</b></label><input id="i1t" type="range" min="0" max="89" step="0.5" value="40"><div class="row"><button class="btn" type="button" id="p1">مثال 2</button></div><div class="readout"><span class="eq" id="r1a"></span><span class="eq" id="r1b"></span></div><div class="task"><h3>سؤال</h3>اجعل n₁ أكبر من n₂ وارفع الزاوية. عند أي زاوية يختفي الشعاع المنكسر؟</div></div></section><section class="lab" id="t2" role="tabpanel"><canvas id="c2" width="1200" height="600" aria-label="مرآة كرية وتكوين الصورة"></canvas><div class="ctrl"><div class="row"><button class="btn" type="button" data-mm="1" aria-pressed="true">مقعرة</button><button class="btn" type="button" data-mm="-1" aria-pressed="false">محدبة</button></div><label>|f| (cm) <b id="o2f">20.0</b></label><input id="i2f" type="range" min="5" max="50" step="0.5" value="20"><label>بعد الجسم p (cm) <b id="o2p">40.0</b></label><input id="i2p" type="range" min="2" max="100" step="0.5" value="40"><div class="row"><button class="btn" type="button" id="p2">مثال المرآة</button></div><div class="readout"><span class="eq" id="r2a"></span><span class="eq" id="r2b"></span></div><div class="task"><h3>سؤال</h3>حرّك الجسم من بعيد نحو المرآة المقعرة. متى تنقلب الصورة من حقيقية إلى تقديرية؟</div></div></section><section class="lab" id="t3" role="tabpanel"><canvas id="c3" width="1200" height="600" aria-label="عدسة رقيقة وتكوين الصورة"></canvas><div class="ctrl"><div class="row"><button class="btn" type="button" data-ll="1" aria-pressed="true">مجمعة</button><button class="btn" type="button" data-ll="-1" aria-pressed="false">مفرقة</button></div><label>|f| (cm) <b id="o3f">15.0</b></label><input id="i3f" type="range" min="5" max="50" step="0.5" value="15"><label>بعد الجسم p (cm) <b id="o3p">30.0</b></label><input id="i3p" type="range" min="2" max="100" step="0.5" value="30"><label>n لمادة العدسة (لصانع العدسات) <b id="o3n">1.50</b></label><input id="i3n" type="range" min="1.3" max="2" step="0.01" value="1.5"><label>R₁ = −R₂ (cm) <b id="o3r">15.0</b></label><input id="i3r" type="range" min="5" max="60" step="0.5" value="15"><div class="row"><button class="btn" type="button" id="p3">مثال العدسة</button></div><div class="readout"><span class="eq" id="r3a"></span><span class="eq" id="r3b"></span><span class="eq" id="r3c"></span></div><div class="task"><h3>سؤال</h3>ما بعد الجسم الذي يعطي صورة حقيقية بحجم الجسم نفسه تماماً للعدسة المجمعة؟</div></div></section><section class="lab" id="t4" role="tabpanel"><canvas id="c4" width="1200" height="600" aria-label="العمق الظاهري"></canvas><div class="ctrl"><label>معامل انكسار وسط الجسم n₁ <b id="o4a">1.33</b></label><input id="i4a" type="range" min="1" max="2.5" step="0.01" value="1.33"><label>معامل انكسار وسط المشاهد n₂ <b id="o4b">1.00</b></label><input id="i4b" type="range" min="1" max="2.5" step="0.01" value="1"><label>العمق الحقيقي p (cm) <b id="o4p">100.0</b></label><input id="i4p" type="range" min="1" max="200" step="0.5" value="100"><div class="readout"><span class="eq" id="r4a"></span></div><div class="task"><h3>سؤال</h3>لماذا يبدو حوض السباحة أقل عمقاً مما هو عليه؟</div></div></section>
+<section class="lab" id="t5" role="tabpanel"><canvas id="c5" width="1200" height="600" aria-label="تكوّن الصور في المرآة المستوية"></canvas><div class="ctrl"><div class="row"><button class="btn sel" type="button" data-m5="0" aria-pressed="true">مرآة واحدة</button><button class="btn sel" type="button" data-m5="1" aria-pressed="false">مرآتان بزاوية</button></div><label><span>بعد الجسم <bdi dir="ltr">p (cm)</bdi></span> <b id="o5p"></b></label><input id="i5p" type="range" min="5" max="40" step="1" value="20"><label><span>ارتفاع العين <bdi dir="ltr">(cm)</bdi></span> <b id="o5e"></b></label><input id="i5e" type="range" min="0" max="30" step="1" value="15"><div class="row"><button class="btn sel" type="button" data-a5="90" aria-pressed="false"><bdi dir="ltr">90°</bdi></button><button class="btn sel" type="button" data-a5="60" aria-pressed="true"><bdi dir="ltr">60°</bdi></button><button class="btn sel" type="button" data-a5="45" aria-pressed="false"><bdi dir="ltr">45°</bdi></button><button class="btn sel" type="button" data-a5="30" aria-pressed="false"><bdi dir="ltr">30°</bdi></button></div><div class="readout"><span class="eq" id="r5a"></span><span class="eq" id="r5b"></span><span class="eq" id="r5c"></span></div><div class="task"><h3>سؤال</h3>لماذا تبدو الصورة في المرآة المستوية معكوسة يمينًا ويسارًا؟ وكم صورة تراها بين مرآتين بينهما <bdi dir="ltr">60°</bdi>؟ وماذا يحدث لعدد الصور كلما صغرت الزاوية؟</div></div></section><section class="lab" id="t6" role="tabpanel"><canvas id="c6" width="1200" height="600" aria-label="الطيف الكهرومغناطيسي والعلاقة c = fλ"></canvas><div class="ctrl"><label><span>الطول الموجي <bdi dir="ltr">λ</bdi></span> <b id="o6l"></b></label><input id="i6l" type="range" min="-12" max="3" step="0.001" value="-6.2596"><label><span>معامل انكسار الوسط <bdi dir="ltr">n</bdi></span> <b id="o6n"></b></label><input id="i6n" type="range" min="1" max="2.5" step="0.01" value="1.33"><div class="row"><button class="btn" type="button" data-l6="-11.0">أشعة سينية</button><button class="btn" type="button" data-l6="-6.2596">أخضر</button><button class="btn" type="button" data-l6="-5.0">تحت حمراء</button><button class="btn" type="button" data-l6="-0.9208">ميكروويف</button><button class="btn" type="button" data-l6="0.4771"><bdi dir="ltr">FM</bdi></button></div><div class="readout"><span class="eq" id="r6a"></span><span class="eq" id="r6b"></span><span class="eq" id="r6c"></span></div><div class="task"><h3>سؤال</h3>عندما ينتقل الضوء من الهواء إلى الماء <bdi dir="ltr">(n = 1.33)</bdi>، أي الكميات يتغير: التردد أم الطول الموجي أم السرعة؟ ولماذا تحمل فوتونات الأشعة السينية طاقة أكبر بكثير من فوتونات الراديو؟</div></div></section>
 <footer>أ.د. نجم الحصيني – فيزياء عامة 1، الفصل التاسع. يعمل على الجوال دون تثبيت.</footer>
 </div>
 <script>
@@ -119,7 +120,92 @@ function lab4(){const g=ctx('c4'),n1=sl('i4a','o4a',v=>v.toFixed(2)),n2=sl('i4b'
  const sy=150,sc=2;g.fillStyle=css('--b');g.globalAlpha=.2;g.fillRect(60,sy,1080,420);g.globalAlpha=1;seg(g,60,sy,1140,sy,css('--ink'),2);g.fillStyle='#C9A227';g.beginPath();g.ellipse(500,sy+p*sc,40,12,0,0,7);g.fill();g.globalAlpha=.45;g.beginPath();g.ellipse(500,sy+q*sc,40,12,0,0,7);g.fill();g.globalAlpha=1;
  text(g,'حقيقي',560,sy+p*sc+8,css('--ink'),'left',20,1);text(g,'ظاهري',560,sy+q*sc+8,css('--o'),'left',20,1);}
 
-function loop(t){T=reduce?0:t/1000;({t1:typeof lab1!=='undefined'?lab1:null,t2:typeof lab2!=='undefined'?lab2:null,t3:typeof lab3!=='undefined'?lab3:null,t4:typeof lab4!=='undefined'?lab4:null,t5:typeof lab5!=='undefined'?lab5:null})[active]();requestAnimationFrame(loop);}
+/* ===== إضافات نوفمبر 2026: أدوات رسم مشتركة ===== */
+const N$=id=>document.getElementById(id);
+const Nc=n=>getComputedStyle(document.documentElement).getPropertyValue(n).trim();
+const Nfill=()=>Nc('--fill')||Nc('--chip');
+const Ng=id=>{const g=N$(id).getContext('2d');g.clearRect(0,0,1200,600);return g;};
+const Nv=(id,out,fmt)=>{const v=+N$(id).value;if(out)N$(out).textContent=fmt?fmt(v):v;return v;};
+const Nset=o=>{for(const k in o)N$(k).value=o[k];};
+const Nnow=()=>reduce?0:performance.now()/1000;
+function Nbidi(s,a,b){return s.replace(/[^؀-ۿ]+/g,m=>{if(!/[A-Za-z0-9Ͱ-Ͽ⁰-₟√∞]/.test(m))return m;let pre='',post='',k=m;const cnt=(t,ch)=>t.split(ch).length-1,P=' :;,.=≈→';
+ for(;;){const c=k[0];if(c===undefined)break;if(P.includes(c)||(c===')'&&cnt(k,')')>cnt(k,'('))||(c==='('&&cnt(k,'(')>cnt(k,')'))){pre+=c;k=k.slice(1);}else break;}
+ for(;;){const c=k[k.length-1];if(c===undefined)break;if(' :;,.'.includes(c)||(c===')'&&cnt(k,')')>cnt(k,'('))||(c==='('&&cnt(k,'(')>cnt(k,')'))){post=c+post;k=k.slice(0,-1);}else break;}
+ return k?pre+a+k+b+post:pre+post;});}
+const Nesc=s=>s.replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;');
+function Nro(id,s){const el=N$(id);if(document.documentElement.lang==='en')s=s.replace(/ ?، ?/g,', ').replace(/ ?؛ ?/g,'; ');if(/[\u0621-\u064A]/.test(s)){el.className='eq ar';el.innerHTML=Nbidi(Nesc(s),'<bdi dir="ltr">','</bdi>');}else{el.className='eq';el.textContent=s;}}
+function Ntx(g,s,x,y,col,al,sz,rtl,bold){if(rtl===undefined)rtl=/[\u0600-\u06FF]/.test(s);if(rtl)s=Nbidi(s,'\u2066','\u2069');g.font=(bold?'bold ':'')+(sz||22)+'px Tahoma, Arial, sans-serif';g.fillStyle=col;g.textAlign=al||'left';g.direction=rtl?'rtl':'ltr';g.fillText(s,x,y);g.direction='ltr';}
+function Nln(g,x0,y0,x1,y1,col,w,d){g.setLineDash(d||[]);g.strokeStyle=col;g.lineWidth=w||2;g.beginPath();g.moveTo(x0,y0);g.lineTo(x1,y1);g.stroke();g.setLineDash([]);}
+function Nar(g,x0,y0,x1,y1,col,w,d){Nln(g,x0,y0,x1,y1,col,w,d);const L=Math.hypot(x1-x0,y1-y0);if(L<6)return;const a=Math.atan2(y1-y0,x1-x0),hh=10+(w||2)*2;g.fillStyle=col;g.beginPath();g.moveTo(x1,y1);g.lineTo(x1-hh*Math.cos(a-.42),y1-hh*Math.sin(a-.42));g.lineTo(x1-hh*Math.cos(a+.42),y1-hh*Math.sin(a+.42));g.closePath();g.fill();}
+function Nwav(g,x0,y0,x1,y1,col,ph,amp,w){const L=Math.hypot(x1-x0,y1-y0);if(L<24)return;const ux=(x1-x0)/L,uy=(y1-y0)/L,A=amp||9;g.beginPath();for(let s=0;s<=L-16;s+=2){const a=A*Math.sin(s/6+(ph||0));const X=x0+ux*s-uy*a,Y=y0+uy*s+ux*a;s?g.lineTo(X,Y):g.moveTo(X,Y);}g.strokeStyle=col;g.lineWidth=w||3;g.stroke();g.fillStyle=col;g.beginPath();g.moveTo(x1,y1);g.lineTo(x1-ux*16-uy*8,y1-uy*16+ux*8);g.lineTo(x1-ux*16+uy*8,y1-uy*16-ux*8);g.closePath();g.fill();}
+function Nlev(g,y,x0,x1,col,w){Nln(g,x0,y,x1,y,col,w||4);}
+const Nsup=e=>String(e).split('').map(ch=>'⁰¹²³⁴⁵⁶⁷⁸⁹'['0123456789'.indexOf(ch)]||(ch==='-'?'⁻':ch)).join('');
+const Nsci=(v,d=2)=>{if(!isFinite(v))return '—';if(v===0)return '0';let e=Math.floor(Math.log10(Math.abs(v)));if(e>=-2&&e<4)return v.toFixed(Math.max(0,d-e));let mt=(v/Math.pow(10,e)).toFixed(d);if(Math.abs(+mt)>=10){e++;mt=(v/Math.pow(10,e)).toFixed(d);}return mt+'×10'+Nsup(e);};
+const Nlam=nm=>nm>=1e6?Nsci(nm/1e6)+' mm':nm>=1e3?Nsci(nm/1e3)+' μm':nm>=1?Nsci(nm)+' nm':Nsci(nm*1e3)+' pm';
+const Ntime=s=>s>=1?Nsci(s)+' s':s>=1e-3?Nsci(s*1e3)+' ms':s>=1e-6?Nsci(s*1e6)+' μs':s>=1e-9?Nsci(s*1e9)+' ns':Nsci(s*1e12)+' ps';
+const Nfreq=f=>f>=1e9?Nsci(f/1e9)+' GHz':f>=1e6?Nsci(f/1e6)+' MHz':f>=1e3?Nsci(f/1e3)+' kHz':Nsci(f)+' Hz';
+const Nlen=m=>m>=1e3?Nsci(m/1e3)+' km':m>=1?Nsci(m)+' m':m>=1e-3?Nsci(m*1e3)+' mm':Nsci(m*1e6)+' μm';
+function Nwl2rgb(l){if(l<380||l>750)return null;const t=[[380,[120,0,200]],[440,[0,0,255]],[490,[0,200,255]],[510,[0,200,0]],[580,[230,200,0]],[645,[255,0,0]],[750,[160,0,0]]];for(let i=0;i<t.length-1;i++)if(l<=t[i+1][0]){const f=(l-t[i][0])/(t[i+1][0]-t[i][0]),a=t[i][1],b=t[i+1][1];return 'rgb('+a.map((v,j)=>Math.round(v+(b[j]-v)*f)).join(',')+')';}return '#a00';}
+/* إطار رسم: يحوّل القيم إلى بكسلات ويرسم المحاور */
+function Nfr(g,o){const Lx=o.logx?Math.log10:(v=>v),Ly=o.logy?Math.log10:(v=>v);const xa=Lx(o.xa),xb=Lx(o.xb),ya=Ly(o.ya),yb=Ly(o.yb);
+ const X=x=>o.x0+(Lx(x)-xa)/(xb-xa)*o.w,Y=y=>o.y0-(Ly(y)-ya)/(yb-ya)*o.h;
+ (o.xt||[]).forEach(t=>{const p=X(t);Nln(g,p,o.y0,p,o.y0-o.h,Nc('--grid'),1);Ntx(g,o.xf?o.xf(t):String(t),p,o.y0+24,Nc('--muted'),'center',17);});
+ (o.yt||[]).forEach(t=>{const p=Y(t);Nln(g,o.x0,p,o.x0+o.w,p,Nc('--grid'),1);Ntx(g,o.yf?o.yf(t):String(t),o.x0-8,p+6,Nc('--muted'),'right',17);});
+ Nln(g,o.x0,o.y0,o.x0+o.w,o.y0,Nc('--muted'),2);Nln(g,o.x0,o.y0,o.x0,o.y0-o.h,Nc('--muted'),2);
+ if(o.xl)Ntx(g,o.xl,o.x0+o.w,o.y0+50,Nc('--muted'),'right',18,o.xr);
+ if(o.yl)Ntx(g,o.yl,o.x0+6,o.y0-o.h-10,Nc('--muted'),'left',18,o.yr);
+ return {X,Y,o};}
+function Npl(g,F,f,a,b,n,col,w,dash,logx){const o=F.o;g.save();g.beginPath();g.rect(o.x0,o.y0-o.h-2,o.w+2,o.h+4);g.clip();g.setLineDash(dash||[]);g.beginPath();let st=false;
+ for(let i=0;i<=n;i++){const x=logx?Math.pow(10,Math.log10(a)+(Math.log10(b)-Math.log10(a))*i/n):a+(b-a)*i/n;const y=f(x);const py=F.Y(y),px=F.X(x);if(!isFinite(py)||!isFinite(px)){st=false;continue;}st?g.lineTo(px,py):g.moveTo(px,py);st=true;}
+ g.strokeStyle=col;g.lineWidth=w||2.5;g.stroke();g.setLineDash([]);g.restore();}
+function Narr(g,F,xs,ys,col,w,dash){const o=F.o;g.save();g.beginPath();g.rect(o.x0,o.y0-o.h-2,o.w+2,o.h+4);g.clip();g.setLineDash(dash||[]);g.beginPath();let st=false;for(let i=0;i<xs.length;i++){const px=F.X(xs[i]),py=F.Y(ys[i]);if(!isFinite(py)){st=false;continue;}st?g.lineTo(px,py):g.moveTo(px,py);st=true;}g.strokeStyle=col;g.lineWidth=w||2.5;g.stroke();g.setLineDash([]);g.restore();}
+function Ndot(g,x,y,r,col){g.fillStyle=col;g.beginPath();g.arc(x,y,r,0,7);g.fill();}
+function Nkey(g,items,x,y){items.forEach((it,i)=>{Nln(g,x-40,y+i*30-7,x-6,y+i*30-7,it[1],4,it[2]);Ntx(g,it[0],x-48,y+i*30,Nc('--ink'),'right',18);});}
+/* أزرار اختيار ضمن مجموعة */
+function Npick(sel,cb){document.querySelectorAll(sel).forEach(b=>b.addEventListener('click',()=>{document.querySelectorAll(sel).forEach(x=>x.setAttribute('aria-pressed',x===b));cb(b);}));}
+/* تكامل معادلات المعدل المعيارية (الزمن بوحدة τc) */
+function Nrate(P,tr,Tt,beta,dt){dt=dt||0.02;const n=Math.round(Tt/dt),stp=Math.max(1,Math.floor(n/900)),t=[],A=[],S=[],Pp=[];let a=0,b=1e-6;
+ for(let i=0;i<n;i++){const tt=i*dt,p=P(tt);a+=dt*(p-a-a*b)/tr;b+=dt*((a-1)*b+beta*a);if(b<0)b=0;if(i%stp===0){t.push(tt);A.push(a);S.push(b);Pp.push(p);}}return {t,A,S,P:Pp};}
+function Npeaks(S,frac){const m=Math.max(...S),pk=[];for(let i=1;i<S.length-1;i++)if(S[i]>S[i-1]&&S[i]>=S[i+1]&&S[i]>frac*m)pk.push(i);return pk;}
+
+const TX={"virt": "الصورة تقديرية معتدلة وبحجم الجسم نفسه، وتقع خلف المرآة على بعد يساوي بعد الجسم", "lr": "الانقلاب الظاهري يمين-يسار هو في الحقيقة انقلاب أمام-خلف على امتداد العمودي على المرآة", "mirror": "مرآة مستوية", "obj": "الجسم", "img": "الصورة", "eye": "العين", "multi": "كل صورة تعمل جسمًا للمرآة الأخرى فتتكرر الانعكاسات", "kal": "هذا مبدأ المشكال (الكاليدوسكوب)", "nimg": "عدد الصور:", "bands": ["أشعة غاما", "أشعة سينية", "فوق بنفسجية", "ضوء مرئي", "تحت حمراء", "موجات ميكروية", "موجات راديو"], "band": "المنطقة:", "med": "في وسط", "same": "لا يتغير", "vis": "المرئي", "vac": "الفراغ", "medium": "الوسط"};
+/* 5 الصور في المرايا المستوية / Plane mirrors */
+let M5=0,A5=60;Npick('[data-m5]',b=>{M5=+b.dataset.m5;});Npick('[data-a5]',b=>{A5=+b.dataset.a5;});
+function flag5(g,x,y,s,dir,col,dash){g.setLineDash(dash||[]);g.strokeStyle=col;g.lineWidth=4;g.beginPath();g.moveTo(x,y);g.lineTo(x,y-110*s);g.moveTo(x,y-110*s);g.lineTo(x+dir*45*s,y-110*s);g.moveTo(x,y-70*s);g.lineTo(x+dir*30*s,y-70*s);g.stroke();g.setLineDash([]);}
+function lab5(){const g=Ng('c5'),p=Nv('i5p','o5p',v=>v.toFixed(0)),ey=Nv('i5e','o5e',v=>v.toFixed(0)),ink=Nc('--ink'),mu=Nc('--muted');
+ N$('i5p').disabled=M5===1;N$('i5e').disabled=M5===1;
+ if(M5===0){const mx=600,k=10,ox=mx-p*k,ix=mx+p*k,base=420,top=base-110,ex=mx-180,eyy=base-ey*4;
+  Nro('r5a','q = −p = −'+p.toFixed(0)+' cm ، M = h′/h = +1');Nro('r5b',TX.virt);Nro('r5c',TX.lr);
+  Nln(g,mx,80,mx,500,Nc('--b'),5);for(let y=90;y<500;y+=18)Nln(g,mx,y,mx+14,y+12,Nc('--b'),1.5);Ntx(g,TX.mirror,mx,62,Nc('--b'),'center',18);
+  flag5(g,ox,base,1,1,Nc('--o'));flag5(g,ix,base,1,-1,Nc('--o'),[6,6]);Ntx(g,TX.obj,ox,base+30,Nc('--o'),'center',17);Ntx(g,TX.img,ix,base+30,Nc('--o'),'center',17);
+  Nln(g,ox,base+50,mx,base+50,mu,1.5);Nln(g,mx,base+50,ix,base+50,mu,1.5,[4,4]);Ntx(g,'p',(ox+mx)/2,base+72,mu,'center',18);Ntx(g,'|q| = p',(mx+ix)/2,base+72,mu,'center',18);
+  [[top,ox],[base-70,ox]].forEach(q=>{const yy=q[0],ry=yy+(eyy-yy)*(ix-mx)/(ix-ex);Nar(g,q[1],yy,mx,ry,Nc('--r'),2);Nar(g,mx,ry,ex+10,eyy,Nc('--r'),2);Nln(g,mx,ry,ix,yy,Nc('--r'),1.5,[5,5]);});
+  g.beginPath();g.ellipse(ex,eyy,18,11,0,0,7);g.strokeStyle=ink;g.lineWidth=2;g.stroke();Ndot(g,ex+6,eyy,5,ink);Ntx(g,TX.eye,ex,eyy-20,ink,'center',16);}
+ else{const n=360/A5,N=n-1,cx=600,cy=330,R=200,phi=A5*0.35;
+  Nro('r5a','N = 360°/θ − 1 = 360/'+A5+' − 1 = '+N);Nro('r5b',TX.multi);Nro('r5c',TX.kal);
+  const ray=a=>[cx+500*Math.cos(-a*Math.PI/180),cy+500*Math.sin(-a*Math.PI/180)];[0,A5].forEach(a=>{const [x,y]=ray(a);Nln(g,cx,cy,x,y,Nc('--b'),5);});
+  const im=new Set(),ang=[];for(let k=-n;k<=n;k++)[2*k*A5+phi,2*k*A5-phi].forEach(v=>{const a=((v%360)+360)%360,key=a.toFixed(3);if(!im.has(key)){im.add(key);ang.push(a);}});
+  g.beginPath();g.arc(cx,cy,R,0,7);g.strokeStyle=Nc('--grid');g.lineWidth=1;g.stroke();
+  ang.forEach(a=>{const x=cx+R*Math.cos(-a*Math.PI/180),y=cy+R*Math.sin(-a*Math.PI/180),isO=Math.abs(a-phi)<1e-6;Ndot(g,x,y,isO?13:10,isO?Nc('--o'):Nc('--muted'));});
+  Ntx(g,TX.obj,cx+R*Math.cos(-phi*Math.PI/180)+20,cy+R*Math.sin(-phi*Math.PI/180)-14,Nc('--o'),'left',17);Ntx(g,'θ = '+A5+'°',cx+60,cy-14,ink,'left',20);Ntx(g,TX.nimg+' '+N,1100,80,ink,'right',22);}}
+
+/* 6 طبيعة الضوء والطيف / Nature of light */
+const B6=[[-12,-11,'γ'],[-11,-8,'X'],[-8,Math.log10(380e-9),'UV'],[Math.log10(380e-9),Math.log10(750e-9),''],[Math.log10(750e-9),-3,'IR'],[-3,-1,'μwave'],[-1,3,'radio']];
+document.querySelectorAll('[data-l6]').forEach(b=>b.onclick=()=>Nset({i6l:b.dataset.l6}));
+function lab6(){const g=Ng('c6'),lg=+N$('i6l').value,lam=Math.pow(10,lg),n=Nv('i6n','o6n',v=>v.toFixed(2)),c=2.998e8,f=c/lam,E=6.626e-34*f/1.602e-19,nm=lam*1e9;N$('o6l').textContent=Nlam(nm);
+ const band=TX.bands[B6.findIndex(b=>lg>=b[0]&&lg<b[1])]||TX.bands[6];
+ Nro('r6a','f = c/λ = '+Nfreq(f)+' ؛ E = hf = '+Nsci(E,3)+' eV');Nro('r6b',TX.band+' '+band);
+ Nro('r6c',TX.med+' n = '+n.toFixed(2)+': v = c/n = '+Nsci(c/n,3)+' m/s ، λ_n = λ/n = '+Nlam(nm/n)+' ، f '+TX.same);
+ const x0=80,w=1040,X=v=>x0+(v+12)/15*w;
+ B6.forEach((b,i)=>{if(b[2]===''){const gr=g.createLinearGradient(X(b[0]),0,X(b[1]),0);['#7a00c8','#0000ff','#00c0ff','#00c000','#e0d000','#ff0000'].forEach((cc,k)=>gr.addColorStop(k/5,cc));g.fillStyle=gr;}else g.fillStyle=i%2?Nc('--chip'):Nfill();g.fillRect(X(b[0]),120,X(b[1])-X(b[0]),70);Ntx(g,b[2]===''?TX.vis:b[2],(X(b[0])+X(b[1]))/2,b[2]===''?110:162,Nc('--ink'),'center',16);});
+ [-12,-9,-6,-3,0,3].forEach(v=>{Nln(g,X(v),190,X(v),202,Nc('--muted'),1.5);Ntx(g,'10'+Nsup(v)+' m',X(v),225,Nc('--muted'),'center',16);});
+ Nar(g,X(lg),75,X(lg),118,Nc('--r'),3);
+ g.fillStyle=Nc('--chip');g.globalAlpha=0.5;g.fillRect(200,420,900,100);g.globalAlpha=1;const col=Nwl2rgb(nm)||Nc('--o'),L1=140,ph=Nnow()*3;
+ [[300,1,TX.vac],[470,n,TX.medium]].forEach(q=>{const y=q[0],L=L1/q[1];g.beginPath();for(let x=200;x<=1100;x+=3)g.lineTo(x,y+30*Math.sin(2*Math.PI*(x-200)/L-ph*2*Math.PI/1));g.strokeStyle=col;g.lineWidth=3;g.stroke();Ntx(g,q[2],190,y+6,Nc('--ink'),'right',17);
+  Nln(g,300,y+50,300+L,y+50,Nc('--muted'),2);Ntx(g,q[1]===1?'λ':'λ/n',300+L/2,y+72,Nc('--muted'),'center',17);});
+}
+
+function loop(t){T=reduce?0:t/1000;const F_={t1:typeof lab1!=='undefined'?lab1:null,t2:typeof lab2!=='undefined'?lab2:null,t3:typeof lab3!=='undefined'?lab3:null,t4:typeof lab4!=='undefined'?lab4:null,t5:typeof lab5!=='undefined'?lab5:null,t6:typeof lab6!=='undefined'?lab6:null,t7:typeof lab7!=='undefined'?lab7:null,t8:typeof lab8!=='undefined'?lab8:null}[active];if(F_)F_(t);requestAnimationFrame(loop);}
 requestAnimationFrame(loop);
 })();
 </script>

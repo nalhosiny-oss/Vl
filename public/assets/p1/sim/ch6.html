@@ -69,11 +69,11 @@ html.vl-solo #vlFS,html.vl-solo #vlLaunch{display:none!important}
 </style>
 <script id="vlGA" async src="https://www.googletagmanager.com/gtag/js?id=G-7Z27Z6GK0C"></script>
 <script id="vlGAcfg">window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments)}gtag("js",new Date());(function(){var t=(document.title||"lab").trim(),solo=!!window.__vlSolo;gtag("config","G-7Z27Z6GK0C",{page_title:"Lab: "+t,page_location:"https://sites.google.com/view/lasers-cha1/lab/"+encodeURIComponent(t)+(solo?"?fs=1":""),cookie_flags:"SameSite=None;Secure"});document.addEventListener("click",function(e){var b=e.target&&e.target.closest&&e.target.closest("button,[role=tab]");if(b)gtag("event","lab_click",{lab:t,control:(b.textContent||"").trim().slice(0,40)})},true);})();</script>
-</head>
+<style id="vlAdd2611">.readout .eq.ar{direction:rtl;text-align:right;font-family:'IBM Plex Sans Arabic',Tahoma,Arial,sans-serif;font-size:1rem;line-height:1.75;margin:2px 0}.readout .eq.ar bdi{font-family:'STIX Two Text',serif;font-size:1.08rem}.btn.sel[aria-pressed="true"]{background:var(--ink);color:var(--bg);border-color:var(--ink)}input[type=range]:disabled{opacity:.35}.ctrl select{font:inherit;padding:6px 10px;border:1px solid var(--line);border-radius:8px;background:var(--panel);color:var(--ink)}</style></head>
 <body>
 <div class="wrap">
 <header><h1>Electric Fields Lab</h1><p>Physics 1 (Engineering &amp; Computing) – Chapter 6. Change the values and watch the result, then use the example buttons to check your solutions and answer the question under each experiment.</p></header>
-<nav class="tabs" role="tablist" aria-label="Experiments"><button role="tab" aria-selected="true" data-t="t1">Coulomb's law</button><button role="tab" aria-selected="false" data-t="t2">Equilibrium point</button><button role="tab" aria-selected="false" data-t="t3">Field of two charges</button><button role="tab" aria-selected="false" data-t="t4">Charge moving in a field</button></nav>
+<nav class="tabs" role="tablist" aria-label="Experiments"><button role="tab" aria-selected="true" data-t="t1">Coulomb's law</button><button role="tab" aria-selected="false" data-t="t2">Equilibrium point</button><button role="tab" aria-selected="false" data-t="t3">Field of two charges</button><button role="tab" aria-selected="false" data-t="t4">Charge moving in a field</button><button role="tab" aria-selected="false" data-t="t5">Field lines</button><button role="tab" aria-selected="false" data-t="t6">Charging by induction</button></nav>
 <section class="lab on" id="t1" role="tabpanel"><canvas id="c1" width="1200" height="600" aria-label="The force between two charges"></canvas><div class="ctrl">
 <label><span>q₁ (μC)</span> <b id="o1a">2.0</b></label><input id="i1a" type="range" min="-10" max="10" step="0.1" value="2">
 <label><span>q₂ (μC)</span> <b id="o1b">-3.0</b></label><input id="i1b" type="range" min="-10" max="10" step="0.1" value="-3">
@@ -106,6 +106,7 @@ html.vl-solo #vlFS,html.vl-solo #vlLaunch{display:none!important}
 <label><span>Plate length L (cm)</span> <b id="o4l">10.0</b></label><input id="i4l" type="range" min="1" max="20" step="0.5" value="10">
 <div class="readout"><span class="eq" id="r4a"></span><span class="eq" id="r4b"></span><span class="eq" id="r4c"></span></div>
 <div class="task"><h3>Question</h3>Why is the electron deflected far more than the proton in the same field?</div></div></section>
+<section class="lab" id="t5" role="tabpanel"><canvas id="c5" width="1200" height="600" aria-label="Electric field lines"></canvas><div class="ctrl"><div class="row"><button class="btn sel" type="button" data-c5="0" aria-pressed="false">Positive charge</button><button class="btn sel" type="button" data-c5="1" aria-pressed="false">Negative charge</button><button class="btn sel" type="button" data-c5="2" aria-pressed="false">Two positive charges</button><button class="btn sel" type="button" data-c5="3" aria-pressed="true">Dipole</button><button class="btn sel" type="button" data-c5="4" aria-pressed="false">+2q and −q</button></div><label><span>Separation (relative units)</span> <b id="o5d"></b></label><input id="i5d" type="range" min="1" max="4" step="0.1" value="2.5"><div class="readout"><span class="eq" id="r5a"></span><span class="eq" id="r5b"></span><span class="eq" id="r5c"></span></div><div class="task"><h3>Question</h3>Why can field lines never cross? Where is the dipole field strongest? Compare the number of lines at each charge for +2q and −q: where do the extra lines go?</div></div></section><section class="lab" id="t6" role="tabpanel"><canvas id="c6" width="1200" height="600" aria-label="Charge properties and charging by induction"></canvas><div class="ctrl"><div class="row"><button class="btn sel" type="button" data-s6="0" aria-pressed="true">1</button><button class="btn sel" type="button" data-s6="1" aria-pressed="false">2</button><button class="btn sel" type="button" data-s6="2" aria-pressed="false">3</button><button class="btn sel" type="button" data-s6="3" aria-pressed="false">4</button><button class="btn sel" type="button" data-s6="4" aria-pressed="false">5</button></div><div class="row"><button class="btn" type="button" id="rod6">Rod: negative</button></div><div class="readout"><span class="eq" id="r6a"></span><span class="eq" id="r6b"></span><span class="eq" id="r6c"></span></div><div class="task"><h3>Question</h3>Step through 1 to 5. Why is the final charge on the sphere opposite to the rod's charge? What would happen if the rod were removed before disconnecting the ground?</div></div></section>
 <footer>Prof. Najm Al-Hosiny – Physics 1 (Engineering &amp; Computing), Chapter 6. Works on any phone or computer; nothing to install.</footer>
 </div>
 <script>
@@ -150,7 +151,92 @@ function lab4(){const g=ctx('c4'),E=sl('i4e','o4e'),vi=sl('i4v','o4v',v=>v.toFix
  g.fillStyle=css('--r');g.fillRect(200,100,800,14);g.fillStyle=css('--b');g.fillRect(200,486,800,14);const yp=Math.max(-190,Math.min(190,-y*100*40));curve(g,q=>{const s=(q-200)/800;return 300+yp*s*s;},200,1000,css('--o'),3);seg(g,60,300,200,300,css('--o'),3);
  text(g,'+ + + + + + +',600,90,css('--r'),'center',22);text(g,'− − − − − − −',600,530,css('--b'),'center',22);text(g,'Path exaggerated vertically',1000,575,css('--muted'),'right',18);}
 const LABS={t1:lab1,t2:lab2,t3:lab3,t4:lab4};
-function loop(t){T=reduce?0:t/1000;const f=LABS[active];if(f)f(t);requestAnimationFrame(loop);}
+/* ===== إضافات نوفمبر 2026: أدوات رسم مشتركة ===== */
+const N$=id=>document.getElementById(id);
+const Nc=n=>getComputedStyle(document.documentElement).getPropertyValue(n).trim();
+const Nfill=()=>Nc('--fill')||Nc('--chip');
+const Ng=id=>{const g=N$(id).getContext('2d');g.clearRect(0,0,1200,600);return g;};
+const Nv=(id,out,fmt)=>{const v=+N$(id).value;if(out)N$(out).textContent=fmt?fmt(v):v;return v;};
+const Nset=o=>{for(const k in o)N$(k).value=o[k];};
+const Nnow=()=>reduce?0:performance.now()/1000;
+function Nbidi(s,a,b){return s.replace(/[^؀-ۿ]+/g,m=>{if(!/[A-Za-z0-9Ͱ-Ͽ⁰-₟√∞]/.test(m))return m;let pre='',post='',k=m;const cnt=(t,ch)=>t.split(ch).length-1,P=' :;,.=≈→';
+ for(;;){const c=k[0];if(c===undefined)break;if(P.includes(c)||(c===')'&&cnt(k,')')>cnt(k,'('))||(c==='('&&cnt(k,'(')>cnt(k,')'))){pre+=c;k=k.slice(1);}else break;}
+ for(;;){const c=k[k.length-1];if(c===undefined)break;if(' :;,.'.includes(c)||(c===')'&&cnt(k,')')>cnt(k,'('))||(c==='('&&cnt(k,'(')>cnt(k,')'))){post=c+post;k=k.slice(0,-1);}else break;}
+ return k?pre+a+k+b+post:pre+post;});}
+const Nesc=s=>s.replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;');
+function Nro(id,s){const el=N$(id);if(document.documentElement.lang==='en')s=s.replace(/ ?، ?/g,', ').replace(/ ?؛ ?/g,'; ');if(/[\u0621-\u064A]/.test(s)){el.className='eq ar';el.innerHTML=Nbidi(Nesc(s),'<bdi dir="ltr">','</bdi>');}else{el.className='eq';el.textContent=s;}}
+function Ntx(g,s,x,y,col,al,sz,rtl,bold){if(rtl===undefined)rtl=/[\u0600-\u06FF]/.test(s);if(rtl)s=Nbidi(s,'\u2066','\u2069');g.font=(bold?'bold ':'')+(sz||22)+'px Tahoma, Arial, sans-serif';g.fillStyle=col;g.textAlign=al||'left';g.direction=rtl?'rtl':'ltr';g.fillText(s,x,y);g.direction='ltr';}
+function Nln(g,x0,y0,x1,y1,col,w,d){g.setLineDash(d||[]);g.strokeStyle=col;g.lineWidth=w||2;g.beginPath();g.moveTo(x0,y0);g.lineTo(x1,y1);g.stroke();g.setLineDash([]);}
+function Nar(g,x0,y0,x1,y1,col,w,d){Nln(g,x0,y0,x1,y1,col,w,d);const L=Math.hypot(x1-x0,y1-y0);if(L<6)return;const a=Math.atan2(y1-y0,x1-x0),hh=10+(w||2)*2;g.fillStyle=col;g.beginPath();g.moveTo(x1,y1);g.lineTo(x1-hh*Math.cos(a-.42),y1-hh*Math.sin(a-.42));g.lineTo(x1-hh*Math.cos(a+.42),y1-hh*Math.sin(a+.42));g.closePath();g.fill();}
+function Nwav(g,x0,y0,x1,y1,col,ph,amp,w){const L=Math.hypot(x1-x0,y1-y0);if(L<24)return;const ux=(x1-x0)/L,uy=(y1-y0)/L,A=amp||9;g.beginPath();for(let s=0;s<=L-16;s+=2){const a=A*Math.sin(s/6+(ph||0));const X=x0+ux*s-uy*a,Y=y0+uy*s+ux*a;s?g.lineTo(X,Y):g.moveTo(X,Y);}g.strokeStyle=col;g.lineWidth=w||3;g.stroke();g.fillStyle=col;g.beginPath();g.moveTo(x1,y1);g.lineTo(x1-ux*16-uy*8,y1-uy*16+ux*8);g.lineTo(x1-ux*16+uy*8,y1-uy*16-ux*8);g.closePath();g.fill();}
+function Nlev(g,y,x0,x1,col,w){Nln(g,x0,y,x1,y,col,w||4);}
+const Nsup=e=>String(e).split('').map(ch=>'⁰¹²³⁴⁵⁶⁷⁸⁹'['0123456789'.indexOf(ch)]||(ch==='-'?'⁻':ch)).join('');
+const Nsci=(v,d=2)=>{if(!isFinite(v))return '—';if(v===0)return '0';let e=Math.floor(Math.log10(Math.abs(v)));if(e>=-2&&e<4)return v.toFixed(Math.max(0,d-e));let mt=(v/Math.pow(10,e)).toFixed(d);if(Math.abs(+mt)>=10){e++;mt=(v/Math.pow(10,e)).toFixed(d);}return mt+'×10'+Nsup(e);};
+const Nlam=nm=>nm>=1e6?Nsci(nm/1e6)+' mm':nm>=1e3?Nsci(nm/1e3)+' μm':nm>=1?Nsci(nm)+' nm':Nsci(nm*1e3)+' pm';
+const Ntime=s=>s>=1?Nsci(s)+' s':s>=1e-3?Nsci(s*1e3)+' ms':s>=1e-6?Nsci(s*1e6)+' μs':s>=1e-9?Nsci(s*1e9)+' ns':Nsci(s*1e12)+' ps';
+const Nfreq=f=>f>=1e9?Nsci(f/1e9)+' GHz':f>=1e6?Nsci(f/1e6)+' MHz':f>=1e3?Nsci(f/1e3)+' kHz':Nsci(f)+' Hz';
+const Nlen=m=>m>=1e3?Nsci(m/1e3)+' km':m>=1?Nsci(m)+' m':m>=1e-3?Nsci(m*1e3)+' mm':Nsci(m*1e6)+' μm';
+function Nwl2rgb(l){if(l<380||l>750)return null;const t=[[380,[120,0,200]],[440,[0,0,255]],[490,[0,200,255]],[510,[0,200,0]],[580,[230,200,0]],[645,[255,0,0]],[750,[160,0,0]]];for(let i=0;i<t.length-1;i++)if(l<=t[i+1][0]){const f=(l-t[i][0])/(t[i+1][0]-t[i][0]),a=t[i][1],b=t[i+1][1];return 'rgb('+a.map((v,j)=>Math.round(v+(b[j]-v)*f)).join(',')+')';}return '#a00';}
+/* إطار رسم: يحوّل القيم إلى بكسلات ويرسم المحاور */
+function Nfr(g,o){const Lx=o.logx?Math.log10:(v=>v),Ly=o.logy?Math.log10:(v=>v);const xa=Lx(o.xa),xb=Lx(o.xb),ya=Ly(o.ya),yb=Ly(o.yb);
+ const X=x=>o.x0+(Lx(x)-xa)/(xb-xa)*o.w,Y=y=>o.y0-(Ly(y)-ya)/(yb-ya)*o.h;
+ (o.xt||[]).forEach(t=>{const p=X(t);Nln(g,p,o.y0,p,o.y0-o.h,Nc('--grid'),1);Ntx(g,o.xf?o.xf(t):String(t),p,o.y0+24,Nc('--muted'),'center',17);});
+ (o.yt||[]).forEach(t=>{const p=Y(t);Nln(g,o.x0,p,o.x0+o.w,p,Nc('--grid'),1);Ntx(g,o.yf?o.yf(t):String(t),o.x0-8,p+6,Nc('--muted'),'right',17);});
+ Nln(g,o.x0,o.y0,o.x0+o.w,o.y0,Nc('--muted'),2);Nln(g,o.x0,o.y0,o.x0,o.y0-o.h,Nc('--muted'),2);
+ if(o.xl)Ntx(g,o.xl,o.x0+o.w,o.y0+50,Nc('--muted'),'right',18,o.xr);
+ if(o.yl)Ntx(g,o.yl,o.x0+6,o.y0-o.h-10,Nc('--muted'),'left',18,o.yr);
+ return {X,Y,o};}
+function Npl(g,F,f,a,b,n,col,w,dash,logx){const o=F.o;g.save();g.beginPath();g.rect(o.x0,o.y0-o.h-2,o.w+2,o.h+4);g.clip();g.setLineDash(dash||[]);g.beginPath();let st=false;
+ for(let i=0;i<=n;i++){const x=logx?Math.pow(10,Math.log10(a)+(Math.log10(b)-Math.log10(a))*i/n):a+(b-a)*i/n;const y=f(x);const py=F.Y(y),px=F.X(x);if(!isFinite(py)||!isFinite(px)){st=false;continue;}st?g.lineTo(px,py):g.moveTo(px,py);st=true;}
+ g.strokeStyle=col;g.lineWidth=w||2.5;g.stroke();g.setLineDash([]);g.restore();}
+function Narr(g,F,xs,ys,col,w,dash){const o=F.o;g.save();g.beginPath();g.rect(o.x0,o.y0-o.h-2,o.w+2,o.h+4);g.clip();g.setLineDash(dash||[]);g.beginPath();let st=false;for(let i=0;i<xs.length;i++){const px=F.X(xs[i]),py=F.Y(ys[i]);if(!isFinite(py)){st=false;continue;}st?g.lineTo(px,py):g.moveTo(px,py);st=true;}g.strokeStyle=col;g.lineWidth=w||2.5;g.stroke();g.setLineDash([]);g.restore();}
+function Ndot(g,x,y,r,col){g.fillStyle=col;g.beginPath();g.arc(x,y,r,0,7);g.fill();}
+function Nkey(g,items,x,y){items.forEach((it,i)=>{Nln(g,x-40,y+i*30-7,x-6,y+i*30-7,it[1],4,it[2]);Ntx(g,it[0],x-48,y+i*30,Nc('--ink'),'right',18);});}
+/* أزرار اختيار ضمن مجموعة */
+function Npick(sel,cb){document.querySelectorAll(sel).forEach(b=>b.addEventListener('click',()=>{document.querySelectorAll(sel).forEach(x=>x.setAttribute('aria-pressed',x===b));cb(b);}));}
+/* تكامل معادلات المعدل المعيارية (الزمن بوحدة τc) */
+function Nrate(P,tr,Tt,beta,dt){dt=dt||0.02;const n=Math.round(Tt/dt),stp=Math.max(1,Math.floor(n/900)),t=[],A=[],S=[],Pp=[];let a=0,b=1e-6;
+ for(let i=0;i<n;i++){const tt=i*dt,p=P(tt);a+=dt*(p-a-a*b)/tr;b+=dt*((a-1)*b+beta*a);if(b<0)b=0;if(i%stp===0){t.push(tt);A.push(a);S.push(b);Pp.push(p);}}return {t,A,S,P:Pp};}
+function Npeaks(S,frac){const m=Math.max(...S),pk=[];for(let i=1;i<S.length-1;i++)if(S[i]>S[i-1]&&S[i]>=S[i+1]&&S[i]>frac*m)pk.push(i);return pk;}
+
+const TX={"rule1": "Lines leave positive charges, end on negative charges, and never cross", "rule2": "The number of lines is proportional to the charge; closer lines mean a stronger field", "lines": "lines", "st": ["1) Neutral conducting sphere: electrons (blue) spread evenly", "2) Rod brought near: charges separate (polarization); total charge unchanged", "3) Sphere grounded with the rod still near: electrons move through the wire", "4) Ground removed first, rod still near", "5) Rod removed: the induced charge spreads evenly over the sphere"], "count": "Count:", "cons": "Charge is conserved: every electron that leaves the sphere goes to, or comes from, the ground;", "toG": "4 electrons left to the ground", "fromG": "4 electrons came from the ground", "quant": "Charge is quantized: q = ne, with e = 1.602×10⁻¹⁹ C", "rodn": "Rod: negative", "rodp": "Rod: positive", "stand": "Insulating stand", "rod": "Charged rod", "ground": "Ground"};
+/* 5 خطوط المجال الكهربي / Electric field lines */
+let K5c=3,C5=null,K5='';Npick('[data-c5]',b=>{K5c=+b.dataset.c5;});
+function charges5(d){const h=d*120,c=600,y=300;return [[[c,y,1]],[[c,y,-1]],[[c-h/2,y,1],[c+h/2,y,1]],[[c-h/2,y,1],[c+h/2,y,-1]],[[c-h/2,y,2],[c+h/2,y,-1]]][K5c];}
+function lines5(Q){const E=(x,y)=>{let ex=0,ey=0;for(const q of Q){const dx=x-q[0],dy=y-q[1],r2=dx*dx+dy*dy,r=Math.sqrt(r2);ex+=q[2]*dx/(r2*r);ey+=q[2]*dy/(r2*r);}return [ex,ey];};
+ const pos=Q.some(q=>q[2]>0),src=Q.filter(q=>pos?q[2]>0:q[2]<0),sg=pos?1:-1,L=[];
+ for(const q of src){const n=8*Math.abs(q[2]);for(let k=0;k<n;k++){const a=2*Math.PI*(k+0.5)/n;let x=q[0]+14*Math.cos(a),y=q[1]+14*Math.sin(a);const pts=[[x,y]];
+  for(let s=0;s<1400;s++){let [ex,ey]=E(x,y);const m=Math.hypot(ex,ey);if(!m)break;x+=sg*3*ex/m;y+=sg*3*ey/m;pts.push([x,y]);if(x<-50||x>1250||y<-50||y>650)break;if(Q.some(c=>c!==q&&Math.hypot(x-c[0],y-c[1])<12))break;}L.push(pts);}}return L;}
+function lab5(){const g=Ng('c5'),d=Nv('i5d','o5d',v=>v.toFixed(1)),Q=charges5(d),key=K5c+'_'+d;if(key!==K5){C5=lines5(Q);K5=key;}
+ Nro('r5a',TX.rule1);Nro('r5b',TX.rule2);Nro('r5c',Q.map(q=>(q[2]>0?'+':'−')+(Math.abs(q[2])>1?Math.abs(q[2]):'')+'q: '+8*Math.abs(q[2])+' '+TX.lines).join(' ، '));
+ const sg=Q.some(q=>q[2]>0)?1:-1;g.save();g.beginPath();g.rect(0,0,1200,600);g.clip();
+ C5.forEach(p=>{g.beginPath();p.forEach((q,i)=>i?g.lineTo(q[0],q[1]):g.moveTo(q[0],q[1]));g.strokeStyle=Nc('--b');g.lineWidth=1.8;g.stroke();
+  const i=Math.min(p.length-2,Math.floor(p.length*0.35));if(i>2){const [x0,y0]=p[i],[x1,y1]=p[i+1];const a=Math.atan2(y1-y0,x1-x0)+(sg<0?Math.PI:0);g.fillStyle=Nc('--b');g.beginPath();g.moveTo(x0+9*Math.cos(a),y0+9*Math.sin(a));g.lineTo(x0-7*Math.cos(a-0.6),y0-7*Math.sin(a-0.6));g.lineTo(x0-7*Math.cos(a+0.6),y0-7*Math.sin(a+0.6));g.closePath();g.fill();}});
+ g.restore();Q.forEach(q=>{Ndot(g,q[0],q[1],16+3*Math.abs(q[2]),q[2]>0?Nc('--r'):Nc('--b'));Ntx(g,(q[2]>0?'+':'−')+(Math.abs(q[2])>1?Math.abs(q[2]):''),q[0],q[1]+8,'#fff','center',22);});}
+
+/* 6 خصائص الشحنة والشحن بالحث / Charge properties and charging by induction */
+let S6=0,R6=-1,T6=performance.now(),prev6=null;
+Npick('[data-s6]',b=>{prev6=pos6(S6,R6,1);S6=+b.dataset.s6;T6=performance.now();});
+N$('rod6').onclick=()=>{R6=-R6;N$('rod6').textContent=R6<0?TX.rodn:TX.rodp;prev6=null;S6=0;document.querySelectorAll('[data-s6]').forEach(x=>x.setAttribute('aria-pressed',x.dataset.s6==='0'));};
+const ION6=Array.from({length:12},(_,k)=>{const a=2*Math.PI*k/12;return [480+95*Math.cos(a),300+95*Math.sin(a)];});
+function pos6(S,R,ret){const n=S>=2&&S<=4?(R<0?8:16):12,pts=[];for(let k=0;k<n;k++){let x,y;
+  if(S===0||S===4){const a=2*Math.PI*(k+0.5)/n;x=480+80*Math.cos(a);y=300+80*Math.sin(a);}
+  else{const side=R<0?1:-1,a=(k/(n-1)-0.5)*2.4;x=480+side*120*Math.cos(a);y=300+120*Math.sin(a);if(n>12){const a2=(k/(n-1)-0.5)*2.6;x=480+side*(k%2?95:122)*Math.cos(a2);y=300+(k%2?95:122)*Math.sin(a2);}}
+  pts.push([x,y]);}return pts;}
+function lab6(){const g=Ng('c6'),e=1.602e-19,nE=S6>=2?(R6<0?8:16):12,net=12-nE;
+ Nro('r6a',TX.st[S6]);
+ Nro('r6b',TX.count+' +'+12+' ، −'+nE+' → q = (N₊ − N₋)e = '+(net>0?'+':net<0?'−':'')+Math.abs(net)+'e = '+(net===0?'0':Nsci(net*e,2))+' C');
+ Nro('r6c',S6>=2?TX.cons+' '+(R6<0?TX.toG:TX.fromG):TX.quant);
+ const ink=Nc('--ink'),f=Math.min(1,(performance.now()-T6)/800),cur=pos6(S6,R6),old=prev6&&prev6.length===cur.length?prev6:cur;
+ g.beginPath();g.arc(480,300,140,0,7);g.fillStyle=Nfill();g.fill();g.strokeStyle=ink;g.lineWidth=3;g.stroke();
+ Nln(g,480,440,480,520,ink,3);g.fillStyle=Nc('--muted');g.fillRect(430,520,100,14);Ntx(g,TX.stand,480,560,Nc('--muted'),'center',16);
+ ION6.forEach(p=>Ntx(g,'+',p[0],p[1]+9,Nc('--r'),'center',26));
+ cur.forEach((p,k)=>{const o=old[k]||p;Ndot(g,o[0]+(p[0]-o[0])*f,o[1]+(p[1]-o[1])*f,8,Nc('--b'));});
+ if(S6>=1&&S6<=3){g.fillStyle=R6<0?Nc('--b'):Nc('--r');g.fillRect(60,280,220,40);for(let k=0;k<6;k++)Ntx(g,R6<0?'−':'+',80+k*36,309,'#fff','center',24);Ntx(g,TX.rod,170,260,ink,'center',17);}
+ if(S6===2){Nln(g,620,300,900,300,ink,3);Nln(g,900,300,900,380,ink,3);[0,1,2].forEach(k=>Nln(g,870+k*10,380+k*10,930-k*10,380+k*10,ink,3));Ntx(g,TX.ground,900,440,ink,'center',17);
+  const ph=(performance.now()/600)%1;for(let k=0;k<3;k++){const u=(ph+k/3)%1;Ndot(g,R6<0?620+u*280:900-u*280,300,6,Nc('--b'));}}}
+
+function loop(t){T=reduce?0:t/1000;const F_={t1:typeof lab1!=='undefined'?lab1:null,t2:typeof lab2!=='undefined'?lab2:null,t3:typeof lab3!=='undefined'?lab3:null,t4:typeof lab4!=='undefined'?lab4:null,t5:typeof lab5!=='undefined'?lab5:null,t6:typeof lab6!=='undefined'?lab6:null,t7:typeof lab7!=='undefined'?lab7:null,t8:typeof lab8!=='undefined'?lab8:null}[active];if(F_)F_(t);requestAnimationFrame(loop);}
 requestAnimationFrame(loop);
 })();
 </script>

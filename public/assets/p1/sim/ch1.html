@@ -69,11 +69,11 @@ html.vl-solo #vlFS,html.vl-solo #vlLaunch{display:none!important}
 </style>
 <script id="vlGA" async src="https://www.googletagmanager.com/gtag/js?id=G-7Z27Z6GK0C"></script>
 <script id="vlGAcfg">window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments)}gtag("js",new Date());(function(){var t=(document.title||"lab").trim(),solo=!!window.__vlSolo;gtag("config","G-7Z27Z6GK0C",{page_title:"Lab: "+t,page_location:"https://sites.google.com/view/lasers-cha1/lab/"+encodeURIComponent(t)+(solo?"?fs=1":""),cookie_flags:"SameSite=None;Secure"});document.addEventListener("click",function(e){var b=e.target&&e.target.closest&&e.target.closest("button,[role=tab]");if(b)gtag("event","lab_click",{lab:t,control:(b.textContent||"").trim().slice(0,40)})},true);})();</script>
-</head>
+<style id="vlAdd2611">.readout .eq.ar{direction:rtl;text-align:right;font-family:'IBM Plex Sans Arabic',Tahoma,Arial,sans-serif;font-size:1rem;line-height:1.75;margin:2px 0}.readout .eq.ar bdi{font-family:'STIX Two Text',serif;font-size:1.08rem}.btn.sel[aria-pressed="true"]{background:var(--ink);color:var(--bg);border-color:var(--ink)}input[type=range]:disabled{opacity:.35}.ctrl select{font:inherit;padding:6px 10px;border:1px solid var(--line);border-radius:8px;background:var(--panel);color:var(--ink)}</style></head>
 <body>
 <div class="wrap">
 <header><h1>Vectors Lab</h1><p>Physics 1 (Engineering &amp; Computing) – Chapter 1. Change the values and watch the result, then use the example buttons to check your solutions and answer the question under each experiment.</p></header>
-<nav class="tabs" role="tablist" aria-label="Experiments"><button role="tab" aria-selected="true" data-t="t1">Polar coordinates</button><button role="tab" aria-selected="false" data-t="t2">Graphical addition</button><button role="tab" aria-selected="false" data-t="t3">Components</button><button role="tab" aria-selected="false" data-t="t4">Adding by components</button><button role="tab" aria-selected="false" data-t="t5">Multiplying by a scalar</button></nav>
+<nav class="tabs" role="tablist" aria-label="Experiments"><button role="tab" aria-selected="true" data-t="t1">Polar coordinates</button><button role="tab" aria-selected="false" data-t="t2">Graphical addition</button><button role="tab" aria-selected="false" data-t="t3">Components</button><button role="tab" aria-selected="false" data-t="t4">Adding by components</button><button role="tab" aria-selected="false" data-t="t5">Multiplying by a scalar</button><button role="tab" aria-selected="false" data-t="t6">Units and conversion</button></nav>
 <section class="lab on" id="t1" role="tabpanel"><canvas id="c1" width="1200" height="600" aria-label="A point in Cartesian and polar coordinates"></canvas><div class="ctrl">
 <label><span>x coordinate (m)</span> <b id="o1x">-3.50</b></label><input id="i1x" type="range" min="-5" max="5" step="0.05" value="-3.5">
 <label><span>y coordinate (m)</span> <b id="o1y">-2.50</b></label><input id="i1y" type="range" min="-4" max="4" step="0.05" value="-2.5">
@@ -109,6 +109,7 @@ html.vl-solo #vlFS,html.vl-solo #vlLaunch{display:none!important}
 <label><span>Scalar m</span> <b id="o5m">1.5</b></label><input id="i5m" type="range" min="-3" max="3" step="0.1" value="1.5">
 <div class="readout"><span class="eq" id="r5a"></span><span id="r5b"></span></div>
 <div class="task"><h3>Question</h3>Which value of m gives a vector opposite to A and half as long?</div></div></section>
+<section class="lab" id="t6" role="tabpanel"><canvas id="c6" width="1200" height="600" aria-label="Unit conversion and prefixes"></canvas><div class="ctrl"><div class="row"><button class="btn sel" type="button" data-q6="len" aria-pressed="true">Length</button><button class="btn sel" type="button" data-q6="mass" aria-pressed="false">Mass</button><button class="btn sel" type="button" data-q6="speed" aria-pressed="false">Speed</button><button class="btn sel" type="button" data-q6="vol" aria-pressed="false">Volume</button><button class="btn sel" type="button" data-q6="time" aria-pressed="false">Time</button></div><label><span>Value</span> <b id="o6v"></b></label><input id="i6v" type="range" min="-3" max="6" step="0.001" value="0"><label><span>From</span></label><select id="f6"></select><label><span>To</span></label><select id="u6"></select><div class="row"><button class="btn" type="button" id="p6">Example: 75 mi/h to m/s</button></div><div class="readout"><span class="eq" id="r6a"></span><span class="eq" id="r6b"></span><span class="eq" id="r6c"></span></div><div class="task"><h3>Question</h3>Convert 75 mi/h to m/s using two conversion factors. Why can any quantity be multiplied by a factor such as (1609 m / 1 mi) without changing it? How many cubic metres are in one litre?</div></div></section>
 <footer>Prof. Najm Al-Hosiny – Physics 1 (Engineering &amp; Computing), Chapter 1. Works on any phone or computer; nothing to install.</footer>
 </div>
 <script>
@@ -153,7 +154,81 @@ function lab4(){const g=ctx('c4'),ax=sl('i4ax','o4ax',v=>v.toFixed(1)),ay=sl('i4
 function lab5(){const g=ctx('c5'),m=sl('i5m','o5m',v=>v.toFixed(1));$('r5a').textContent='|mA| = '+Math.abs(m).toFixed(1)+' |A|';$('r5b').textContent=m>0?'Same direction as A':(m<0?'Opposite direction to A':'Zero vector');
  const cx=600,cy=300,A=[110,-50];grid(g,cx,cy,50,10,5);seg(g,cx,cy,cx+A[0],cy+A[1],css('--muted'),3,[8,6]);text(g,'A',cx+A[0]+10,cy+A[1],css('--muted'));if(Math.abs(m)>0.01)arrow(g,cx,cy,cx+m*A[0],cy+m*A[1],m>0?css('--o'):css('--r'),5);}
 const LABS={t1:lab1,t2:lab2,t3:lab3,t4:lab4,t5:lab5};
-function loop(t){T=reduce?0:t/1000;const f=LABS[active];if(f)f(t);requestAnimationFrame(loop);}
+/* ===== إضافات نوفمبر 2026: أدوات رسم مشتركة ===== */
+const N$=id=>document.getElementById(id);
+const Nc=n=>getComputedStyle(document.documentElement).getPropertyValue(n).trim();
+const Nfill=()=>Nc('--fill')||Nc('--chip');
+const Ng=id=>{const g=N$(id).getContext('2d');g.clearRect(0,0,1200,600);return g;};
+const Nv=(id,out,fmt)=>{const v=+N$(id).value;if(out)N$(out).textContent=fmt?fmt(v):v;return v;};
+const Nset=o=>{for(const k in o)N$(k).value=o[k];};
+const Nnow=()=>reduce?0:performance.now()/1000;
+function Nbidi(s,a,b){return s.replace(/[^؀-ۿ]+/g,m=>{if(!/[A-Za-z0-9Ͱ-Ͽ⁰-₟√∞]/.test(m))return m;let pre='',post='',k=m;const cnt=(t,ch)=>t.split(ch).length-1,P=' :;,.=≈→';
+ for(;;){const c=k[0];if(c===undefined)break;if(P.includes(c)||(c===')'&&cnt(k,')')>cnt(k,'('))||(c==='('&&cnt(k,'(')>cnt(k,')'))){pre+=c;k=k.slice(1);}else break;}
+ for(;;){const c=k[k.length-1];if(c===undefined)break;if(' :;,.'.includes(c)||(c===')'&&cnt(k,')')>cnt(k,'('))||(c==='('&&cnt(k,'(')>cnt(k,')'))){post=c+post;k=k.slice(0,-1);}else break;}
+ return k?pre+a+k+b+post:pre+post;});}
+const Nesc=s=>s.replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;');
+function Nro(id,s){const el=N$(id);if(document.documentElement.lang==='en')s=s.replace(/ ?، ?/g,', ').replace(/ ?؛ ?/g,'; ');if(/[\u0621-\u064A]/.test(s)){el.className='eq ar';el.innerHTML=Nbidi(Nesc(s),'<bdi dir="ltr">','</bdi>');}else{el.className='eq';el.textContent=s;}}
+function Ntx(g,s,x,y,col,al,sz,rtl,bold){if(rtl===undefined)rtl=/[\u0600-\u06FF]/.test(s);if(rtl)s=Nbidi(s,'\u2066','\u2069');g.font=(bold?'bold ':'')+(sz||22)+'px Tahoma, Arial, sans-serif';g.fillStyle=col;g.textAlign=al||'left';g.direction=rtl?'rtl':'ltr';g.fillText(s,x,y);g.direction='ltr';}
+function Nln(g,x0,y0,x1,y1,col,w,d){g.setLineDash(d||[]);g.strokeStyle=col;g.lineWidth=w||2;g.beginPath();g.moveTo(x0,y0);g.lineTo(x1,y1);g.stroke();g.setLineDash([]);}
+function Nar(g,x0,y0,x1,y1,col,w,d){Nln(g,x0,y0,x1,y1,col,w,d);const L=Math.hypot(x1-x0,y1-y0);if(L<6)return;const a=Math.atan2(y1-y0,x1-x0),hh=10+(w||2)*2;g.fillStyle=col;g.beginPath();g.moveTo(x1,y1);g.lineTo(x1-hh*Math.cos(a-.42),y1-hh*Math.sin(a-.42));g.lineTo(x1-hh*Math.cos(a+.42),y1-hh*Math.sin(a+.42));g.closePath();g.fill();}
+function Nwav(g,x0,y0,x1,y1,col,ph,amp,w){const L=Math.hypot(x1-x0,y1-y0);if(L<24)return;const ux=(x1-x0)/L,uy=(y1-y0)/L,A=amp||9;g.beginPath();for(let s=0;s<=L-16;s+=2){const a=A*Math.sin(s/6+(ph||0));const X=x0+ux*s-uy*a,Y=y0+uy*s+ux*a;s?g.lineTo(X,Y):g.moveTo(X,Y);}g.strokeStyle=col;g.lineWidth=w||3;g.stroke();g.fillStyle=col;g.beginPath();g.moveTo(x1,y1);g.lineTo(x1-ux*16-uy*8,y1-uy*16+ux*8);g.lineTo(x1-ux*16+uy*8,y1-uy*16-ux*8);g.closePath();g.fill();}
+function Nlev(g,y,x0,x1,col,w){Nln(g,x0,y,x1,y,col,w||4);}
+const Nsup=e=>String(e).split('').map(ch=>'⁰¹²³⁴⁵⁶⁷⁸⁹'['0123456789'.indexOf(ch)]||(ch==='-'?'⁻':ch)).join('');
+const Nsci=(v,d=2)=>{if(!isFinite(v))return '—';if(v===0)return '0';let e=Math.floor(Math.log10(Math.abs(v)));if(e>=-2&&e<4)return v.toFixed(Math.max(0,d-e));let mt=(v/Math.pow(10,e)).toFixed(d);if(Math.abs(+mt)>=10){e++;mt=(v/Math.pow(10,e)).toFixed(d);}return mt+'×10'+Nsup(e);};
+const Nlam=nm=>nm>=1e6?Nsci(nm/1e6)+' mm':nm>=1e3?Nsci(nm/1e3)+' μm':nm>=1?Nsci(nm)+' nm':Nsci(nm*1e3)+' pm';
+const Ntime=s=>s>=1?Nsci(s)+' s':s>=1e-3?Nsci(s*1e3)+' ms':s>=1e-6?Nsci(s*1e6)+' μs':s>=1e-9?Nsci(s*1e9)+' ns':Nsci(s*1e12)+' ps';
+const Nfreq=f=>f>=1e9?Nsci(f/1e9)+' GHz':f>=1e6?Nsci(f/1e6)+' MHz':f>=1e3?Nsci(f/1e3)+' kHz':Nsci(f)+' Hz';
+const Nlen=m=>m>=1e3?Nsci(m/1e3)+' km':m>=1?Nsci(m)+' m':m>=1e-3?Nsci(m*1e3)+' mm':Nsci(m*1e6)+' μm';
+function Nwl2rgb(l){if(l<380||l>750)return null;const t=[[380,[120,0,200]],[440,[0,0,255]],[490,[0,200,255]],[510,[0,200,0]],[580,[230,200,0]],[645,[255,0,0]],[750,[160,0,0]]];for(let i=0;i<t.length-1;i++)if(l<=t[i+1][0]){const f=(l-t[i][0])/(t[i+1][0]-t[i][0]),a=t[i][1],b=t[i+1][1];return 'rgb('+a.map((v,j)=>Math.round(v+(b[j]-v)*f)).join(',')+')';}return '#a00';}
+/* إطار رسم: يحوّل القيم إلى بكسلات ويرسم المحاور */
+function Nfr(g,o){const Lx=o.logx?Math.log10:(v=>v),Ly=o.logy?Math.log10:(v=>v);const xa=Lx(o.xa),xb=Lx(o.xb),ya=Ly(o.ya),yb=Ly(o.yb);
+ const X=x=>o.x0+(Lx(x)-xa)/(xb-xa)*o.w,Y=y=>o.y0-(Ly(y)-ya)/(yb-ya)*o.h;
+ (o.xt||[]).forEach(t=>{const p=X(t);Nln(g,p,o.y0,p,o.y0-o.h,Nc('--grid'),1);Ntx(g,o.xf?o.xf(t):String(t),p,o.y0+24,Nc('--muted'),'center',17);});
+ (o.yt||[]).forEach(t=>{const p=Y(t);Nln(g,o.x0,p,o.x0+o.w,p,Nc('--grid'),1);Ntx(g,o.yf?o.yf(t):String(t),o.x0-8,p+6,Nc('--muted'),'right',17);});
+ Nln(g,o.x0,o.y0,o.x0+o.w,o.y0,Nc('--muted'),2);Nln(g,o.x0,o.y0,o.x0,o.y0-o.h,Nc('--muted'),2);
+ if(o.xl)Ntx(g,o.xl,o.x0+o.w,o.y0+50,Nc('--muted'),'right',18,o.xr);
+ if(o.yl)Ntx(g,o.yl,o.x0+6,o.y0-o.h-10,Nc('--muted'),'left',18,o.yr);
+ return {X,Y,o};}
+function Npl(g,F,f,a,b,n,col,w,dash,logx){const o=F.o;g.save();g.beginPath();g.rect(o.x0,o.y0-o.h-2,o.w+2,o.h+4);g.clip();g.setLineDash(dash||[]);g.beginPath();let st=false;
+ for(let i=0;i<=n;i++){const x=logx?Math.pow(10,Math.log10(a)+(Math.log10(b)-Math.log10(a))*i/n):a+(b-a)*i/n;const y=f(x);const py=F.Y(y),px=F.X(x);if(!isFinite(py)||!isFinite(px)){st=false;continue;}st?g.lineTo(px,py):g.moveTo(px,py);st=true;}
+ g.strokeStyle=col;g.lineWidth=w||2.5;g.stroke();g.setLineDash([]);g.restore();}
+function Narr(g,F,xs,ys,col,w,dash){const o=F.o;g.save();g.beginPath();g.rect(o.x0,o.y0-o.h-2,o.w+2,o.h+4);g.clip();g.setLineDash(dash||[]);g.beginPath();let st=false;for(let i=0;i<xs.length;i++){const px=F.X(xs[i]),py=F.Y(ys[i]);if(!isFinite(py)){st=false;continue;}st?g.lineTo(px,py):g.moveTo(px,py);st=true;}g.strokeStyle=col;g.lineWidth=w||2.5;g.stroke();g.setLineDash([]);g.restore();}
+function Ndot(g,x,y,r,col){g.fillStyle=col;g.beginPath();g.arc(x,y,r,0,7);g.fill();}
+function Nkey(g,items,x,y){items.forEach((it,i)=>{Nln(g,x-40,y+i*30-7,x-6,y+i*30-7,it[1],4,it[2]);Ntx(g,it[0],x-48,y+i*30,Nc('--ink'),'right',18);});}
+/* أزرار اختيار ضمن مجموعة */
+function Npick(sel,cb){document.querySelectorAll(sel).forEach(b=>b.addEventListener('click',()=>{document.querySelectorAll(sel).forEach(x=>x.setAttribute('aria-pressed',x===b));cb(b);}));}
+/* تكامل معادلات المعدل المعيارية (الزمن بوحدة τc) */
+function Nrate(P,tr,Tt,beta,dt){dt=dt||0.02;const n=Math.round(Tt/dt),stp=Math.max(1,Math.floor(n/900)),t=[],A=[],S=[],Pp=[];let a=0,b=1e-6;
+ for(let i=0;i<n;i++){const tt=i*dt,p=P(tt);a+=dt*(p-a-a*b)/tr;b+=dt*((a-1)*b+beta*a);if(b<0)b=0;if(i%stp===0){t.push(tt);A.push(a);S.push(b);Pp.push(p);}}return {t,A,S,P:Pp};}
+function Npeaks(S,frac){const m=Math.max(...S),pk=[];for(let i=1;i<S.length-1;i++)if(S[i]>S[i-1]&&S[i]>=S[i+1]&&S[i]>frac*m)pk.push(i);return pk;}
+
+const TX={"fac": "Conversion factor:", "si": "In SI base unit:", "ladder": "Prefix ladder relative to the base unit", "one": "The conversion factor equals 1: it changes the unit, not the quantity"};
+/* 6 الوحدات وتحويلها / Units and conversion */
+const U6={len:{b:'m',u:[['m',1],['cm',0.01],['mm',1e-3],['μm',1e-6],['km',1e3],['in',0.0254],['ft',0.3048],['mi',1609.344]]},
+ mass:{b:'kg',u:[['kg',1],['g',1e-3],['mg',1e-6],['t',1e3],['lb',0.45359237]]},
+ speed:{b:'m/s',u:[['m/s',1],['km/h',1/3.6],['mi/h',0.44704],['cm/s',0.01]]},
+ vol:{b:'m³',u:[['m³',1],['L',1e-3],['cm³',1e-6],['mm³',1e-9]]},
+ time:{b:'s',u:[['s',1],['min',60],['h',3600],['day',86400],['yr',3.156e7]]}};
+let Q6='len';
+function fill6(f,t){const L=U6[Q6].u;['f6','u6'].forEach((id,k)=>{const el=N$(id);el.innerHTML=L.map(x=>'<option>'+x[0]+'</option>').join('');el.value=(k?t:f)||L[k?Math.min(4,L.length-1):0][0];});}
+Npick('[data-q6]',b=>{Q6=b.dataset.q6;fill6();});fill6();
+N$('p6').onclick=()=>{Q6='speed';document.querySelectorAll('[data-q6]').forEach(x=>x.setAttribute('aria-pressed',x.dataset.q6==='speed'));fill6('mi/h','m/s');N$('i6v').value=Math.log10(75);};
+const fmt6=v=>{if(v===0)return '0';const a=Math.abs(v);return a>=1e5||a<1e-3?Nsci(v,3):(+v.toPrecision(4)).toString();};
+function lab6(){const g=Ng('c6'),v=Math.pow(10,+N$('i6v').value),L=U6[Q6].u,from=N$('f6').value,to=N$('u6').value,ff=(L.find(x=>x[0]===from)||L[0])[1],ft=(L.find(x=>x[0]===to)||L[0])[1],base=v*ff,res=base/ft;
+ N$('o6v').textContent=fmt6(v);
+ Nro('r6a',fmt6(v)+' '+from+' = '+fmt6(res)+' '+to);
+ Nro('r6b',TX.fac+' 1 '+from+' = '+fmt6(ff/ft)+' '+to+' ⟹ ('+fmt6(ff/ft)+' '+to+' / 1 '+from+') = 1');
+ Nro('r6c',TX.si+' '+fmt6(base)+' '+U6[Q6].b);
+ const pre=[[-12,'p'],[-9,'n'],[-6,'μ'],[-3,'m'],[0,'—'],[3,'k'],[6,'M'],[9,'G'],[12,'T']],F=Nfr(g,{x0:80,y0:470,w:1040,h:10,xa:-12,xb:12,ya:0,yb:1});
+ pre.forEach(p=>{const x=F.X(p[0]);Nln(g,x,455,x,485,Nc('--muted'),2);Ntx(g,p[1],x,430,Nc('--b'),'center',26);Ntx(g,'10'+Nsup(p[0]),x,515,Nc('--muted'),'center',18);});
+ const lg=Math.log10(Math.abs(base));if(isFinite(lg)){const x=F.X(Math.max(-12,Math.min(12,lg)));Ndot(g,x,470,12,Nc('--o'));Ntx(g,fmt6(base)+' '+U6[Q6].b,x,395,Nc('--o'),'center',20);}
+ Ntx(g,TX.ladder+' ('+U6[Q6].b+')',600,560,Nc('--muted'),'center',18);
+ Ntx(g,fmt6(v)+' '+from,300,150,Nc('--ink'),'center',34);Ntx(g,'×',470,150,Nc('--muted'),'center',34);
+ Ntx(g,fmt6(ff/ft)+' '+to,640,120,Nc('--b'),'center',26);Nln(g,540,135,740,135,Nc('--b'),2);Ntx(g,'1 '+from,640,175,Nc('--b'),'center',26);
+ Ntx(g,'=',800,150,Nc('--muted'),'center',34);Ntx(g,fmt6(res)+' '+to,960,150,Nc('--o'),'center',34);
+ Ntx(g,TX.one,640,230,Nc('--muted'),'center',17);}
+
+function loop(t){T=reduce?0:t/1000;const F_={t1:typeof lab1!=='undefined'?lab1:null,t2:typeof lab2!=='undefined'?lab2:null,t3:typeof lab3!=='undefined'?lab3:null,t4:typeof lab4!=='undefined'?lab4:null,t5:typeof lab5!=='undefined'?lab5:null,t6:typeof lab6!=='undefined'?lab6:null,t7:typeof lab7!=='undefined'?lab7:null,t8:typeof lab8!=='undefined'?lab8:null}[active];if(F_)F_(t);requestAnimationFrame(loop);}
 requestAnimationFrame(loop);
 })();
 </script>

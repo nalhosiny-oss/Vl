@@ -67,12 +67,13 @@ html.vl-solo #vlFS,html.vl-solo #vlLaunch{display:none!important}
 </style>
 <script id="vlGA" async src="https://www.googletagmanager.com/gtag/js?id=G-7Z27Z6GK0C"></script>
 <script id="vlGAcfg">window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments)}gtag("js",new Date());(function(){var t=(document.title||"lab").trim(),solo=!!window.__vlSolo;gtag("config","G-7Z27Z6GK0C",{page_title:"Lab: "+t,page_location:"https://sites.google.com/view/lasers-cha1/lab/"+encodeURIComponent(t)+(solo?"?fs=1":""),cookie_flags:"SameSite=None;Secure"});document.addEventListener("click",function(e){var b=e.target&&e.target.closest&&e.target.closest("button,[role=tab]");if(b)gtag("event","lab_click",{lab:t,control:(b.textContent||"").trim().slice(0,40)})},true);})();</script>
-</head>
+<style id="vlAdd2611">.readout .eq.ar{direction:rtl;text-align:right;font-family:'IBM Plex Sans Arabic',Tahoma,Arial,sans-serif;font-size:1rem;line-height:1.75;margin:2px 0}.readout .eq.ar bdi{font-family:'STIX Two Text',serif;font-size:1.08rem}.btn.sel[aria-pressed="true"]{background:var(--ink);color:var(--bg);border-color:var(--ink)}input[type=range]:disabled{opacity:.35}.ctrl select{font:inherit;padding:6px 10px;border:1px solid var(--line);border-radius:8px;background:var(--panel);color:var(--ink)}</style></head>
 <body>
 <div class="wrap">
 <header><h1>معمل قوانين الحركة</h1><p>فيزياء عامة 1 – الفصل الثالث. غيّر القيم وراقب النتيجة، واستخدم أزرار الأمثلة للتحقق من حلولك.</p></header>
-<nav class="tabs" role="tablist" aria-label="المعامل"><button role="tab" aria-selected="true" data-t="t1">القانون الثاني</button><button role="tab" aria-selected="false" data-t="t2">الاتزان</button><button role="tab" aria-selected="false" data-t="t3">الاحتكاك</button><button role="tab" aria-selected="false" data-t="t4">النظام المتصل</button></nav>
+<nav class="tabs" role="tablist" aria-label="المعامل"><button role="tab" aria-selected="true" data-t="t1">القانون الثاني</button><button role="tab" aria-selected="false" data-t="t2">الاتزان</button><button role="tab" aria-selected="false" data-t="t3">الاحتكاك</button><button role="tab" aria-selected="false" data-t="t4">النظام المتصل</button><button role="tab" aria-selected="false" data-t="t5">القصور (القانون الأول)</button><button role="tab" aria-selected="false" data-t="t6">الكتلة والوزن</button><button role="tab" aria-selected="false" data-t="t7">الفعل ورد الفعل</button></nav>
 <section class="lab on" id="t1" role="tabpanel"><canvas id="c1" width="1200" height="600" aria-label="قوتان تؤثران في قرص وتسارعه"></canvas><div class="ctrl"><label>الكتلة m (kg) <b id="o1m">0.30</b></label><input id="i1m" type="range" min="0.1" max="2" step="0.05" value="0.3"><label>F₁ (N) <b id="o1a">5.0</b></label><input id="i1a" type="range" min="0" max="15" step="0.5" value="5"><label>زاوية F₁ <b id="o1t">-20°</b></label><input id="i1t" type="range" min="-180" max="180" step="1" value="-20"><label>F₂ (N) <b id="o1b">8.0</b></label><input id="i1b" type="range" min="0" max="15" step="0.5" value="8"><label>زاوية F₂ <b id="o1u">60°</b></label><input id="i1u" type="range" min="-180" max="180" step="1" value="60"><div class="row"><button class="btn" type="button" id="p1">مثال 1</button></div><div class="readout"><span class="eq" id="r1a"></span><span class="eq" id="r1b"></span></div><div class="task"><h3>سؤال</h3>اجعل القوتين متساويتين ومتعاكستين. ماذا يحدث للتسارع؟ وأي قانون لنيوتن يصف هذه الحالة؟</div></div></section><section class="lab" id="t2" role="tabpanel"><canvas id="c2" width="1200" height="600" aria-label="إشارة مرور معلقة في حالة اتزان"></canvas><div class="ctrl"><label>الوزن Fg (N) <b id="o2w">125</b></label><input id="i2w" type="range" min="10" max="300" step="1" value="125"><label>زاوية الحبل الأيسر θ₁ <b id="o2a">37°</b></label><input id="i2a" type="range" min="5" max="85" step="1" value="37"><label>زاوية الحبل الأيمن θ₂ <b id="o2b">53°</b></label><input id="i2b" type="range" min="5" max="85" step="1" value="53"><div class="row"><button class="btn" type="button" id="p2">مثال 2</button></div><div class="readout"><span class="eq" id="r2a"></span><span class="eq" id="r2b"></span></div><div class="task"><h3>سؤال</h3>ماذا يحدث للشدّين إذا اقتربت الزاويتان من الصفر (حبلان شبه أفقيين)؟ ولماذا لا يمكن شد حبل أفقياً تماماً تحت ثقل؟</div></div></section><section class="lab" id="t3" role="tabpanel"><canvas id="c3" width="1200" height="600" aria-label="صندوق تزداد عليه القوة حتى ينزلق"></canvas><div class="ctrl"><label>الكتلة m (kg) <b id="o3m">10.0</b></label><input id="i3m" type="range" min="1" max="50" step="0.5" value="10"><label>μs <b id="o3s">0.50</b></label><input id="i3s" type="range" min="0" max="1" step="0.01" value="0.5"><label>μk <b id="o3k">0.30</b></label><input id="i3k" type="range" min="0" max="1" step="0.01" value="0.3"><label>القوة المؤثرة F (N) <b id="o3f">30</b></label><input id="i3f" type="range" min="0" max="200" step="1" value="30"><div class="readout"><span class="eq" id="r3a"></span><span class="eq" id="r3b"></span></div><div class="task"><h3>سؤال</h3>ارفع F ببطء. عند أي قيمة يبدأ الصندوق بالحركة؟ ولماذا يقل الاحتكاك فجأة بعدها؟</div></div></section><section class="lab" id="t4" role="tabpanel"><canvas id="c4" width="1200" height="600" aria-label="مكعب على سطح وكرة معلقة عبر بكرة"></canvas><div class="ctrl"><label>m₁ (kg) <b id="o4a">4.0</b></label><input id="i4a" type="range" min="0.5" max="20" step="0.5" value="4"><label>m₂ (kg) <b id="o4b">1.0</b></label><input id="i4b" type="range" min="0.1" max="10" step="0.1" value="1"><label>القوة F (N) <b id="o4f">40</b></label><input id="i4f" type="range" min="0" max="100" step="1" value="40"><label>الزاوية θ <b id="o4t">30°</b></label><input id="i4t" type="range" min="0" max="80" step="1" value="30"><label>μk <b id="o4k">0.30</b></label><input id="i4k" type="range" min="0" max="1" step="0.01" value="0.3"><div class="readout"><span class="eq" id="r4a"></span><span class="eq" id="r4b"></span><span class="eq" id="r4c"></span></div><div class="task"><h3>سؤال (مثال 3)</h3>ماذا يحدث للقوة العمودية والاحتكاك عند زيادة الزاوية θ؟ هل يزيد التسارع دائماً؟</div></div></section>
+<section class="lab" id="t5" role="tabpanel"><canvas id="c5" width="1200" height="600" aria-label="القانون الأول والقصور"></canvas><div class="ctrl"><label><span>السرعة الابتدائية <bdi dir="ltr">v₀ (m/s)</bdi></span> <b id="o5v"></b></label><input id="i5v" type="range" min="0.5" max="10" step="0.1" value="4"><label><span>معامل الاحتكاك الحركي <bdi dir="ltr">μk</bdi></span> <b id="o5m"></b></label><input id="i5m" type="range" min="0" max="0.5" step="0.01" value="0.1"><div class="readout"><span class="eq" id="r5a"></span><span class="eq" id="r5b"></span><span class="eq" id="r5c"></span></div><div class="task"><h3>سؤال</h3>اجعل <bdi dir="ltr">μk = 0</bdi>: ماذا يحدث للسرعة؟ ثم أعد <bdi dir="ltr">μk</bdi> إلى <bdi dir="ltr">0.1</bdi>. ما الذي يوقف الأجسام المتحركة في حياتنا اليومية؟ وهل تحتاج الحركة بسرعة ثابتة إلى قوة؟</div></div></section><section class="lab" id="t6" role="tabpanel"><canvas id="c6" width="1200" height="600" aria-label="الكتلة والوزن على كواكب مختلفة"></canvas><div class="ctrl"><div class="row"><button class="btn sel" type="button" data-g6="9.8" data-k="0" aria-pressed="true">الأرض</button><button class="btn sel" type="button" data-g6="1.62" data-k="1" aria-pressed="false">القمر</button><button class="btn sel" type="button" data-g6="3.71" data-k="2" aria-pressed="false">المريخ</button><button class="btn sel" type="button" data-g6="24.8" data-k="3" aria-pressed="false">المشتري</button><button class="btn sel" type="button" data-g6="0" data-k="4" aria-pressed="false">الفضاء</button></div><label><span>الكتلة <bdi dir="ltr">m (kg)</bdi></span> <b id="o6m"></b></label><input id="i6m" type="range" min="1" max="100" step="0.5" value="10"><div class="readout"><span class="eq" id="r6a"></span><span class="eq" id="r6b"></span><span class="eq" id="r6c"></span></div><div class="task"><h3>سؤال</h3>رائد فضاء كتلته <bdi dir="ltr">70 kg</bdi>: كم وزنه على الأرض وعلى القمر؟ ولماذا يتغير قراءة الميزان النابضي بينما يبقى الميزان ذو الكفتين متزنًا؟</div></div></section><section class="lab" id="t7" role="tabpanel"><canvas id="c7" width="1200" height="600" aria-label="القانون الثالث: متزلجان يتدافعان"></canvas><div class="ctrl"><label><span>كتلة المتزلج الأول <bdi dir="ltr">m₁ (kg)</bdi></span> <b id="o7a"></b></label><input id="i7a" type="range" min="20" max="100" step="1" value="60"><label><span>كتلة المتزلج الثاني <bdi dir="ltr">m₂ (kg)</bdi></span> <b id="o7b"></b></label><input id="i7b" type="range" min="20" max="100" step="1" value="40"><label><span>قوة الدفع <bdi dir="ltr">F (N)</bdi> لمدة <bdi dir="ltr">0.5 s</bdi></span> <b id="o7F"></b></label><input id="i7F" type="range" min="50" max="500" step="5" value="200"><div class="readout"><span class="eq" id="r7a"></span><span class="eq" id="r7b"></span><span class="eq" id="r7c"></span></div><div class="task"><h3>سؤال</h3>إذا كانت القوتان متساويتين، فلماذا يتسارع المتزلج الأخف أكثر؟ ولماذا لا تلغي القوتان إحداهما الأخرى؟</div></div></section>
 <footer>أ.د. نجم الحصيني – فيزياء عامة 1، الفصل الثالث. يعمل على الجوال دون تثبيت.</footer>
 </div>
 <script>
@@ -117,7 +118,95 @@ function lab4(){const g=ctx('c4'),m1=sl('i4a','o4a',v=>v.toFixed(1)),m2=sl('i4b'
  const ty=280,px=760;g.fillStyle=css('--fill');g.fillRect(40,ty,720,20);dot(g,px,ty-20,20,css('--muted'));const s=reduce?0:((T*0.6)%1)*Math.max(-120,Math.min(120,a*30)),bx=300-s;box(g,bx,ty-90,120,90);seg(g,bx+120,ty-45,px,ty-45,css('--ink'),2);seg(g,px+20,ty-20,px+20,400-s,css('--ink'),2);dot(g,px+20,425-s,25,css('--b'));
  arrow(g,bx+60,ty-45,bx+60-F*3.5*Math.cos(th),ty-45-F*3.5*Math.sin(th),css('--o'),5);if(fk>0.1)arrow(g,bx+120,ty-8,bx+120+fk*6*Math.sign(a||1),ty-8,css('--r'),5);text(g,'F',bx+50-F*3.5*Math.cos(th),ty-50-F*3.5*Math.sin(th),css('--o'));}
 
-function loop(t){T=reduce?0:t/1000;({t1:typeof lab1!=='undefined'?lab1:null,t2:typeof lab2!=='undefined'?lab2:null,t3:typeof lab3!=='undefined'?lab3:null,t4:typeof lab4!=='undefined'?lab4:null,t5:typeof lab5!=='undefined'?lab5:null})[active]();requestAnimationFrame(loop);}
+/* ===== إضافات نوفمبر 2026: أدوات رسم مشتركة ===== */
+const N$=id=>document.getElementById(id);
+const Nc=n=>getComputedStyle(document.documentElement).getPropertyValue(n).trim();
+const Nfill=()=>Nc('--fill')||Nc('--chip');
+const Ng=id=>{const g=N$(id).getContext('2d');g.clearRect(0,0,1200,600);return g;};
+const Nv=(id,out,fmt)=>{const v=+N$(id).value;if(out)N$(out).textContent=fmt?fmt(v):v;return v;};
+const Nset=o=>{for(const k in o)N$(k).value=o[k];};
+const Nnow=()=>reduce?0:performance.now()/1000;
+function Nbidi(s,a,b){return s.replace(/[^؀-ۿ]+/g,m=>{if(!/[A-Za-z0-9Ͱ-Ͽ⁰-₟√∞]/.test(m))return m;let pre='',post='',k=m;const cnt=(t,ch)=>t.split(ch).length-1,P=' :;,.=≈→';
+ for(;;){const c=k[0];if(c===undefined)break;if(P.includes(c)||(c===')'&&cnt(k,')')>cnt(k,'('))||(c==='('&&cnt(k,'(')>cnt(k,')'))){pre+=c;k=k.slice(1);}else break;}
+ for(;;){const c=k[k.length-1];if(c===undefined)break;if(' :;,.'.includes(c)||(c===')'&&cnt(k,')')>cnt(k,'('))||(c==='('&&cnt(k,'(')>cnt(k,')'))){post=c+post;k=k.slice(0,-1);}else break;}
+ return k?pre+a+k+b+post:pre+post;});}
+const Nesc=s=>s.replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;');
+function Nro(id,s){const el=N$(id);if(document.documentElement.lang==='en')s=s.replace(/ ?، ?/g,', ').replace(/ ?؛ ?/g,'; ');if(/[\u0621-\u064A]/.test(s)){el.className='eq ar';el.innerHTML=Nbidi(Nesc(s),'<bdi dir="ltr">','</bdi>');}else{el.className='eq';el.textContent=s;}}
+function Ntx(g,s,x,y,col,al,sz,rtl,bold){if(rtl===undefined)rtl=/[\u0600-\u06FF]/.test(s);if(rtl)s=Nbidi(s,'\u2066','\u2069');g.font=(bold?'bold ':'')+(sz||22)+'px Tahoma, Arial, sans-serif';g.fillStyle=col;g.textAlign=al||'left';g.direction=rtl?'rtl':'ltr';g.fillText(s,x,y);g.direction='ltr';}
+function Nln(g,x0,y0,x1,y1,col,w,d){g.setLineDash(d||[]);g.strokeStyle=col;g.lineWidth=w||2;g.beginPath();g.moveTo(x0,y0);g.lineTo(x1,y1);g.stroke();g.setLineDash([]);}
+function Nar(g,x0,y0,x1,y1,col,w,d){Nln(g,x0,y0,x1,y1,col,w,d);const L=Math.hypot(x1-x0,y1-y0);if(L<6)return;const a=Math.atan2(y1-y0,x1-x0),hh=10+(w||2)*2;g.fillStyle=col;g.beginPath();g.moveTo(x1,y1);g.lineTo(x1-hh*Math.cos(a-.42),y1-hh*Math.sin(a-.42));g.lineTo(x1-hh*Math.cos(a+.42),y1-hh*Math.sin(a+.42));g.closePath();g.fill();}
+function Nwav(g,x0,y0,x1,y1,col,ph,amp,w){const L=Math.hypot(x1-x0,y1-y0);if(L<24)return;const ux=(x1-x0)/L,uy=(y1-y0)/L,A=amp||9;g.beginPath();for(let s=0;s<=L-16;s+=2){const a=A*Math.sin(s/6+(ph||0));const X=x0+ux*s-uy*a,Y=y0+uy*s+ux*a;s?g.lineTo(X,Y):g.moveTo(X,Y);}g.strokeStyle=col;g.lineWidth=w||3;g.stroke();g.fillStyle=col;g.beginPath();g.moveTo(x1,y1);g.lineTo(x1-ux*16-uy*8,y1-uy*16+ux*8);g.lineTo(x1-ux*16+uy*8,y1-uy*16-ux*8);g.closePath();g.fill();}
+function Nlev(g,y,x0,x1,col,w){Nln(g,x0,y,x1,y,col,w||4);}
+const Nsup=e=>String(e).split('').map(ch=>'⁰¹²³⁴⁵⁶⁷⁸⁹'['0123456789'.indexOf(ch)]||(ch==='-'?'⁻':ch)).join('');
+const Nsci=(v,d=2)=>{if(!isFinite(v))return '—';if(v===0)return '0';let e=Math.floor(Math.log10(Math.abs(v)));if(e>=-2&&e<4)return v.toFixed(Math.max(0,d-e));let mt=(v/Math.pow(10,e)).toFixed(d);if(Math.abs(+mt)>=10){e++;mt=(v/Math.pow(10,e)).toFixed(d);}return mt+'×10'+Nsup(e);};
+const Nlam=nm=>nm>=1e6?Nsci(nm/1e6)+' mm':nm>=1e3?Nsci(nm/1e3)+' μm':nm>=1?Nsci(nm)+' nm':Nsci(nm*1e3)+' pm';
+const Ntime=s=>s>=1?Nsci(s)+' s':s>=1e-3?Nsci(s*1e3)+' ms':s>=1e-6?Nsci(s*1e6)+' μs':s>=1e-9?Nsci(s*1e9)+' ns':Nsci(s*1e12)+' ps';
+const Nfreq=f=>f>=1e9?Nsci(f/1e9)+' GHz':f>=1e6?Nsci(f/1e6)+' MHz':f>=1e3?Nsci(f/1e3)+' kHz':Nsci(f)+' Hz';
+const Nlen=m=>m>=1e3?Nsci(m/1e3)+' km':m>=1?Nsci(m)+' m':m>=1e-3?Nsci(m*1e3)+' mm':Nsci(m*1e6)+' μm';
+function Nwl2rgb(l){if(l<380||l>750)return null;const t=[[380,[120,0,200]],[440,[0,0,255]],[490,[0,200,255]],[510,[0,200,0]],[580,[230,200,0]],[645,[255,0,0]],[750,[160,0,0]]];for(let i=0;i<t.length-1;i++)if(l<=t[i+1][0]){const f=(l-t[i][0])/(t[i+1][0]-t[i][0]),a=t[i][1],b=t[i+1][1];return 'rgb('+a.map((v,j)=>Math.round(v+(b[j]-v)*f)).join(',')+')';}return '#a00';}
+/* إطار رسم: يحوّل القيم إلى بكسلات ويرسم المحاور */
+function Nfr(g,o){const Lx=o.logx?Math.log10:(v=>v),Ly=o.logy?Math.log10:(v=>v);const xa=Lx(o.xa),xb=Lx(o.xb),ya=Ly(o.ya),yb=Ly(o.yb);
+ const X=x=>o.x0+(Lx(x)-xa)/(xb-xa)*o.w,Y=y=>o.y0-(Ly(y)-ya)/(yb-ya)*o.h;
+ (o.xt||[]).forEach(t=>{const p=X(t);Nln(g,p,o.y0,p,o.y0-o.h,Nc('--grid'),1);Ntx(g,o.xf?o.xf(t):String(t),p,o.y0+24,Nc('--muted'),'center',17);});
+ (o.yt||[]).forEach(t=>{const p=Y(t);Nln(g,o.x0,p,o.x0+o.w,p,Nc('--grid'),1);Ntx(g,o.yf?o.yf(t):String(t),o.x0-8,p+6,Nc('--muted'),'right',17);});
+ Nln(g,o.x0,o.y0,o.x0+o.w,o.y0,Nc('--muted'),2);Nln(g,o.x0,o.y0,o.x0,o.y0-o.h,Nc('--muted'),2);
+ if(o.xl)Ntx(g,o.xl,o.x0+o.w,o.y0+50,Nc('--muted'),'right',18,o.xr);
+ if(o.yl)Ntx(g,o.yl,o.x0+6,o.y0-o.h-10,Nc('--muted'),'left',18,o.yr);
+ return {X,Y,o};}
+function Npl(g,F,f,a,b,n,col,w,dash,logx){const o=F.o;g.save();g.beginPath();g.rect(o.x0,o.y0-o.h-2,o.w+2,o.h+4);g.clip();g.setLineDash(dash||[]);g.beginPath();let st=false;
+ for(let i=0;i<=n;i++){const x=logx?Math.pow(10,Math.log10(a)+(Math.log10(b)-Math.log10(a))*i/n):a+(b-a)*i/n;const y=f(x);const py=F.Y(y),px=F.X(x);if(!isFinite(py)||!isFinite(px)){st=false;continue;}st?g.lineTo(px,py):g.moveTo(px,py);st=true;}
+ g.strokeStyle=col;g.lineWidth=w||2.5;g.stroke();g.setLineDash([]);g.restore();}
+function Narr(g,F,xs,ys,col,w,dash){const o=F.o;g.save();g.beginPath();g.rect(o.x0,o.y0-o.h-2,o.w+2,o.h+4);g.clip();g.setLineDash(dash||[]);g.beginPath();let st=false;for(let i=0;i<xs.length;i++){const px=F.X(xs[i]),py=F.Y(ys[i]);if(!isFinite(py)){st=false;continue;}st?g.lineTo(px,py):g.moveTo(px,py);st=true;}g.strokeStyle=col;g.lineWidth=w||2.5;g.stroke();g.setLineDash([]);g.restore();}
+function Ndot(g,x,y,r,col){g.fillStyle=col;g.beginPath();g.arc(x,y,r,0,7);g.fill();}
+function Nkey(g,items,x,y){items.forEach((it,i)=>{Nln(g,x-40,y+i*30-7,x-6,y+i*30-7,it[1],4,it[2]);Ntx(g,it[0],x-48,y+i*30,Nc('--ink'),'right',18);});}
+/* أزرار اختيار ضمن مجموعة */
+function Npick(sel,cb){document.querySelectorAll(sel).forEach(b=>b.addEventListener('click',()=>{document.querySelectorAll(sel).forEach(x=>x.setAttribute('aria-pressed',x===b));cb(b);}));}
+/* تكامل معادلات المعدل المعيارية (الزمن بوحدة τc) */
+function Nrate(P,tr,Tt,beta,dt){dt=dt||0.02;const n=Math.round(Tt/dt),stp=Math.max(1,Math.floor(n/900)),t=[],A=[],S=[],Pp=[];let a=0,b=1e-6;
+ for(let i=0;i<n;i++){const tt=i*dt,p=P(tt);a+=dt*(p-a-a*b)/tr;b+=dt*((a-1)*b+beta*a);if(b<0)b=0;if(i%stp===0){t.push(tt);A.push(a);S.push(b);Pp.push(p);}}return {t,A,S,P:Pp};}
+function Npeaks(S,frac){const m=Math.max(...S),pk=[];for(let i=1;i<S.length-1;i++)if(S[i]>S[i-1]&&S[i]>=S[i+1]&&S[i]>frac*m)pk.push(i);return pk;}
+
+const TX={"acc": "التسارع", "stop": "يتوقف بعد", "never": "μk = 0: لا قوة محصلة، فتبقى السرعة ثابتة إلى الأبد", "why": "الاحتكاك هو القوة التي توقف الجسم، لا «نفاد» الحركة", "first": "القانون الأول: الجسم يحافظ على سرعته ما لم تؤثر فيه قوة محصلة", "nofric": "سطح أملس تمامًا: الحركة مستمرة", "pl": ["الأرض", "القمر", "المريخ", "المشتري", "الفضاء البعيد"], "mass": "الكتلة", "same": "لا تتغير من مكان إلى آخر", "wt": "الوزن على", "scales": "الميزان النابضي يقيس الوزن فيتغير، والميزان ذو الكفتين يقارن الكتل فيبقى متزنًا", "spring": "ميزان نابضي", "beam": "ميزان ذو كفتين", "bal": "متزن في كل مكان", "after": "بعد الدفع:", "push": "أثناء الدفع: قوتان متساويتان متعاكستان على جسمين مختلفين", "glide": "بعد الدفع: ينزلق كل منهما بسرعة ثابتة"};
+const g0=9.80;
+/* 5 القصور: القانون الأول / Inertia */
+function lab5(){const g=Ng('c5'),v0=Nv('i5v','o5v',v=>v.toFixed(1)),mu=Nv('i5m','o5m',v=>v.toFixed(2)),a=mu*g0,ts=a>0?v0/a:Infinity,d=a>0?v0*v0/(2*a):Infinity;
+ Nro('r5a',TX.acc+' a = −μk g = '+(-a).toFixed(2)+' m/s²');
+ Nro('r5b',isFinite(ts)?TX.stop+' t = v₀/(μk g) = '+ts.toFixed(2)+' s ، d = v₀²/(2μk g) = '+d.toFixed(2)+' m':TX.never);
+ Nro('r5c',isFinite(ts)?TX.why:TX.first);
+ const Tc=Math.min(isFinite(ts)?ts:8,8)+1.5,t=(Nnow()%Tc),tt=Math.min(t,isFinite(ts)?ts:t),x=v0*tt-0.5*a*tt*tt,Lt=Math.max(isFinite(d)?d*1.15:v0*8,4),sx=1040/Lt;
+ Nln(g,80,230,1120,230,Nc('--muted'),3);for(let k=0;k<=10;k++){const xx=80+k*104;Nln(g,xx,230,xx,242,Nc('--muted'),1.5);}
+ const px=80+(x*sx)%1040;g.fillStyle=Nc('--b');g.fillRect(px-30,170,60,60);if(mu===0)Ntx(g,TX.nofric,600,140,Nc('--b'),'center',18);
+ const vv=Math.max(0,v0-a*tt);Nar(g,px,150,px+Math.max(0,vv*25),150,Nc('--o'),3);Ntx(g,'v = '+vv.toFixed(2)+' m/s',px,125,Nc('--o'),'center',18);
+ const F=Nfr(g,{x0:110,y0:520,w:1000,h:200,xa:0,xb:8,ya:0,yb:10.5,xt:[0,2,4,6,8],yt:[0,5,10],xl:'t (s)',yl:'v (m/s)'});
+ Npl(g,F,s=>Math.max(0,v0-a*s),0,8,200,Nc('--o'),3);Ndot(g,F.X(Math.min(t,8)),F.Y(vv),8,Nc('--r'));}
+
+/* 6 الكتلة والوزن / Mass and weight */
+let G6=9.80,P6=0;Npick('[data-g6]',b=>{G6=+b.dataset.g6;P6=+b.dataset.k;});
+function lab6(){const g=Ng('c6'),m=Nv('i6m','o6m',v=>v.toFixed(1)),W=m*G6,name=TX.pl[P6];
+ Nro('r6a',TX.mass+' m = '+m.toFixed(1)+' kg ('+TX.same+')');
+ Nro('r6b',TX.wt+' '+name+': Fg = mg = '+m.toFixed(1)+' × '+G6.toFixed(2)+' = '+W.toFixed(1)+' N');
+ Nro('r6c',TX.scales);
+ const ink=Nc('--ink'),mu=Nc('--muted');Ntx(g,TX.spring,280,40,ink,'center',20);Nln(g,280,60,280,80,ink,3);
+ const ext=Math.min(330,W/1000*330+2),coils=12;g.beginPath();g.moveTo(280,80);for(let k=1;k<=coils;k++){g.lineTo(280+(k%2?22:-22),80+ext*k/coils);}g.lineTo(280,80+ext+10);g.strokeStyle=Nc('--b');g.lineWidth=2.5;g.stroke();
+ g.fillStyle=Nfill();g.fillRect(230,90+ext,100,60);g.strokeStyle=ink;g.strokeRect(230,90+ext,100,60);Ntx(g,m.toFixed(0)+' kg',280,128+ext,ink,'center',20);
+ Ntx(g,W.toFixed(1)+' N',360,90+ext/2,Nc('--o'),'left',26);
+ Ntx(g,TX.beam,850,40,ink,'center',20);Nln(g,850,140,850,420,ink,4);Nln(g,650,140,1050,140,ink,5);Nln(g,800,440,900,440,ink,5);
+ [[700,m.toFixed(0)+' kg',Nc('--b')],[1000,m.toFixed(0)+' kg (std)',mu]].forEach(q=>{Nln(g,q[0],140,q[0],230,mu,1.5);g.fillStyle=Nfill();g.fillRect(q[0]-55,230,110,55);g.strokeStyle=q[2];g.strokeRect(q[0]-55,230,110,55);Ntx(g,q[1],q[0],264,ink,'center',17);});
+ Ntx(g,TX.bal,850,500,Nc('--b'),'center',19);Ntx(g,'g = '+G6.toFixed(2)+' m/s² — '+name,600,570,mu,'center',18);}
+
+/* 7 الفعل ورد الفعل / Action and reaction */
+function lab7(){const g=Ng('c7'),m1=Nv('i7a','o7a',v=>v.toFixed(0)),m2=Nv('i7b','o7b',v=>v.toFixed(0)),F=Nv('i7F','o7F',v=>v.toFixed(0)),dt=0.5,a1=F/m1,a2=F/m2,v1=a1*dt,v2=a2*dt;
+ Nro('r7a','F₁₂ = −F₂₁ ، |F| = '+F.toFixed(0)+' N');
+ Nro('r7b','a₁ = F/m₁ = '+a1.toFixed(2)+' m/s² ، a₂ = F/m₂ = '+a2.toFixed(2)+' m/s²');
+ Nro('r7c',TX.after+' v₁ = '+v1.toFixed(2)+' m/s ، v₂ = '+v2.toFixed(2)+' m/s ، m₁v₁ = m₂v₂ = '+(m1*v1).toFixed(0)+' kg·m/s');
+ const t=Nnow()%4,pos=(a,v)=>t<dt?0.5*a*t*t:0.5*a*dt*dt+v*(t-dt),s=60,x1=560-pos(a1,v1)*s,x2=640+pos(a2,v2)*s,ink=Nc('--ink');
+ Nln(g,40,400,1160,400,Nc('--muted'),3);
+ const body=(x,m,col,lab)=>{const h=60+m*1.4;g.fillStyle=col;g.fillRect(x-30,400-h,60,h);Ndot(g,x,400-h-22,20,col);Ntx(g,lab+' '+m.toFixed(0)+' kg',x,440,ink,'center',18);};
+ body(x1-30,m1,Nc('--b'),'m₁');body(x2+30,m2,Nc('--o'),'m₂');
+ if(t<dt){const L=40+F/500*200;Nar(g,x1,250,x1-L,250,Nc('--r'),5);Nar(g,x2,250,x2+L,250,Nc('--r'),5);Ntx(g,'F₂₁',x1-L/2,230,Nc('--r'),'center',20);Ntx(g,'F₁₂',x2+L/2,230,Nc('--r'),'center',20);Ntx(g,TX.push,600,120,Nc('--r'),'center',20);}
+ else Ntx(g,TX.glide,600,120,Nc('--muted'),'center',20);}
+
+function loop(t){T=reduce?0:t/1000;const F_={t1:typeof lab1!=='undefined'?lab1:null,t2:typeof lab2!=='undefined'?lab2:null,t3:typeof lab3!=='undefined'?lab3:null,t4:typeof lab4!=='undefined'?lab4:null,t5:typeof lab5!=='undefined'?lab5:null,t6:typeof lab6!=='undefined'?lab6:null,t7:typeof lab7!=='undefined'?lab7:null,t8:typeof lab8!=='undefined'?lab8:null}[active];if(F_)F_(t);requestAnimationFrame(loop);}
 requestAnimationFrame(loop);
 })();
 </script>
