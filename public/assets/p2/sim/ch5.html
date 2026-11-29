@@ -75,10 +75,10 @@ html.vl-solo #vlFS,html.vl-solo #vlLaunch{display:none!important}
 <div class="wrap">
 <header><h1>Induced EMF Lab: Faraday's and Lenz's Laws</h1><p>Physics 2 (Engineering &amp; Computing) – Unit 5: Faraday's law of induction, Lenz's law, and applications: motional emf and the AC generator. Change the values, watch the graphs, use the example buttons, then answer the question under each experiment.</p></header>
 <nav class="tabs" role="tablist" aria-label="Experiments">
-<button role="tab" aria-selected="true" data-t="t1">1 · Faraday's law</button>
-<button role="tab" aria-selected="false" data-t="t2">2 · Lenz's law: magnet and loop</button>
-<button role="tab" aria-selected="false" data-t="t3">3 · Sliding bar (motional emf)</button>
-<button role="tab" aria-selected="false" data-t="t4">4 · AC generator</button>
+<button role="tab" aria-selected="true" data-t="t1">1. Faraday's law</button>
+<button role="tab" aria-selected="false" data-t="t2">2. Sliding bar (motional emf)</button>
+<button role="tab" aria-selected="false" data-t="t3">3. AC generator</button>
+<button role="tab" aria-selected="false" data-t="t4">4. Lenz's law: magnet and loop</button>
 </nav>
 
 <section class="lab on" id="t1" role="tabpanel"><canvas id="c1" width="1200" height="600" aria-label="A coil in a changing magnetic field and graphs of flux and induced emf"></canvas><div class="ctrl">
@@ -92,14 +92,14 @@ html.vl-solo #vlFS,html.vl-solo #vlLaunch{display:none!important}
 <div class="readout"><span class="eq" id="r1a"></span><span class="eq" id="r1b"></span><span id="r1c"></span></div>
 <div class="task"><h3>Question</h3>The emf exists only while B is changing. Where on the graphs is the emf largest when B oscillates: where B is largest, or where it changes fastest?</div></div></section>
 
-<section class="lab" id="t2" role="tabpanel"><canvas id="c2" width="1200" height="600" aria-label="A bar magnet moving toward and away from a loop, with the induced current"></canvas><div class="ctrl">
+<section class="lab" id="t4" role="tabpanel"><canvas id="c2" width="1200" height="600" aria-label="A bar magnet moving toward and away from a loop, with the induced current"></canvas><div class="ctrl">
 <div class="row"><button class="btn" type="button" data-pole="N" aria-pressed="true">N pole faces the loop</button><button class="btn" type="button" data-pole="S" aria-pressed="false">S pole faces the loop</button></div>
 <label><span>Speed of the magnet</span> <b id="o2w"></b></label><input id="i2w" type="range" min="0.2" max="3" step="0.1" value="1">
 <div class="row"><button class="btn" type="button" id="pause2">❚❚ Pause</button></div>
 <div class="readout"><span id="r2a"></span><span id="r2b"></span><span id="r2c"></span></div>
 <div class="task"><h3>Question</h3>When the magnet approaches, which pole does the loop show to it? When it moves away? In both cases, does the loop help or oppose the motion?</div></div></section>
 
-<section class="lab" id="t3" role="tabpanel"><canvas id="c3" width="1200" height="600" aria-label="A conducting bar sliding on rails in a magnetic field"></canvas><div class="ctrl">
+<section class="lab" id="t2" role="tabpanel"><canvas id="c3" width="1200" height="600" aria-label="A conducting bar sliding on rails in a magnetic field"></canvas><div class="ctrl">
 <div class="row"><button class="btn" type="button" data-m3="push" aria-pressed="true">Pushed at constant v</button><button class="btn" type="button" data-m3="coast" aria-pressed="false">Released with speed v₀</button></div>
 <label><span>Field B into the page (T)</span> <b id="o3b"></b></label><input id="i3b" type="range" min="0.05" max="2" step="0.05" value="0.5">
 <label><span>Rail separation ℓ (m)</span> <b id="o3l"></b></label><input id="i3l" type="range" min="0.05" max="1" step="0.01" value="0.4">
@@ -110,7 +110,7 @@ html.vl-solo #vlFS,html.vl-solo #vlLaunch{display:none!important}
 <div class="readout"><span class="eq" id="r3a"></span><span class="eq" id="r3b"></span><span id="r3c"></span></div>
 <div class="task"><h3>Question</h3>Where does the current flow, and which way does the magnetic force on the bar point? Why must something keep pushing the bar to keep v constant?</div></div></section>
 
-<section class="lab" id="t4" role="tabpanel"><canvas id="c4" width="1200" height="600" aria-label="A coil rotating in a magnetic field and the emf it produces"></canvas><div class="ctrl">
+<section class="lab" id="t3" role="tabpanel"><canvas id="c4" width="1200" height="600" aria-label="A coil rotating in a magnetic field and the emf it produces"></canvas><div class="ctrl">
 <label><span>Turns N</span> <b id="o4n"></b></label><input id="i4n" type="range" min="1" max="200" step="1" value="8">
 <label><span>Coil area A (m²)</span> <b id="o4a"></b></label><input id="i4a" type="range" min="0.005" max="0.2" step="0.005" value="0.09">
 <label><span>Field B (T)</span> <b id="o4b"></b></label><input id="i4b" type="range" min="0.05" max="2" step="0.05" value="0.5">
@@ -215,7 +215,7 @@ function lab4(now){const g=ctx('c4');const N=sl('i4n','o4n'),A=sl('i4a','o4a',x=
  const tc=ph<2*PI?ph:ph;seg(g,G.px(tc),60,G.px(tc),520,css('--o'),1.5);seg(g,G.px(tc+2*PI),60,G.px(tc+2*PI),520,css('--o'),1,[4,4]);dot(g,G.px(tc),G.py(em*Math.sin(tc)),7,css('--r'));
  text(g,'ε(t)',610,52,css('--r'),'left',18,true);text(g,'Φ_B(t) (scaled)',680,52,css('--b'),'left',18,true);text(g,'ωt',1170,545,css('--ink'),'right',18);}
 
-const LABS={t1:lab1,t2:lab2,t3:lab3,t4:lab4};
+const LABS={t1:lab1,t4:lab2,t2:lab3,t3:lab4};
 function loop(t){T=reduce?0:t/1000;const f=LABS[active];if(f)f(t);requestAnimationFrame(loop);}
 requestAnimationFrame(loop);
 })();

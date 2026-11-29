@@ -75,12 +75,12 @@ html.vl-solo #vlFS,html.vl-solo #vlLaunch{display:none!important}
 <div class="wrap">
 <header><h1>Magnetic Fields Lab</h1><p>Physics 2 (Engineering &amp; Computing) – Unit 3: magnetic force on a moving charge and on a current, torque on a current loop, circular motion in a uniform field, the velocity selector and the mass spectrometer. Change the values, use the example buttons, then answer the question under each experiment.</p></header>
 <nav class="tabs" role="tablist" aria-label="Experiments">
-<button role="tab" aria-selected="true" data-t="t1">1 · Force on a moving charge</button>
-<button role="tab" aria-selected="false" data-t="t2">2 · Circular motion</button>
-<button role="tab" aria-selected="false" data-t="t3">3 · Velocity selector</button>
-<button role="tab" aria-selected="false" data-t="t4">4 · Mass spectrometer</button>
-<button role="tab" aria-selected="false" data-t="t5">5 · Force on a wire</button>
-<button role="tab" aria-selected="false" data-t="t6">6 · Torque on a loop</button>
+<button role="tab" aria-selected="true" data-t="t1">1. Force on a moving charge</button>
+<button role="tab" aria-selected="false" data-t="t2">2. Force on a wire</button>
+<button role="tab" aria-selected="false" data-t="t3">3. Torque on a loop</button>
+<button role="tab" aria-selected="false" data-t="t4">4. Circular motion</button>
+<button role="tab" aria-selected="false" data-t="t5">5. Velocity selector</button>
+<button role="tab" aria-selected="false" data-t="t6">6. Mass spectrometer</button>
 </nav>
 
 <section class="lab on" id="t1" role="tabpanel"><canvas id="c1" width="1200" height="600" aria-label="A charge moving at an angle to a magnetic field and the force on it"></canvas><div class="ctrl">
@@ -92,7 +92,7 @@ html.vl-solo #vlFS,html.vl-solo #vlLaunch{display:none!important}
 <div class="readout"><span class="eq" id="r1a"></span><span id="r1b"></span></div>
 <div class="task"><h3>Question</h3>At which angles is the force zero, and at which is it largest? Why can the magnetic force never change the speed of the particle?</div></div></section>
 
-<section class="lab" id="t2" role="tabpanel"><canvas id="c2" width="1200" height="600" aria-label="A charged particle moving in a circle in a uniform magnetic field into the page"></canvas><div class="ctrl">
+<section class="lab" id="t4" role="tabpanel"><canvas id="c2" width="1200" height="600" aria-label="A charged particle moving in a circle in a uniform magnetic field into the page"></canvas><div class="ctrl">
 <div class="row"><button class="btn" type="button" data-p2="p" aria-pressed="true">Proton</button><button class="btn" type="button" data-p2="e" aria-pressed="false">Electron</button><button class="btn" type="button" data-p2="a" aria-pressed="false">Alpha</button></div>
 <label><span>Speed v (×10⁶ m/s)</span> <b id="o2v"></b></label><input id="i2v" type="range" min="0.1" max="10" step="0.01" value="4.69">
 <label><span>Field B into the page (T)</span> <b id="o2b"></b></label><input id="i2b" type="range" min="0.01" max="1" step="0.01" value="0.35">
@@ -100,7 +100,7 @@ html.vl-solo #vlFS,html.vl-solo #vlLaunch{display:none!important}
 <div class="readout"><span class="eq" id="r2a"></span><span class="eq" id="r2b"></span><span id="r2c"></span></div>
 <div class="task"><h3>Question</h3>Double the speed. The radius doubles, but what happens to the time for one revolution? Why?</div></div></section>
 
-<section class="lab" id="t3" role="tabpanel"><canvas id="c3" width="1200" height="600" aria-label="A velocity selector: crossed electric and magnetic fields"></canvas><div class="ctrl">
+<section class="lab" id="t5" role="tabpanel"><canvas id="c3" width="1200" height="600" aria-label="A velocity selector: crossed electric and magnetic fields"></canvas><div class="ctrl">
 <label><span>Electric field E (×10³ V/m)</span> <b id="o3e"></b></label><input id="i3e" type="range" min="1" max="100" step="1" value="40">
 <label><span>Magnetic field B (T)</span> <b id="o3b"></b></label><input id="i3b" type="range" min="0.05" max="1" step="0.01" value="0.2">
 <label><span>Proton speed v (×10⁵ m/s)</span> <b id="o3v"></b></label><input id="i3v" type="range" min="0.2" max="10" step="0.05" value="3">
@@ -108,7 +108,7 @@ html.vl-solo #vlFS,html.vl-solo #vlLaunch{display:none!important}
 <div class="readout"><span class="eq" id="r3a"></span><span class="eq" id="r3b"></span><span id="r3c"></span></div>
 <div class="task"><h3>Question</h3>A particle slower than E/B bends one way, a faster one bends the other way. Which force wins in each case? Does the selected speed depend on the charge or the mass?</div></div></section>
 
-<section class="lab" id="t4" role="tabpanel"><canvas id="c4" width="1200" height="600" aria-label="A mass spectrometer: ions of different mass land at different places"></canvas><div class="ctrl">
+<section class="lab" id="t6" role="tabpanel"><canvas id="c4" width="1200" height="600" aria-label="A mass spectrometer: ions of different mass land at different places"></canvas><div class="ctrl">
 <div class="row"><button class="btn" type="button" data-ion="C" aria-pressed="true">Carbon ¹²C⁺, ¹³C⁺, ¹⁴C⁺</button><button class="btn" type="button" data-ion="Cl" aria-pressed="false">Chlorine ³⁵Cl⁺, ³⁷Cl⁺</button><button class="btn" type="button" data-ion="U" aria-pressed="false">Uranium ²³⁵U⁺, ²³⁸U⁺</button></div>
 <label><span>Selector E (×10³ V/m)</span> <b id="o4e"></b></label><input id="i4e" type="range" min="5" max="100" step="1" value="50">
 <label><span>Selector B (T)</span> <b id="o4b"></b></label><input id="i4b" type="range" min="0.05" max="1" step="0.01" value="0.5">
@@ -116,7 +116,7 @@ html.vl-solo #vlFS,html.vl-solo #vlLaunch{display:none!important}
 <div class="readout"><span class="eq" id="r4a"></span><span id="r4b"></span><span class="eq" id="r4c"></span></div>
 <div class="task"><h3>Question</h3>Why do all the ions leave the selector with the same speed? Which isotope lands farthest from the slit, and why?</div></div></section>
 
-<section class="lab" id="t5" role="tabpanel"><canvas id="c5" width="1200" height="600" aria-label="A straight wire carrying current in a magnetic field and the force on it"></canvas><div class="ctrl">
+<section class="lab" id="t2" role="tabpanel"><canvas id="c5" width="1200" height="600" aria-label="A straight wire carrying current in a magnetic field and the force on it"></canvas><div class="ctrl">
 <label><span>Current I (A)</span> <b id="o5i"></b></label><input id="i5i" type="range" min="-10" max="10" step="0.1" value="3">
 <label><span>Length L (m)</span> <b id="o5l"></b></label><input id="i5l" type="range" min="0.1" max="2" step="0.05" value="0.5">
 <label><span>Field B (T)</span> <b id="o5b"></b></label><input id="i5b" type="range" min="0.01" max="1" step="0.01" value="0.4">
@@ -124,7 +124,7 @@ html.vl-solo #vlFS,html.vl-solo #vlLaunch{display:none!important}
 <div class="readout"><span class="eq" id="r5a"></span><span id="r5b"></span></div>
 <div class="task"><h3>Question</h3>Reverse the current. What happens to the force? Turn the wire parallel to B: why is the force zero even though charges are moving?</div></div></section>
 
-<section class="lab" id="t6" role="tabpanel"><canvas id="c6" width="1200" height="600" aria-label="Top view of a rectangular current loop in a uniform magnetic field and the torque on it"></canvas><div class="ctrl">
+<section class="lab" id="t3" role="tabpanel"><canvas id="c6" width="1200" height="600" aria-label="Top view of a rectangular current loop in a uniform magnetic field and the torque on it"></canvas><div class="ctrl">
 <label><span>Turns N</span> <b id="o6n"></b></label><input id="i6n" type="range" min="1" max="100" step="1" value="1">
 <label><span>Current I (A)</span> <b id="o6i"></b></label><input id="i6i" type="range" min="0.1" max="10" step="0.1" value="2">
 <label><span>Area A (cm²)</span> <b id="o6a"></b></label><input id="i6a" type="range" min="10" max="1000" step="10" value="200">
@@ -251,7 +251,7 @@ function lab6(){const g=ctx('c6');const N=sl('i6n','o6n'),I=sl('i6i','o6i',x=>x.
  text(g,'F',P1[0]+14,P1[1]-20-fl/2,css('--r'),'left',24,true);text(g,'F',P2[0]+14,P2[1]+20+fl/2,css('--r'),'left',24,true);
  text(g,'Top view: the loop is seen edge-on',1170,585,css('--muted'),'right',18);}
 
-const LABS={t1:lab1,t2:lab2,t3:lab3,t4:lab4,t5:lab5,t6:lab6};
+const LABS={t1:lab1,t4:lab2,t5:lab3,t6:lab4,t2:lab5,t3:lab6};
 function loop(t){T=reduce?0:t/1000;const f=LABS[active];if(f)f(t);requestAnimationFrame(loop);}
 requestAnimationFrame(loop);
 })();

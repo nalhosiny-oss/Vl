@@ -75,10 +75,10 @@ html.vl-solo #vlFS,html.vl-solo #vlLaunch{display:none!important}
 <div class="wrap">
 <header><h1>Electric Flux &amp; Gauss's Law Lab</h1><p>Physics 2 (Engineering &amp; Computing) – Unit 2: electric flux, Gauss's law, and its applications to various charge distributions. Change the values, watch the result, use the example buttons to check your solutions, then answer the question under each experiment.</p></header>
 <nav class="tabs" role="tablist" aria-label="Experiments">
-<button role="tab" aria-selected="true" data-t="t1">1 · Flux through a flat surface</button>
-<button role="tab" aria-selected="false" data-t="t2">2 · Closed surface &amp; enclosed charge</button>
-<button role="tab" aria-selected="false" data-t="t3">3 · A charge inside a cube</button>
-<button role="tab" aria-selected="false" data-t="t4">4 · Applying Gauss's law</button>
+<button role="tab" aria-selected="true" data-t="t1">1. Flux through a flat surface</button>
+<button role="tab" aria-selected="false" data-t="t2">2. Closed surface &amp; enclosed charge</button>
+<button role="tab" aria-selected="false" data-t="t3">3. Applying Gauss's law</button>
+<button role="tab" aria-selected="false" data-t="t4">4. A charge inside a cube</button>
 </nav>
 
 <section class="lab on" id="t1" role="tabpanel"><canvas id="c1" width="1200" height="600" aria-label="A flat rectangle in a uniform field; the field lines that pierce it are highlighted"></canvas><div class="ctrl">
@@ -100,7 +100,7 @@ html.vl-solo #vlFS,html.vl-solo #vlLaunch{display:none!important}
 <div class="readout"><span id="r2a"></span><span class="eq" id="r2b"></span><span id="r2c"></span></div>
 <div class="task"><h3>Question</h3>Move a charge just outside the surface. Its lines still cross the surface, so why does it add nothing to the net flux? Does the shape of the surface matter?</div></div></section>
 
-<section class="lab" id="t3" role="tabpanel"><canvas id="c3" width="1200" height="600" aria-label="A point charge inside a cube and the flux through each of the six faces"></canvas><div class="ctrl">
+<section class="lab" id="t4" role="tabpanel"><canvas id="c3" width="1200" height="600" aria-label="A point charge inside a cube and the flux through each of the six faces"></canvas><div class="ctrl">
 <label><span>Charge Q (μC)</span> <b id="o3q"></b></label><input id="i3q" type="range" min="-200" max="200" step="1" value="170">
 <label><span>Edge L (cm)</span> <b id="o3l"></b></label><input id="i3l" type="range" min="10" max="150" step="1" value="80">
 <label><span>Charge position x (fraction of L/2)</span> <b id="o3x"></b></label><input id="i3x" type="range" min="-0.95" max="0.95" step="0.01" value="0">
@@ -110,7 +110,7 @@ html.vl-solo #vlFS,html.vl-solo #vlLaunch{display:none!important}
 <div class="readout"><span class="eq" id="r3a"></span><span class="eq" id="r3b"></span><span id="r3c"></span></div>
 <div class="task"><h3>Question</h3>Move the charge toward one face. Which face fluxes change, and which number never changes? Explain with Gauss's law.</div></div></section>
 
-<section class="lab" id="t4" role="tabpanel"><canvas id="c4" width="1200" height="600" aria-label="A charge distribution, its Gaussian surface, and a graph of E against r"></canvas><div class="ctrl">
+<section class="lab" id="t3" role="tabpanel"><canvas id="c4" width="1200" height="600" aria-label="A charge distribution, its Gaussian surface, and a graph of E against r"></canvas><div class="ctrl">
 <div class="row"><button class="btn" type="button" data-d="point" aria-pressed="false">Point charge</button><button class="btn" type="button" data-d="sphere" aria-pressed="true">Insulating sphere</button><button class="btn" type="button" data-d="shell" aria-pressed="false">Thin shell</button><button class="btn" type="button" data-d="line" aria-pressed="false">Line charge</button><button class="btn" type="button" data-d="plane" aria-pressed="false">Plane sheet</button></div>
 <label><span id="l4q">Total charge Q (μC)</span> <b id="o4q"></b></label><input id="i4q" type="range" min="-50" max="50" step="0.5" value="10">
 <label><span id="l4a">Radius a (cm)</span> <b id="o4a"></b></label><input id="i4a" type="range" min="2" max="30" step="0.5" value="10">
@@ -262,7 +262,7 @@ function lab4(){const g=ctx('c4');const qu=sl('i4q','o4q',v=>v.toFixed(1)),ac=sl
  if(Math.abs(E)<=ymax*1.05)dot(g,px(r),py(E),8,css('--o'));
  text(g,'|E| (N/C)',X0+8,Y0-14,css('--ink'),'left',19);text(g,D==='plane'?'d':'r',X1,Y1+26,css('--ink'),'right',19);text(g,'60 cm',X1,Y1+48,css('--muted'),'right',15);}
 
-const LABS={t1:lab1,t2:lab2,t3:lab3,t4:lab4};
+const LABS={t1:lab1,t2:lab2,t4:lab3,t3:lab4};
 function loop(t){T=reduce?0:t/1000;const f=LABS[active];if(f)f(t);requestAnimationFrame(loop);}
 requestAnimationFrame(loop);
 })();
