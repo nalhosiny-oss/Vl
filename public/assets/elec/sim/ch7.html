@@ -68,12 +68,13 @@ html.vl-solo #vlFS,html.vl-solo #vlLaunch{display:none!important}
 </style>
 <script id="vlGA" async src="https://www.googletagmanager.com/gtag/js?id=G-7Z27Z6GK0C"></script>
 <script id="vlGAcfg">window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments)}gtag("js",new Date());(function(){var t=(document.title||"lab").trim(),solo=!!window.__vlSolo;gtag("config","G-7Z27Z6GK0C",{page_title:"Lab: "+t,page_location:"https://sites.google.com/view/lasers-cha1/lab/"+encodeURIComponent(t)+(solo?"?fs=1":""),cookie_flags:"SameSite=None;Secure"});document.addEventListener("click",function(e){var b=e.target&&e.target.closest&&e.target.closest("button,[role=tab]");if(b)gtag("event","lab_click",{lab:t,control:(b.textContent||"").trim().slice(0,40)})},true);})();</script>
-</head>
+<style id="vlAdd2611">.readout .eq{display:block;font-family:'STIX Two Text',serif;direction:ltr;text-align:left}.readout .eq.ar{direction:rtl;text-align:right;font-family:'IBM Plex Sans Arabic',Tahoma,Arial,sans-serif;font-size:.95rem;line-height:1.75;margin:2px 0}.readout .eq.ar bdi{font-family:'STIX Two Text',serif;font-size:1.05rem}.ctrl label span{flex:1}.btn.sel[aria-pressed="false"]{background:var(--chip);color:var(--ink);border-color:var(--line)}.btn.sel[aria-pressed="true"]{background:var(--ink);color:var(--bg);border-color:var(--ink)}input[type=range]:disabled{opacity:.35}</style></head>
 <body>
 <div class="wrap">
 <header><h1>معمل الانحياز ومكبر الجهد</h1><p>الإلكترونيات – الوحدة السابعة. تقنيات الانحياز، ومكبر الجهد بالباعث المشترك.</p></header>
-<nav class="tabs" role="tablist" aria-label="المعامل"><button role="tab" aria-selected="true" data-t="t1">مكبر الباعث المشترك</button></nav>
+<nav class="tabs" role="tablist" aria-label="المعامل"><button role="tab" aria-selected="true" data-t="t1">مكبر الباعث المشترك</button><button role="tab" aria-selected="false" data-t="t2">استقرار نقطة التشغيل</button></nav>
 <section class="lab on" id="t1" role="tabpanel"><canvas id="c1" width="1200" height="600" aria-label="إشارة الدخل والخرج لمكبر الباعث المشترك بانحياز مقسّم الجهد"></canvas><div class="ctrl"><label>سعة الدخل v_in (mV) <b id="o1v"></b></label><input id="i1v" type="range" min="1" max="60" step="1" value="10"><label>R_C (kΩ) <b id="o1r"></b></label><input id="i1r" type="range" min="1" max="10" step="0.1" value="4.7"><label>تيار الباعث I_E (mA) <b id="o1e"></b></label><input id="i1e" type="range" min="0.2" max="3" step="0.05" value="1"><div class="readout"><span class="eq" id="r1a"></span><span class="eq" id="r1b"></span><span class="eq" id="r1c"></span><span class="eq" id="r1d"></span></div><div class="task"><h3>سؤال</h3>لماذا تكون إشارة الخرج معكوسة الطور؟ احسب الكسب A_v ≈ −R_C/r′_e. ماذا يحدث عند زيادة سعة الدخل كثيرًا؟</div></div></section>
+<section class="lab" id="t2" role="tabpanel"><canvas id="c2" width="1200" height="600" aria-label="مقارنة استقرار نقطة التشغيل في الانحياز الثابت وانحياز مجزئ الجهد عند تغير β"></canvas><div class="ctrl"><label><span>كسب التيار <bdi dir="ltr">β</bdi></span> <b id="o2b"></b></label><input id="i2b" type="range" min="50" max="400" step="5" value="100"><div class="readout"><span class="eq" id="r2a"></span><span class="eq" id="r2b"></span><span class="eq" id="r2c"></span></div><div class="task"><h3>سؤال</h3>غيّر <bdi dir="ltr">β</bdi> من <bdi dir="ltr">100</bdi> إلى <bdi dir="ltr">300</bdi> (كما يحدث عند استبدال الترانزستور أو ارتفاع حرارته). أي الدائرتين تحافظ على نقطة التشغيل؟ ولماذا تؤدي مقاومة الباعث <bdi dir="ltr">R_E</bdi> هذا الدور؟</div></div></section>
 <footer>المعامل الافتراضية · إعداد أ.د. نجم الحصيني · قسم الفيزياء، جامعة الطائف</footer>
 </div>
 <script>
@@ -124,7 +125,74 @@ function lab1(){const g=ctx('c1'),vin=sl('i1v','o1v',v=>v.toFixed(0)),Rc=sl('i1r
  plot(g,A,fn(A,t=>vin*Math.sin(2*Math.PI*t),600),css('--b'),3);plot(g,Bm,fn(Bm,out,600),css('--o'),3);plot(g,Bm,[[0,VC],[3,VC]],css('--muted'),1.5,[5,5]);
  const clip=VC-Av*vin/1000<1.2||VC+Av*vin/1000>Vcc;R('r1a','r′_e = 25 mV/I_E = '+re.toFixed(1)+' Ω');R('r1b','A_v = −R_C/r′_e = −'+Av.toFixed(0)+'  (الإشارة معكوسة 180°)');R('r1c','V_C (مستمر) = V_CC − I_C R_C = '+VC.toFixed(2)+' V');R('r1d',VC<1.2?'نقطة التشغيل في التشبع: عدّل الانحياز':clip?'قص في الخرج: الدخل كبير أو Q غير متمركزة':'الخرج غير مشوه، سعته '+(Av*vin/1000).toFixed(2)+' V');}
 
-const LABS={t1:lab1};
+const NRED=matchMedia("(prefers-reduced-motion: reduce)").matches;
+/* ===== إضافات نوفمبر 2026: أدوات رسم مشتركة ===== */
+const N$=id=>document.getElementById(id);
+const Nc=n=>getComputedStyle(document.documentElement).getPropertyValue(n).trim();
+const Nfill=()=>Nc('--fill')||Nc('--chip');
+const Ng=id=>{const g=N$(id).getContext('2d');g.clearRect(0,0,1200,600);return g;};
+const Nv=(id,out,fmt)=>{const v=+N$(id).value;if(out)N$(out).textContent=fmt?fmt(v):v;return v;};
+const Nset=o=>{for(const k in o)N$(k).value=o[k];};
+const Nnow=()=>NRED?0:performance.now()/1000;
+function Nbidi(s,a,b){return s.replace(/[^؀-ۿ]+/g,m=>{if(!/[A-Za-z0-9Ͱ-Ͽ⁰-₟√∞]/.test(m))return m;let pre='',post='',k=m;const cnt=(t,ch)=>t.split(ch).length-1,P=' :;,.=≈→';
+ for(;;){const c=k[0];if(c===undefined)break;if(P.includes(c)||(c===')'&&cnt(k,')')>cnt(k,'('))||(c==='('&&cnt(k,'(')>cnt(k,')'))){pre+=c;k=k.slice(1);}else break;}
+ for(;;){const c=k[k.length-1];if(c===undefined)break;if(' :;,.'.includes(c)||(c===')'&&cnt(k,')')>cnt(k,'('))||(c==='('&&cnt(k,'(')>cnt(k,')'))){post=c+post;k=k.slice(0,-1);}else break;}
+ return k?pre+a+k+b+post:pre+post;});}
+const Nesc=s=>s.replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;');
+function Nro(id,s){const el=N$(id);if(document.documentElement.lang==='en')s=s.replace(/ ?، ?/g,', ').replace(/ ?؛ ?/g,'; ');if(/[\u0621-\u064A]/.test(s)){el.className='eq ar';el.innerHTML=Nbidi(Nesc(s),'<bdi dir="ltr">','</bdi>');}else{el.className='eq';el.textContent=s;}}
+function Ntx(g,s,x,y,col,al,sz,rtl,bold){if(rtl===undefined)rtl=/[\u0600-\u06FF]/.test(s);if(rtl)s=Nbidi(s,'\u2066','\u2069');g.font=(bold?'bold ':'')+(sz||22)+'px Tahoma, Arial, sans-serif';g.fillStyle=col;g.textAlign=al||'left';g.direction=rtl?'rtl':'ltr';g.fillText(s,x,y);g.direction='ltr';}
+function Nln(g,x0,y0,x1,y1,col,w,d){g.setLineDash(d||[]);g.strokeStyle=col;g.lineWidth=w||2;g.beginPath();g.moveTo(x0,y0);g.lineTo(x1,y1);g.stroke();g.setLineDash([]);}
+function Nar(g,x0,y0,x1,y1,col,w,d){Nln(g,x0,y0,x1,y1,col,w,d);const L=Math.hypot(x1-x0,y1-y0);if(L<6)return;const a=Math.atan2(y1-y0,x1-x0),hh=10+(w||2)*2;g.fillStyle=col;g.beginPath();g.moveTo(x1,y1);g.lineTo(x1-hh*Math.cos(a-.42),y1-hh*Math.sin(a-.42));g.lineTo(x1-hh*Math.cos(a+.42),y1-hh*Math.sin(a+.42));g.closePath();g.fill();}
+function Nwav(g,x0,y0,x1,y1,col,ph,amp,w){const L=Math.hypot(x1-x0,y1-y0);if(L<24)return;const ux=(x1-x0)/L,uy=(y1-y0)/L,A=amp||9;g.beginPath();for(let s=0;s<=L-16;s+=2){const a=A*Math.sin(s/6+(ph||0));const X=x0+ux*s-uy*a,Y=y0+uy*s+ux*a;s?g.lineTo(X,Y):g.moveTo(X,Y);}g.strokeStyle=col;g.lineWidth=w||3;g.stroke();g.fillStyle=col;g.beginPath();g.moveTo(x1,y1);g.lineTo(x1-ux*16-uy*8,y1-uy*16+ux*8);g.lineTo(x1-ux*16+uy*8,y1-uy*16-ux*8);g.closePath();g.fill();}
+function Nlev(g,y,x0,x1,col,w){Nln(g,x0,y,x1,y,col,w||4);}
+const Nsup=e=>String(e).split('').map(ch=>'⁰¹²³⁴⁵⁶⁷⁸⁹'['0123456789'.indexOf(ch)]||(ch==='-'?'⁻':ch)).join('');
+const Nsci=(v,d=2)=>{if(!isFinite(v))return '—';if(v===0)return '0';let e=Math.floor(Math.log10(Math.abs(v)));if(e>=-2&&e<4)return v.toFixed(Math.max(0,d-e));let mt=(v/Math.pow(10,e)).toFixed(d);if(Math.abs(+mt)>=10){e++;mt=(v/Math.pow(10,e)).toFixed(d);}return mt+'×10'+Nsup(e);};
+const Nlam=nm=>nm>=1e6?Nsci(nm/1e6)+' mm':nm>=1e3?Nsci(nm/1e3)+' μm':nm>=1?Nsci(nm)+' nm':Nsci(nm*1e3)+' pm';
+const Ntime=s=>s>=1?Nsci(s)+' s':s>=1e-3?Nsci(s*1e3)+' ms':s>=1e-6?Nsci(s*1e6)+' μs':s>=1e-9?Nsci(s*1e9)+' ns':Nsci(s*1e12)+' ps';
+const Nfreq=f=>f>=1e9?Nsci(f/1e9)+' GHz':f>=1e6?Nsci(f/1e6)+' MHz':f>=1e3?Nsci(f/1e3)+' kHz':Nsci(f)+' Hz';
+const Nlen=m=>m>=1e3?Nsci(m/1e3)+' km':m>=1?Nsci(m)+' m':m>=1e-3?Nsci(m*1e3)+' mm':Nsci(m*1e6)+' μm';
+function Nwl2rgb(l){if(l<380||l>750)return null;const t=[[380,[120,0,200]],[440,[0,0,255]],[490,[0,200,255]],[510,[0,200,0]],[580,[230,200,0]],[645,[255,0,0]],[750,[160,0,0]]];for(let i=0;i<t.length-1;i++)if(l<=t[i+1][0]){const f=(l-t[i][0])/(t[i+1][0]-t[i][0]),a=t[i][1],b=t[i+1][1];return 'rgb('+a.map((v,j)=>Math.round(v+(b[j]-v)*f)).join(',')+')';}return '#a00';}
+/* إطار رسم: يحوّل القيم إلى بكسلات ويرسم المحاور */
+function Nfr(g,o){const Lx=o.logx?Math.log10:(v=>v),Ly=o.logy?Math.log10:(v=>v);const xa=Lx(o.xa),xb=Lx(o.xb),ya=Ly(o.ya),yb=Ly(o.yb);
+ const X=x=>o.x0+(Lx(x)-xa)/(xb-xa)*o.w,Y=y=>o.y0-(Ly(y)-ya)/(yb-ya)*o.h;
+ (o.xt||[]).forEach(t=>{const p=X(t);Nln(g,p,o.y0,p,o.y0-o.h,Nc('--grid'),1);Ntx(g,o.xf?o.xf(t):String(t),p,o.y0+24,Nc('--muted'),'center',17);});
+ (o.yt||[]).forEach(t=>{const p=Y(t);Nln(g,o.x0,p,o.x0+o.w,p,Nc('--grid'),1);Ntx(g,o.yf?o.yf(t):String(t),o.x0-8,p+6,Nc('--muted'),'right',17);});
+ Nln(g,o.x0,o.y0,o.x0+o.w,o.y0,Nc('--muted'),2);Nln(g,o.x0,o.y0,o.x0,o.y0-o.h,Nc('--muted'),2);
+ if(o.xl)Ntx(g,o.xl,o.x0+o.w,o.y0+50,Nc('--muted'),'right',18,o.xr);
+ if(o.yl)Ntx(g,o.yl,o.x0+6,o.y0-o.h-10,Nc('--muted'),'left',18,o.yr);
+ return {X,Y,o};}
+function Npl(g,F,f,a,b,n,col,w,dash,logx){const o=F.o;g.save();g.beginPath();g.rect(o.x0,o.y0-o.h-2,o.w+2,o.h+4);g.clip();g.setLineDash(dash||[]);g.beginPath();let st=false;
+ for(let i=0;i<=n;i++){const x=logx?Math.pow(10,Math.log10(a)+(Math.log10(b)-Math.log10(a))*i/n):a+(b-a)*i/n;const y=f(x);const py=F.Y(y),px=F.X(x);if(!isFinite(py)||!isFinite(px)){st=false;continue;}st?g.lineTo(px,py):g.moveTo(px,py);st=true;}
+ g.strokeStyle=col;g.lineWidth=w||2.5;g.stroke();g.setLineDash([]);g.restore();}
+function Narr(g,F,xs,ys,col,w,dash){const o=F.o;g.save();g.beginPath();g.rect(o.x0,o.y0-o.h-2,o.w+2,o.h+4);g.clip();g.setLineDash(dash||[]);g.beginPath();let st=false;for(let i=0;i<xs.length;i++){const px=F.X(xs[i]),py=F.Y(ys[i]);if(!isFinite(py)){st=false;continue;}st?g.lineTo(px,py):g.moveTo(px,py);st=true;}g.strokeStyle=col;g.lineWidth=w||2.5;g.stroke();g.setLineDash([]);g.restore();}
+function Ndot(g,x,y,r,col){g.fillStyle=col;g.beginPath();g.arc(x,y,r,0,7);g.fill();}
+function Nkey(g,items,x,y){items.forEach((it,i)=>{Nln(g,x-40,y+i*30-7,x-6,y+i*30-7,it[1],4,it[2]);Ntx(g,it[0],x-48,y+i*30,Nc('--ink'),'right',18);});}
+/* أزرار اختيار ضمن مجموعة */
+function Npick(sel,cb){document.querySelectorAll(sel).forEach(b=>b.addEventListener('click',()=>{document.querySelectorAll(sel).forEach(x=>x.setAttribute('aria-pressed',x===b));cb(b);}));}
+/* تكامل معادلات المعدل المعيارية (الزمن بوحدة τc) */
+function Nrate(P,tr,Tt,beta,dt){dt=dt||0.02;const n=Math.round(Tt/dt),stp=Math.max(1,Math.floor(n/900)),t=[],A=[],S=[],Pp=[];let a=0,b=1e-6;
+ for(let i=0;i<n;i++){const tt=i*dt,p=P(tt);a+=dt*(p-a-a*b)/tr;b+=dt*((a-1)*b+beta*a);if(b<0)b=0;if(i%stp===0){t.push(tt);A.push(a);S.push(b);Pp.push(p);}}return {t,A,S,P:Pp};}
+function Npeaks(S,frac){const m=Math.max(...S),pk=[];for(let i=1;i<S.length-1;i++)if(S[i]>S[i-1]&&S[i]>=S[i+1]&&S[i]>frac*m)pk.push(i);return pk;}
+
+/* 2 استقرار نقطة التشغيل */
+function lab2(){const g=Ng('c2'),be=Nv('i2b','o2b',v=>v.toFixed(0)),ink=Nc('--ink'),mu=Nc('--muted');
+ const VCC=12,RC=3,RB=565,RE=0.6,R1=53,R2=10,VTH=VCC*R2/(R1+R2),RTH=R1*R2/(R1+R2);
+ const fx=b=>{const ic=b*(VCC-0.7)/RB,s=VCC/RC;return ic>s?{ic:s,vce:0.2,sat:true}:{ic,vce:VCC-ic*RC,sat:false};};
+ const dv=b=>{let ic=b*(VTH-0.7)/(RTH+(b+1)*RE);const s=VCC/(RC+RE*(b+1)/b);if(ic>s)return{ic:s,vce:0.2,sat:true};return{ic,vce:VCC-ic*RC-ic*(b+1)/b*RE,sat:false};};
+ const a=fx(be),d=dv(be),a0=fx(100),d0=dv(100);
+ const F=Nfr(g,{x0:100,y0:520,w:440,h:420,xa:0,xb:12,ya:0,yb:4.5,xt:[0,3,6,9,12],yt:[0,1,2,3,4],xl:'V_CE (V)',yl:'I_C (mA)'});
+ Npl(g,F,v=>(VCC-v)/RC,0,12,20,Nc('--r'),2.5);Npl(g,F,v=>(VCC-v)/(RC+RE),0,12,20,Nc('--b'),2.5,[8,5]);
+ Ndot(g,F.X(a.vce),F.Y(a.ic),9,Nc('--r'));Ndot(g,F.X(d.vce),F.Y(d.ic),9,Nc('--b'));Ntx(g,'خطا الحمل ونقطتا التشغيل',320,70,mu,'center',18);
+ const H=Nfr(g,{x0:690,y0:520,w:440,h:420,xa:50,xb:400,ya:0,yb:4.5,xt:[50,100,200,300,400],yt:[0,1,2,3,4],xl:'β',yl:'I_C (mA)'});
+ Npl(g,H,b=>fx(b).ic,50,400,200,Nc('--r'),3);Npl(g,H,b=>dv(b).ic,50,400,200,Nc('--b'),3,[8,5]);Nln(g,H.X(be),520,H.X(be),100,mu,1.5,[4,4]);
+ Nkey(g,[['انحياز ثابت (R_B)',Nc('--r')],['انحياز مجزئ الجهد مع R_E',Nc('--b'),[8,5]]],1150,70);
+ const pc=(x,y)=>((x/y-1)*100).toFixed(0)+'%';
+ Nro('r2a','الانحياز الثابت: I_B = (V_CC − 0.7)/R_B ثابت، فـ I_C = βI_B = '+a.ic.toFixed(2)+' mA'+(a.sat?' (إشباع!)':' ، V_CE = '+a.vce.toFixed(2)+' V')+' ، التغير عن β = 100: '+pc(a.ic,a0.ic));
+ Nro('r2b','مجزئ الجهد: I_C = β(V_TH − 0.7)/(R_TH + (β + 1)R_E) = '+d.ic.toFixed(2)+' mA ، V_CE = '+d.vce.toFixed(2)+' V ، التغير عن β = 100: '+pc(d.ic,d0.ic));
+ Nro('r2c','لأن (β + 1)R_E ≫ R_TH يصبح I_C ≈ (V_TH − 0.7)/R_E شبه مستقل عن β');
+ Ntx(g,'V_CC = 12 V ، R_C = 3 kΩ ، R_B = 565 kΩ ، R₁ = 53 kΩ ، R₂ = 10 kΩ ، R_E = 0.6 kΩ',600,585,mu,'center',16);}
+
+const LABS={t1:lab1,t2:lab2};
 function loop(t){T=reduce?0:t/1000;try{LABS[active]();}catch(e){console.error(e);}requestAnimationFrame(loop);}
 requestAnimationFrame(loop);
 })();
