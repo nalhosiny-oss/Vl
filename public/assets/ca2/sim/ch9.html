@@ -38,7 +38,7 @@ footer{margin-top:22px;color:var(--muted);font-size:.85rem;text-align:center}
 </head><body><div class="wrap"><div class="pstrip" aria-hidden="true"></div>
 <header><span class="badge">تطبيقات الحاسب في الفيزياء (2) · <bdi dir="ltr">2035001-3</bdi></span><h1>معمل تحويل فورييه</h1>
 <p>الفصل التاسع. حرّك المنزلقات وراقب الطريقة العددية تعمل، واقرأ كود بايثون المكافئ تحت الرسم، ثم أجب عن السؤال في كل تجربة.</p></header>
-<nav class="tabs" role="tablist" aria-label="التجارب"><button role="tab" type="button" aria-selected="true" data-t="x1">1. طيف إشارة مركّبة</button><button role="tab" type="button" aria-selected="false" data-t="x2">2. التركيب من التوافقيات</button></nav>
+<nav class="tabs" role="tablist" aria-label="التجارب"><button role="tab" type="button" aria-selected="true" data-t="x1">1. طيف إشارة مركّبة</button><button role="tab" type="button" aria-selected="false" data-t="x2">2. التركيب من التوافقيات</button><button role="tab" type="button" aria-selected="false" data-t="x3"><bdi dir="ltr">3. DFT</bdi> مقابل <bdi dir="ltr">FFT</bdi>: كلفة الحساب</button></nav>
 <section class="lab on" id="x1" role="tabpanel">
  <div class="main"><div class="intro">إشارة مجموع موجتين جيبيتين مع ضوضاء. تحويل فورييه المتقطع (DFT/FFT) يكشف الترددات المخفية كقمم في الطيف حتى لو لم تظهر في الإشارة الزمنية.</div>
   <canvas dir="ltr" id="c1" width="1100" height="600" aria-label="1. طيف إشارة مركّبة"></canvas>
@@ -51,6 +51,13 @@ footer{margin-top:22px;color:var(--muted);font-size:.85rem;text-align:center}
   <div class="ph">كود بايثون المكافئ (يتحدّث مع القيم):</div><pre class="py" id="p2"></pre></div>
  <div class="ctrl"><label>عدد التوافقيات <b id="o2_M"></b></label><input type="range" id="i2_M" min="1" max="50" step="1" value="5"><label for="i2_w">الموجة</label><select id="i2_w"><option value="sq" selected>مربعة</option><option value="saw">سن المنشار</option></select><div class="readout" id="r2"></div>
   <div class="task"><h3>سؤال</h3>كم تبلغ قمة التجاوز (overshoot) عند القفزة مع 50 توافقية؟ هل تختفي بزيادة عدد الحدود؟</div></div>
+</section>
+<section class="lab" id="x3" role="tabpanel">
+ <div class="main"><div class="intro">تحويل فورييه المتقطع المباشر يحتاج نحو <code>N²</code> عملية، أما خوارزمية FFT (كولي–توكي) فتحتاج نحو <code>N log₂N</code> فقط، والنتيجتان متطابقتان. نقيس الزمنين هنا فعليًا في متصفحك.</div>
+  <canvas dir="ltr" id="c3" width="1100" height="560" aria-label="3. DFT مقابل FFT: كلفة الحساب"></canvas>
+  <div class="ph">كود بايثون المكافئ (يتحدّث مع القيم):</div><pre class="py" id="p3"></pre></div>
+ <div class="ctrl"><label>عدد النقاط <bdi dir="ltr">N = 2^p</bdi> <b id="o3_p"></b></label><input type="range" id="i3_p" min="3" max="12" step="1" value="8"><div class="readout" id="r3"></div>
+  <div class="task"><h3>سؤال</h3>كم مرة يسرّع FFT الحساب عند N = 4096؟ ولماذا يتطلب FFT في صورته البسيطة أن يكون N قوة للعدد 2؟</div></div>
 </section>
 <footer>أ.د. نجم الحصيني – تطبيقات الحاسب في الفيزياء (2)، الفصل التاسع. يعمل على الجوال دون تثبيت.</footer></div>
 <script>(function(){
@@ -109,4 +116,16 @@ let mx=0;for(let i=0;i<=3000;i++){mx=Math.max(mx,S(Math.PI*i/3000));}
 py('p2',`t = np.linspace(-np.pi, 3*np.pi, 2000)\nf = np.zeros_like(t)\nfor m in range(1, ${M}+1):\n${w==='sq'?'    n = 2*m - 1\n    f += 4/np.pi*np.sin(n*t)/n':'    f += 2*(-1)**(m+1)*np.sin(m*t)/m'}`);
 out('r2','<span class="eq">max = '+fmt(mx,4)+'</span>'+(w==='sq'?'<span class="eq">overshoot = '+fmt((mx-1)/2*100,3)+' % of jump (Gibbs ~ 9 %)</span>':''));
 }};
+
+function fft3(re,im){const n=re.length;if(n===1)return [re.slice(),im.slice()];const er=[],ei=[],or=[],oi=[];for(let i=0;i<n;i+=2){er.push(re[i]);ei.push(im[i]);or.push(re[i+1]);oi.push(im[i+1]);}
+ const [Er,Ei]=fft3(er,ei),[Or,Oi]=fft3(or,oi),Rr=new Array(n),Ri=new Array(n);for(let k=0;k<n/2;k++){const a=-2*Math.PI*k/n,c=Math.cos(a),s=Math.sin(a),tr=c*Or[k]-s*Oi[k],ti=c*Oi[k]+s*Or[k];Rr[k]=Er[k]+tr;Ri[k]=Ei[k]+ti;Rr[k+n/2]=Er[k]-tr;Ri[k+n/2]=Ei[k]-ti;}return [Rr,Ri];}
+let T93={};
+SIMS['x3']={anim:false,draw:function(){const v=n=>V('i3_'+n);const cv=$('c3');const p=v('p'),N=Math.pow(2,p);$('o3_p').textContent=N;
+ if(!T93[N]){const x=Array.from({length:N},()=>Math.random()),z=new Array(N).fill(0);let t0=performance.now(),rep=0,Dr,Di;do{Dr=[];Di=[];for(let k=0;k<N;k++){let a=0,b=0;for(let j=0;j<N;j++){const ang=-2*Math.PI*k*j/N;a+=x[j]*Math.cos(ang);b+=x[j]*Math.sin(ang);}Dr.push(a);Di.push(b);}rep++;}while(performance.now()-t0<30&&rep<200);const td=(performance.now()-t0)/rep;
+  t0=performance.now();rep=0;let F;do{F=fft3(x,z);rep++;}while(performance.now()-t0<30);const tf=(performance.now()-t0)/rep;let err=0;for(let k=0;k<N;k++)err=Math.max(err,Math.hypot(F[0][k]-Dr[k],F[1][k]-Di[k]));T93[N]={td,tf,err};}
+ const R=T93[N],Ns=[],a=[],b=[];for(let q=3;q<=12;q++){const n=Math.pow(2,q);Ns.push(n);a.push(n*n);b.push(n*q);}
+ const P=Plot(cv,8,4096,10,2e7,{logx:true,logy:true,xl:'N',yl:'operations'});P.line(Ns,a,C.red,2.5);P.line(Ns,b,C.grn,2.5);P.pts([N],[N*N],C.red,8);P.pts([N],[N*p],C.grn,8);P.vline(N,C.mut);P.legend([['DFT  ~ N^2',C.red],['FFT  ~ N log2 N',C.grn]]);
+ py('p3',`import numpy as np, time\nN = ${N}\nx = np.random.rand(N)\nn = np.arange(N)\nW = np.exp(-2j*np.pi*np.outer(n, n)/N)   # DFT matrix: N^2 operations\nt = time.perf_counter(); X1 = W @ x; t_dft = time.perf_counter() - t\nt = time.perf_counter(); X2 = np.fft.fft(x); t_fft = time.perf_counter() - t   # N log2 N\nprint(np.max(abs(X1 - X2)), t_dft/t_fft)`);
+ out('r3','<span class="eq">N = '+N+'   N^2 / (N log2 N) = '+fmt(N/p,4)+'</span><span class="eq">measured here: DFT '+fmt(R.td,3)+' ms, FFT '+fmt(R.tf,3)+' ms</span><span class="eq">speed-up x '+fmt(R.td/R.tf,3)+'</span><span class="eq">max |DFT - FFT| = '+fmt(R.err,2)+'</span>');}};
+
 })();</script><script>(function(){document.documentElement.classList.add("vl-solo");function s(){try{parent.postMessage({__vlh:Math.ceil(document.body.getBoundingClientRect().height+24),id:"f2"},"*")}catch(e){}}addEventListener("load",s);addEventListener("click",function(){setTimeout(s,50);setTimeout(s,400)},true);if(window.ResizeObserver)new ResizeObserver(s).observe(document.body||document.documentElement);setInterval(s,1200);s();})()</script></body></html>

@@ -38,7 +38,7 @@ footer{margin-top:22px;color:var(--muted);font-size:.85rem;text-align:center}
 </head><body><div class="wrap"><div class="pstrip" aria-hidden="true"></div>
 <header><span class="badge">تطبيقات الحاسب في الفيزياء (2) · <bdi dir="ltr">2035001-3</bdi></span><h1>معمل الفوضى</h1>
 <p>الفصل الثاني عشر. حرّك المنزلقات وراقب الطريقة العددية تعمل، واقرأ كود بايثون المكافئ تحت الرسم، ثم أجب عن السؤال في كل تجربة.</p></header>
-<nav class="tabs" role="tablist" aria-label="التجارب"><button role="tab" type="button" aria-selected="true" data-t="x1">1. الخريطة اللوجستية</button><button role="tab" type="button" aria-selected="false" data-t="x2">2. الحساسية للشروط الابتدائية: لورنز</button></nav>
+<nav class="tabs" role="tablist" aria-label="التجارب"><button role="tab" type="button" aria-selected="true" data-t="x1">1. الخريطة اللوجستية</button><button role="tab" type="button" aria-selected="false" data-t="x2">2. الحساسية للشروط الابتدائية: لورنز</button><button role="tab" type="button" aria-selected="false" data-t="x3"><bdi dir="ltr">3</bdi>. مقطع بوانكاريه والطيف: البندول المقود</button></nav>
 <section class="lab on" id="x1" role="tabpanel">
  <div class="main"><div class="intro">الخريطة <code>x_{n+1} = r x_n (1 − x_n)</code> أبسط نموذج للفوضى. بزيادة r يتضاعف الدور (1، 2، 4، …) حتى تبدأ الفوضى قرب <code>r ≈ 3.57</code>.</div>
   <canvas dir="ltr" id="c1" width="1100" height="600" aria-label="1. الخريطة اللوجستية"></canvas>
@@ -51,6 +51,13 @@ footer{margin-top:22px;color:var(--muted);font-size:.85rem;text-align:center}
   <div class="ph">كود بايثون المكافئ (يتحدّث مع القيم):</div><pre class="py" id="p2"></pre></div>
  <div class="ctrl"><label>المعامل ρ <b id="o2_rho"></b></label><input type="range" id="i2_rho" min="10" max="40" step="0.5" value="28"><label>الفرق الابتدائي (قوة 10) <b id="o2_lg"></b></label><input type="range" id="i2_lg" min="-10" max="-2" step="1" value="-6"><div class="readout" id="r2"></div>
   <div class="task"><h3>سؤال</h3>بعد كم وحدة زمنية يصبح الفرق بحجم الجاذب نفسه؟ ماذا يحدث عند <code>ρ = 14</code>؟</div></div>
+</section>
+<section class="lab" id="x3" role="tabpanel">
+ <div class="main"><div class="intro">بندول مخمّد يقوده عزم دوري. نرصد (θ, ω) مرة واحدة كل دورة قيادة (مقطع بوانكاريه)، ونحسب طيف القدرة. النقطة الواحدة تعني حركة دورية، ونقطتان مضاعفة الدورة، والسحابة فوضى.</div>
+  <canvas dir="ltr" id="c3" width="1100" height="560" aria-label="3. مقطع بوانكاريه والطيف: البندول المقود"></canvas>
+  <div class="ph">كود بايثون المكافئ (يتحدّث مع القيم):</div><pre class="py" id="p3"></pre></div>
+ <div class="ctrl"><label>سعة القيادة <bdi dir="ltr">g</bdi> <b id="o3_g"></b></label><input type="range" id="i3_g" min="0.9" max="1.5" step="0.01" value="1.07"><div class="readout" id="r3"></div>
+  <div class="task"><h3>سؤال</h3>جرّب g = 0.9 و1.07 و1.15 و1.5. كيف يتغير مقطع بوانكاريه والطيف في كل حالة؟ ولماذا يصبح الطيف عريضًا متصلًا عند الفوضى؟</div></div>
 </section>
 <footer>أ.د. نجم الحصيني – تطبيقات الحاسب في الفيزياء (2)، الفصل الثاني عشر. يعمل على الجوال دون تثبيت.</footer></div>
 <script>(function(){
@@ -110,4 +117,20 @@ const P2=Plot(cv,0,Tm,1e-11,100,{keep:true,logy:true,xl:'t',yl:'separation',L:62
 py('p2',`from scipy.integrate import solve_ivp\ns, rho, b = 10, ${rho}, 8/3\nf = lambda t, u: [s*(u[1]-u[0]), u[0]*(rho-u[2])-u[1], u[0]*u[1]-b*u[2]]\nt = np.linspace(0, 30, 6000)\nA = solve_ivp(f, [0, 30], [1, 1, 20], t_eval=t, rtol=1e-10).y\nB = solve_ivp(f, [0, 30], [1 + ${d0.toExponential(0)}, 1, 20], t_eval=t, rtol=1e-10).y\nd = np.linalg.norm(A - B, axis=0)`);
 out('r2','<span class="eq">separation reaches 1 at t = '+(tsep!==null?fmt(tsep,3):'never')+'</span>');
 }};
+
+function fft12(re,im){const n=re.length;if(n===1)return [re.slice(),im.slice()];const er=[],ei=[],or=[],oi=[];for(let i=0;i<n;i+=2){er.push(re[i]);ei.push(im[i]);or.push(re[i+1]);oi.push(im[i+1]);}
+ const [Er,Ei]=fft12(er,ei),[Or,Oi]=fft12(or,oi),Rr=new Array(n),Ri=new Array(n);for(let k=0;k<n/2;k++){const a=-2*Math.PI*k/n,c=Math.cos(a),s=Math.sin(a),tr=c*Or[k]-s*Oi[k],ti=c*Oi[k]+s*Or[k];Rr[k]=Er[k]+tr;Ri[k]=Ei[k]+ti;Rr[k+n/2]=Er[k]-tr;Ri[k+n/2]=Ei[k]-ti;}return [Rr,Ri];}
+let C123=null,K123='';
+function pend3(gd){const q=2,wd=2/3,Td=2*Math.PI/wd,M=100,dt=Td/M,F=(t,s)=>[s[1],-s[1]/q-Math.sin(s[0])+gd*Math.cos(wd*t)];let s=[0.2,0],t=0;const ps=[],ws=[];
+ const rk=()=>{const k1=F(t,s),k2=F(t+dt/2,[s[0]+dt/2*k1[0],s[1]+dt/2*k1[1]]),k3=F(t+dt/2,[s[0]+dt/2*k2[0],s[1]+dt/2*k2[1]]),k4=F(t+dt,[s[0]+dt*k3[0],s[1]+dt*k3[1]]);s=[s[0]+dt/6*(k1[0]+2*k2[0]+2*k3[0]+k4[0]),s[1]+dt/6*(k1[1]+2*k2[1]+2*k3[1]+k4[1])];t+=dt;};
+ for(let n=0;n<300*M;n++)rk();for(let p=0;p<600;p++){for(let n=0;n<M;n++){rk();if(ws.length<16384&&n%(M/25)===0)ws.push(s[1]);}const th=((s[0]+Math.PI)%(2*Math.PI)+2*Math.PI)%(2*Math.PI)-Math.PI;ps.push([th,s[1]]);}
+ const N=8192,w=ws.slice(0,N),mean=w.reduce((a,b)=>a+b)/N,[R,I]=fft12(w.map((x,i)=>(x-mean)*(0.5-0.5*Math.cos(2*Math.PI*i/(N-1)))),new Array(N).fill(0)),pw=[],fr=[];for(let k=1;k<N/2;k++){fr.push(k/(N*(Td/25))/(wd/(2*Math.PI)));pw.push(R[k]*R[k]+I[k]*I[k]+1e-12);}
+ return {ps,fr,pw};}
+SIMS['x3']={anim:false,draw:function(){const v=n=>V('i3_'+n);const cv=$('c3');const gd=v('g');if(gd+''!==K123){C123=pend3(gd);K123=gd+'';}const g=cv.getContext('2d');g.fillStyle=C.panel;g.fillRect(0,0,cv.width,cv.height);
+ const P=Plot({getContext:()=>g,width:560,height:cv.height},-Math.PI,Math.PI,-3.5,3.5,{keep:true,xl:'theta (at t = n T_D)',yl:'omega'});P.pts(C123.ps.map(p=>p[0]),C123.ps.map(p=>p[1]),C.yel,2.2);
+ const Q=Plot({getContext:()=>g,width:cv.width,height:cv.height},0,3,1e-4,1e8,{keep:true,L:640,logy:true,xl:'frequency / f_drive',yl:'power'});const mx=Math.max(...C123.pw);Q.line(C123.fr,C123.pw.map(p=>p/mx*1e7),C.blue,1.6);
+ const uniq=new Set(C123.ps.slice(-60).map(p=>p[0].toFixed(3)+','+p[1].toFixed(3))).size;
+ py('p3',`import numpy as np\nfrom scipy.integrate import solve_ivp\nq, wd, g = 2, 2/3, ${gd}\nf = lambda t, s: [s[1], -s[1]/q - np.sin(s[0]) + g*np.cos(wd*t)]\nTd = 2*np.pi/wd\nt = np.arange(300, 900)*Td                 # sample once per drive period\nsol = solve_ivp(f, [0, t[-1]], [0.2, 0], t_eval=t, rtol=1e-9, atol=1e-9)\ntheta = (sol.y[0] + np.pi) % (2*np.pi) - np.pi   # Poincare section\nomega = sol.y[1]`);
+ out('r3','<span class="eq">drive amplitude g = '+gd+'</span><span class="eq">distinct Poincare points (last 60): '+uniq+(uniq===1?'  -> period 1':uniq===2?'  -> period 2':uniq<=8?'  -> period '+uniq:'  -> chaotic (strange attractor)')+'</span>');}};
+
 })();</script><script>(function(){document.documentElement.classList.add("vl-solo");function s(){try{parent.postMessage({__vlh:Math.ceil(document.body.getBoundingClientRect().height+24),id:"f2"},"*")}catch(e){}}addEventListener("load",s);addEventListener("click",function(){setTimeout(s,50);setTimeout(s,400)},true);if(window.ResizeObserver)new ResizeObserver(s).observe(document.body||document.documentElement);setInterval(s,1200);s();})()</script></body></html>

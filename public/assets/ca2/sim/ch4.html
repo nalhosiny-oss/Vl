@@ -38,7 +38,7 @@ footer{margin-top:22px;color:var(--muted);font-size:.85rem;text-align:center}
 </head><body><div class="wrap"><div class="pstrip" aria-hidden="true"></div>
 <header><span class="badge">تطبيقات الحاسب في الفيزياء (2) · <bdi dir="ltr">2035001-3</bdi></span><h1>معمل التكامل العددي</h1>
 <p>الفصل الرابع. حرّك المنزلقات وراقب الطريقة العددية تعمل، واقرأ كود بايثون المكافئ تحت الرسم، ثم أجب عن السؤال في كل تجربة.</p></header>
-<nav class="tabs" role="tablist" aria-label="التجارب"><button role="tab" type="button" aria-selected="true" data-t="x1">1. شبه المنحرف وسمبسون</button><button role="tab" type="button" aria-selected="false" data-t="x2">2. تربيع غاوس</button></nav>
+<nav class="tabs" role="tablist" aria-label="التجارب"><button role="tab" type="button" aria-selected="true" data-t="x1">1. شبه المنحرف وسمبسون</button><button role="tab" type="button" aria-selected="false" data-t="x2">2. تربيع غاوس</button><button role="tab" type="button" aria-selected="false" data-t="x3"><bdi dir="ltr">3</bdi>. الخطوة المتكيّفة والتكاملات الخاصة</button></nav>
 <section class="lab on" id="x1" role="tabpanel">
  <div class="main"><div class="intro">نقسم الفترة إلى N شريحة: شبه المنحرف يصل النقاط بخطوط، وسمبسون يستخدم قطعًا مكافئة عبر كل ثلاث نقاط فيكون أدق بكثير.</div>
   <canvas dir="ltr" id="c1" width="1100" height="560" aria-label="1. شبه المنحرف وسمبسون"></canvas>
@@ -51,6 +51,13 @@ footer{margin-top:22px;color:var(--muted);font-size:.85rem;text-align:center}
   <div class="ph">كود بايثون المكافئ (يتحدّث مع القيم):</div><pre class="py" id="p2"></pre></div>
  <div class="ctrl"><label>عدد نقاط غاوس n <b id="o2_n"></b></label><input type="range" id="i2_n" min="1" max="5" step="1" value="3"><div class="readout" id="r2"></div>
   <div class="task"><h3>سؤال</h3>قارن خطأ غاوس بـ n نقاط بخطأ سمبسون بعدد مماثل من حسابات الدالة. لماذا غاوس أكفأ؟</div></div>
+</section>
+<section class="lab" id="x3" role="tabpanel">
+ <div class="main"><div class="intro">سمبسون المتكيّف يقسم الفترة حيث يكون الخطأ كبيرًا فقط، فتتركز النقاط عند التذبذب أو القمة أو المشتقة اللانهائية. والتكامل غير المحدود يُحوَّل إلى فترة محدودة بالتعويض <code>x = t/(1 − t)</code>.</div>
+  <canvas dir="ltr" id="c3" width="1100" height="560" aria-label="3. الخطوة المتكيّفة والتكاملات الخاصة"></canvas>
+  <div class="ph">كود بايثون المكافئ (يتحدّث مع القيم):</div><pre class="py" id="p3"></pre></div>
+ <div class="ctrl"><label>الدالة</label><select id="i3_f"><option value="osc">متذبذبة: e^(−x) sin(20x)</option><option value="sq">√x (مشتقة لانهائية عند 0)</option><option value="rg">قمة حادة: 1/(1+25x²)</option><option value="inf">غير محدود: e^(−x²) على [0, ∞)</option></select><label>التفاوت المسموح: قوة <bdi dir="ltr">10</bdi> <b id="o3_tol"></b></label><input type="range" id="i3_tol" min="-10" max="-2" step="1" value="-6"><div class="readout" id="r3"></div>
+  <div class="task"><h3>سؤال</h3>قارن خطأ السمبسون المتكيّف بخطأ السمبسون المنتظم بعدد التقييمات نفسه. أين تتركز الفترات في كل دالة، ولماذا؟ وكيف يجعل التعويض التكامل غير المحدود محدودًا؟</div></div>
 </section>
 <footer>أ.د. نجم الحصيني – تطبيقات الحاسب في الفيزياء (2)، الفصل الرابع. يعمل على الجوال دون تثبيت.</footer></div>
 <script>(function(){
@@ -105,4 +112,22 @@ const P=Plot(cv,a,b,0,1.1,{xl:'x',yl:'e^(-x^2)'});P.fn(f,C.yel,2.5);xs.forEach((
 py('p2',`import numpy as np\nt, w = np.polynomial.legendre.leggauss(${n})\na, b = 0, 2\nx = (a + b)/2 + (b - a)/2*t\nI = (b - a)/2*np.sum(w*np.exp(-x**2))`);
 out('r2','<span class="eq">Gauss ('+n+' pts) = '+fmt(s,8)+'  err '+fmt(Math.abs(s-ex))+'</span><span class="eq">Simpson ('+(N+1)+' pts) = '+fmt(si,8)+'  err '+fmt(Math.abs(si-ex))+'</span>');
 }};
+
+SIMS['x3']={anim:false,draw:function(){const v=n=>V('i3_'+n);const cv=$('c3');const key=$('i3_f').value,tol=Math.pow(10,v('tol'));$('o3_tol').textContent='1e'+v('tol');
+const FN={osc:{f:x=>Math.exp(-x)*Math.sin(20*x),a:0,b:3,ex:(20-Math.exp(-3)*(Math.sin(60)+20*Math.cos(60)))/401,lab:'exp(-x) sin(20x), [0, 3]',pyf:'np.exp(-x)*np.sin(20*x)',pa:'0, 3'},
+ sq:{f:x=>Math.sqrt(x),a:0,b:1,ex:2/3,lab:'sqrt(x), [0, 1]',pyf:'np.sqrt(x)',pa:'0, 1'},
+ rg:{f:x=>1/(1+25*x*x),a:-1,b:1,ex:0.4*Math.atan(5),lab:'1/(1+25x^2), [-1, 1]',pyf:'1/(1 + 25*x**2)',pa:'-1, 1'},
+ inf:{f:t=>t>=1?0:Math.exp(-Math.pow(t/(1-t),2))/Math.pow(1-t,2),a:0,b:1,ex:Math.sqrt(Math.PI)/2,lab:'exp(-x^2), [0, inf)  via x = t/(1-t)',pyf:'np.exp(-(t/(1-t))**2)/(1-t)**2',pa:'0, 1'}}[key];
+let nev=0;const f=x=>{nev++;return FN.f(x);};const ivs=[];
+function simp(a,b,fa,fm,fb){return (b-a)/6*(fa+4*fm+fb);}
+function ad(a,b,fa,fm,fb,S,eps,depth){const m=(a+b)/2,lm=(a+m)/2,rm=(m+b)/2,flm=f(lm),frm=f(rm),Sl=simp(a,m,fa,flm,fm),Sr=simp(m,b,fm,frm,fb);
+ if(depth>40||Math.abs(Sl+Sr-S)<=15*eps){ivs.push(a);return Sl+Sr+(Sl+Sr-S)/15;}return ad(a,m,fa,flm,fm,Sl,eps/2,depth+1)+ad(m,b,fm,frm,fb,Sr,eps/2,depth+1);}
+const fa=f(FN.a),fb=f(FN.b),fm=f((FN.a+FN.b)/2),I=ad(FN.a,FN.b,fa,fm,fb,simp(FN.a,FN.b,fa,fm,fb),tol,0);ivs.push(FN.b);
+let n=Math.max(2,nev-1);if(n%2)n++;const h=(FN.b-FN.a)/n;let Su=FN.f(FN.a)+FN.f(FN.b);for(let i=1;i<n;i++)Su+=(i%2?4:2)*FN.f(FN.a+i*h);Su*=h/3;
+const xs=[],ys=[];for(let i=0;i<=800;i++){const x=FN.a+(FN.b-FN.a)*i/800;xs.push(x);ys.push(FN.f(x));}
+const yl=Math.min(...ys),yh=Math.max(...ys);const P=Plot(cv,FN.a,FN.b,Math.min(0,yl)-0.05*(yh-yl),yh+0.1*(yh-yl),{xl:key==='inf'?'t':'x',yl:'f'});
+ivs.forEach(x=>P.vline(x,'rgba(255,212,59,0.35)',[]));P.line(xs,ys,C.blue,2.5);P.hline(0,C.mut);
+py('p3',`from scipy.integrate import quad\nf = lambda ${key==='inf'?'t':'x'}: ${FN.pyf}\nI, err = quad(f, ${FN.pa}, epsabs=${tol.toExponential(0)})\n\n# adaptive Simpson (recursive)\ndef simpson(f, a, b, fa, fm, fb): return (b - a)/6*(fa + 4*fm + fb)\ndef adapt(f, a, b, fa, fm, fb, S, eps):\n    m = (a + b)/2; lm, rm = (a + m)/2, (m + b)/2\n    flm, frm = f(lm), f(rm)\n    Sl, Sr = simpson(f, a, m, fa, flm, fm), simpson(f, m, b, fm, frm, fb)\n    if abs(Sl + Sr - S) <= 15*eps: return Sl + Sr + (Sl + Sr - S)/15\n    return adapt(f, a, m, fa, flm, fm, Sl, eps/2) + adapt(f, m, b, fm, frm, fb, Sr, eps/2)`);
+out('r3','<span class="eq">'+FN.lab+'</span><span class="eq">adaptive = '+fmt(I,10)+'</span><span class="eq">exact    = '+fmt(FN.ex,10)+'</span><span class="eq">error = '+fmt(Math.abs(I-FN.ex),3)+'  ('+nev+' evaluations, '+(ivs.length-1)+' intervals)</span><span class="eq">uniform Simpson, same evals: error = '+fmt(Math.abs(Su-FN.ex),3)+'</span>');}};
+
 })();</script><script>(function(){document.documentElement.classList.add("vl-solo");function s(){try{parent.postMessage({__vlh:Math.ceil(document.body.getBoundingClientRect().height+24),id:"f2"},"*")}catch(e){}}addEventListener("load",s);addEventListener("click",function(){setTimeout(s,50);setTimeout(s,400)},true);if(window.ResizeObserver)new ResizeObserver(s).observe(document.body||document.documentElement);setInterval(s,1200);s();})()</script></body></html>

@@ -38,7 +38,7 @@ footer{margin-top:22px;color:var(--muted);font-size:.85rem;text-align:center}
 </head><body><div class="wrap"><div class="pstrip" aria-hidden="true"></div>
 <header><span class="badge">تطبيقات الحاسب في الفيزياء (2) · <bdi dir="ltr">2035001-3</bdi></span><h1>معمل المعادلات التفاضلية الجزئية</h1>
 <p>الفصل الثامن. حرّك المنزلقات وراقب الطريقة العددية تعمل، واقرأ كود بايثون المكافئ تحت الرسم، ثم أجب عن السؤال في كل تجربة.</p></header>
-<nav class="tabs" role="tablist" aria-label="التجارب"><button role="tab" type="button" aria-selected="true" data-t="x1">1. معادلة الحرارة (FTCS)</button><button role="tab" type="button" aria-selected="false" data-t="x2">2. معادلة لابلاس بالاسترخاء</button><button role="tab" type="button" aria-selected="false" data-t="x3">3. معادلة الموجة لوتر مشدود</button></nav>
+<nav class="tabs" role="tablist" aria-label="التجارب"><button role="tab" type="button" aria-selected="true" data-t="x1">1. معادلة الحرارة (FTCS)</button><button role="tab" type="button" aria-selected="false" data-t="x2">2. معادلة لابلاس بالاسترخاء</button><button role="tab" type="button" aria-selected="false" data-t="x3">3. معادلة الموجة لوتر مشدود</button><button role="tab" type="button" aria-selected="false" data-t="x4"><bdi dir="ltr">4</bdi>. حركة حزمة موجية كمومية</button><button role="tab" type="button" aria-selected="false" data-t="x5"><bdi dir="ltr">5</bdi>. معادلة بواسون: شحنات في صندوق</button></nav>
 <section class="lab on" id="x1" role="tabpanel">
  <div class="main"><div class="intro">نحل <code>∂T/∂t = D ∂²T/∂x²</code> لقضيب طرفاه عند 0 بطريقة الفروق الصريحة. الطريقة مستقرة فقط إذا كان <code>r = D·dt/dx² ≤ 0.5</code>.</div>
   <canvas dir="ltr" id="c1" width="1100" height="560" aria-label="1. معادلة الحرارة (FTCS)"></canvas>
@@ -57,6 +57,20 @@ footer{margin-top:22px;color:var(--muted);font-size:.85rem;text-align:center}
   <div class="ph">كود بايثون المكافئ (يتحدّث مع القيم):</div><pre class="py" id="p3"></pre></div>
  <div class="ctrl"><label>موضع السحب (من طول الوتر) <b id="o3_p"></b></label><input type="range" id="i3_p" min="0.1" max="0.9" step="0.05" value="0.3"><label>رقم كورانت c·dt/dx <b id="o3_cfl"></b></label><input type="range" id="i3_cfl" min="0.5" max="1.05" step="0.05" value="1"><div class="readout" id="r3"></div>
   <div class="task"><h3>سؤال</h3>لاحظ انقسام النبضة إلى موجتين متعاكستين. ماذا يحدث عند رقم كورانت أكبر من 1؟</div></div>
+</section>
+<section class="lab" id="x4" role="tabpanel">
+ <div class="main"><div class="intro">نحل معادلة شرودنغر المعتمدة على الزمن بطريقة كرانك–نيكلسون (ضمنية ومستقرة وتحفظ الاحتمال). حزمة غاوسية زخمها k₀ تصطدم بحاجز جهد عرضه 1.</div>
+  <canvas dir="ltr" id="c4" width="1100" height="560" aria-label="4. حركة حزمة موجية كمومية"></canvas>
+  <div class="ph">كود بايثون المكافئ (يتحدّث مع القيم):</div><pre class="py" id="p4"></pre></div>
+ <div class="ctrl"><label>ارتفاع الحاجز <bdi dir="ltr">V₀</bdi> <b id="o4_V0"></b></label><input type="range" id="i4_V0" min="0" max="3" step="0.05" value="1"><label>العدد الموجي <bdi dir="ltr">k₀</bdi> <b id="o4_k0"></b></label><input type="range" id="i4_k0" min="0.5" max="3" step="0.05" value="1.4"><div class="readout" id="r4"></div>
+  <div class="task"><h3>سؤال</h3>اجعل طاقة الحزمة k₀²/2 أقل من V₀: هل يعبر جزء منها؟ (النفق الكمومي). ثم اجعلها أكبر من V₀: هل تعبر كلها كما في الفيزياء الكلاسيكية؟ ولماذا يبقى T + R = 1؟</div></div>
+</section>
+<section class="lab" id="x5" role="tabpanel">
+ <div class="main"><div class="intro">نحل <code>∇²φ = −ρ</code> على شبكة بطريقة الاسترخاء المتتالي المفرط (SOR) مع φ = 0 على الحواف. الأحمر جهد موجب والأزرق سالب.</div>
+  <canvas dir="ltr" id="c5" width="1100" height="560" aria-label="5. معادلة بواسون: شحنات في صندوق"></canvas>
+  <div class="ph">كود بايثون المكافئ (يتحدّث مع القيم):</div><pre class="py" id="p5"></pre></div>
+ <div class="ctrl"><label>الشحنات</label><select id="i5_q"><option value="dip">ثنائي قطب</option><option value="two">شحنتان موجبتان</option><option value="one">شحنة واحدة</option></select><label>عدد التكرارات <b id="o5_it"></b></label><input type="range" id="i5_it" min="1" max="400" step="1" value="60"><label>معامل الاسترخاء <bdi dir="ltr">ω</bdi> <b id="o5_w"></b></label><input type="range" id="i5_w" min="1" max="1.95" step="0.01" value="1.8"><div class="readout" id="r5"></div>
+  <div class="task"><h3>سؤال</h3>قارن عدد التكرارات اللازم لاستقرار الحل عند ω = 1 (غاوس–سايدل) وعند ω = 1.9. لماذا يسرّع الاسترخاء المفرط التقارب؟ وكيف يختلف الجهد بين ثنائي القطب والشحنتين المتماثلتين؟</div></div>
 </section>
 <footer>أ.د. نجم الحصيني – تطبيقات الحاسب في الفيزياء (2)، الفصل الثامن. يعمل على الجوال دون تثبيت.</footer></div>
 <script>(function(){
@@ -123,4 +137,40 @@ const xs=y.map((_,i)=>i/(N-1));const P=Plot(cv,0,1,-1.3,1.3,{xl:'x / L',yl:'y'})
 py('p3',`N, C = 101, ${cfl}          # Courant number c*dt/dx\nx = np.linspace(0, 1, N)\ny0 = np.where(x < ${p}, x/${p}, (1 - x)/(1 - ${p}))\nyold = y0.copy(); y = y0.copy()\nfor n in range(steps):\n    ynew = np.zeros(N)\n    ynew[1:-1] = 2*y[1:-1] - yold[1:-1] + C**2*(y[2:] - 2*y[1:-1] + y[:-2])\n    yold, y = y, ynew`);
 out('r3','<span class="eq">step = '+nst+'</span><span class="eq">C = '+cfl+(cfl<=1?'  (stable)':'  (UNSTABLE)')+'</span>');
 }};
+
+let C84=null,K84='';
+function wp4(V0,k0){const N=400,dx=0.1,dt=0.02,xs=[],V=[];for(let i=0;i<N;i++){const x=i*dx;xs.push(x);V.push(Math.abs(x-20)<0.5?V0:0);}
+ let re=xs.map(x=>Math.exp(-Math.pow((x-10)/2,2)/2)*Math.cos(k0*x)),im=xs.map(x=>Math.exp(-Math.pow((x-10)/2,2)/2)*Math.sin(k0*x));const nm=Math.sqrt(re.reduce((s,a,i)=>s+a*a+im[i]*im[i],0)*dx);re=re.map(a=>a/nm);im=im.map(a=>a/nm);
+ const r=dt/(4*dx*dx),frames=[],steps=Math.round((22/Math.max(k0,0.3))/dt),every=Math.max(1,Math.floor(steps/220));
+ // (1 + i dt H/2) psi_new = (1 - i dt H/2) psi ; H psi = -psi''/2 + V psi
+ const ar=-0,ai=-r,bi=i=>2*r+dt*V[i]/2;
+ for(let s=0;s<=steps;s++){if(s%every===0)frames.push(re.map((a,i)=>a*a+im[i]*im[i]));
+  const dr=[],di=[];for(let i=0;i<N;i++){const lr=(i>0?re[i-1]:0)+(i<N-1?re[i+1]:0)-2*re[i],li=(i>0?im[i-1]:0)+(i<N-1?im[i+1]:0)-2*im[i];
+   // rhs = psi - i dt H psi /2  with H psi = -(lap)/(2dx^2) + V psi
+   const hr=-lr/(2*dx*dx)+V[i]*re[i],hi=-li/(2*dx*dx)+V[i]*im[i];dr.push(re[i]+dt/2*hi);di.push(im[i]-dt/2*hr);}
+  // tridiagonal: diag = 1 + i(dt/2)(1/dx^2 + V), off = -i(dt/2)/(2dx^2)
+  const od=dt/(4*dx*dx),cpR=[],cpI=[],dpR=[],dpI=[];
+  for(let i=0;i<N;i++){const dR=1,dI=dt/2*(1/(dx*dx)+V[i]);let mR=dR,mI=dI;if(i>0){/* m = d - a*c'_{i-1}, a = -i od */const cR=cpR[i-1],cI=cpI[i-1];/* a*c' = (-i od)(cR + i cI) = od*cI - i od*cR */mR-=od*cI;mI-=-od*cR;}
+   const den=mR*mR+mI*mI;/* c' = c/m, c = -i od */cpR.push((0*mR+(-od)*mI)/den);cpI.push(((-od)*mR-0*mI)/den);
+   let rR=dr[i],rI=di[i];if(i>0){/* r - a*d'_{i-1} */const pR=dpR[i-1],pI=dpI[i-1];rR-=od*pI;rI-=-od*pR;}dpR.push((rR*mR+rI*mI)/den);dpI.push((rI*mR-rR*mI)/den);}
+  for(let i=N-1;i>=0;i--){if(i===N-1){re[i]=dpR[i];im[i]=dpI[i];}else{const cR=cpR[i],cI=cpI[i],xR=re[i+1],xI=im[i+1];re[i]=dpR[i]-(cR*xR-cI*xI);im[i]=dpI[i]-(cR*xI+cI*xR);}}}
+ const last=frames[frames.length-1],T=last.reduce((s,p,i)=>s+(xs[i]>20.5?p:0),0)*dx,R=last.reduce((s,p,i)=>s+(xs[i]<19.5?p:0),0)*dx;return {xs,V,frames,T,R};}
+SIMS['x4']={anim:true,draw:function(time){const v=n=>V('i4_'+n);const cv=$('c4');const V0=v('V0'),k0=v('k0'),key=V0+'_'+k0;if(key!==K84){C84=wp4(V0,k0);K84=key;}
+ const fr=C84.frames,i=Math.min(fr.length-1,Math.floor((time*25)%(fr.length+30)));const P=Plot(cv,0,40,0,0.45,{xl:'x',yl:'|psi|^2'});
+ P.line(C84.xs,C84.V.map(a=>a*0.15),C.red,2);P.line(C84.xs,fr[i],C.yel,2.5);P.vline(20,C.mut);
+ py('p4',`import numpy as np\nfrom scipy.sparse import diags\nfrom scipy.sparse.linalg import splu\nN, dx, dt = 400, 0.1, 0.02          # hbar = m = 1\nx = np.arange(N)*dx\nV = np.where(abs(x - 20) < 0.5, ${V0}, 0.0)\npsi = np.exp(-((x - 10)/2)**2/2 + 1j*${k0}*x); psi /= np.sqrt(np.sum(abs(psi)**2)*dx)\nH = diags([-0.5/dx**2, 1/dx**2 + V, -0.5/dx**2], [-1, 0, 1], shape=(N, N))\nA = splu((np.eye(N) + 0.5j*dt*H).tocsc()); B = np.eye(N) - 0.5j*dt*H   # Crank-Nicolson\nfor n in range(${Math.round(22/Math.max(k0,0.3)/0.02)}):\n    psi = A.solve(B @ psi)`);
+ out('r4','<span class="eq">E = k0^2/2 = '+fmt(k0*k0/2,4)+'   V0 = '+V0+'</span><span class="eq">transmitted T = '+fmt(C84.T,3)+'</span><span class="eq">reflected   R = '+fmt(C84.R,3)+'</span><span class="eq">T + R = '+fmt(C84.T+C84.R,4)+'</span>');}};
+
+
+SIMS['x5']={anim:false,draw:function(){const v=n=>V('i5_'+n);const cv=$('c5');const it=v('it'),w=v('w'),cfg=$('i5_q').value,N=51,h=1/(N-1);
+ const rho=Array.from({length:N},()=>new Float64Array(N));const q=cfg==='dip'?[[17,25,1],[33,25,-1]]:cfg==='two'?[[17,25,1],[33,25,1]]:[[25,25,1]];q.forEach(c=>rho[c[1]][c[0]]=c[2]/(h*h));
+ const p=Array.from({length:N},()=>new Float64Array(N));let res=0;
+ for(let k=0;k<it;k++){res=0;for(let j=1;j<N-1;j++)for(let i=1;i<N-1;i++){const nw=0.25*(p[j][i+1]+p[j][i-1]+p[j+1][i]+p[j-1][i]+h*h*rho[j][i]),d=nw-p[j][i];p[j][i]+=w*d;res=Math.max(res,Math.abs(d));}}
+ const g=cv.getContext('2d');g.fillStyle=C.panel;g.fillRect(0,0,cv.width,cv.height);const s=520/N,ox=60,oy=20;let mx=0;p.forEach(r=>r.forEach(a=>mx=Math.max(mx,Math.abs(a))));mx=mx||1;
+ for(let j=0;j<N;j++)for(let i=0;i<N;i++){const a=Math.sign(p[j][i])*Math.pow(Math.abs(p[j][i])/mx,0.4);g.fillStyle=a>=0?`rgba(248,81,73,${a})`:`rgba(75,139,190,${-a})`;g.fillRect(ox+i*s,oy+j*s,s+0.5,s+0.5);}
+ g.strokeStyle=C.mut;g.strokeRect(ox,oy,N*s,N*s);q.forEach(c=>{g.fillStyle=c[2]>0?C.red:C.blue;g.beginPath();g.arc(ox+(c[0]+0.5)*s,oy+(c[1]+0.5)*s,7,0,7);g.fill();});
+ const P=Plot({getContext:()=>g,width:cv.width,height:cv.height},0,1,-mx*1.1,mx*1.1,{keep:true,L:660,xl:'x (y = 0.5)',yl:'phi'});P.line(Array.from({length:N},(_,i)=>i*h),Array.from(p[25]),C.yel,2.5);P.hline(0,C.mut);
+ py('p5',`import numpy as np\nN = 51; h = 1/(N - 1); w = ${w}\nphi = np.zeros((N, N)); rho = np.zeros((N, N))\n${q.map(c=>`rho[${c[1]}, ${c[0]}] = ${c[2]}/h**2`).join('\n')}\nfor k in range(${it}):            # SOR (Gauss-Seidel + over-relaxation)\n    for j in range(1, N - 1):\n        for i in range(1, N - 1):\n            new = 0.25*(phi[j, i+1] + phi[j, i-1] + phi[j+1, i] + phi[j-1, i] + h*h*rho[j, i])\n            phi[j, i] += w*(new - phi[j, i])     # solves  lap(phi) = -rho  (eps0 = 1)`);
+ out('r5','<span class="eq">iterations = '+it+'   omega = '+w+'</span><span class="eq">last max change = '+fmt(res,3)+'</span>');}};
+
 })();</script><script>(function(){document.documentElement.classList.add("vl-solo");function s(){try{parent.postMessage({__vlh:Math.ceil(document.body.getBoundingClientRect().height+24),id:"f2"},"*")}catch(e){}}addEventListener("load",s);addEventListener("click",function(){setTimeout(s,50);setTimeout(s,400)},true);if(window.ResizeObserver)new ResizeObserver(s).observe(document.body||document.documentElement);setInterval(s,1200);s();})()</script></body></html>
