@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>شهادة إنجاز – فيزياء الجوامد (1)</title>
+<title>شهادة إنجاز – فيزياء الحالة الصلبة (1)</title>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Arabic:wght@400;500;700&family=STIX+Two+Text&family=Tajawal:wght@400;700&family=Amiri:wght@700&display=swap">
 <style>
 :root{--bg:#F5F6F8;--panel:#FFFFFF;--ink:#1A2230;--muted:#5A6474;--line:#DEE2E8;--acc:#2F3640;--acc2:#1F86A6;--chip:#ECEFF3;--ok:#2E7D4F;--okbg:#E3F1E8;--bad:#B03A2E;--badbg:#F8E1DD}
@@ -41,7 +41,7 @@ button:focus-visible,input:focus-visible{outline:3px solid var(--acc2);outline-o
 </head>
 <body>
 <div class="wrap">
-<span class="badge">فيزياء الجوامد (1) · <bdi dir="ltr">2035005-4</bdi></span>
+<span class="badge">فيزياء الحالة الصلبة (1) · <bdi dir="ltr">2035005-4</bdi></span>
 <h1>شهادة إنجاز <span>المعامل الافتراضية</span></h1>
 
 <section id="sIntro" class="card">
@@ -79,7 +79,7 @@ button:focus-visible,input:focus-visible{outline:3px solid var(--acc2);outline-o
 <section id="sCert" class="card hide">
 <p class="muted" id="saveHint">على الجوال: اضغط مطوّلًا على الشهادة ثم اختر «حفظ الصورة». على الحاسب: استخدم زر التنزيل.</p>
 <img id="certImg" alt="شهادة الإنجاز">
-<div class="row"><a class="btn" id="dl" download="شهادة_إنجاز_فيزياء_الجوامد_1.png" href="#" style="text-decoration:none;display:inline-flex;align-items:center">تنزيل الشهادة</a><button class="btn ghost" id="back">رجوع</button></div>
+<div class="row"><a class="btn" id="dl" download="شهادة_إنجاز_فيزياء_الحالة_الصلبة_1.png" href="#" style="text-decoration:none;display:inline-flex;align-items:center">تنزيل الشهادة</a><button class="btn ghost" id="back">رجوع</button></div>
 <canvas id="cv" class="hide"></canvas>
 </section>
 </div>
@@ -134,7 +134,7 @@ function drawCert(cv,d){const t=TH,W=1600,H=1131;cv.width=W;cv.height=H;const c=
   c.fillStyle=t.text;c.font='400 38px '+AR;c.fillText('تشهد المعامل الافتراضية بأن',cx,450);
   c.fillStyle=t.name;fitFont(c,d.name,'700',76,AR,1250);c.fillText(d.name,cx,550);c.fillStyle=t.accent;c.fillRect(cx-300,610,600,2);
   c.fillStyle=t.text;c.font='400 38px '+AR;
-  mixLine(c,[{t:'أتمّ معامل مقرر «فيزياء الجوامد (1)» (\u20662035005-4\u2069)'}],cx,690);
+  mixLine(c,[{t:'أتمّ معامل مقرر «فيزياء الحالة الصلبة (1)» (\u20662035005-4\u2069)'}],cx,690);
   mixLine(c,[{t:'واجتاز الاختبار الختامي بنسبة '},{t:d.score+'%',ltr:true}],cx,750);
   c.font='400 28px '+AR;c.fillStyle=t.muted;const fy=920;c.fillText('التاريخ',W-300,fy);c.fillText('أستاذ المقرر',300,fy);
   c.fillStyle=t.text;c.font='700 34px '+AR;c.direction='ltr';c.fillText(d.date,W-300,fy+50);c.direction='rtl';c.fillText('أ.د. نجم الحصيني',300,fy+50);
