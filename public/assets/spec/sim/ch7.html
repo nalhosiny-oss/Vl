@@ -44,7 +44,7 @@ select{font:inherit;padding:6px 8px;border:1px solid var(--line);border-radius:8
 footer{margin-top:20px;color:var(--muted);font-size:.85rem}
 .hide{display:none!important}
 </style>
-</head>
+<style id="vlAdd2611">:root{--o:#B8862B;--b:#3D4E8C;--r:#B23A2E;--fill:#F4EEE2}.readout .eq{display:block;font-family:'STIX Two Text',serif;direction:ltr;text-align:left}.readout .eq.ar{direction:rtl;text-align:right;font-family:'IBM Plex Sans Arabic',Tahoma,Arial,sans-serif;font-size:.95rem;line-height:1.75;margin:2px 0}.readout .eq.ar bdi{font-family:'STIX Two Text',serif;font-size:1.05rem}.btn.sel[aria-pressed="false"]{background:var(--chip);color:var(--ink);border-color:var(--line)}.btn.sel[aria-pressed="true"]{background:var(--ink);color:#fff;border-color:var(--ink)}</style></head>
 <body>
 <div class="wrap">
 <div class="fstrip" aria-hidden="true"></div>
@@ -53,7 +53,7 @@ footer{margin-top:20px;color:var(--muted);font-size:.85rem}
   <h1>معمل الأطياف الإلكترونية الجزيئية وتقنيات القياس</h1>
   <p>الفصل السابع. غيّر القيم وراقب النتيجة، وأجب عن السؤال في أسفل كل تجربة.</p>
 </header>
-<nav class="tabs" role="tablist" aria-label="التجارب"><button role="tab" aria-selected="true" data-t="t1">١. مبدأ فرانك-كوندون</button><button role="tab" aria-selected="false" data-t="t2">٢. الطيف الإلكتروني لليود I₂</button><button role="tab" aria-selected="false" data-t="t3">٣. الأنماط الاهتزازية: IR ورامان</button><button role="tab" aria-selected="false" data-t="t4">٤. مطياف رامان</button></nav>
+<nav class="tabs" role="tablist" aria-label="التجارب"><button role="tab" aria-selected="true" data-t="t1">١. مبدأ فرانك-كوندون</button><button role="tab" aria-selected="false" data-t="t2">٢. الطيف الإلكتروني لليود I₂</button><button role="tab" aria-selected="false" data-t="t3">٣. الأنماط الاهتزازية: IR ورامان</button><button role="tab" aria-selected="false" data-t="t4">٤. مطياف رامان</button><button role="tab" aria-selected="false" data-t="t5">٥. مطياف <bdi dir="ltr">UV-Vis</bdi></button></nav>
 
 <section class="lab on" id="t1" role="tabpanel">
   <canvas id="c1" width="1200" height="620" aria-label="الانتقال العمودي بين منحنيي طاقة جزيء"></canvas>
@@ -91,6 +91,11 @@ footer{margin-top:20px;color:var(--muted);font-size:.85rem}
     <div class="readout" id="r4"></div>
     <div class="task"><h3>سؤال</h3>لماذا تكون خطوط ضد ستوكس أضعف من خطوط ستوكس؟ وكيف تتغير النسبة بينهما مع درجة الحرارة؟ وهل تتغير إزاحة رامان إذا غيّرنا الليزر؟</div>
   </div>
+</section>
+
+<section class="lab" id="t5" role="tabpanel">
+  <canvas id="c5" width="1200" height="600" aria-label="الانتقالات الإلكترونية في الجزيئات وطيف الامتصاص فوق البنفسجي والمرئي"></canvas>
+  <div class="ctrl"><div class="row"><button class="btn sel" type="button" data-u5="0" aria-pressed="false">الإيثيلين</button><button class="btn sel" type="button" data-u5="1" aria-pressed="true">البيوتادايين</button><button class="btn sel" type="button" data-u5="2" aria-pressed="false">الهكساترايين</button><button class="btn sel" type="button" data-u5="3" aria-pressed="false">الأسيتون</button><button class="btn sel" type="button" data-u5="4" aria-pressed="false">البنزين</button><button class="btn sel" type="button" data-u5="5" aria-pressed="false">بيتا-كاروتين</button></div><label><span>التركيز <bdi dir="ltr">c</bdi></span> <b id="o5c"></b></label><input id="i5c" type="range" min="-1" max="3" step="0.001" value="1"><label><span>طول مسار الخلية <bdi dir="ltr">l (cm)</bdi></span> <b id="o5l"></b></label><input id="i5l" type="range" min="0.1" max="10" step="0.1" value="1"><div class="readout"><span class="eq" id="r5a"></span><span class="eq" id="r5b"></span><span class="eq" id="r5c"></span></div><div class="task"><h3>سؤال</h3>لماذا تنتقل قمة الامتصاص نحو الأطوال الموجية الأطول كلما زاد عدد الروابط المزدوجة المترافقة؟ ولماذا يبدو بيتا-كاروتين برتقاليًا؟ ولماذا يكون انتقال <bdi dir="ltr">n→π*</bdi> في الأسيتون ضعيفًا جدًا؟</div></div>
 </section>
 <footer>أ.د. نجم الحصيني – الأطياف الذرية والجزيئية، الفصل السابع. يعمل على الجوال دون تثبيت.</footer>
 </div>
@@ -214,7 +219,79 @@ function lab4(){const g=$('c4').getContext('2d');g.clearRect(0,0,1200,620);const
  txt(g,'إزاحة رامان (cm⁻¹)',X+W,sy+54,css('--muted'),'right',16,1);
  $('r4').innerHTML='<span class="eq">ν̃<sub>S</sub> = ν̃₀ − Δν̃ ,  ν̃<sub>AS</sub> = ν̃₀ + Δν̃</span><span class="eq">I<sub>AS</sub>/I<sub>S</sub> = ((ν̃₀+Δν̃)/(ν̃₀−Δν̃))⁴ e<sup>−hcΔν̃/kT</sup></span><div class="note">أقوى خط: Δν̃ = '+st[0]+' cm<sup>−1</sup>: ستوكس عند <b>'+st[2].toFixed(1)+' nm</b>، وضد ستوكس عند <b>'+st[3].toFixed(1)+' nm</b>.<br>نسبة ضد ستوكس إلى ستوكس عند '+T+' K: <b>'+H(st[4],3)+'</b>.<br>إزاحة رامان صفة للجزيء ولا تتغير بتغيير الليزر، أما الطول الموجي المطلق للخطوط فيتغير.</div>';}
 
-const LABS={t1:lab1,t2:lab2,t3:lab3,t4:lab4};const ANIM=new Set(["t3"]);let T0=performance.now();
+const NRED=matchMedia("(prefers-reduced-motion: reduce)").matches;
+/* ===== إضافات نوفمبر 2026: أدوات رسم مشتركة ===== */
+const N$=id=>document.getElementById(id);
+const Nc=n=>getComputedStyle(document.documentElement).getPropertyValue(n).trim();
+const Nfill=()=>Nc('--fill')||Nc('--chip');
+const Ng=id=>{const g=N$(id).getContext('2d');g.clearRect(0,0,1200,600);return g;};
+const Nv=(id,out,fmt)=>{const v=+N$(id).value;if(out)N$(out).textContent=fmt?fmt(v):v;return v;};
+const Nset=o=>{for(const k in o)N$(k).value=o[k];};
+const Nnow=()=>NRED?0:performance.now()/1000;
+function Nbidi(s,a,b){return s.replace(/[^؀-ۿ]+/g,m=>{if(!/[A-Za-z0-9Ͱ-Ͽ⁰-₟√∞]/.test(m))return m;let pre='',post='',k=m;const cnt=(t,ch)=>t.split(ch).length-1,P=' :;,.=≈→';
+ for(;;){const c=k[0];if(c===undefined)break;if(P.includes(c)||(c===')'&&cnt(k,')')>cnt(k,'('))||(c==='('&&cnt(k,'(')>cnt(k,')'))){pre+=c;k=k.slice(1);}else break;}
+ for(;;){const c=k[k.length-1];if(c===undefined)break;if(' :;,.'.includes(c)||(c===')'&&cnt(k,')')>cnt(k,'('))||(c==='('&&cnt(k,'(')>cnt(k,')'))){post=c+post;k=k.slice(0,-1);}else break;}
+ return k?pre+a+k+b+post:pre+post;});}
+const Nesc=s=>s.replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;');
+function Nro(id,s){const el=N$(id);if(document.documentElement.lang==='en')s=s.replace(/ ?، ?/g,', ').replace(/ ?؛ ?/g,'; ');if(/[\u0621-\u064A]/.test(s)){el.className='eq ar';el.innerHTML=Nbidi(Nesc(s),'<bdi dir="ltr">','</bdi>');}else{el.className='eq';el.textContent=s;}}
+function Ntx(g,s,x,y,col,al,sz,rtl,bold){if(rtl===undefined)rtl=/[\u0600-\u06FF]/.test(s);if(rtl)s=Nbidi(s,'\u2066','\u2069');g.font=(bold?'bold ':'')+(sz||22)+'px Tahoma, Arial, sans-serif';g.fillStyle=col;g.textAlign=al||'left';g.direction=rtl?'rtl':'ltr';g.fillText(s,x,y);g.direction='ltr';}
+function Nln(g,x0,y0,x1,y1,col,w,d){g.setLineDash(d||[]);g.strokeStyle=col;g.lineWidth=w||2;g.beginPath();g.moveTo(x0,y0);g.lineTo(x1,y1);g.stroke();g.setLineDash([]);}
+function Nar(g,x0,y0,x1,y1,col,w,d){Nln(g,x0,y0,x1,y1,col,w,d);const L=Math.hypot(x1-x0,y1-y0);if(L<6)return;const a=Math.atan2(y1-y0,x1-x0),hh=10+(w||2)*2;g.fillStyle=col;g.beginPath();g.moveTo(x1,y1);g.lineTo(x1-hh*Math.cos(a-.42),y1-hh*Math.sin(a-.42));g.lineTo(x1-hh*Math.cos(a+.42),y1-hh*Math.sin(a+.42));g.closePath();g.fill();}
+function Nwav(g,x0,y0,x1,y1,col,ph,amp,w){const L=Math.hypot(x1-x0,y1-y0);if(L<24)return;const ux=(x1-x0)/L,uy=(y1-y0)/L,A=amp||9;g.beginPath();for(let s=0;s<=L-16;s+=2){const a=A*Math.sin(s/6+(ph||0));const X=x0+ux*s-uy*a,Y=y0+uy*s+ux*a;s?g.lineTo(X,Y):g.moveTo(X,Y);}g.strokeStyle=col;g.lineWidth=w||3;g.stroke();g.fillStyle=col;g.beginPath();g.moveTo(x1,y1);g.lineTo(x1-ux*16-uy*8,y1-uy*16+ux*8);g.lineTo(x1-ux*16+uy*8,y1-uy*16-ux*8);g.closePath();g.fill();}
+function Nlev(g,y,x0,x1,col,w){Nln(g,x0,y,x1,y,col,w||4);}
+const Nsup=e=>String(e).split('').map(ch=>'⁰¹²³⁴⁵⁶⁷⁸⁹'['0123456789'.indexOf(ch)]||(ch==='-'?'⁻':ch)).join('');
+const Nsci=(v,d=2)=>{if(!isFinite(v))return '—';if(v===0)return '0';let e=Math.floor(Math.log10(Math.abs(v)));if(e>=-2&&e<4)return v.toFixed(Math.max(0,d-e));let mt=(v/Math.pow(10,e)).toFixed(d);if(Math.abs(+mt)>=10){e++;mt=(v/Math.pow(10,e)).toFixed(d);}return mt+'×10'+Nsup(e);};
+const Nlam=nm=>nm>=1e6?Nsci(nm/1e6)+' mm':nm>=1e3?Nsci(nm/1e3)+' μm':nm>=1?Nsci(nm)+' nm':Nsci(nm*1e3)+' pm';
+const Ntime=s=>s>=1?Nsci(s)+' s':s>=1e-3?Nsci(s*1e3)+' ms':s>=1e-6?Nsci(s*1e6)+' μs':s>=1e-9?Nsci(s*1e9)+' ns':Nsci(s*1e12)+' ps';
+const Nfreq=f=>f>=1e9?Nsci(f/1e9)+' GHz':f>=1e6?Nsci(f/1e6)+' MHz':f>=1e3?Nsci(f/1e3)+' kHz':Nsci(f)+' Hz';
+const Nlen=m=>m>=1e3?Nsci(m/1e3)+' km':m>=1?Nsci(m)+' m':m>=1e-3?Nsci(m*1e3)+' mm':Nsci(m*1e6)+' μm';
+function Nwl2rgb(l){if(l<380||l>750)return null;const t=[[380,[120,0,200]],[440,[0,0,255]],[490,[0,200,255]],[510,[0,200,0]],[580,[230,200,0]],[645,[255,0,0]],[750,[160,0,0]]];for(let i=0;i<t.length-1;i++)if(l<=t[i+1][0]){const f=(l-t[i][0])/(t[i+1][0]-t[i][0]),a=t[i][1],b=t[i+1][1];return 'rgb('+a.map((v,j)=>Math.round(v+(b[j]-v)*f)).join(',')+')';}return '#a00';}
+/* إطار رسم: يحوّل القيم إلى بكسلات ويرسم المحاور */
+function Nfr(g,o){const Lx=o.logx?Math.log10:(v=>v),Ly=o.logy?Math.log10:(v=>v);const xa=Lx(o.xa),xb=Lx(o.xb),ya=Ly(o.ya),yb=Ly(o.yb);
+ const X=x=>o.x0+(Lx(x)-xa)/(xb-xa)*o.w,Y=y=>o.y0-(Ly(y)-ya)/(yb-ya)*o.h;
+ (o.xt||[]).forEach(t=>{const p=X(t);Nln(g,p,o.y0,p,o.y0-o.h,Nc('--grid'),1);Ntx(g,o.xf?o.xf(t):String(t),p,o.y0+24,Nc('--muted'),'center',17);});
+ (o.yt||[]).forEach(t=>{const p=Y(t);Nln(g,o.x0,p,o.x0+o.w,p,Nc('--grid'),1);Ntx(g,o.yf?o.yf(t):String(t),o.x0-8,p+6,Nc('--muted'),'right',17);});
+ Nln(g,o.x0,o.y0,o.x0+o.w,o.y0,Nc('--muted'),2);Nln(g,o.x0,o.y0,o.x0,o.y0-o.h,Nc('--muted'),2);
+ if(o.xl)Ntx(g,o.xl,o.x0+o.w,o.y0+50,Nc('--muted'),'right',18,o.xr);
+ if(o.yl)Ntx(g,o.yl,o.x0+6,o.y0-o.h-10,Nc('--muted'),'left',18,o.yr);
+ return {X,Y,o};}
+function Npl(g,F,f,a,b,n,col,w,dash,logx){const o=F.o;g.save();g.beginPath();g.rect(o.x0,o.y0-o.h-2,o.w+2,o.h+4);g.clip();g.setLineDash(dash||[]);g.beginPath();let st=false;
+ for(let i=0;i<=n;i++){const x=logx?Math.pow(10,Math.log10(a)+(Math.log10(b)-Math.log10(a))*i/n):a+(b-a)*i/n;const y=f(x);const py=F.Y(y),px=F.X(x);if(!isFinite(py)||!isFinite(px)){st=false;continue;}st?g.lineTo(px,py):g.moveTo(px,py);st=true;}
+ g.strokeStyle=col;g.lineWidth=w||2.5;g.stroke();g.setLineDash([]);g.restore();}
+function Narr(g,F,xs,ys,col,w,dash){const o=F.o;g.save();g.beginPath();g.rect(o.x0,o.y0-o.h-2,o.w+2,o.h+4);g.clip();g.setLineDash(dash||[]);g.beginPath();let st=false;for(let i=0;i<xs.length;i++){const px=F.X(xs[i]),py=F.Y(ys[i]);if(!isFinite(py)){st=false;continue;}st?g.lineTo(px,py):g.moveTo(px,py);st=true;}g.strokeStyle=col;g.lineWidth=w||2.5;g.stroke();g.setLineDash([]);g.restore();}
+function Ndot(g,x,y,r,col){g.fillStyle=col;g.beginPath();g.arc(x,y,r,0,7);g.fill();}
+function Nkey(g,items,x,y){items.forEach((it,i)=>{Nln(g,x-40,y+i*30-7,x-6,y+i*30-7,it[1],4,it[2]);Ntx(g,it[0],x-48,y+i*30,Nc('--ink'),'right',18);});}
+/* أزرار اختيار ضمن مجموعة */
+function Npick(sel,cb){document.querySelectorAll(sel).forEach(b=>b.addEventListener('click',()=>{document.querySelectorAll(sel).forEach(x=>x.setAttribute('aria-pressed',x===b));cb(b);}));}
+/* تكامل معادلات المعدل المعيارية (الزمن بوحدة τc) */
+function Nrate(P,tr,Tt,beta,dt){dt=dt||0.02;const n=Math.round(Tt/dt),stp=Math.max(1,Math.floor(n/900)),t=[],A=[],S=[],Pp=[];let a=0,b=1e-6;
+ for(let i=0;i<n;i++){const tt=i*dt,p=P(tt);a+=dt*(p-a-a*b)/tr;b+=dt*((a-1)*b+beta*a);if(b<0)b=0;if(i%stp===0){t.push(tt);A.push(a);S.push(b);Pp.push(p);}}return {t,A,S,P:Pp};}
+function Npeaks(S,frac){const m=Math.max(...S),pk=[];for(let i=1;i<S.length-1;i++)if(S[i]>S[i-1]&&S[i]>=S[i+1]&&S[i]>frac*m)pk.push(i);return pk;}
+
+/* 5 مطياف UV-Vis: الانتقالات الإلكترونية في الجزيئات (قيم أدبية تقريبية) */
+const UV5=[{n:'الإيثيلين C₂H₄',k:1,b:[[171,15500,'π→π*']]},
+ {n:'البيوتادايين C₄H₆',k:2,b:[[217,21000,'π→π*']]},
+ {n:'الهكساترايين C₆H₈',k:3,b:[[258,35000,'π→π*']]},
+ {n:'الأسيتون (CH₃)₂CO',k:0,b:[[188,900,'π→π*'],[279,15,'n→π*']]},
+ {n:'البنزين C₆H₆',k:3,b:[[204,7900,'π→π*'],[254,204,'π→π* (ممنوع جزئيًا)']]},
+ {n:'بيتا-كاروتين C₄₀H₅₆',k:11,b:[[451,139000,'π→π*']]}];
+let K5=1;Npick('[data-u5]',b=>{K5=+b.dataset.u5;dirty=true;});
+const comp5=l=>l<380?'عديم اللون (الامتصاص في فوق البنفسجي)':l<435?'أصفر مخضر':l<480?'أصفر إلى برتقالي':l<490?'برتقالي':l<500?'أحمر':l<560?'أرجواني':l<580?'بنفسجي':l<595?'أزرق':l<605?'أزرق مخضر':'أخضر مزرق';
+function lab5(){const g=Ng('c5'),d=UV5[K5],c=Math.pow(10,+N$('i5c').value)*1e-6,l=Nv('i5l','o5l',v=>v.toFixed(1));N$('o5c').textContent=Nsci(c*1e6,3)+' μmol/L';
+ const main=d.b.reduce((a,b)=>b[1]>a[1]?b:a),Amax=main[1]*c*l,lmax=d.b[d.b.length-1][0];
+ Nro('r5a',d.n+(d.k?' — عدد الروابط المزدوجة المترافقة '+d.k:'')+' ؛ λ_max = '+d.b.map(b=>b[0]+' nm ، '+b[2]+' ، ε ≈ '+b[1]).join(' ؛ '));
+ Nro('r5b','A = εcl = '+Nsci(main[1],3)+' × '+Nsci(c,3)+' × '+l.toFixed(1)+' = '+Amax.toFixed(3)+' ؛ النفاذية T = 10^(−A) = '+(Math.pow(10,-Amax)*100).toFixed(1)+'%');
+ Nro('r5c','اللون المرئي للمحلول: '+comp5(lmax));
+ const ink=Nc('--ink'),mu=Nc('--muted'),lev=[['σ*',70],['π*',150],['n',300],['π',380],['σ',500]];
+ lev.forEach(v=>{Nlev(g,v[1],90,330,ink,3);Ntx(g,v[0],70,v[1]+7,ink,'right',22);});
+ d.b.forEach((b,i)=>{const nb=b[2].startsWith('n'),y0=nb?300:380,x=170+i*90;Nar(g,x,y0,x,150+3,i===d.b.length-1?Nc('--r'):Nc('--b'),3);Ntx(g,b[2].split(' ')[0],x+6,(y0+150)/2,Nc('--b'),'left',16);});
+ Ntx(g,'فجوة π→π* تصغر كلما طال الترافق',210,560,mu,'center',16);
+ const spec=x=>d.b.reduce((s,b)=>s+b[1]*Math.exp(-Math.pow((x-b[0])/(b[0]>400?45:16),2)),0)*c*l,ymax=Math.max(0.2,Amax*1.15);
+ const F=Nfr(g,{x0:470,y0:520,w:690,h:440,xa:150,xb:700,ya:0,yb:ymax,xt:[200,300,400,500,600,700],xl:'λ (nm)',yl:'الامتصاصية A'});
+ const gr=g.createLinearGradient(F.X(380),0,F.X(700),0);['#7a00c8','#0000ff','#00c0ff','#00c000','#e0d000','#ff0000'].forEach((cc,k)=>gr.addColorStop(k/5,cc));g.globalAlpha=0.18;g.fillStyle=gr;g.fillRect(F.X(380),80,F.X(700)-F.X(380),440);g.globalAlpha=1;
+ Npl(g,F,spec,150,700,500,Nc('--o'),3);d.b.forEach(b=>{Nln(g,F.X(b[0]),F.Y(0),F.X(b[0]),F.Y(spec(b[0])),Nc('--r'),1.5,[4,4]);Ntx(g,b[0]+' nm',F.X(b[0]),F.Y(spec(b[0]))-10,Nc('--r'),'center',16);});}
+
+const LABS={t1:lab1,t2:lab2,t3:lab3,t4:lab4,t5:lab5};const ANIM=new Set(["t3"]);let T0=performance.now();
 function loop(t){if(dirty||ANIM.has(active)){dirty=false;LABS[active]((t-T0)/1000);}requestAnimationFrame(loop);}
 if(document.fonts&&document.fonts.ready)document.fonts.ready.then(()=>dirty=true);
 requestAnimationFrame(loop);

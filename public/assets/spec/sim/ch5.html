@@ -44,7 +44,7 @@ select{font:inherit;padding:6px 8px;border:1px solid var(--line);border-radius:8
 footer{margin-top:20px;color:var(--muted);font-size:.85rem}
 .hide{display:none!important}
 </style>
-</head>
+<style id="vlAdd2611">:root{--o:#B8862B;--b:#3D4E8C;--r:#B23A2E;--fill:#F4EEE2}.readout .eq{display:block;font-family:'STIX Two Text',serif;direction:ltr;text-align:left}.readout .eq.ar{direction:rtl;text-align:right;font-family:'IBM Plex Sans Arabic',Tahoma,Arial,sans-serif;font-size:.95rem;line-height:1.75;margin:2px 0}.readout .eq.ar bdi{font-family:'STIX Two Text',serif;font-size:1.05rem}.btn.sel[aria-pressed="false"]{background:var(--chip);color:var(--ink);border-color:var(--line)}.btn.sel[aria-pressed="true"]{background:var(--ink);color:#fff;border-color:var(--ink)}</style></head>
 <body>
 <div class="wrap">
 <div class="fstrip" aria-hidden="true"></div>
@@ -53,7 +53,7 @@ footer{margin-top:20px;color:var(--muted);font-size:.85rem}
   <h1>معمل الذرة في المجالات الخارجية: زيمان وشتارك</h1>
   <p>الفصل الخامس. غيّر القيم وراقب النتيجة، وأجب عن السؤال في أسفل كل تجربة.</p>
 </header>
-<nav class="tabs" role="tablist" aria-label="التجارب"><button role="tab" aria-selected="true" data-t="t1">١. العزم المغناطيسي والمبادرة</button><button role="tab" aria-selected="false" data-t="t2">٢. تأثير زيمان العادي</button><button role="tab" aria-selected="false" data-t="t3">٣. زيمان الشاذ وعامل لاندي</button><button role="tab" aria-selected="false" data-t="t4">٤. تأثير شتارك</button></nav>
+<nav class="tabs" role="tablist" aria-label="التجارب"><button role="tab" aria-selected="true" data-t="t1">١. العزم المغناطيسي والمبادرة</button><button role="tab" aria-selected="false" data-t="t2">٢. تأثير زيمان العادي</button><button role="tab" aria-selected="false" data-t="t3">٣. زيمان الشاذ وعامل لاندي</button><button role="tab" aria-selected="false" data-t="t4">٤. تأثير شتارك</button><button role="tab" aria-selected="false" data-t="t5">٥. الرنين المغناطيسي <bdi dir="ltr">ESR</bdi> و<bdi dir="ltr">NMR</bdi></button></nav>
 
 <section class="lab on" id="t1" role="tabpanel">
   <canvas id="c1" width="1200" height="620" aria-label="مبادرة متجه الزخم الزاوي حول المجال المغناطيسي"></canvas>
@@ -91,6 +91,11 @@ footer{margin-top:20px;color:var(--muted);font-size:.85rem}
     <div class="readout" id="r4"></div>
     <div class="task"><h3>سؤال</h3>قارن إزاحة المستوى n = 2 في الهيدروجين بإزاحة المستوى الأرضي للصوديوم عند 100 kV/cm. لماذا يكون تأثير شتارك خطيًا في الهيدروجين وتربيعيًا في الصوديوم؟</div>
   </div>
+</section>
+
+<section class="lab" id="t5" role="tabpanel">
+  <canvas id="c5" width="1200" height="600" aria-label="رنين الإلكترون المغزلي والرنين المغناطيسي النووي"></canvas>
+  <div class="ctrl"><div class="row"><button class="btn sel" type="button" data-r5="0" aria-pressed="true"><bdi dir="ltr">ESR</bdi> (الإلكترون)</button><button class="btn sel" type="button" data-r5="1" aria-pressed="false"><bdi dir="ltr">NMR</bdi> (البروتون)</button></div><label><span>المجال المغناطيسي <bdi dir="ltr">B (T)</bdi></span> <b id="o5B"></b></label><input id="i5B" type="range" min="0" max="12" step="0.001" value="0.339"><label><span>تردد الموجة الساقطة <bdi dir="ltr">ν₀</bdi></span> <b id="o5f"></b></label><input id="i5f" type="range" min="1" max="40" step="0.01" value="9.5"><div class="row"><button class="btn" type="button" id="p5a"><bdi dir="ltr">ESR</bdi> نطاق <bdi dir="ltr">X</bdi> عند <bdi dir="ltr">9.5 GHz</bdi></button><button class="btn" type="button" id="p5b"><bdi dir="ltr">NMR</bdi> عند <bdi dir="ltr">400 MHz</bdi></button></div><div class="readout"><span class="eq" id="r5a"></span><span class="eq" id="r5b"></span><span class="eq" id="r5c"></span></div><div class="task"><h3>سؤال</h3>لماذا يحتاج <bdi dir="ltr">NMR</bdi> مجالًا أكبر بكثير، أو ترددًا أصغر بكثير، من <bdi dir="ltr">ESR</bdi>؟ ولماذا تكون الإشارة ضعيفة عند درجة حرارة الغرفة؟ ولماذا يعرض مطياف <bdi dir="ltr">ESR</bdi> المشتقة الأولى بدل خط الامتصاص؟</div></div>
 </section>
 <footer>أ.د. نجم الحصيني – الأطياف الذرية والجزيئية، الفصل الخامس. يعمل على الجوال دون تثبيت.</footer>
 </div>
@@ -207,7 +212,79 @@ function lab4(){const g=$('c4').getContext('2d');g.clearRect(0,0,1200,620);const
  txt(g,'الصوديوم 3s: تأثير تربيعي (إزاحة سالبة)',X2+W2/2,50,css('--golddk'),'center',19,1,1);txt(g,'−'+U(qmax,3)+' cm⁻¹',X2+6,yq(qmax)-6,css('--muted'),'left',14);txt(g,'F (kV/cm)',X2+W2,600,css('--muted'),'right',16);
  $('r4').innerHTML='<b>H، n = 2</b> (المستويان 2s و2p منحلان):<span class="eq">ΔE = ±3 e a₀ F = ±'+H(lin(1),4)+' cm<sup>−1</sup></span><b>Na 3s</b> (لا انحلال):<span class="eq">ΔE = −½ α F² = '+H(quad,3)+' cm<sup>−1</sup></span><div class="note">النسبة بينهما ≈ '+(F>0?H(Math.abs(lin(1)/quad),3):'—')+'. التأثير الخطي يحتاج مستويات متساوية الطاقة (أو شبه متساوية) ومختلفة التماثل يمزجها المجال، كما في المستوى n = 2 للهيدروجين؛ أما المستوى الأرضي غير المنحل (للهيدروجين والصوديوم) فإزاحته تربيعية، وقد يظهر سلوك شبه خطي في حالات ريدبرغ العالية للذرات القلوية.</div>';}
 
-const LABS={t1:lab1,t2:lab2,t3:lab3,t4:lab4};const ANIM=new Set(["t1"]);let T0=performance.now();
+const NRED=matchMedia("(prefers-reduced-motion: reduce)").matches;
+/* ===== إضافات نوفمبر 2026: أدوات رسم مشتركة ===== */
+const N$=id=>document.getElementById(id);
+const Nc=n=>getComputedStyle(document.documentElement).getPropertyValue(n).trim();
+const Nfill=()=>Nc('--fill')||Nc('--chip');
+const Ng=id=>{const g=N$(id).getContext('2d');g.clearRect(0,0,1200,600);return g;};
+const Nv=(id,out,fmt)=>{const v=+N$(id).value;if(out)N$(out).textContent=fmt?fmt(v):v;return v;};
+const Nset=o=>{for(const k in o)N$(k).value=o[k];};
+const Nnow=()=>NRED?0:performance.now()/1000;
+function Nbidi(s,a,b){return s.replace(/[^؀-ۿ]+/g,m=>{if(!/[A-Za-z0-9Ͱ-Ͽ⁰-₟√∞]/.test(m))return m;let pre='',post='',k=m;const cnt=(t,ch)=>t.split(ch).length-1,P=' :;,.=≈→';
+ for(;;){const c=k[0];if(c===undefined)break;if(P.includes(c)||(c===')'&&cnt(k,')')>cnt(k,'('))||(c==='('&&cnt(k,'(')>cnt(k,')'))){pre+=c;k=k.slice(1);}else break;}
+ for(;;){const c=k[k.length-1];if(c===undefined)break;if(' :;,.'.includes(c)||(c===')'&&cnt(k,')')>cnt(k,'('))||(c==='('&&cnt(k,'(')>cnt(k,')'))){post=c+post;k=k.slice(0,-1);}else break;}
+ return k?pre+a+k+b+post:pre+post;});}
+const Nesc=s=>s.replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;');
+function Nro(id,s){const el=N$(id);if(document.documentElement.lang==='en')s=s.replace(/ ?، ?/g,', ').replace(/ ?؛ ?/g,'; ');if(/[\u0621-\u064A]/.test(s)){el.className='eq ar';el.innerHTML=Nbidi(Nesc(s),'<bdi dir="ltr">','</bdi>');}else{el.className='eq';el.textContent=s;}}
+function Ntx(g,s,x,y,col,al,sz,rtl,bold){if(rtl===undefined)rtl=/[\u0600-\u06FF]/.test(s);if(rtl)s=Nbidi(s,'\u2066','\u2069');g.font=(bold?'bold ':'')+(sz||22)+'px Tahoma, Arial, sans-serif';g.fillStyle=col;g.textAlign=al||'left';g.direction=rtl?'rtl':'ltr';g.fillText(s,x,y);g.direction='ltr';}
+function Nln(g,x0,y0,x1,y1,col,w,d){g.setLineDash(d||[]);g.strokeStyle=col;g.lineWidth=w||2;g.beginPath();g.moveTo(x0,y0);g.lineTo(x1,y1);g.stroke();g.setLineDash([]);}
+function Nar(g,x0,y0,x1,y1,col,w,d){Nln(g,x0,y0,x1,y1,col,w,d);const L=Math.hypot(x1-x0,y1-y0);if(L<6)return;const a=Math.atan2(y1-y0,x1-x0),hh=10+(w||2)*2;g.fillStyle=col;g.beginPath();g.moveTo(x1,y1);g.lineTo(x1-hh*Math.cos(a-.42),y1-hh*Math.sin(a-.42));g.lineTo(x1-hh*Math.cos(a+.42),y1-hh*Math.sin(a+.42));g.closePath();g.fill();}
+function Nwav(g,x0,y0,x1,y1,col,ph,amp,w){const L=Math.hypot(x1-x0,y1-y0);if(L<24)return;const ux=(x1-x0)/L,uy=(y1-y0)/L,A=amp||9;g.beginPath();for(let s=0;s<=L-16;s+=2){const a=A*Math.sin(s/6+(ph||0));const X=x0+ux*s-uy*a,Y=y0+uy*s+ux*a;s?g.lineTo(X,Y):g.moveTo(X,Y);}g.strokeStyle=col;g.lineWidth=w||3;g.stroke();g.fillStyle=col;g.beginPath();g.moveTo(x1,y1);g.lineTo(x1-ux*16-uy*8,y1-uy*16+ux*8);g.lineTo(x1-ux*16+uy*8,y1-uy*16-ux*8);g.closePath();g.fill();}
+function Nlev(g,y,x0,x1,col,w){Nln(g,x0,y,x1,y,col,w||4);}
+const Nsup=e=>String(e).split('').map(ch=>'⁰¹²³⁴⁵⁶⁷⁸⁹'['0123456789'.indexOf(ch)]||(ch==='-'?'⁻':ch)).join('');
+const Nsci=(v,d=2)=>{if(!isFinite(v))return '—';if(v===0)return '0';let e=Math.floor(Math.log10(Math.abs(v)));if(e>=-2&&e<4)return v.toFixed(Math.max(0,d-e));let mt=(v/Math.pow(10,e)).toFixed(d);if(Math.abs(+mt)>=10){e++;mt=(v/Math.pow(10,e)).toFixed(d);}return mt+'×10'+Nsup(e);};
+const Nlam=nm=>nm>=1e6?Nsci(nm/1e6)+' mm':nm>=1e3?Nsci(nm/1e3)+' μm':nm>=1?Nsci(nm)+' nm':Nsci(nm*1e3)+' pm';
+const Ntime=s=>s>=1?Nsci(s)+' s':s>=1e-3?Nsci(s*1e3)+' ms':s>=1e-6?Nsci(s*1e6)+' μs':s>=1e-9?Nsci(s*1e9)+' ns':Nsci(s*1e12)+' ps';
+const Nfreq=f=>f>=1e9?Nsci(f/1e9)+' GHz':f>=1e6?Nsci(f/1e6)+' MHz':f>=1e3?Nsci(f/1e3)+' kHz':Nsci(f)+' Hz';
+const Nlen=m=>m>=1e3?Nsci(m/1e3)+' km':m>=1?Nsci(m)+' m':m>=1e-3?Nsci(m*1e3)+' mm':Nsci(m*1e6)+' μm';
+function Nwl2rgb(l){if(l<380||l>750)return null;const t=[[380,[120,0,200]],[440,[0,0,255]],[490,[0,200,255]],[510,[0,200,0]],[580,[230,200,0]],[645,[255,0,0]],[750,[160,0,0]]];for(let i=0;i<t.length-1;i++)if(l<=t[i+1][0]){const f=(l-t[i][0])/(t[i+1][0]-t[i][0]),a=t[i][1],b=t[i+1][1];return 'rgb('+a.map((v,j)=>Math.round(v+(b[j]-v)*f)).join(',')+')';}return '#a00';}
+/* إطار رسم: يحوّل القيم إلى بكسلات ويرسم المحاور */
+function Nfr(g,o){const Lx=o.logx?Math.log10:(v=>v),Ly=o.logy?Math.log10:(v=>v);const xa=Lx(o.xa),xb=Lx(o.xb),ya=Ly(o.ya),yb=Ly(o.yb);
+ const X=x=>o.x0+(Lx(x)-xa)/(xb-xa)*o.w,Y=y=>o.y0-(Ly(y)-ya)/(yb-ya)*o.h;
+ (o.xt||[]).forEach(t=>{const p=X(t);Nln(g,p,o.y0,p,o.y0-o.h,Nc('--grid'),1);Ntx(g,o.xf?o.xf(t):String(t),p,o.y0+24,Nc('--muted'),'center',17);});
+ (o.yt||[]).forEach(t=>{const p=Y(t);Nln(g,o.x0,p,o.x0+o.w,p,Nc('--grid'),1);Ntx(g,o.yf?o.yf(t):String(t),o.x0-8,p+6,Nc('--muted'),'right',17);});
+ Nln(g,o.x0,o.y0,o.x0+o.w,o.y0,Nc('--muted'),2);Nln(g,o.x0,o.y0,o.x0,o.y0-o.h,Nc('--muted'),2);
+ if(o.xl)Ntx(g,o.xl,o.x0+o.w,o.y0+50,Nc('--muted'),'right',18,o.xr);
+ if(o.yl)Ntx(g,o.yl,o.x0+6,o.y0-o.h-10,Nc('--muted'),'left',18,o.yr);
+ return {X,Y,o};}
+function Npl(g,F,f,a,b,n,col,w,dash,logx){const o=F.o;g.save();g.beginPath();g.rect(o.x0,o.y0-o.h-2,o.w+2,o.h+4);g.clip();g.setLineDash(dash||[]);g.beginPath();let st=false;
+ for(let i=0;i<=n;i++){const x=logx?Math.pow(10,Math.log10(a)+(Math.log10(b)-Math.log10(a))*i/n):a+(b-a)*i/n;const y=f(x);const py=F.Y(y),px=F.X(x);if(!isFinite(py)||!isFinite(px)){st=false;continue;}st?g.lineTo(px,py):g.moveTo(px,py);st=true;}
+ g.strokeStyle=col;g.lineWidth=w||2.5;g.stroke();g.setLineDash([]);g.restore();}
+function Narr(g,F,xs,ys,col,w,dash){const o=F.o;g.save();g.beginPath();g.rect(o.x0,o.y0-o.h-2,o.w+2,o.h+4);g.clip();g.setLineDash(dash||[]);g.beginPath();let st=false;for(let i=0;i<xs.length;i++){const px=F.X(xs[i]),py=F.Y(ys[i]);if(!isFinite(py)){st=false;continue;}st?g.lineTo(px,py):g.moveTo(px,py);st=true;}g.strokeStyle=col;g.lineWidth=w||2.5;g.stroke();g.setLineDash([]);g.restore();}
+function Ndot(g,x,y,r,col){g.fillStyle=col;g.beginPath();g.arc(x,y,r,0,7);g.fill();}
+function Nkey(g,items,x,y){items.forEach((it,i)=>{Nln(g,x-40,y+i*30-7,x-6,y+i*30-7,it[1],4,it[2]);Ntx(g,it[0],x-48,y+i*30,Nc('--ink'),'right',18);});}
+/* أزرار اختيار ضمن مجموعة */
+function Npick(sel,cb){document.querySelectorAll(sel).forEach(b=>b.addEventListener('click',()=>{document.querySelectorAll(sel).forEach(x=>x.setAttribute('aria-pressed',x===b));cb(b);}));}
+/* تكامل معادلات المعدل المعيارية (الزمن بوحدة τc) */
+function Nrate(P,tr,Tt,beta,dt){dt=dt||0.02;const n=Math.round(Tt/dt),stp=Math.max(1,Math.floor(n/900)),t=[],A=[],S=[],Pp=[];let a=0,b=1e-6;
+ for(let i=0;i<n;i++){const tt=i*dt,p=P(tt);a+=dt*(p-a-a*b)/tr;b+=dt*((a-1)*b+beta*a);if(b<0)b=0;if(i%stp===0){t.push(tt);A.push(a);S.push(b);Pp.push(p);}}return {t,A,S,P:Pp};}
+function Npeaks(S,frac){const m=Math.max(...S),pk=[];for(let i=1;i<S.length-1;i++)if(S[i]>S[i-1]&&S[i]>=S[i+1]&&S[i]>frac*m)pk.push(i);return pk;}
+
+/* 5 الرنين المغناطيسي: ESR وNMR */
+const RmuB=9.274e-24,RmuN=5.051e-27,RhP=6.626e-34,RkB=1.381e-23;
+let M5=0;
+function setMode5(m){M5=m;const f=N$('i5f');if(m===0){f.min=1;f.max=40;f.step=0.01;f.value=9.5;}else{f.min=10;f.max=600;f.step=1;f.value=400;}dirty=true;}
+Npick('[data-r5]',b=>setMode5(+b.dataset.r5));
+N$('p5a').onclick=()=>{document.querySelector('[data-r5="0"]').click();N$('i5B').value=0.339;dirty=true;};
+N$('p5b').onclick=()=>{document.querySelector('[data-r5="1"]').click();N$('i5B').value=9.39;dirty=true;};
+function lab5(){const g=Ng('c5'),B=Nv('i5B','o5B',v=>v.toFixed(3)),fu=M5===0?1e9:1e6,nu=+N$('i5f').value*fu;N$('o5f').textContent=Nfreq(nu);
+ const gf=M5===0?2.0023:5.586,mu=M5===0?RmuB:RmuN,dE=gf*mu*B,Bres=RhP*nu/(gf*mu/1),nuB=dE/RhP,pop=RhP*nu/(2*RkB*300);
+ Nro('r5a',(M5===0?'ESR (إلكترون، g = 2.0023)':'NMR (بروتون، g_N = 5.586)')+': ΔE = gμB = '+Nsci(dE/1.602e-19*1e6,3)+' μeV ، أي تردد '+Nfreq(nuB));
+ Nro('r5b','شرط الرنين hν₀ = gμB₀ ⟹ B₀ = '+Nsci(Bres,3)+' T عند ν₀ = '+Nfreq(nu));
+ Nro('r5c','فرق التعداد النسبي عند 300 K: ΔN/N ≈ hν₀/(2kT) = '+Nsci(pop,2)+' ؛ لذلك الإشارة ضعيفة وتحتاج مجالات كبيرة');
+ const ink=Nc('--ink'),mu_=Nc('--muted'),Bmax=M5===0?Math.max(1,Bres*2):Math.max(12,Bres*1.3),k=1;
+ const F=Nfr(g,{x0:90,y0:540,w:470,h:460,xa:0,xb:Bmax,ya:-1,yb:1,xt:[0,Bmax/2,Bmax].map(v=>+v.toPrecision(2)),xl:'B (T)',yl:'E (نسبية)'});
+ Npl(g,F,b=>b/Bmax,0,Bmax,100,Nc('--o'),3);Npl(g,F,b=>-b/Bmax,0,Bmax,100,Nc('--b'),3);Ntx(g,M5===0?'m_s = +½':'m_I = −½',F.X(Bmax)-6,F.Y(1)-10,Nc('--o'),'right',17);Ntx(g,M5===0?'m_s = −½':'m_I = +½',F.X(Bmax)-6,F.Y(-1)+24,Nc('--b'),'right',17);
+ if(Bres<Bmax){Nar(g,F.X(Bres),F.Y(-Bres/Bmax),F.X(Bres),F.Y(Bres/Bmax)+3,Nc('--r'),3);Ntx(g,'hν₀',F.X(Bres)+8,F.Y(0),Nc('--r'),'left',18);}
+ Nln(g,F.X(Math.min(B,Bmax)),F.Y(-1),F.X(Math.min(B,Bmax)),F.Y(1),ink,1.5,[5,5]);
+ const w=Bres*0.004+1e-6,L=b=>1/(1+Math.pow((b-Bres)/w,2)),D=b=>-2*(b-Bres)/(w*w)/Math.pow(1+Math.pow((b-Bres)/w,2),2)*w/0.65;
+ const a=Bres-12*w,bb=Bres+12*w,G=Nfr(g,{x0:680,y0:300,w:480,h:220,xa:a,xb:bb,ya:-0.1,yb:1.1,xt:[a,Bres,bb].map(v=>+v.toPrecision(4)),yl:'الامتصاص'});
+ Npl(g,G,L,a,bb,300,Nc('--o'),3);if(B>=a&&B<=bb)Ndot(g,G.X(B),G.Y(L(B)),9,Nc('--r'));
+ const H=Nfr(g,{x0:680,y0:560,w:480,h:200,xa:a,xb:bb,ya:-1.1,yb:1.1,xt:[a,Bres,bb].map(v=>+v.toPrecision(4)),xl:'B (T)',yl:M5===0?'المشتقة الأولى (كما يعرضها مطياف ESR)':'المشتقة الأولى'});
+ Npl(g,H,D,a,bb,300,Nc('--b'),2.5);Nln(g,H.X(a),H.Y(0),H.X(bb),H.Y(0),mu_,1);}
+
+const LABS={t1:lab1,t2:lab2,t3:lab3,t4:lab4,t5:lab5};const ANIM=new Set(["t1"]);let T0=performance.now();
 function loop(t){if(dirty||ANIM.has(active)){dirty=false;LABS[active]((t-T0)/1000);}requestAnimationFrame(loop);}
 if(document.fonts&&document.fonts.ready)document.fonts.ready.then(()=>dirty=true);
 requestAnimationFrame(loop);
