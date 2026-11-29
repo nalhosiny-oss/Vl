@@ -73,15 +73,20 @@ html.vl-solo #vlFS,html.vl-solo #vlLaunch{display:none!important}
 <body>
 <div class="wrap">
 <header><h1>Electric Fields Lab</h1><p>Physics 1 (Engineering &amp; Computing) – Chapter 6. Change the values and watch the result, then use the example buttons to check your solutions and answer the question under each experiment.</p></header>
-<nav class="tabs" role="tablist" aria-label="Experiments"><button role="tab" aria-selected="true" data-t="t1">Coulomb's law</button><button role="tab" aria-selected="false" data-t="t2">Equilibrium point</button><button role="tab" aria-selected="false" data-t="t3">Field of two charges</button><button role="tab" aria-selected="false" data-t="t4">Charge moving in a field</button><button role="tab" aria-selected="false" data-t="t5">Field lines</button><button role="tab" aria-selected="false" data-t="t6">Charging by induction</button></nav>
-<section class="lab on" id="t1" role="tabpanel"><canvas id="c1" width="1200" height="600" aria-label="The force between two charges"></canvas><div class="ctrl">
+<nav class="tabs" role="tablist" aria-label="Experiments"><button role="tab" aria-selected="true" data-t="t1">1. Charging by induction</button>
+  <button role="tab" aria-selected="false" data-t="t2">2. Coulomb's law</button>
+  <button role="tab" aria-selected="false" data-t="t3">3. Equilibrium point</button>
+  <button role="tab" aria-selected="false" data-t="t4">4. Field of two charges</button>
+  <button role="tab" aria-selected="false" data-t="t5">5. Field lines</button>
+  <button role="tab" aria-selected="false" data-t="t6">6. Charge moving in a field</button></nav>
+<section class="lab" id="t2" role="tabpanel"><canvas id="c1" width="1200" height="600" aria-label="The force between two charges"></canvas><div class="ctrl">
 <label><span>q₁ (μC)</span> <b id="o1a">2.0</b></label><input id="i1a" type="range" min="-10" max="10" step="0.1" value="2">
 <label><span>q₂ (μC)</span> <b id="o1b">-3.0</b></label><input id="i1b" type="range" min="-10" max="10" step="0.1" value="-3">
 <label><span>Separation r (cm)</span> <b id="o1r">20.0</b></label><input id="i1r" type="range" min="1" max="100" step="0.5" value="20">
 <div class="readout"><span class="eq" id="r1a"></span><span id="r1b"></span></div>
 <div class="task"><h3>Question</h3>Double the distance between the charges. By what factor does the force decrease?</div></div></section>
 
-<section class="lab" id="t2" role="tabpanel"><canvas id="c2" width="1200" height="600" aria-label="The point where the net force vanishes between two charges"></canvas><div class="ctrl">
+<section class="lab" id="t3" role="tabpanel"><canvas id="c2" width="1200" height="600" aria-label="The point where the net force vanishes between two charges"></canvas><div class="ctrl">
 <label><span>q₁ at x = a (μC)</span> <b id="o2a">15.0</b></label><input id="i2a" type="range" min="1" max="30" step="0.5" value="15">
 <label><span>q₂ at the origin (μC)</span> <b id="o2b">6.0</b></label><input id="i2b" type="range" min="1" max="30" step="0.5" value="6">
 <label><span>Distance a (m)</span> <b id="o2d">2.00</b></label><input id="i2d" type="range" min="0.5" max="4" step="0.05" value="2">
@@ -90,7 +95,7 @@ html.vl-solo #vlFS,html.vl-solo #vlLaunch{display:none!important}
 <div class="readout"><span class="eq" id="r2a"></span><span class="eq" id="r2b"></span></div>
 <div class="task"><h3>Question</h3>Why is there no equilibrium point outside the region between the two positive charges?</div></div></section>
 
-<section class="lab" id="t3" role="tabpanel"><canvas id="c3" width="1200" height="600" aria-label="The electric field of two charges at a point"></canvas><div class="ctrl">
+<section class="lab" id="t4" role="tabpanel"><canvas id="c3" width="1200" height="600" aria-label="The electric field of two charges at a point"></canvas><div class="ctrl">
 <label><span>q₁ at (0, y₁) (μC)</span> <b id="o3a">7.0</b></label><input id="i3a" type="range" min="-10" max="10" step="0.5" value="7">
 <label><span>y₁ (m)</span> <b id="o3y">0.30</b></label><input id="i3y" type="range" min="0.1" max="1" step="0.01" value="0.3">
 <label><span>q₂ at the origin (μC)</span> <b id="o3b">-5.0</b></label><input id="i3b" type="range" min="-10" max="10" step="0.5" value="-5">
@@ -99,14 +104,14 @@ html.vl-solo #vlFS,html.vl-solo #vlLaunch{display:none!important}
 <div class="readout"><span class="eq" id="r3a"></span><span class="eq" id="r3b"></span></div>
 <div class="task"><h3>Question</h3>Change the sign of q₂. How does the direction of the net field at P change?</div></div></section>
 
-<section class="lab" id="t4" role="tabpanel"><canvas id="c4" width="1200" height="600" aria-label="A charged particle between two plates"></canvas><div class="ctrl">
+<section class="lab" id="t6" role="tabpanel"><canvas id="c4" width="1200" height="600" aria-label="A charged particle between two plates"></canvas><div class="ctrl">
 <div class="row"><button class="btn" type="button" data-pt="e" aria-pressed="true">Electron</button><button class="btn" type="button" data-pt="p" aria-pressed="false">Proton</button></div>
 <label><span>Field E (N/C)</span> <b id="o4e">200</b></label><input id="i4e" type="range" min="0" max="2000" step="10" value="200">
 <label><span>Horizontal speed vᵢ (×10⁶ m/s)</span> <b id="o4v">3.0</b></label><input id="i4v" type="range" min="0.5" max="10" step="0.1" value="3">
 <label><span>Plate length L (cm)</span> <b id="o4l">10.0</b></label><input id="i4l" type="range" min="1" max="20" step="0.5" value="10">
 <div class="readout"><span class="eq" id="r4a"></span><span class="eq" id="r4b"></span><span class="eq" id="r4c"></span></div>
 <div class="task"><h3>Question</h3>Why is the electron deflected far more than the proton in the same field?</div></div></section>
-<section class="lab" id="t5" role="tabpanel"><canvas id="c5" width="1200" height="600" aria-label="Electric field lines"></canvas><div class="ctrl"><div class="row"><button class="btn sel" type="button" data-c5="0" aria-pressed="false">Positive charge</button><button class="btn sel" type="button" data-c5="1" aria-pressed="false">Negative charge</button><button class="btn sel" type="button" data-c5="2" aria-pressed="false">Two positive charges</button><button class="btn sel" type="button" data-c5="3" aria-pressed="true">Dipole</button><button class="btn sel" type="button" data-c5="4" aria-pressed="false">+2q and −q</button></div><label><span>Separation (relative units)</span> <b id="o5d"></b></label><input id="i5d" type="range" min="1" max="4" step="0.1" value="2.5"><div class="readout"><span class="eq" id="r5a"></span><span class="eq" id="r5b"></span><span class="eq" id="r5c"></span></div><div class="task"><h3>Question</h3>Why can field lines never cross? Where is the dipole field strongest? Compare the number of lines at each charge for +2q and −q: where do the extra lines go?</div></div></section><section class="lab" id="t6" role="tabpanel"><canvas id="c6" width="1200" height="600" aria-label="Charge properties and charging by induction"></canvas><div class="ctrl"><div class="row"><button class="btn sel" type="button" data-s6="0" aria-pressed="true">1</button><button class="btn sel" type="button" data-s6="1" aria-pressed="false">2</button><button class="btn sel" type="button" data-s6="2" aria-pressed="false">3</button><button class="btn sel" type="button" data-s6="3" aria-pressed="false">4</button><button class="btn sel" type="button" data-s6="4" aria-pressed="false">5</button></div><div class="row"><button class="btn" type="button" id="rod6">Rod: negative</button></div><div class="readout"><span class="eq" id="r6a"></span><span class="eq" id="r6b"></span><span class="eq" id="r6c"></span></div><div class="task"><h3>Question</h3>Step through 1 to 5. Why is the final charge on the sphere opposite to the rod's charge? What would happen if the rod were removed before disconnecting the ground?</div></div></section>
+<section class="lab" id="t5" role="tabpanel"><canvas id="c5" width="1200" height="600" aria-label="Electric field lines"></canvas><div class="ctrl"><div class="row"><button class="btn sel" type="button" data-c5="0" aria-pressed="false">Positive charge</button><button class="btn sel" type="button" data-c5="1" aria-pressed="false">Negative charge</button><button class="btn sel" type="button" data-c5="2" aria-pressed="false">Two positive charges</button><button class="btn sel" type="button" data-c5="3" aria-pressed="true">Dipole</button><button class="btn sel" type="button" data-c5="4" aria-pressed="false">+2q and −q</button></div><label><span>Separation (relative units)</span> <b id="o5d"></b></label><input id="i5d" type="range" min="1" max="4" step="0.1" value="2.5"><div class="readout"><span class="eq" id="r5a"></span><span class="eq" id="r5b"></span><span class="eq" id="r5c"></span></div><div class="task"><h3>Question</h3>Why can field lines never cross? Where is the dipole field strongest? Compare the number of lines at each charge for +2q and −q: where do the extra lines go?</div></div></section><section class="lab on" id="t1" role="tabpanel"><canvas id="c6" width="1200" height="600" aria-label="Charge properties and charging by induction"></canvas><div class="ctrl"><div class="row"><button class="btn sel" type="button" data-s6="0" aria-pressed="true">1</button><button class="btn sel" type="button" data-s6="1" aria-pressed="false">2</button><button class="btn sel" type="button" data-s6="2" aria-pressed="false">3</button><button class="btn sel" type="button" data-s6="3" aria-pressed="false">4</button><button class="btn sel" type="button" data-s6="4" aria-pressed="false">5</button></div><div class="row"><button class="btn" type="button" id="rod6">Rod: negative</button></div><div class="readout"><span class="eq" id="r6a"></span><span class="eq" id="r6b"></span><span class="eq" id="r6c"></span></div><div class="task"><h3>Question</h3>Step through 1 to 5. Why is the final charge on the sphere opposite to the rod's charge? What would happen if the rod were removed before disconnecting the ground?</div></div></section>
 <footer>Built with AI under the supervision of Prof. Najm Al-Hosiny – Physics 1 (Engineering &amp; Computing), Chapter 6. Works on any phone or computer; nothing to install.</footer>
 </div>
 <script>
@@ -150,7 +155,7 @@ function lab4(){const g=ctx('c4'),E=sl('i4e','o4e'),vi=sl('i4v','o4v',v=>v.toFix
  $('r4a').textContent='a = qE/m = '+sci(a)+' m/s²';$('r4b').textContent='t = L/vᵢ = '+sci(tt)+' s';$('r4c').textContent='y = ½at² = '+sci(y*100)+' cm';
  g.fillStyle=css('--r');g.fillRect(200,100,800,14);g.fillStyle=css('--b');g.fillRect(200,486,800,14);const yp=Math.max(-190,Math.min(190,-y*100*40));curve(g,q=>{const s=(q-200)/800;return 300+yp*s*s;},200,1000,css('--o'),3);seg(g,60,300,200,300,css('--o'),3);
  text(g,'+ + + + + + +',600,90,css('--r'),'center',22);text(g,'− − − − − − −',600,530,css('--b'),'center',22);text(g,'Path exaggerated vertically',1000,575,css('--muted'),'right',18);}
-const LABS={t1:lab1,t2:lab2,t3:lab3,t4:lab4};
+const LABS={t2:lab1,t3:lab2,t4:lab3,t6:lab4};
 /* ===== إضافات نوفمبر 2026: أدوات رسم مشتركة ===== */
 const N$=id=>document.getElementById(id);
 const Nc=n=>getComputedStyle(document.documentElement).getPropertyValue(n).trim();
@@ -236,7 +241,7 @@ function lab6(){const g=Ng('c6'),e=1.602e-19,nE=S6>=2?(R6<0?8:16):12,net=12-nE;
  if(S6===2){Nln(g,620,300,900,300,ink,3);Nln(g,900,300,900,380,ink,3);[0,1,2].forEach(k=>Nln(g,870+k*10,380+k*10,930-k*10,380+k*10,ink,3));Ntx(g,TX.ground,900,440,ink,'center',17);
   const ph=(performance.now()/600)%1;for(let k=0;k<3;k++){const u=(ph+k/3)%1;Ndot(g,R6<0?620+u*280:900-u*280,300,6,Nc('--b'));}}}
 
-function loop(t){T=reduce?0:t/1000;const F_={t1:typeof lab1!=='undefined'?lab1:null,t2:typeof lab2!=='undefined'?lab2:null,t3:typeof lab3!=='undefined'?lab3:null,t4:typeof lab4!=='undefined'?lab4:null,t5:typeof lab5!=='undefined'?lab5:null,t6:typeof lab6!=='undefined'?lab6:null,t7:typeof lab7!=='undefined'?lab7:null,t8:typeof lab8!=='undefined'?lab8:null}[active];if(F_)F_(t);requestAnimationFrame(loop);}
+function loop(t){T=reduce?0:t/1000;const F_={t2:typeof lab1!=='undefined'?lab1:null,t3:typeof lab2!=='undefined'?lab2:null,t4:typeof lab3!=='undefined'?lab3:null,t6:typeof lab4!=='undefined'?lab4:null,t5:typeof lab5!=='undefined'?lab5:null,t1:typeof lab6!=='undefined'?lab6:null,t7:typeof lab7!=='undefined'?lab7:null,t8:typeof lab8!=='undefined'?lab8:null}[active];if(F_)F_(t);requestAnimationFrame(loop);}
 requestAnimationFrame(loop);
 })();
 </script>

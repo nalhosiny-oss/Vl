@@ -73,8 +73,13 @@ html.vl-solo #vlFS,html.vl-solo #vlLaunch{display:none!important}
 <body>
 <div class="wrap">
 <header><h1>Light and Optics Lab</h1><p>Physics 1 (Engineering &amp; Computing) – Chapter 9. Change the values and watch the result, then use the example buttons to check your solutions and answer the question under each experiment.</p></header>
-<nav class="tabs" role="tablist" aria-label="Experiments"><button role="tab" aria-selected="true" data-t="t1">Reflection & refraction</button><button role="tab" aria-selected="false" data-t="t2">Spherical mirrors</button><button role="tab" aria-selected="false" data-t="t3">Thin lenses</button><button role="tab" aria-selected="false" data-t="t4">Apparent depth</button><button role="tab" aria-selected="false" data-t="t5">Plane mirror</button><button role="tab" aria-selected="false" data-t="t6">Nature of light</button></nav>
-<section class="lab on" id="t1" role="tabpanel"><canvas id="c1" width="1200" height="600" aria-label="Reflection and refraction at a surface"></canvas><div class="ctrl">
+<nav class="tabs" role="tablist" aria-label="Experiments"><button role="tab" aria-selected="true" data-t="t1">1. Nature of light</button>
+  <button role="tab" aria-selected="false" data-t="t2">2. Reflection & refraction</button>
+  <button role="tab" aria-selected="false" data-t="t3">3. Plane mirror</button>
+  <button role="tab" aria-selected="false" data-t="t4">4. Spherical mirrors</button>
+  <button role="tab" aria-selected="false" data-t="t5">5. Apparent depth</button>
+  <button role="tab" aria-selected="false" data-t="t6">6. Thin lenses</button></nav>
+<section class="lab" id="t2" role="tabpanel"><canvas id="c1" width="1200" height="600" aria-label="Reflection and refraction at a surface"></canvas><div class="ctrl">
 <label><span>n₁</span> <b id="o1a">1.00</b></label><input id="i1a" type="range" min="1" max="2.5" step="0.01" value="1">
 <label><span>n₂</span> <b id="o1b">1.47</b></label><input id="i1b" type="range" min="1" max="2.5" step="0.01" value="1.47">
 <label><span>Angle of incidence θ₁</span> <b id="o1t">40.0°</b></label><input id="i1t" type="range" min="0" max="89" step="0.5" value="40">
@@ -82,14 +87,14 @@ html.vl-solo #vlFS,html.vl-solo #vlLaunch{display:none!important}
 <div class="readout"><span class="eq" id="r1a"></span><span class="eq" id="r1b"></span></div>
 <div class="task"><h3>Question</h3>Make n₁ larger than n₂ and increase the angle. At what angle does the refracted ray disappear?</div></div></section>
 
-<section class="lab" id="t2" role="tabpanel"><canvas id="c2" width="1200" height="600" aria-label="A spherical mirror forming an image"></canvas><div class="ctrl">
+<section class="lab" id="t4" role="tabpanel"><canvas id="c2" width="1200" height="600" aria-label="A spherical mirror forming an image"></canvas><div class="ctrl">
 <div class="row"><button class="btn" type="button" data-mm="1" aria-pressed="true">Concave</button><button class="btn" type="button" data-mm="-1" aria-pressed="false">Convex</button></div>
 <label><span>|f| (cm)</span> <b id="o2f">20.0</b></label><input id="i2f" type="range" min="5" max="50" step="0.5" value="20">
 <label><span>Object distance p (cm)</span> <b id="o2p">40.0</b></label><input id="i2p" type="range" min="2" max="100" step="0.5" value="40">
 <div class="readout"><span class="eq" id="r2a"></span><span class="eq" id="r2b"></span></div>
 <div class="task"><h3>Question</h3>Move the object from far away toward the concave mirror. When does the image change from real to virtual?</div></div></section>
 
-<section class="lab" id="t3" role="tabpanel"><canvas id="c3" width="1200" height="600" aria-label="A thin lens forming an image"></canvas><div class="ctrl">
+<section class="lab" id="t6" role="tabpanel"><canvas id="c3" width="1200" height="600" aria-label="A thin lens forming an image"></canvas><div class="ctrl">
 <div class="row"><button class="btn" type="button" data-ll="1" aria-pressed="true">Converging</button><button class="btn" type="button" data-ll="-1" aria-pressed="false">Diverging</button></div>
 <label><span>|f| (cm)</span> <b id="o3f">15.0</b></label><input id="i3f" type="range" min="5" max="50" step="0.5" value="15">
 <label><span>Object distance p (cm)</span> <b id="o3p">30.0</b></label><input id="i3p" type="range" min="2" max="100" step="0.5" value="30">
@@ -98,13 +103,13 @@ html.vl-solo #vlFS,html.vl-solo #vlLaunch{display:none!important}
 <div class="readout"><span class="eq" id="r3a"></span><span id="r3b"></span><span class="eq" id="r3c"></span></div>
 <div class="task"><h3>Question</h3>For a converging lens, what object distance gives a real image exactly the same size as the object?</div></div></section>
 
-<section class="lab" id="t4" role="tabpanel"><canvas id="c4" width="1200" height="600" aria-label="Apparent depth"></canvas><div class="ctrl">
+<section class="lab" id="t5" role="tabpanel"><canvas id="c4" width="1200" height="600" aria-label="Apparent depth"></canvas><div class="ctrl">
 <label><span>Index of the object's medium n₁</span> <b id="o4a">1.33</b></label><input id="i4a" type="range" min="1" max="2.5" step="0.01" value="1.33">
 <label><span>Index of the observer's medium n₂</span> <b id="o4b">1.00</b></label><input id="i4b" type="range" min="1" max="2.5" step="0.01" value="1">
 <label><span>Real depth p (cm)</span> <b id="o4p">100.0</b></label><input id="i4p" type="range" min="1" max="200" step="0.5" value="100">
 <div class="readout"><span class="eq" id="r4a"></span></div>
 <div class="task"><h3>Question</h3>Why does a swimming pool look shallower than it really is?</div></div></section>
-<section class="lab" id="t5" role="tabpanel"><canvas id="c5" width="1200" height="600" aria-label="Image formation in a plane mirror"></canvas><div class="ctrl"><div class="row"><button class="btn sel" type="button" data-m5="0" aria-pressed="true">One mirror</button><button class="btn sel" type="button" data-m5="1" aria-pressed="false">Two mirrors at an angle</button></div><label><span>Object distance p (cm)</span> <b id="o5p"></b></label><input id="i5p" type="range" min="5" max="40" step="1" value="20"><label><span>Eye height (cm)</span> <b id="o5e"></b></label><input id="i5e" type="range" min="0" max="30" step="1" value="15"><div class="row"><button class="btn sel" type="button" data-a5="90" aria-pressed="false">90°</button><button class="btn sel" type="button" data-a5="60" aria-pressed="true">60°</button><button class="btn sel" type="button" data-a5="45" aria-pressed="false">45°</button><button class="btn sel" type="button" data-a5="30" aria-pressed="false">30°</button></div><div class="readout"><span class="eq" id="r5a"></span><span class="eq" id="r5b"></span><span class="eq" id="r5c"></span></div><div class="task"><h3>Question</h3>Why does a plane-mirror image look reversed left to right? How many images do you see between two mirrors at 60°? What happens as the angle gets smaller?</div></div></section><section class="lab" id="t6" role="tabpanel"><canvas id="c6" width="1200" height="600" aria-label="Electromagnetic spectrum and c = fλ"></canvas><div class="ctrl"><label><span>Wavelength λ</span> <b id="o6l"></b></label><input id="i6l" type="range" min="-12" max="3" step="0.001" value="-6.2596"><label><span>Refractive index of the medium n</span> <b id="o6n"></b></label><input id="i6n" type="range" min="1" max="2.5" step="0.01" value="1.33"><div class="row"><button class="btn" type="button" data-l6="-11.0">X-ray</button><button class="btn" type="button" data-l6="-6.2596">Green</button><button class="btn" type="button" data-l6="-5.0">Infrared</button><button class="btn" type="button" data-l6="-0.9208">Microwave</button><button class="btn" type="button" data-l6="0.4771">FM</button></div><div class="readout"><span class="eq" id="r6a"></span><span class="eq" id="r6b"></span><span class="eq" id="r6c"></span></div><div class="task"><h3>Question</h3>When light passes from air into water (n = 1.33), which quantity changes: frequency, wavelength or speed? Why do X-ray photons carry far more energy than radio photons?</div></div></section>
+<section class="lab" id="t3" role="tabpanel"><canvas id="c5" width="1200" height="600" aria-label="Image formation in a plane mirror"></canvas><div class="ctrl"><div class="row"><button class="btn sel" type="button" data-m5="0" aria-pressed="true">One mirror</button><button class="btn sel" type="button" data-m5="1" aria-pressed="false">Two mirrors at an angle</button></div><label><span>Object distance p (cm)</span> <b id="o5p"></b></label><input id="i5p" type="range" min="5" max="40" step="1" value="20"><label><span>Eye height (cm)</span> <b id="o5e"></b></label><input id="i5e" type="range" min="0" max="30" step="1" value="15"><div class="row"><button class="btn sel" type="button" data-a5="90" aria-pressed="false">90°</button><button class="btn sel" type="button" data-a5="60" aria-pressed="true">60°</button><button class="btn sel" type="button" data-a5="45" aria-pressed="false">45°</button><button class="btn sel" type="button" data-a5="30" aria-pressed="false">30°</button></div><div class="readout"><span class="eq" id="r5a"></span><span class="eq" id="r5b"></span><span class="eq" id="r5c"></span></div><div class="task"><h3>Question</h3>Why does a plane-mirror image look reversed left to right? How many images do you see between two mirrors at 60°? What happens as the angle gets smaller?</div></div></section><section class="lab on" id="t1" role="tabpanel"><canvas id="c6" width="1200" height="600" aria-label="Electromagnetic spectrum and c = fλ"></canvas><div class="ctrl"><label><span>Wavelength λ</span> <b id="o6l"></b></label><input id="i6l" type="range" min="-12" max="3" step="0.001" value="-6.2596"><label><span>Refractive index of the medium n</span> <b id="o6n"></b></label><input id="i6n" type="range" min="1" max="2.5" step="0.01" value="1.33"><div class="row"><button class="btn" type="button" data-l6="-11.0">X-ray</button><button class="btn" type="button" data-l6="-6.2596">Green</button><button class="btn" type="button" data-l6="-5.0">Infrared</button><button class="btn" type="button" data-l6="-0.9208">Microwave</button><button class="btn" type="button" data-l6="0.4771">FM</button></div><div class="readout"><span class="eq" id="r6a"></span><span class="eq" id="r6b"></span><span class="eq" id="r6c"></span></div><div class="task"><h3>Question</h3>When light passes from air into water (n = 1.33), which quantity changes: frequency, wavelength or speed? Why do X-ray photons carry far more energy than radio photons?</div></div></section>
 <footer>Built with AI under the supervision of Prof. Najm Al-Hosiny – Physics 1 (Engineering &amp; Computing), Chapter 9. Works on any phone or computer; nothing to install.</footer>
 </div>
 <script>
@@ -146,7 +151,7 @@ function lab3(){const g=ctx('c3'),f=ll*sl('i3f','o3f',v=>v.toFixed(1)),p=sl('i3p
 function lab4(){const g=ctx('c4'),n1=sl('i4a','o4a',v=>v.toFixed(2)),n2=sl('i4b','o4b',v=>v.toFixed(2)),p=sl('i4p','o4p',v=>v.toFixed(1)),q=p*n2/n1;$('r4a').textContent='|q| = (n₂/n₁) p = '+q.toFixed(1)+' cm';
  const sy=150,sc=2;g.fillStyle=css('--b');g.globalAlpha=.2;g.fillRect(60,sy,1080,420);g.globalAlpha=1;seg(g,60,sy,1140,sy,css('--ink'),2);g.fillStyle='#C9A227';g.beginPath();g.ellipse(500,sy+p*sc,40,12,0,0,7);g.fill();g.globalAlpha=.45;g.beginPath();g.ellipse(500,sy+q*sc,40,12,0,0,7);g.fill();g.globalAlpha=1;
  text(g,'real',560,sy+p*sc+8,css('--ink'),'left',20);text(g,'apparent',560,sy+q*sc+8,css('--o'),'left',20);text(g,'observer above the surface',600,120,css('--muted'),'center',20);}
-const LABS={t1:lab1,t2:lab2,t3:lab3,t4:lab4};
+const LABS={t2:lab1,t4:lab2,t6:lab3,t5:lab4};
 /* ===== إضافات نوفمبر 2026: أدوات رسم مشتركة ===== */
 const N$=id=>document.getElementById(id);
 const Nc=n=>getComputedStyle(document.documentElement).getPropertyValue(n).trim();
@@ -232,7 +237,7 @@ function lab6(){const g=Ng('c6'),lg=+N$('i6l').value,lam=Math.pow(10,lg),n=Nv('i
   Nln(g,300,y+50,300+L,y+50,Nc('--muted'),2);Ntx(g,q[1]===1?'λ':'λ/n',300+L/2,y+72,Nc('--muted'),'center',17);});
 }
 
-function loop(t){T=reduce?0:t/1000;const F_={t1:typeof lab1!=='undefined'?lab1:null,t2:typeof lab2!=='undefined'?lab2:null,t3:typeof lab3!=='undefined'?lab3:null,t4:typeof lab4!=='undefined'?lab4:null,t5:typeof lab5!=='undefined'?lab5:null,t6:typeof lab6!=='undefined'?lab6:null,t7:typeof lab7!=='undefined'?lab7:null,t8:typeof lab8!=='undefined'?lab8:null}[active];if(F_)F_(t);requestAnimationFrame(loop);}
+function loop(t){T=reduce?0:t/1000;const F_={t2:typeof lab1!=='undefined'?lab1:null,t4:typeof lab2!=='undefined'?lab2:null,t6:typeof lab3!=='undefined'?lab3:null,t5:typeof lab4!=='undefined'?lab4:null,t3:typeof lab5!=='undefined'?lab5:null,t1:typeof lab6!=='undefined'?lab6:null,t7:typeof lab7!=='undefined'?lab7:null,t8:typeof lab8!=='undefined'?lab8:null}[active];if(F_)F_(t);requestAnimationFrame(loop);}
 requestAnimationFrame(loop);
 })();
 </script>

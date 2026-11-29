@@ -73,15 +73,20 @@ html.vl-solo #vlFS,html.vl-solo #vlLaunch{display:none!important}
 <body>
 <div class="wrap">
 <header><h1>Vectors Lab</h1><p>Physics 1 (Engineering &amp; Computing) – Chapter 1. Change the values and watch the result, then use the example buttons to check your solutions and answer the question under each experiment.</p></header>
-<nav class="tabs" role="tablist" aria-label="Experiments"><button role="tab" aria-selected="true" data-t="t1">Polar coordinates</button><button role="tab" aria-selected="false" data-t="t2">Graphical addition</button><button role="tab" aria-selected="false" data-t="t3">Components</button><button role="tab" aria-selected="false" data-t="t4">Adding by components</button><button role="tab" aria-selected="false" data-t="t5">Multiplying by a scalar</button><button role="tab" aria-selected="false" data-t="t6">Units and conversion</button></nav>
-<section class="lab on" id="t1" role="tabpanel"><canvas id="c1" width="1200" height="600" aria-label="A point in Cartesian and polar coordinates"></canvas><div class="ctrl">
+<nav class="tabs" role="tablist" aria-label="Experiments"><button role="tab" aria-selected="true" data-t="t1">1. Units and conversion</button>
+  <button role="tab" aria-selected="false" data-t="t2">2. Polar coordinates</button>
+  <button role="tab" aria-selected="false" data-t="t3">3. Multiplying by a scalar</button>
+  <button role="tab" aria-selected="false" data-t="t4">4. Graphical addition</button>
+  <button role="tab" aria-selected="false" data-t="t5">5. Components</button>
+  <button role="tab" aria-selected="false" data-t="t6">6. Adding by components</button></nav>
+<section class="lab" id="t2" role="tabpanel"><canvas id="c1" width="1200" height="600" aria-label="A point in Cartesian and polar coordinates"></canvas><div class="ctrl">
 <label><span>x coordinate (m)</span> <b id="o1x">-3.50</b></label><input id="i1x" type="range" min="-5" max="5" step="0.05" value="-3.5">
 <label><span>y coordinate (m)</span> <b id="o1y">-2.50</b></label><input id="i1y" type="range" min="-4" max="4" step="0.05" value="-2.5">
 <div class="row"><button class="btn" type="button" id="p1">Example: point (−3.50, −2.50) m</button></div>
 <div class="readout"><span class="eq" id="r1a"></span><span class="eq" id="r1b"></span></div>
 <div class="task"><h3>Question</h3>Move the point into each of the four quadrants. When must you add 180° to the angle your calculator gives you?</div></div></section>
 
-<section class="lab" id="t2" role="tabpanel"><canvas id="c2" width="1200" height="600" aria-label="Adding two vectors with the triangle method"></canvas><div class="ctrl">
+<section class="lab" id="t4" role="tabpanel"><canvas id="c2" width="1200" height="600" aria-label="Adding two vectors with the triangle method"></canvas><div class="ctrl">
 <label><span>Magnitude of A</span> <b id="o2a">20.0</b></label><input id="i2a" type="range" min="0" max="40" step="0.5" value="20">
 <label><span>Direction of A (from east)</span> <b id="o2t">90°</b></label><input id="i2t" type="range" min="0" max="360" step="1" value="90">
 <label><span>Magnitude of B</span> <b id="o2b">35.0</b></label><input id="i2b" type="range" min="0" max="40" step="0.5" value="35">
@@ -90,13 +95,13 @@ html.vl-solo #vlFS,html.vl-solo #vlLaunch{display:none!important}
 <div class="readout"><span class="eq" id="r2a"></span><span id="r2b"></span></div>
 <div class="task"><h3>Question</h3>Does R change if you start with B and then add A? Predict it, then check the magnitude.</div></div></section>
 
-<section class="lab" id="t3" role="tabpanel"><canvas id="c3" width="1200" height="600" aria-label="Resolving a vector into two components"></canvas><div class="ctrl">
+<section class="lab" id="t5" role="tabpanel"><canvas id="c3" width="1200" height="600" aria-label="Resolving a vector into two components"></canvas><div class="ctrl">
 <label><span>Magnitude A</span> <b id="o3a">5.0</b></label><input id="i3a" type="range" min="0" max="10" step="0.1" value="5">
 <label><span>Angle θ</span> <b id="o3t">30°</b></label><input id="i3t" type="range" min="0" max="360" step="1" value="30">
 <div class="readout"><span class="eq" id="r3a"></span><span class="eq" id="r3b"></span><span class="eq" id="r3c"></span></div>
 <div class="task"><h3>Question</h3>For which angles is Aₓ negative? For which angles is A<sub>y</sub> zero?</div></div></section>
 
-<section class="lab" id="t4" role="tabpanel"><canvas id="c4" width="1200" height="600" aria-label="Adding vectors by components"></canvas><div class="ctrl">
+<section class="lab" id="t6" role="tabpanel"><canvas id="c4" width="1200" height="600" aria-label="Adding vectors by components"></canvas><div class="ctrl">
 <label><span>Aₓ</span> <b id="o4ax">2.0</b></label><input id="i4ax" type="range" min="-5" max="5" step="0.5" value="2">
 <label><span>A<sub>y</sub></span> <b id="o4ay">2.0</b></label><input id="i4ay" type="range" min="-5" max="5" step="0.5" value="2">
 <label><span>Bₓ</span> <b id="o4bx">2.0</b></label><input id="i4bx" type="range" min="-5" max="5" step="0.5" value="2">
@@ -105,11 +110,11 @@ html.vl-solo #vlFS,html.vl-solo #vlLaunch{display:none!important}
 <div class="readout"><span class="eq" id="r4a"></span><span class="eq" id="r4b"></span></div>
 <div class="task"><h3>Question</h3>Set B = −A. What is the resultant vector?</div></div></section>
 
-<section class="lab" id="t5" role="tabpanel"><canvas id="c5" width="1200" height="600" aria-label="Multiplying a vector by a number"></canvas><div class="ctrl">
+<section class="lab" id="t3" role="tabpanel"><canvas id="c5" width="1200" height="600" aria-label="Multiplying a vector by a number"></canvas><div class="ctrl">
 <label><span>Scalar m</span> <b id="o5m">1.5</b></label><input id="i5m" type="range" min="-3" max="3" step="0.1" value="1.5">
 <div class="readout"><span class="eq" id="r5a"></span><span id="r5b"></span></div>
 <div class="task"><h3>Question</h3>Which value of m gives a vector opposite to A and half as long?</div></div></section>
-<section class="lab" id="t6" role="tabpanel"><canvas id="c6" width="1200" height="600" aria-label="Unit conversion and prefixes"></canvas><div class="ctrl"><div class="row"><button class="btn sel" type="button" data-q6="len" aria-pressed="true">Length</button><button class="btn sel" type="button" data-q6="mass" aria-pressed="false">Mass</button><button class="btn sel" type="button" data-q6="speed" aria-pressed="false">Speed</button><button class="btn sel" type="button" data-q6="vol" aria-pressed="false">Volume</button><button class="btn sel" type="button" data-q6="time" aria-pressed="false">Time</button></div><label><span>Value</span> <b id="o6v"></b></label><input id="i6v" type="range" min="-3" max="6" step="0.001" value="0"><label><span>From</span></label><select id="f6"></select><label><span>To</span></label><select id="u6"></select><div class="row"><button class="btn" type="button" id="p6">Example: 75 mi/h to m/s</button></div><div class="readout"><span class="eq" id="r6a"></span><span class="eq" id="r6b"></span><span class="eq" id="r6c"></span></div><div class="task"><h3>Question</h3>Convert 75 mi/h to m/s using two conversion factors. Why can any quantity be multiplied by a factor such as (1609 m / 1 mi) without changing it? How many cubic metres are in one litre?</div></div></section>
+<section class="lab on" id="t1" role="tabpanel"><canvas id="c6" width="1200" height="600" aria-label="Unit conversion and prefixes"></canvas><div class="ctrl"><div class="row"><button class="btn sel" type="button" data-q6="len" aria-pressed="true">Length</button><button class="btn sel" type="button" data-q6="mass" aria-pressed="false">Mass</button><button class="btn sel" type="button" data-q6="speed" aria-pressed="false">Speed</button><button class="btn sel" type="button" data-q6="vol" aria-pressed="false">Volume</button><button class="btn sel" type="button" data-q6="time" aria-pressed="false">Time</button></div><label><span>Value</span> <b id="o6v"></b></label><input id="i6v" type="range" min="-3" max="6" step="0.001" value="0"><label><span>From</span></label><select id="f6"></select><label><span>To</span></label><select id="u6"></select><div class="row"><button class="btn" type="button" id="p6">Example: 75 mi/h to m/s</button></div><div class="readout"><span class="eq" id="r6a"></span><span class="eq" id="r6b"></span><span class="eq" id="r6c"></span></div><div class="task"><h3>Question</h3>Convert 75 mi/h to m/s using two conversion factors. Why can any quantity be multiplied by a factor such as (1609 m / 1 mi) without changing it? How many cubic metres are in one litre?</div></div></section>
 <footer>Built with AI under the supervision of Prof. Najm Al-Hosiny – Physics 1 (Engineering &amp; Computing), Chapter 1. Works on any phone or computer; nothing to install.</footer>
 </div>
 <script>
@@ -153,7 +158,7 @@ function lab4(){const g=ctx('c4'),ax=sl('i4ax','o4ax',v=>v.toFixed(1)),ay=sl('i4
  seg(g,cx,cy+5,cx+rx*sc,cy+5,css('--o'),2,[6,6]);seg(g,cx+rx*sc,cy,cx+rx*sc,cy-ry*sc,css('--b'),2,[6,6]);}
 function lab5(){const g=ctx('c5'),m=sl('i5m','o5m',v=>v.toFixed(1));$('r5a').textContent='|mA| = '+Math.abs(m).toFixed(1)+' |A|';$('r5b').textContent=m>0?'Same direction as A':(m<0?'Opposite direction to A':'Zero vector');
  const cx=600,cy=300,A=[110,-50];grid(g,cx,cy,50,10,5);seg(g,cx,cy,cx+A[0],cy+A[1],css('--muted'),3,[8,6]);text(g,'A',cx+A[0]+10,cy+A[1],css('--muted'));if(Math.abs(m)>0.01)arrow(g,cx,cy,cx+m*A[0],cy+m*A[1],m>0?css('--o'):css('--r'),5);}
-const LABS={t1:lab1,t2:lab2,t3:lab3,t4:lab4,t5:lab5};
+const LABS={t2:lab1,t4:lab2,t5:lab3,t6:lab4,t3:lab5};
 /* ===== إضافات نوفمبر 2026: أدوات رسم مشتركة ===== */
 const N$=id=>document.getElementById(id);
 const Nc=n=>getComputedStyle(document.documentElement).getPropertyValue(n).trim();
@@ -228,7 +233,7 @@ function lab6(){const g=Ng('c6'),v=Math.pow(10,+N$('i6v').value),L=U6[Q6].u,from
  Ntx(g,'=',800,150,Nc('--muted'),'center',34);Ntx(g,fmt6(res)+' '+to,960,150,Nc('--o'),'center',34);
  Ntx(g,TX.one,640,230,Nc('--muted'),'center',17);}
 
-function loop(t){T=reduce?0:t/1000;const F_={t1:typeof lab1!=='undefined'?lab1:null,t2:typeof lab2!=='undefined'?lab2:null,t3:typeof lab3!=='undefined'?lab3:null,t4:typeof lab4!=='undefined'?lab4:null,t5:typeof lab5!=='undefined'?lab5:null,t6:typeof lab6!=='undefined'?lab6:null,t7:typeof lab7!=='undefined'?lab7:null,t8:typeof lab8!=='undefined'?lab8:null}[active];if(F_)F_(t);requestAnimationFrame(loop);}
+function loop(t){T=reduce?0:t/1000;const F_={t2:typeof lab1!=='undefined'?lab1:null,t4:typeof lab2!=='undefined'?lab2:null,t5:typeof lab3!=='undefined'?lab3:null,t6:typeof lab4!=='undefined'?lab4:null,t3:typeof lab5!=='undefined'?lab5:null,t1:typeof lab6!=='undefined'?lab6:null,t7:typeof lab7!=='undefined'?lab7:null,t8:typeof lab8!=='undefined'?lab8:null}[active];if(F_)F_(t);requestAnimationFrame(loop);}
 requestAnimationFrame(loop);
 })();
 </script>
