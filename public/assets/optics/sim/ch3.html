@@ -93,15 +93,15 @@ html.vl-solo #vlFS,html.vl-solo #vlLaunch{display:none!important}
 </header>
 
 <nav class="tabs" role="tablist" aria-label="المعامل">
-  <button role="tab" aria-selected="true" data-t="t1">التراكب وفرق الطور</button>
-  <button role="tab" aria-selected="false" data-t="t2">الضربات</button>
-  <button role="tab" aria-selected="false" data-t="t3">الموجة الواقفة</button>
-  <button role="tab" aria-selected="false" data-t="t4">التراكب المتعامد</button>
-  <button role="tab" aria-selected="false" data-t="t5">تحليل فورييه</button>
+  <button role="tab" aria-selected="true" data-t="t1">1. تحليل فورييه</button>
+  <button role="tab" aria-selected="false" data-t="t2">2. التراكب وفرق الطور</button>
+  <button role="tab" aria-selected="false" data-t="t3">3. الضربات</button>
+  <button role="tab" aria-selected="false" data-t="t4">4. الموجة الواقفة</button>
+  <button role="tab" aria-selected="false" data-t="t5">5. التراكب المتعامد</button>
 </nav>
 
 <!-- Lab 1 -->
-<section class="lab on" id="t1" role="tabpanel">
+<section class="lab" id="t2" role="tabpanel">
   <div class="viz">
     <canvas id="c1" width="1200" height="520" aria-label="الموجتان والمحصلة ومخطط الطور"></canvas>
     <div class="key"><span><i style="background:var(--w1)"></i>الموجة الأولى y₁</span><span><i style="background:var(--w2)"></i>الموجة الثانية y₂</span><span><i style="background:var(--sum)"></i>المحصلة y</span></div>
@@ -125,7 +125,7 @@ html.vl-solo #vlFS,html.vl-solo #vlLaunch{display:none!important}
 </section>
 
 <!-- Lab 2 -->
-<section class="lab" id="t2" role="tabpanel">
+<section class="lab" id="t3" role="tabpanel">
   <div class="viz">
     <canvas id="c2" width="1200" height="520" aria-label="الضربات والغلاف"></canvas>
     <div class="key"><span><i style="background:var(--sum)"></i>المحصلة</span><span><i style="background:var(--w1)"></i>الغلاف <bdi dir="ltr">±2a cos[(Δω)t − (Δk)x]</bdi></span><span>● قمة تتحرك بسرعة الطور &nbsp; ◆ مركز المجموعة يتحرك بسرعة المجموعة</span></div>
@@ -143,7 +143,7 @@ html.vl-solo #vlFS,html.vl-solo #vlLaunch{display:none!important}
 </section>
 
 <!-- Lab 3 -->
-<section class="lab" id="t3" role="tabpanel">
+<section class="lab" id="t4" role="tabpanel">
   <div class="viz">
     <canvas id="c3" width="1200" height="520" aria-label="الموجة الساقطة والمنعكسة والموجة الواقفة"></canvas>
     <div class="key"><span><i style="background:var(--w1)"></i>الساقطة</span><span><i style="background:var(--w2)"></i>المنعكسة</span><span><i style="background:var(--sum)"></i>الواقفة</span><span>▼ عقدة &nbsp; ▲ بطن</span></div>
@@ -161,7 +161,7 @@ html.vl-solo #vlFS,html.vl-solo #vlLaunch{display:none!important}
 </section>
 
 <!-- Lab 4 -->
-<section class="lab" id="t4" role="tabpanel">
+<section class="lab" id="t5" role="tabpanel">
   <div class="viz">
     <canvas id="c4" width="1200" height="620" aria-label="المسار الناتج من تراكب حركتين متعامدتين"></canvas>
     <div class="key"><span>● <span style="color:var(--w1)">مسقط الاهتزاز الأفقي</span></span><span>● <span style="color:var(--w2)">مسقط الاهتزاز الرأسي</span></span><span><i style="background:var(--sum)"></i>المسار المحصل</span></div>
@@ -177,7 +177,7 @@ html.vl-solo #vlFS,html.vl-solo #vlLaunch{display:none!important}
 </section>
 
 <!-- Lab 5 -->
-<section class="lab" id="t5" role="tabpanel">
+<section class="lab on" id="t1" role="tabpanel">
   <div class="viz">
     <canvas id="c5" width="1200" height="520" aria-label="تركيب موجة دورية من موجات جيبية"></canvas>
     <div class="key"><span><i style="background:var(--w2)"></i>التوافقيات المنفردة</span><span><i style="background:var(--sum)"></i>مجموع N حدًّا</span><span><i style="background:var(--w1)"></i>الشكل المطلوب</span></div>
@@ -198,7 +198,7 @@ html.vl-solo #vlFS,html.vl-solo #vlLaunch{display:none!important}
 const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
 const css = n => getComputedStyle(document.documentElement).getPropertyValue(n).trim();
 const $ = id => document.getElementById(id);
-let active = 't1', paused3 = false;
+let active='t1', paused3 = false;
 
 document.querySelectorAll('.tabs button').forEach(b=>{
   b.addEventListener('click',()=>{
@@ -372,10 +372,10 @@ function lab5(){
 }
 
 function loop(t){
-  if(active==='t1') lab1(t);
-  else if(active==='t2') lab2(t);
-  else if(active==='t3') lab3(t);
-  else if(active==='t4') lab4(t);
+  if(active==='t2') lab1(t);
+  else if(active==='t3') lab2(t);
+  else if(active==='t4') lab3(t);
+  else if(active==='t5') lab4(t);
   else lab5(t);
   requestAnimationFrame(loop);
 }
