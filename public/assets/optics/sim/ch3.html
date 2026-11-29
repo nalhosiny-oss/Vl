@@ -50,6 +50,8 @@ input[type=range]{width:100%;accent-color:var(--w2)}
 .btn{font:inherit;border:1px solid var(--line);background:var(--chip);color:var(--ink);padding:6px 12px;border-radius:8px;cursor:pointer}
 footer{margin-top:22px;color:var(--muted);font-size:.85rem}
 @media (prefers-reduced-motion: reduce){.tabs button{transition:none}}
+.row5{display:flex;gap:6px;flex-wrap:wrap}
+.btn[aria-pressed="true"]{background:var(--ink);color:var(--bg);border-color:var(--ink)}
 </style>
 <style id="vlMobCss">
 #vlFS{position:fixed;top:8px;left:8px;z-index:9999;background:#14284b;color:#fff;border:1px solid #fff6;
@@ -95,6 +97,7 @@ html.vl-solo #vlFS,html.vl-solo #vlLaunch{display:none!important}
   <button role="tab" aria-selected="false" data-t="t2">الضربات</button>
   <button role="tab" aria-selected="false" data-t="t3">الموجة الواقفة</button>
   <button role="tab" aria-selected="false" data-t="t4">التراكب المتعامد</button>
+  <button role="tab" aria-selected="false" data-t="t5">تحليل فورييه</button>
 </nav>
 
 <!-- Lab 1 -->
@@ -170,6 +173,20 @@ html.vl-solo #vlFS,html.vl-solo #vlLaunch{display:none!important}
     <label>نسبة الترددين (الرأسي : الأفقي) <b id="v4r">1 : 1</b></label><input id="r4" type="range" min="1" max="3" step="1" value="1">
     <div class="readout"><span id="r4t">قطع ناقص – استقطاب إهليلجي</span></div>
     <div class="task"><h3>سؤال</h3>بنسبة 1:1، ما قيم δ التي تعطي خطاً مستقيماً؟ وما الشرطان معاً لكي يصبح المسار دائرة؟</div>
+  </div>
+</section>
+
+<!-- Lab 5 -->
+<section class="lab" id="t5" role="tabpanel">
+  <div class="viz">
+    <canvas id="c5" width="1200" height="520" aria-label="تركيب موجة دورية من موجات جيبية"></canvas>
+    <div class="key"><span><i style="background:var(--w2)"></i>التوافقيات المنفردة</span><span><i style="background:var(--sum)"></i>مجموع N حدًّا</span><span><i style="background:var(--w1)"></i>الشكل المطلوب</span></div>
+  </div>
+  <div class="ctrl">
+    <div class="row5"><button class="btn" type="button" id="f5a" aria-pressed="true">موجة مربعة</button><button class="btn" type="button" id="f5b" aria-pressed="false">سن المنشار</button><button class="btn" type="button" id="f5c" aria-pressed="false">موجة مثلثية</button></div>
+    <label>عدد الحدود N <b id="v5n">3</b></label><input id="n5" type="range" min="1" max="30" step="1" value="3">
+    <div class="readout"><span id="r5a" dir="ltr" style="display:block;text-align:left"></span><span id="r5b"></span></div>
+    <div class="task"><h3>سؤال</h3>زِد N في الموجة المربعة: هل يختفي التجاوز عند حوافها؟ ولماذا يقترب مجموع الموجة المثلثية من شكلها بحدود أقل؟</div>
   </div>
 </section>
 
@@ -327,11 +344,39 @@ function lab4(t){
   ctx.fillStyle=css('--sum'); ctx.beginPath(); ctx.arc(px,py,11,0,2*Math.PI); ctx.fill();
 }
 
+/* Lab 5: Fourier synthesis */
+let f5='sq';
+[['f5a','sq'],['f5b','saw'],['f5c','tri']].forEach(([id,k])=>$(id).addEventListener('click',()=>{f5=k;['f5a','f5b','f5c'].forEach(j=>$(j).setAttribute('aria-pressed',j===id));}));
+function fterm(k,x){ // k-th term (k = 1..N) of the chosen series
+  if(f5==='sq'){const n=2*k-1;return {n:n,a:4/(Math.PI*n),y:4/(Math.PI*n)*Math.sin(n*x)};}
+  if(f5==='saw'){const n=k,a=2/(Math.PI*n)*((n%2)?1:-1);return {n:n,a:a,y:a*Math.sin(n*x)};}
+  const n=2*k-1,a=8/(Math.PI*Math.PI*n*n)*(((n-1)/2)%2?-1:1);return {n:n,a:a,y:a*Math.sin(n*x)};
+}
+function ftarget(x){const u=((x%(2*Math.PI))+2*Math.PI)%(2*Math.PI);
+  if(f5==='sq')return u<Math.PI?1:-1;
+  if(f5==='saw')return u<Math.PI?u/Math.PI:u/Math.PI-2;
+  return u<Math.PI/2?2*u/Math.PI:(u<3*Math.PI/2?2-2*u/Math.PI:2*u/Math.PI-4);}
+function lab5(){
+  const c=$('c5'),ctx=c.getContext('2d'),W=c.width,H=c.height,N=+$('n5').value;$('v5n').textContent=N;
+  const y0=300,A=150,x0=40,x1=W-40,kx=(4*Math.PI)/(x1-x0),X=px=>(px-x0)*kx;
+  axes(ctx,W,H,y0);
+  // small strip of the first harmonics at top
+  for(let k=1;k<=Math.min(N,4);k++){curve(ctx,px=>70-fterm(k,X(px)).y*40,x0,x1,css('--w2'),1.5);}
+  ctx.fillStyle=css('--muted');ctx.font='20px Tahoma, Arial, sans-serif';ctx.textAlign='right';ctx.direction='rtl';ctx.fillText('أول التوافقيات (حتى 4)',x1,140);
+  curve(ctx,px=>y0-ftarget(X(px))*A,x0,x1,css('--w1'),2,[8,6]);
+  let mx=0;curve(ctx,px=>{let v=0;for(let k=1;k<=N;k++)v+=fterm(k,X(px)).y;if(Math.abs(v)>mx)mx=Math.abs(v);return y0-v*A;},x0,x1,css('--sum'),3.5);
+  const last=fterm(N,0);
+  const name={sq:'y = (4/π) Σ sin(nx)/n ,  n = 1, 3, 5, …',saw:'y = (2/π) Σ (−1)ⁿ⁺¹ sin(nx)/n ,  n = 1, 2, 3, …',tri:'y = (8/π²) Σ (−1)⁽ⁿ⁻¹⁾ᐟ² sin(nx)/n² ,  n = 1, 3, 5, …'}[f5];
+  $('r5a').textContent=name;
+  $('r5b').innerHTML='آخر حدّ: التوافقية <bdi dir="ltr">n = '+last.n+'</bdi> بسعة <bdi dir="ltr">'+Math.abs(last.a).toFixed(3)+'</bdi>'+(f5!=='tri'?' — أكبر قيمة للمجموع <bdi dir="ltr">'+mx.toFixed(3)+'</bdi> (التجاوز عند القفزة لا يختفي)':' — السعات تتناقص مثل <bdi dir="ltr">1/n²</bdi> فيتقارب المجموع بسرعة');
+}
+
 function loop(t){
   if(active==='t1') lab1(t);
   else if(active==='t2') lab2(t);
   else if(active==='t3') lab3(t);
-  else lab4(t);
+  else if(active==='t4') lab4(t);
+  else lab5(t);
   requestAnimationFrame(loop);
 }
 requestAnimationFrame(loop);
