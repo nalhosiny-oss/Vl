@@ -77,16 +77,16 @@ html.vl-solo #vlFS,html.vl-solo #vlLaunch{display:none!important}
   <p>فيزياء الليزر وتطبيقاته – الفصل الثالث. غيّر القيم وراقب النتيجة، واستخدم أزرار المسائل للتحقق من حلولك.</p>
 </header>
 <nav class="tabs" role="tablist" aria-label="المعامل">
-  <button role="tab" aria-selected="true" data-t="t2">1. الفوتون والانتقالات</button>
-  <button role="tab" aria-selected="false" data-t="t1">2. توزيع بولتزمان</button>
-  <button role="tab" aria-selected="false" data-t="t6">3. الإشعاعي وغير الإشعاعي</button>
-  <button role="tab" aria-selected="false" data-t="t5">4. إشعاع الجسم الأسود</button>
-  <button role="tab" aria-selected="false" data-t="t3">5. التلقائي مقابل المستحث</button>
-  <button role="tab" aria-selected="false" data-t="t4">6. التشبع</button>
+  <button role="tab" aria-selected="true" data-t="t1">1. الفوتون والانتقالات</button>
+  <button role="tab" aria-selected="false" data-t="t2">2. توزيع بولتزمان</button>
+  <button role="tab" aria-selected="false" data-t="t3">3. الإشعاعي وغير الإشعاعي</button>
+  <button role="tab" aria-selected="false" data-t="t4">4. إشعاع الجسم الأسود</button>
+  <button role="tab" aria-selected="false" data-t="t5">5. التلقائي مقابل المستحث</button>
+  <button role="tab" aria-selected="false" data-t="t6">6. التشبع</button>
   <button role="tab" aria-selected="false" data-t="t7">7. مستويات الجزيئات</button>
   <button role="tab" aria-selected="false" data-t="t8">8. حزم الطاقة في المواد الصلبة</button></nav>
 
-<section class="lab" id="t1" role="tabpanel">
+<section class="lab" id="t2" role="tabpanel">
   <canvas id="c1" width="1200" height="600" aria-label="تعداد الذرات على مستويات الطاقة"></canvas>
   <div class="ctrl">
     <label>فرق الطاقة بين المستويات ΔE (eV) <b id="o1e">0.050</b></label><input id="i1e" type="range" min="-3" max="0.5" step="0.001" value="-1.301">
@@ -97,7 +97,7 @@ html.vl-solo #vlFS,html.vl-solo #vlLaunch{display:none!important}
   </div>
 </section>
 
-<section class="lab on" id="t2" role="tabpanel">
+<section class="lab on" id="t1" role="tabpanel">
   <canvas id="c2" width="1200" height="600" aria-label="مستويان وفوتون ممتص أو منبعث"></canvas>
   <div class="ctrl">
     <label>فرق الطاقة E₂ − E₁ (eV) <b id="o2e">1.96</b></label><input id="i2e" type="range" min="-2" max="1.3" step="0.005" value="0.292">
@@ -107,7 +107,7 @@ html.vl-solo #vlFS,html.vl-solo #vlLaunch{display:none!important}
   </div>
 </section>
 
-<section class="lab" id="t3" role="tabpanel">
+<section class="lab" id="t5" role="tabpanel">
   <canvas id="c3" width="1200" height="600" aria-label="نسبة الانبعاث التلقائي إلى المستحث بدلالة التردد"></canvas>
   <div class="ctrl">
     <label>التردد ν (Hz) <b id="o3n">6.0e14</b></label><input id="i3n" type="range" min="10" max="16" step="0.001" value="14.778">
@@ -118,7 +118,7 @@ html.vl-solo #vlFS,html.vl-solo #vlLaunch{display:none!important}
   </div>
 </section>
 
-<section class="lab" id="t4" role="tabpanel">
+<section class="lab" id="t6" role="tabpanel">
   <canvas id="c4" width="1200" height="600" aria-label="منحنى التشبع"></canvas>
   <div class="ctrl">
     <label>شدة الإشعاع I / Is <b id="o4s">1.00</b></label><input id="i4s" type="range" min="-2" max="2" step="0.01" value="0">
@@ -131,7 +131,7 @@ html.vl-solo #vlFS,html.vl-solo #vlLaunch{display:none!important}
   </div>
 </section>
 
-<section class="lab" id="t5" role="tabpanel">
+<section class="lab" id="t4" role="tabpanel">
   <canvas id="c5" width="1200" height="600" aria-label="منحنى بلانك"></canvas>
   <div class="ctrl">
     <label>درجة حرارة الجسم T (K) <b id="o5t">5800</b></label><input id="i5t" type="range" min="1000" max="12000" step="50" value="5800">
@@ -141,7 +141,7 @@ html.vl-solo #vlFS,html.vl-solo #vlLaunch{display:none!important}
   </div>
 </section>
 
-<section class="lab" id="t6" role="tabpanel"><canvas id="c6" width="1200" height="600" aria-label="الانتقالات الإشعاعية وغير الإشعاعية والكفاءة الكمية"></canvas><div class="ctrl"><label><span>العمر الإشعاعي <bdi dir="ltr">τ_r</bdi></span> <b id="o6r"></b></label><input id="i6r" type="range" min="-9" max="-1" step="0.01" value="-2.3665"><label><span>العمر غير الإشعاعي <bdi dir="ltr">τ_nr</bdi></span> <b id="o6n"></b></label><input id="i6n" type="range" min="-12" max="0" step="0.01" value="-2.0044"><div class="row"><button class="btn" type="button" id="p6a">مثال: الياقوت</button><button class="btn" type="button" id="p6b">مثال: حزمة ضخ تفرغ حراريًا</button></div><div class="readout"><span class="eq" id="r6a"></span><span class="eq" id="r6b"></span><span class="eq" id="r6c"></span></div><div class="task"><h3>سؤال</h3>لماذا نريد في الوسط الفعّال كفاءة كمية قريبة من <bdi dir="ltr">1</bdi> للمستوى العلوي لليزر، بينما نريد انتقالات غير إشعاعية سريعة من حزمة الضخ إلى المستوى العلوي ومن المستوى الأدنى إلى الأرضي؟</div></div></section><section class="lab" id="t7" role="tabpanel"><canvas id="c7" width="1200" height="600" aria-label="المستويات الاهتزازية والدورانية للجزيء وطيفه"></canvas><div class="ctrl"><label><span>التردد الاهتزازي <bdi dir="ltr">ω̃ (cm⁻¹)</bdi></span> <b id="o7w"></b></label><input id="i7w" type="range" min="100" max="4000" step="1" value="2143"><label><span>الثابت الدوراني <bdi dir="ltr">B (cm⁻¹)</bdi></span> <b id="o7b"></b></label><input id="i7b" type="range" min="0.1" max="15" step="0.01" value="1.93"><label><span>درجة الحرارة <bdi dir="ltr">T (K)</bdi></span> <b id="o7t"></b></label><input id="i7t" type="range" min="50" max="1500" step="1" value="300"><div class="row"><button class="btn" type="button" data-m7="2143,1.93"><bdi dir="ltr">CO</bdi></button><button class="btn" type="button" data-m7="2886,10.59"><bdi dir="ltr">HCl</bdi></button><button class="btn" type="button" data-m7="961,0.39"><bdi dir="ltr">CO₂</bdi> (خط الليزر <bdi dir="ltr">10.6 μm</bdi>)</button></div><div class="readout"><span class="eq" id="r7a"></span><span class="eq" id="r7b"></span><span class="eq" id="r7c"></span></div><div class="task"><h3>سؤال</h3>لماذا يتكون طيف الجزيء من خطوط كثيرة متقاربة (الفرعان <bdi dir="ltr">P</bdi> و<bdi dir="ltr">R</bdi>) بدل خط واحد؟ اختر <bdi dir="ltr">CO₂</bdi> وفسّر لماذا يستطيع ليزر <bdi dir="ltr">CO₂</bdi> أن يعمل على عشرات الخطوط حول <bdi dir="ltr">10.6 μm</bdi>. وماذا يحدث لتوزيع الخطوط عند رفع درجة الحرارة؟</div></div></section><section class="lab" id="t8" role="tabpanel"><canvas id="c8" width="1200" height="600" aria-label="تكوّن حزم الطاقة من المستويات الذرية"></canvas><div class="ctrl"><label><span>عدد الذرات <bdi dir="ltr">N</bdi></span> <b id="o8n"></b></label><input id="i8n" type="range" min="0" max="6" step="1" value="3"><label><span>المسافة بين الذرات <bdi dir="ltr">a/a₀</bdi></span> <b id="o8a"></b></label><input id="i8a" type="range" min="0.6" max="2.5" step="0.01" value="1"><div class="readout"><span class="eq" id="r8a"></span><span class="eq" id="r8b"></span><span class="eq" id="r8c"></span></div><div class="task"><h3>سؤال</h3>كيف يتغير عرض الحزمة عند زيادة عدد الذرات؟ وعند تقريب الذرات بعضها من بعض؟ وما علاقة فجوة الطاقة <bdi dir="ltr">E_g</bdi> بالطول الموجي لليزر أشباه الموصلات (الفصل السابع)؟</div></div></section>
+<section class="lab" id="t3" role="tabpanel"><canvas id="c6" width="1200" height="600" aria-label="الانتقالات الإشعاعية وغير الإشعاعية والكفاءة الكمية"></canvas><div class="ctrl"><label><span>العمر الإشعاعي <bdi dir="ltr">τ_r</bdi></span> <b id="o6r"></b></label><input id="i6r" type="range" min="-9" max="-1" step="0.01" value="-2.3665"><label><span>العمر غير الإشعاعي <bdi dir="ltr">τ_nr</bdi></span> <b id="o6n"></b></label><input id="i6n" type="range" min="-12" max="0" step="0.01" value="-2.0044"><div class="row"><button class="btn" type="button" id="p6a">مثال: الياقوت</button><button class="btn" type="button" id="p6b">مثال: حزمة ضخ تفرغ حراريًا</button></div><div class="readout"><span class="eq" id="r6a"></span><span class="eq" id="r6b"></span><span class="eq" id="r6c"></span></div><div class="task"><h3>سؤال</h3>لماذا نريد في الوسط الفعّال كفاءة كمية قريبة من <bdi dir="ltr">1</bdi> للمستوى العلوي لليزر، بينما نريد انتقالات غير إشعاعية سريعة من حزمة الضخ إلى المستوى العلوي ومن المستوى الأدنى إلى الأرضي؟</div></div></section><section class="lab" id="t7" role="tabpanel"><canvas id="c7" width="1200" height="600" aria-label="المستويات الاهتزازية والدورانية للجزيء وطيفه"></canvas><div class="ctrl"><label><span>التردد الاهتزازي <bdi dir="ltr">ω̃ (cm⁻¹)</bdi></span> <b id="o7w"></b></label><input id="i7w" type="range" min="100" max="4000" step="1" value="2143"><label><span>الثابت الدوراني <bdi dir="ltr">B (cm⁻¹)</bdi></span> <b id="o7b"></b></label><input id="i7b" type="range" min="0.1" max="15" step="0.01" value="1.93"><label><span>درجة الحرارة <bdi dir="ltr">T (K)</bdi></span> <b id="o7t"></b></label><input id="i7t" type="range" min="50" max="1500" step="1" value="300"><div class="row"><button class="btn" type="button" data-m7="2143,1.93"><bdi dir="ltr">CO</bdi></button><button class="btn" type="button" data-m7="2886,10.59"><bdi dir="ltr">HCl</bdi></button><button class="btn" type="button" data-m7="961,0.39"><bdi dir="ltr">CO₂</bdi> (خط الليزر <bdi dir="ltr">10.6 μm</bdi>)</button></div><div class="readout"><span class="eq" id="r7a"></span><span class="eq" id="r7b"></span><span class="eq" id="r7c"></span></div><div class="task"><h3>سؤال</h3>لماذا يتكون طيف الجزيء من خطوط كثيرة متقاربة (الفرعان <bdi dir="ltr">P</bdi> و<bdi dir="ltr">R</bdi>) بدل خط واحد؟ اختر <bdi dir="ltr">CO₂</bdi> وفسّر لماذا يستطيع ليزر <bdi dir="ltr">CO₂</bdi> أن يعمل على عشرات الخطوط حول <bdi dir="ltr">10.6 μm</bdi>. وماذا يحدث لتوزيع الخطوط عند رفع درجة الحرارة؟</div></div></section><section class="lab" id="t8" role="tabpanel"><canvas id="c8" width="1200" height="600" aria-label="تكوّن حزم الطاقة من المستويات الذرية"></canvas><div class="ctrl"><label><span>عدد الذرات <bdi dir="ltr">N</bdi></span> <b id="o8n"></b></label><input id="i8n" type="range" min="0" max="6" step="1" value="3"><label><span>المسافة بين الذرات <bdi dir="ltr">a/a₀</bdi></span> <b id="o8a"></b></label><input id="i8a" type="range" min="0.6" max="2.5" step="0.01" value="1"><div class="readout"><span class="eq" id="r8a"></span><span class="eq" id="r8b"></span><span class="eq" id="r8c"></span></div><div class="task"><h3>سؤال</h3>كيف يتغير عرض الحزمة عند زيادة عدد الذرات؟ وعند تقريب الذرات بعضها من بعض؟ وما علاقة فجوة الطاقة <bdi dir="ltr">E_g</bdi> بالطول الموجي لليزر أشباه الموصلات (الفصل السابع)؟</div></div></section>
 <footer>بُني بالذكاء الاصطناعي تحت إشراف أ.د. نجم الحصيني – فيزياء الليزر وتطبيقاته، الفصل الثالث. يعمل على الجوال دون تثبيت.</footer>
 </div>
 
@@ -149,7 +149,7 @@ html.vl-solo #vlFS,html.vl-solo #vlLaunch{display:none!important}
 (function(){
 const h=6.626e-34,c=3e8,k=1.381e-23,kev=8.617e-5,eV=1.602e-19;
 const $=id=>document.getElementById(id),css=n=>getComputedStyle(document.documentElement).getPropertyValue(n).trim();
-const reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;let active='t2';
+const reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;let active='t1';
 document.querySelectorAll('.tabs button').forEach(b=>b.addEventListener('click',()=>{document.querySelectorAll('.tabs button').forEach(x=>x.setAttribute('aria-selected',x===b));
  document.querySelectorAll('.lab').forEach(s=>s.classList.toggle('on',s.id===b.dataset.t));active=b.dataset.t;}));
 const sci=(v,d=2)=>{if(v===0)return '0';const e=Math.floor(Math.log10(Math.abs(v)));if(e>=-2&&e<4)return v.toFixed(Math.max(0,d-e));return (v/Math.pow(10,e)).toFixed(d)+'×10^'+e;};
@@ -314,7 +314,7 @@ function lab8(){const g=Ng('c8'),N=Math.round(Math.pow(2,+N$('i8n').value)),a=Nv
  Ntx(g,'حزمة التكافؤ (ممتلئة)',1150,Y(B8.E1)+40+Math.min(80,4*t1*60),Nc('--b'),'right',18,1);Ntx(g,'حزمة التوصيل (فارغة)',1150,Y(B8.E2)-30-Math.min(80,4*t2*40),Nc('--o'),'right',18,1);
  if(EgN>0){Nar(g,680,Y(Math.max(...L1)),680,Y(Math.min(...L2)),Nc('--r'),2.5);Ntx(g,'E_g',670,(Y(Math.max(...L1))+Y(Math.min(...L2)))/2+6,Nc('--r'),'right',20);}}
 
-function loop(t){({t1:lab1,t2:lab2,t3:lab3,t4:lab4,t5:lab5,t6:lab6,t7:lab7,t8:lab8})[active](t);requestAnimationFrame(loop);}requestAnimationFrame(loop);
+function loop(t){({t2:lab1,t1:lab2,t5:lab3,t6:lab4,t4:lab5,t3:lab6,t7:lab7,t8:lab8})[active](t);requestAnimationFrame(loop);}requestAnimationFrame(loop);
 })();
 </script>
 <script>(function(){document.documentElement.classList.add("vl-solo");function s(){try{parent.postMessage({__vlh:Math.ceil(document.body.getBoundingClientRect().height+24),id:"f2"},"*")}catch(e){}}addEventListener("load",s);addEventListener("click",function(){setTimeout(s,50);setTimeout(s,400)},true);if(window.ResizeObserver)new ResizeObserver(s).observe(document.body||document.documentElement);setInterval(s,1200);s();})()</script></body>

@@ -78,8 +78,8 @@ html.vl-solo #vlFS,html.vl-solo #vlLaunch{display:none!important}
   <button role="tab" aria-selected="true" data-t="t1">1. فكرة الليزر والعتبة</button>
   <button role="tab" aria-selected="false" data-t="t2">2. الأحادية والترابط</button>
   <button role="tab" aria-selected="false" data-t="t3">3. الاتجاهية</button>
-  <button role="tab" aria-selected="false" data-t="t5">4. السطوع</button>
-  <button role="tab" aria-selected="false" data-t="t4">5. القابلية للتجميع</button>
+  <button role="tab" aria-selected="false" data-t="t4">4. السطوع</button>
+  <button role="tab" aria-selected="false" data-t="t5">5. القابلية للتجميع</button>
 </nav>
 
 <section class="lab on" id="t1" role="tabpanel">
@@ -116,7 +116,7 @@ html.vl-solo #vlFS,html.vl-solo #vlLaunch{display:none!important}
   </div>
 </section>
 
-<section class="lab" id="t4" role="tabpanel">
+<section class="lab" id="t5" role="tabpanel">
   <canvas id="c4" width="1200" height="600" aria-label="عدسة تجمع شعاع الليزر في بقعة"></canvas>
   <div class="ctrl">
     <label>البعد البؤري F (cm) <b id="o4f">20.0</b></label><input id="i4f" type="range" min="0.5" max="50" step="0.1" value="20">
@@ -129,7 +129,7 @@ html.vl-solo #vlFS,html.vl-solo #vlLaunch{display:none!important}
   </div>
 </section>
 
-<section class="lab" id="t5" role="tabpanel">
+<section class="lab" id="t4" role="tabpanel">
   <canvas id="c5" width="1200" height="600" aria-label="مقارنة سطوع مصدرين"></canvas>
   <div class="ctrl">
     <label>القدرة P (W) <b id="o5p">40</b></label><input id="i5p" type="range" min="0.001" max="100" step="0.001" value="40">
@@ -204,7 +204,7 @@ function lab5(){const g=$('c5').getContext('2d');g.clearRect(0,0,1200,600);const
  const sunB=2e7;seg(g,mx(Math.log10(sunB)),300,mx(Math.log10(sunB)),420,css('--b'),3);text(g,'الشمس',mx(Math.log10(sunB)),290,css('--b'),'center',20,1);
  text(g,'Ω = 4π تقريباً لمصدر يشع في كل الاتجاهات، و Ω = π لسطح يشع بانتظام في نصف فضاء',1120,540,css('--muted'),'right',18,1);}
 
-function loop(t){T=reduce?0:t/1000;({t1:lab1,t2:lab2,t3:lab3,t4:lab4,t5:lab5})[active]();requestAnimationFrame(loop);}requestAnimationFrame(loop);
+function loop(t){T=reduce?0:t/1000;({t1:lab1,t2:lab2,t3:lab3,t5:lab4,t4:lab5})[active]();requestAnimationFrame(loop);}requestAnimationFrame(loop);
 })();
 </script>
 <script>(function(){document.documentElement.classList.add("vl-solo");function s(){try{parent.postMessage({__vlh:Math.ceil(document.body.getBoundingClientRect().height+24),id:"f2"},"*")}catch(e){}}addEventListener("load",s);addEventListener("click",function(){setTimeout(s,50);setTimeout(s,400)},true);if(window.ResizeObserver)new ResizeObserver(s).observe(document.body||document.documentElement);setInterval(s,1200);s();})()</script></body>
