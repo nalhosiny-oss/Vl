@@ -68,12 +68,13 @@ html.vl-solo #vlFS,html.vl-solo #vlLaunch{display:none!important}
 </style>
 <script id="vlGA" async src="https://www.googletagmanager.com/gtag/js?id=G-7Z27Z6GK0C"></script>
 <script id="vlGAcfg">window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments)}gtag("js",new Date());(function(){var t=(document.title||"lab").trim(),solo=!!window.__vlSolo;gtag("config","G-7Z27Z6GK0C",{page_title:"Lab: "+t,page_location:"https://sites.google.com/view/lasers-cha1/lab/"+encodeURIComponent(t)+(solo?"?fs=1":""),cookie_flags:"SameSite=None;Secure"});document.addEventListener("click",function(e){var b=e.target&&e.target.closest&&e.target.closest("button,[role=tab]");if(b)gtag("event","lab_click",{lab:t,control:(b.textContent||"").trim().slice(0,40)})},true);})();</script>
-</head>
+<style id="vlAdd2611">.readout .eq{display:block;font-family:'STIX Two Text',serif;direction:ltr;text-align:left}.readout .eq.ar{direction:rtl;text-align:right;font-family:'IBM Plex Sans Arabic',Tahoma,Arial,sans-serif;font-size:.95rem;line-height:1.75;margin:2px 0}.readout .eq.ar bdi{font-family:'STIX Two Text',serif;font-size:1.05rem}.ctrl label span{flex:1}.btn.sel[aria-pressed="false"]{background:var(--chip);color:var(--ink);border-color:var(--line)}.btn.sel[aria-pressed="true"]{background:var(--ink);color:var(--bg);border-color:var(--ink)}input[type=range]:disabled{opacity:.35}</style></head>
 <body>
 <div class="wrap">
 <header><h1>معمل تطبيقات معادلات الرتبة الأولى</h1><p>تطبيقات المعادلات التفاضلية للفيزياء – الوحدة الثالثة. النمو والاضمحلال، وقانون نيوتن للتبريد، وخلط المحاليل، والدوائر الكهربائية، والمسارات المتعامدة.</p></header>
-<nav class="tabs" role="tablist" aria-label="المعامل"><button role="tab" aria-selected="true" data-t="t1">النمو والاضمحلال والتبريد</button><button role="tab" aria-selected="false" data-t="t2">خلط المحاليل</button><button role="tab" aria-selected="false" data-t="t3">الدوائر الكهربائية</button><button role="tab" aria-selected="false" data-t="t4">المسارات المتعامدة</button></nav>
+<nav class="tabs" role="tablist" aria-label="المعامل"><button role="tab" aria-selected="true" data-t="t1">النمو والاضمحلال والتبريد</button><button role="tab" aria-selected="false" data-t="t2">خلط المحاليل</button><button role="tab" aria-selected="false" data-t="t3">الدوائر الكهربائية</button><button role="tab" aria-selected="false" data-t="t4">المسارات المتعامدة</button><button role="tab" aria-selected="false" data-t="t5">السقوط مع مقاومة الهواء</button></nav>
 <section class="lab on" id="t1" role="tabpanel"><canvas id="c1" width="1200" height="600" aria-label="النمو الأسي والاضمحلال الإشعاعي وقانون نيوتن للتبريد"></canvas><div class="ctrl"><div class="row"><button class="btn" type="button" id="kg1">نمو أسي</button><button class="btn" type="button" id="kg2">اضمحلال إشعاعي</button><button class="btn" type="button" id="kg3">تبريد نيوتن</button></div><label>الثابت k <b id="o1k"></b></label><input id="i1k" type="range" min="0.05" max="1" step="0.01" value="0.3"><label>القيمة الابتدائية <b id="o1a"></b></label><input id="i1a" type="range" min="1" max="100" step="1" value="80"><label>درجة حرارة الوسط Tₛ (°C) <b id="o1b"></b></label><input id="i1b" type="range" min="0" max="40" step="1" value="25"><div class="readout"><span class="eq" id="r1a"></span><span class="eq" id="r1b"></span><span class="eq" id="r1c"></span><span class="eq" id="r1d"></span></div><div class="task"><h3>سؤال</h3>ما العلاقة بين عمر النصف والثابت k؟ في التبريد، لماذا يتباطأ انخفاض الحرارة كلما اقترب الجسم من درجة حرارة الوسط؟</div></div></section><section class="lab" id="t2" role="tabpanel"><canvas id="c2" width="1200" height="600" aria-label="خزان يدخله محلول ويخرج منه المزيج بالمعدل نفسه وكمية الملح فيه مع الزمن"></canvas><div class="ctrl"><label>معدل التدفق r (L/min) <b id="o2r"></b></label><input id="i2r" type="range" min="1" max="10" step="0.5" value="4"><label>تركيز الداخل (g/L) <b id="o2c"></b></label><input id="i2c" type="range" min="0" max="50" step="1" value="20"><label>الملح الابتدائي Q₀ (g) <b id="o2q"></b></label><input id="i2q" type="range" min="0" max="5000" step="100" value="500"><div class="readout"><span class="eq" id="r2a"></span><span class="eq" id="r2b"></span><span class="eq" id="r2c"></span><span class="eq" id="r2d"></span></div><div class="task"><h3>سؤال</h3>ما كمية الملح في الخزان بعد زمن طويل؟ ولماذا لا تعتمد على Q₀؟ كيف يغيّر معدل التدفق الزمن اللازم للوصول إليها؟</div></div></section><section class="lab" id="t3" role="tabpanel"><canvas id="c3" width="1200" height="600" aria-label="نمو التيار في دائرة RL وشحن المكثف في دائرة RC"></canvas><div class="ctrl"><div class="row"><button class="btn" type="button" id="kh1">دائرة RL</button><button class="btn" type="button" id="kh2">دائرة RC</button></div><label>المقاومة R (Ω) <b id="o3r"></b></label><input id="i3r" type="range" min="1" max="50" step="1" value="10"><label>L (H) أو C (mF) <b id="o3l"></b></label><input id="i3l" type="range" min="0.1" max="5" step="0.1" value="2"><label>القوة الدافعة E (V) <b id="o3e"></b></label><input id="i3e" type="range" min="1" max="24" step="1" value="12"><div class="readout"><span class="eq" id="r3a"></span><span class="eq" id="r3b"></span><span class="eq" id="r3c"></span><span class="eq" id="r3d"></span></div><div class="task"><h3>سؤال</h3>ما الثابت الزمني τ في كل دائرة؟ كم في المئة من القيمة النهائية يبلغه التيار أو الشحنة بعد زمن τ؟</div></div></section><section class="lab" id="t4" role="tabpanel"><canvas id="c4" width="1200" height="600" aria-label="عائلة منحنيات وعائلة المسارات المتعامدة عليها"></canvas><div class="ctrl"><div class="row"><button class="btn" type="button" id="ki1">y = cx²</button><button class="btn" type="button" id="ki2">y = cx</button><button class="btn" type="button" id="ki3">x² − y² = c</button></div><label>منحنى العائلة الأولى c <b id="o4c"></b></label><input id="i4c" type="range" min="-2" max="2" step="0.1" value="0.5"><label>منحنى العائلة المتعامدة k <b id="o4k"></b></label><input id="i4k" type="range" min="0.2" max="6" step="0.1" value="2"><div class="readout"><span class="eq" id="r4a"></span><span class="eq" id="r4b"></span><span class="eq" id="r4c"></span><span class="eq" id="r4d"></span></div><div class="task"><h3>سؤال</h3>اشرح خطوات إيجاد المسارات المتعامدة: من أين يأتي استبدال y′ بـ −1/y′؟ أين تظهر هذه العائلات في الفيزياء (خطوط المجال وخطوط تساوي الجهد)؟</div></div></section>
+<section class="lab" id="t5" role="tabpanel"><canvas id="c5" width="1200" height="600" aria-label="سرعة جسم ساقط مع مقاومة هواء خطية أو تربيعية والسرعة الحدية"></canvas><div class="ctrl"><div class="row"><button class="btn sel" type="button" data-m5="0" aria-pressed="true">مقاومة خطية <bdi dir="ltr">bv</bdi></button><button class="btn sel" type="button" data-m5="1" aria-pressed="false">مقاومة تربيعية <bdi dir="ltr">cv²</bdi></button></div><label><span>الكتلة <bdi dir="ltr">m</bdi></span> <b id="o5m"></b></label><input id="i5m" type="range" min="1" max="120" step="1" value="70"><label><span>معامل المقاومة الخطية <bdi dir="ltr">b</bdi></span> <b id="o5b"></b></label><input id="i5b" type="range" min="1" max="50" step="0.5" value="10"><label><span>معامل المقاومة التربيعية <bdi dir="ltr">c</bdi></span> <b id="o5c"></b></label><input id="i5c" type="range" min="0.05" max="1" step="0.01" value="0.25"><div class="readout"><span class="eq" id="r5a"></span><span class="eq" id="r5b"></span><span class="eq" id="r5c"></span></div><div class="task"><h3>سؤال</h3>لماذا تتوقف سرعة الجسم الساقط عن الزيادة؟ كيف تعتمد السرعة الحدية على الكتلة في الحالتين؟ ولماذا يفتح المظلي مظلته؟</div></div></section>
 <footer>المعامل الافتراضية · إعداد أ.د. نجم الحصيني · قسم الفيزياء، جامعة الطائف</footer>
 </div>
 <script>
@@ -149,7 +150,72 @@ function lab4(){const g=ctx('c4'),c=sl('i4c','o4c',v=>v.toFixed(1)),k=sl('i4k','
  const T=[['y = cx²','y′ = 2y/x','y′ = −x/(2y)','x² + 2y² = k (قطوع ناقصة)'],['y = cx','y′ = y/x','y′ = −x/y','x² + y² = k (دوائر)'],['x² − y² = c','y′ = x/y','y′ = −y/x','xy = k/2 (قطوع زائدة)']][OT];
  R('r4a','العائلة: '+T[0]+'  ⇒  بحذف c: '+T[1]);R('r4b','المتعامدة: استبدل y′ بـ −1/y′:  '+T[2]);R('r4c','الحل: '+T[3]);R('r4d','الأزرق والبرتقالي يتقاطعان دائمًا بزاوية قائمة');}
 
-const LABS={t1:lab1,t2:lab2,t3:lab3,t4:lab4};
+const NRED=matchMedia("(prefers-reduced-motion: reduce)").matches;
+/* ===== إضافات نوفمبر 2026: أدوات رسم مشتركة ===== */
+const N$=id=>document.getElementById(id);
+const Nc=n=>getComputedStyle(document.documentElement).getPropertyValue(n).trim();
+const Nfill=()=>Nc('--fill')||Nc('--chip');
+const Ng=id=>{const g=N$(id).getContext('2d');g.clearRect(0,0,1200,600);return g;};
+const Nv=(id,out,fmt)=>{const v=+N$(id).value;if(out)N$(out).textContent=fmt?fmt(v):v;return v;};
+const Nset=o=>{for(const k in o)N$(k).value=o[k];};
+const Nnow=()=>NRED?0:performance.now()/1000;
+function Nbidi(s,a,b){return s.replace(/[^؀-ۿ]+/g,m=>{if(!/[A-Za-z0-9Ͱ-Ͽ⁰-₟√∞]/.test(m))return m;let pre='',post='',k=m;const cnt=(t,ch)=>t.split(ch).length-1,P=' :;,.=≈→';
+ for(;;){const c=k[0];if(c===undefined)break;if(P.includes(c)||(c===')'&&cnt(k,')')>cnt(k,'('))||(c==='('&&cnt(k,'(')>cnt(k,')'))){pre+=c;k=k.slice(1);}else break;}
+ for(;;){const c=k[k.length-1];if(c===undefined)break;if(' :;,.'.includes(c)||(c===')'&&cnt(k,')')>cnt(k,'('))||(c==='('&&cnt(k,'(')>cnt(k,')'))){post=c+post;k=k.slice(0,-1);}else break;}
+ return k?pre+a+k+b+post:pre+post;});}
+const Nesc=s=>s.replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;');
+function Nro(id,s){const el=N$(id);if(document.documentElement.lang==='en')s=s.replace(/ ?، ?/g,', ').replace(/ ?؛ ?/g,'; ');if(/[\u0621-\u064A]/.test(s)){el.className='eq ar';el.innerHTML=Nbidi(Nesc(s),'<bdi dir="ltr">','</bdi>');}else{el.className='eq';el.textContent=s;}}
+function Ntx(g,s,x,y,col,al,sz,rtl,bold){if(rtl===undefined)rtl=/[\u0600-\u06FF]/.test(s);if(rtl)s=Nbidi(s,'\u2066','\u2069');g.font=(bold?'bold ':'')+(sz||22)+'px Tahoma, Arial, sans-serif';g.fillStyle=col;g.textAlign=al||'left';g.direction=rtl?'rtl':'ltr';g.fillText(s,x,y);g.direction='ltr';}
+function Nln(g,x0,y0,x1,y1,col,w,d){g.setLineDash(d||[]);g.strokeStyle=col;g.lineWidth=w||2;g.beginPath();g.moveTo(x0,y0);g.lineTo(x1,y1);g.stroke();g.setLineDash([]);}
+function Nar(g,x0,y0,x1,y1,col,w,d){Nln(g,x0,y0,x1,y1,col,w,d);const L=Math.hypot(x1-x0,y1-y0);if(L<6)return;const a=Math.atan2(y1-y0,x1-x0),hh=10+(w||2)*2;g.fillStyle=col;g.beginPath();g.moveTo(x1,y1);g.lineTo(x1-hh*Math.cos(a-.42),y1-hh*Math.sin(a-.42));g.lineTo(x1-hh*Math.cos(a+.42),y1-hh*Math.sin(a+.42));g.closePath();g.fill();}
+function Nwav(g,x0,y0,x1,y1,col,ph,amp,w){const L=Math.hypot(x1-x0,y1-y0);if(L<24)return;const ux=(x1-x0)/L,uy=(y1-y0)/L,A=amp||9;g.beginPath();for(let s=0;s<=L-16;s+=2){const a=A*Math.sin(s/6+(ph||0));const X=x0+ux*s-uy*a,Y=y0+uy*s+ux*a;s?g.lineTo(X,Y):g.moveTo(X,Y);}g.strokeStyle=col;g.lineWidth=w||3;g.stroke();g.fillStyle=col;g.beginPath();g.moveTo(x1,y1);g.lineTo(x1-ux*16-uy*8,y1-uy*16+ux*8);g.lineTo(x1-ux*16+uy*8,y1-uy*16-ux*8);g.closePath();g.fill();}
+function Nlev(g,y,x0,x1,col,w){Nln(g,x0,y,x1,y,col,w||4);}
+const Nsup=e=>String(e).split('').map(ch=>'⁰¹²³⁴⁵⁶⁷⁸⁹'['0123456789'.indexOf(ch)]||(ch==='-'?'⁻':ch)).join('');
+const Nsci=(v,d=2)=>{if(!isFinite(v))return '—';if(v===0)return '0';let e=Math.floor(Math.log10(Math.abs(v)));if(e>=-2&&e<4)return v.toFixed(Math.max(0,d-e));let mt=(v/Math.pow(10,e)).toFixed(d);if(Math.abs(+mt)>=10){e++;mt=(v/Math.pow(10,e)).toFixed(d);}return mt+'×10'+Nsup(e);};
+const Nlam=nm=>nm>=1e6?Nsci(nm/1e6)+' mm':nm>=1e3?Nsci(nm/1e3)+' μm':nm>=1?Nsci(nm)+' nm':Nsci(nm*1e3)+' pm';
+const Ntime=s=>s>=1?Nsci(s)+' s':s>=1e-3?Nsci(s*1e3)+' ms':s>=1e-6?Nsci(s*1e6)+' μs':s>=1e-9?Nsci(s*1e9)+' ns':Nsci(s*1e12)+' ps';
+const Nfreq=f=>f>=1e9?Nsci(f/1e9)+' GHz':f>=1e6?Nsci(f/1e6)+' MHz':f>=1e3?Nsci(f/1e3)+' kHz':Nsci(f)+' Hz';
+const Nlen=m=>m>=1e3?Nsci(m/1e3)+' km':m>=1?Nsci(m)+' m':m>=1e-3?Nsci(m*1e3)+' mm':Nsci(m*1e6)+' μm';
+function Nwl2rgb(l){if(l<380||l>750)return null;const t=[[380,[120,0,200]],[440,[0,0,255]],[490,[0,200,255]],[510,[0,200,0]],[580,[230,200,0]],[645,[255,0,0]],[750,[160,0,0]]];for(let i=0;i<t.length-1;i++)if(l<=t[i+1][0]){const f=(l-t[i][0])/(t[i+1][0]-t[i][0]),a=t[i][1],b=t[i+1][1];return 'rgb('+a.map((v,j)=>Math.round(v+(b[j]-v)*f)).join(',')+')';}return '#a00';}
+/* إطار رسم: يحوّل القيم إلى بكسلات ويرسم المحاور */
+function Nfr(g,o){const Lx=o.logx?Math.log10:(v=>v),Ly=o.logy?Math.log10:(v=>v);const xa=Lx(o.xa),xb=Lx(o.xb),ya=Ly(o.ya),yb=Ly(o.yb);
+ const X=x=>o.x0+(Lx(x)-xa)/(xb-xa)*o.w,Y=y=>o.y0-(Ly(y)-ya)/(yb-ya)*o.h;
+ (o.xt||[]).forEach(t=>{const p=X(t);Nln(g,p,o.y0,p,o.y0-o.h,Nc('--grid'),1);Ntx(g,o.xf?o.xf(t):String(t),p,o.y0+24,Nc('--muted'),'center',17);});
+ (o.yt||[]).forEach(t=>{const p=Y(t);Nln(g,o.x0,p,o.x0+o.w,p,Nc('--grid'),1);Ntx(g,o.yf?o.yf(t):String(t),o.x0-8,p+6,Nc('--muted'),'right',17);});
+ Nln(g,o.x0,o.y0,o.x0+o.w,o.y0,Nc('--muted'),2);Nln(g,o.x0,o.y0,o.x0,o.y0-o.h,Nc('--muted'),2);
+ if(o.xl)Ntx(g,o.xl,o.x0+o.w,o.y0+50,Nc('--muted'),'right',18,o.xr);
+ if(o.yl)Ntx(g,o.yl,o.x0+6,o.y0-o.h-10,Nc('--muted'),'left',18,o.yr);
+ return {X,Y,o};}
+function Npl(g,F,f,a,b,n,col,w,dash,logx){const o=F.o;g.save();g.beginPath();g.rect(o.x0,o.y0-o.h-2,o.w+2,o.h+4);g.clip();g.setLineDash(dash||[]);g.beginPath();let st=false;
+ for(let i=0;i<=n;i++){const x=logx?Math.pow(10,Math.log10(a)+(Math.log10(b)-Math.log10(a))*i/n):a+(b-a)*i/n;const y=f(x);const py=F.Y(y),px=F.X(x);if(!isFinite(py)||!isFinite(px)){st=false;continue;}st?g.lineTo(px,py):g.moveTo(px,py);st=true;}
+ g.strokeStyle=col;g.lineWidth=w||2.5;g.stroke();g.setLineDash([]);g.restore();}
+function Narr(g,F,xs,ys,col,w,dash){const o=F.o;g.save();g.beginPath();g.rect(o.x0,o.y0-o.h-2,o.w+2,o.h+4);g.clip();g.setLineDash(dash||[]);g.beginPath();let st=false;for(let i=0;i<xs.length;i++){const px=F.X(xs[i]),py=F.Y(ys[i]);if(!isFinite(py)){st=false;continue;}st?g.lineTo(px,py):g.moveTo(px,py);st=true;}g.strokeStyle=col;g.lineWidth=w||2.5;g.stroke();g.setLineDash([]);g.restore();}
+function Ndot(g,x,y,r,col){g.fillStyle=col;g.beginPath();g.arc(x,y,r,0,7);g.fill();}
+function Nkey(g,items,x,y){items.forEach((it,i)=>{Nln(g,x-40,y+i*30-7,x-6,y+i*30-7,it[1],4,it[2]);Ntx(g,it[0],x-48,y+i*30,Nc('--ink'),'right',18);});}
+/* أزرار اختيار ضمن مجموعة */
+function Npick(sel,cb){document.querySelectorAll(sel).forEach(b=>b.addEventListener('click',()=>{document.querySelectorAll(sel).forEach(x=>x.setAttribute('aria-pressed',x===b));cb(b);}));}
+/* تكامل معادلات المعدل المعيارية (الزمن بوحدة τc) */
+function Nrate(P,tr,Tt,beta,dt){dt=dt||0.02;const n=Math.round(Tt/dt),stp=Math.max(1,Math.floor(n/900)),t=[],A=[],S=[],Pp=[];let a=0,b=1e-6;
+ for(let i=0;i<n;i++){const tt=i*dt,p=P(tt);a+=dt*(p-a-a*b)/tr;b+=dt*((a-1)*b+beta*a);if(b<0)b=0;if(i%stp===0){t.push(tt);A.push(a);S.push(b);Pp.push(p);}}return {t,A,S,P:Pp};}
+function Npeaks(S,frac){const m=Math.max(...S),pk=[];for(let i=1;i<S.length-1;i++)if(S[i]>S[i-1]&&S[i]>=S[i+1]&&S[i]>frac*m)pk.push(i);return pk;}
+
+/* 5 السقوط مع مقاومة الهواء */
+let M5=0;Npick('[data-m5]',b=>{M5=+b.dataset.m5;});
+function lab5(){const g=Ng('c5'),m=Nv('i5m','o5m',v=>v.toFixed(0)+' kg'),b=Nv('i5b','o5b',v=>v.toFixed(1)+' kg/s'),c=Nv('i5c','o5c',v=>v.toFixed(2)+' kg/m'),G=9.8;
+ N$('i5b').disabled=M5===1;N$('i5c').disabled=M5===0;const ink=Nc('--ink'),mu=Nc('--muted');
+ let vt,v,tc;if(M5===0){vt=m*G/b;const tau=m/b;v=t=>vt*(1-Math.exp(-t/tau));tc=tau;}else{vt=Math.sqrt(m*G/c);v=t=>vt*Math.tanh(G*t/vt);tc=vt/G;}
+ const tm=Math.max(10,Math.ceil(5*tc/5)*5),vm=Math.ceil(vt*1.25/10)*10;
+ const F=Nfr(g,{x0:110,y0:530,w:700,h:460,xa:0,xb:tm,ya:0,yb:vm,xt:[0,tm/4,tm/2,3*tm/4,tm],yt:[0,vm/2,vm],xl:'t (s)',yl:'v (m/s)'});
+ Npl(g,F,t=>G*t,0,tm,50,mu,2,[8,6]);Npl(g,F,t=>vt,0,tm,10,Nc('--r'),2,[4,4]);Npl(g,F,v,0,tm,400,Nc('--o'),3.5);
+ const t=(Nnow()%8)/8*tm;Ndot(g,F.X(t),F.Y(v(t)),8,Nc('--b'));
+ Nkey(g,[['السقوط الحر v = gt',mu,[8,6]],['السرعة الحدية',Nc('--r'),[4,4]],[M5===0?'مقاومة خطية bv':'مقاومة تربيعية cv²',Nc('--o')]],1150,70);
+ const x0=1000,yy=180+Math.min(1,t/tm)*260;Nln(g,x0,150,x0,470,Nc('--grid'),2);Ndot(g,x0,yy,16,Nc('--b'));
+ const fr=M5===0?b*v(t):c*v(t)*v(t),wg=m*G,sc=70/wg;Nar(g,x0,yy+18,x0,yy+18+wg*sc,Nc('--r'),3);Nar(g,x0,yy-18,x0,yy-18-fr*sc,Nc('--o'),3);
+ Ntx(g,'mg',x0+30,yy+60,Nc('--r'),'left',18);Ntx(g,'مقاومة الهواء',x0+30,yy-40,Nc('--o'),'left',18);
+ if(M5===0){Nro('r5a','m dv/dt = mg − bv ⟹ v = v_t(1 − e^(−t/τ))');Nro('r5b','السرعة الحدية v_t = mg/b = '+vt.toFixed(1)+' m/s ، الثابت الزمني τ = m/b = '+tc.toFixed(2)+' s');Nro('r5c','تبلغ 95% من v_t عند t = 3τ = '+(3*tc).toFixed(1)+' s');}
+ else{Nro('r5a','m dv/dt = mg − cv² ⟹ v = v_t tanh(gt/v_t)');Nro('r5b','السرعة الحدية v_t = √(mg/c) = '+vt.toFixed(1)+' m/s = '+(vt*3.6).toFixed(0)+' km/h');Nro('r5c','تبلغ 95% من v_t عند t = 1.83 v_t/g = '+(1.832*tc).toFixed(1)+' s');}}
+
+const LABS={t1:lab1,t2:lab2,t3:lab3,t4:lab4,t5:lab5};
 function loop(t){T=reduce?0:t/1000;try{LABS[active]();}catch(e){console.error(e);}requestAnimationFrame(loop);}
 requestAnimationFrame(loop);
 })();

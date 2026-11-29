@@ -68,12 +68,13 @@ html.vl-solo #vlFS,html.vl-solo #vlLaunch{display:none!important}
 </style>
 <script id="vlGA" async src="https://www.googletagmanager.com/gtag/js?id=G-7Z27Z6GK0C"></script>
 <script id="vlGAcfg">window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments)}gtag("js",new Date());(function(){var t=(document.title||"lab").trim(),solo=!!window.__vlSolo;gtag("config","G-7Z27Z6GK0C",{page_title:"Lab: "+t,page_location:"https://sites.google.com/view/lasers-cha1/lab/"+encodeURIComponent(t)+(solo?"?fs=1":""),cookie_flags:"SameSite=None;Secure"});document.addEventListener("click",function(e){var b=e.target&&e.target.closest&&e.target.closest("button,[role=tab]");if(b)gtag("event","lab_click",{lab:t,control:(b.textContent||"").trim().slice(0,40)})},true);})();</script>
-</head>
+<style id="vlAdd2611">.readout .eq{display:block;font-family:'STIX Two Text',serif;direction:ltr;text-align:left}.readout .eq.ar{direction:rtl;text-align:right;font-family:'IBM Plex Sans Arabic',Tahoma,Arial,sans-serif;font-size:.95rem;line-height:1.75;margin:2px 0}.readout .eq.ar bdi{font-family:'STIX Two Text',serif;font-size:1.05rem}.ctrl label span{flex:1}.btn.sel[aria-pressed="false"]{background:var(--chip);color:var(--ink);border-color:var(--line)}.btn.sel[aria-pressed="true"]{background:var(--ink);color:var(--bg);border-color:var(--ink)}input[type=range]:disabled{opacity:.35}</style></head>
 <body>
 <div class="wrap">
 <header><h1>معمل معادلات الرتبة الأولى</h1><p>تطبيقات المعادلات التفاضلية للفيزياء – الوحدة الثانية. المعادلات القابلة للفصل والخطية والتامة، ومعادلة برنولي، ومعادلة كليرو والحل الشاذ.</p></header>
-<nav class="tabs" role="tablist" aria-label="المعامل"><button role="tab" aria-selected="true" data-t="t1">الخطية وعامل التكامل</button><button role="tab" aria-selected="false" data-t="t2">المعادلة التامة</button><button role="tab" aria-selected="false" data-t="t3">معادلة برنولي</button><button role="tab" aria-selected="false" data-t="t4">معادلة كليرو</button></nav>
+<nav class="tabs" role="tablist" aria-label="المعامل"><button role="tab" aria-selected="true" data-t="t1">الخطية وعامل التكامل</button><button role="tab" aria-selected="false" data-t="t2">المعادلة التامة</button><button role="tab" aria-selected="false" data-t="t3">معادلة برنولي</button><button role="tab" aria-selected="false" data-t="t4">معادلة كليرو</button><button role="tab" aria-selected="false" data-t="t5">القابلة للفصل والمتجانسة</button></nav>
 <section class="lab on" id="t1" role="tabpanel"><canvas id="c1" width="1200" height="600" aria-label="حل المعادلة الخطية y′ + py = q(x) بعامل التكامل ومقارنته بالحل العددي"></canvas><div class="ctrl"><div class="row"><button class="btn" type="button" id="kd1">q = q₀ (ثابت)</button><button class="btn" type="button" id="kd2">q = q₀ sin x</button><button class="btn" type="button" id="kd3">q = q₀ e^(−x)</button></div><label>p <b id="o1p"></b></label><input id="i1p" type="range" min="0.2" max="3" step="0.1" value="1"><label>q₀ <b id="o1q"></b></label><input id="i1q" type="range" min="0" max="3" step="0.1" value="2"><label>y(0) <b id="o1y"></b></label><input id="i1y" type="range" min="-3" max="3" step="0.1" value="-1"><div class="readout"><span class="eq" id="r1a"></span><span class="eq" id="r1b"></span><span class="eq" id="r1c"></span><span class="eq" id="r1d"></span></div><div class="task"><h3>سؤال</h3>افصل الحل إلى جزء عابر يتلاشى وجزء مستقر. كيف يؤثر p على سرعة تلاشي الجزء العابر؟ وماذا يحدث في الحالة الثالثة عندما p = 1؟</div></div></section><section class="lab" id="t2" role="tabpanel"><canvas id="c2" width="1200" height="600" aria-label="منحنيات الحل ψ(x, y) = C لمعادلة تامة، أو بعد ضربها في عامل تكامل"></canvas><div class="ctrl"><div class="row"><button class="btn" type="button" id="ke1">(2xy + 1)dx + (x² + 3y²)dy = 0</button><button class="btn" type="button" id="ke2">y dx + 2x dy = 0</button></div><label>الثابت C <b id="o2c"></b></label><input id="i2c" type="range" min="-6" max="6" step="0.1" value="2"><div class="readout"><span class="eq" id="r2a"></span><span class="eq" id="r2b"></span><span class="eq" id="r2c"></span><span class="eq" id="r2d"></span></div><div class="task"><h3>سؤال</h3>تحقق من شرط التمام ∂M/∂y = ∂N/∂x في الحالتين. لماذا تصبح المعادلة الثانية تامة بعد ضربها في y؟</div></div></section><section class="lab" id="t3" role="tabpanel"><canvas id="c3" width="1200" height="600" aria-label="معادلة برنولي y′ + y = yⁿ وتحويلها إلى معادلة خطية بالتعويض v = y^(1−n)"></canvas><div class="ctrl"><label>الأس n <b id="o3n"></b></label><input id="i3n" type="range" min="0" max="3" step="0.5" value="2"><label>y(0) <b id="o3y"></b></label><input id="i3y" type="range" min="0.2" max="3" step="0.1" value="0.5"><div class="readout"><span class="eq" id="r3a"></span><span class="eq" id="r3b"></span><span class="eq" id="r3c"></span><span class="eq" id="r3d"></span></div><div class="task"><h3>سؤال</h3>ما المعادلة الخطية التي يحققها v؟ لماذا تكون الحالة n = 2 مماثلة لمعادلة النمو اللوجستي؟</div></div></section><section class="lab" id="t4" role="tabpanel"><canvas id="c4" width="1200" height="600" aria-label="عائلة المستقيمات (الحل العام) والغلاف (الحل الشاذ) لمعادلة كليرو"></canvas><div class="ctrl"><div class="row"><button class="btn" type="button" id="kf1">y = xy′ + (y′)²</button><button class="btn" type="button" id="kf2">y = xy′ + √(1 + (y′)²)</button></div><label>الثابت c <b id="o4c"></b></label><input id="i4c" type="range" min="-3" max="3" step="0.1" value="0.8"><div class="readout"><span class="eq" id="r4a"></span><span class="eq" id="r4b"></span><span class="eq" id="r4c"></span><span class="eq" id="r4d"></span></div><div class="task"><h3>سؤال</h3>لماذا لا يمكن الحصول على الحل الشاذ من الحل العام بأي قيمة للثابت c؟ وما علاقته الهندسية بعائلة المستقيمات؟</div></div></section>
+<section class="lab" id="t5" role="tabpanel"><canvas id="c5" width="1200" height="600" aria-label="حقل الميول والحل التحليلي والعددي لمعادلة قابلة للفصل وأخرى متجانسة"></canvas><div class="ctrl"><div class="row"><button class="btn sel" type="button" data-m5="0" aria-pressed="true">قابلة للفصل <bdi dir="ltr">y′ = kxy</bdi></button><button class="btn sel" type="button" data-m5="1" aria-pressed="false">متجانسة <bdi dir="ltr">y′ = (x + y)/x</bdi></button></div><label><span>الثابت <bdi dir="ltr">k</bdi></span> <b id="o5k"></b></label><input id="i5k" type="range" min="-1" max="1" step="0.05" value="0.5"><label><span>القيمة الابتدائية <bdi dir="ltr">y₀</bdi></span> <b id="o5y"></b></label><input id="i5y" type="range" min="0.2" max="3" step="0.05" value="1"><div class="readout"><span class="eq" id="r5a"></span><span class="eq" id="r5b"></span><span class="eq" id="r5c"></span></div><div class="task"><h3>سؤال</h3>كيف تعرف أن المعادلة قابلة للفصل أو متجانسة؟ وما التعويض الذي يحوّل المتجانسة إلى قابلة للفصل؟ قارن الحل التحليلي بالعددي.</div></div></section>
 <footer>المعامل الافتراضية · إعداد أ.د. نجم الحصيني · قسم الفيزياء، جامعة الطائف</footer>
 </div>
 <script>
@@ -150,7 +151,77 @@ function lab4(){const g=ctx('c4'),c=sl('i4c','o4c',v=>v.toFixed(1));const M=CL==
  plot(g,M,fn(M,x=>c*x+ff(c),2),css('--b'),3.5);const tx=CL===0?-2*c:-c/Math.sqrt(1+c*c),ty=CL===0?-c*c:1/Math.sqrt(1+c*c);mark(g,M,tx,ty,css('--r'),9);
  R('r4a',CL===0?'y = xp + p²،  p = y′':'y = xp + √(1 + p²)');R('r4b','الحل العام (مستقيمات): y = '+c.toFixed(1)+'x + '+ff(c).toFixed(2));R('r4c',CL===0?'الحل الشاذ (الغلاف): y = −x²/4':'الحل الشاذ (الغلاف): x² + y² = 1،  y > 0');R('r4d','نقطة التماس: ('+tx.toFixed(2)+', '+ty.toFixed(2)+')  — كل مستقيم مماس للغلاف');}
 
-const LABS={t1:lab1,t2:lab2,t3:lab3,t4:lab4};
+const NRED=matchMedia("(prefers-reduced-motion: reduce)").matches;
+/* ===== إضافات نوفمبر 2026: أدوات رسم مشتركة ===== */
+const N$=id=>document.getElementById(id);
+const Nc=n=>getComputedStyle(document.documentElement).getPropertyValue(n).trim();
+const Nfill=()=>Nc('--fill')||Nc('--chip');
+const Ng=id=>{const g=N$(id).getContext('2d');g.clearRect(0,0,1200,600);return g;};
+const Nv=(id,out,fmt)=>{const v=+N$(id).value;if(out)N$(out).textContent=fmt?fmt(v):v;return v;};
+const Nset=o=>{for(const k in o)N$(k).value=o[k];};
+const Nnow=()=>NRED?0:performance.now()/1000;
+function Nbidi(s,a,b){return s.replace(/[^؀-ۿ]+/g,m=>{if(!/[A-Za-z0-9Ͱ-Ͽ⁰-₟√∞]/.test(m))return m;let pre='',post='',k=m;const cnt=(t,ch)=>t.split(ch).length-1,P=' :;,.=≈→';
+ for(;;){const c=k[0];if(c===undefined)break;if(P.includes(c)||(c===')'&&cnt(k,')')>cnt(k,'('))||(c==='('&&cnt(k,'(')>cnt(k,')'))){pre+=c;k=k.slice(1);}else break;}
+ for(;;){const c=k[k.length-1];if(c===undefined)break;if(' :;,.'.includes(c)||(c===')'&&cnt(k,')')>cnt(k,'('))||(c==='('&&cnt(k,'(')>cnt(k,')'))){post=c+post;k=k.slice(0,-1);}else break;}
+ return k?pre+a+k+b+post:pre+post;});}
+const Nesc=s=>s.replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;');
+function Nro(id,s){const el=N$(id);if(document.documentElement.lang==='en')s=s.replace(/ ?، ?/g,', ').replace(/ ?؛ ?/g,'; ');if(/[\u0621-\u064A]/.test(s)){el.className='eq ar';el.innerHTML=Nbidi(Nesc(s),'<bdi dir="ltr">','</bdi>');}else{el.className='eq';el.textContent=s;}}
+function Ntx(g,s,x,y,col,al,sz,rtl,bold){if(rtl===undefined)rtl=/[\u0600-\u06FF]/.test(s);if(rtl)s=Nbidi(s,'\u2066','\u2069');g.font=(bold?'bold ':'')+(sz||22)+'px Tahoma, Arial, sans-serif';g.fillStyle=col;g.textAlign=al||'left';g.direction=rtl?'rtl':'ltr';g.fillText(s,x,y);g.direction='ltr';}
+function Nln(g,x0,y0,x1,y1,col,w,d){g.setLineDash(d||[]);g.strokeStyle=col;g.lineWidth=w||2;g.beginPath();g.moveTo(x0,y0);g.lineTo(x1,y1);g.stroke();g.setLineDash([]);}
+function Nar(g,x0,y0,x1,y1,col,w,d){Nln(g,x0,y0,x1,y1,col,w,d);const L=Math.hypot(x1-x0,y1-y0);if(L<6)return;const a=Math.atan2(y1-y0,x1-x0),hh=10+(w||2)*2;g.fillStyle=col;g.beginPath();g.moveTo(x1,y1);g.lineTo(x1-hh*Math.cos(a-.42),y1-hh*Math.sin(a-.42));g.lineTo(x1-hh*Math.cos(a+.42),y1-hh*Math.sin(a+.42));g.closePath();g.fill();}
+function Nwav(g,x0,y0,x1,y1,col,ph,amp,w){const L=Math.hypot(x1-x0,y1-y0);if(L<24)return;const ux=(x1-x0)/L,uy=(y1-y0)/L,A=amp||9;g.beginPath();for(let s=0;s<=L-16;s+=2){const a=A*Math.sin(s/6+(ph||0));const X=x0+ux*s-uy*a,Y=y0+uy*s+ux*a;s?g.lineTo(X,Y):g.moveTo(X,Y);}g.strokeStyle=col;g.lineWidth=w||3;g.stroke();g.fillStyle=col;g.beginPath();g.moveTo(x1,y1);g.lineTo(x1-ux*16-uy*8,y1-uy*16+ux*8);g.lineTo(x1-ux*16+uy*8,y1-uy*16-ux*8);g.closePath();g.fill();}
+function Nlev(g,y,x0,x1,col,w){Nln(g,x0,y,x1,y,col,w||4);}
+const Nsup=e=>String(e).split('').map(ch=>'⁰¹²³⁴⁵⁶⁷⁸⁹'['0123456789'.indexOf(ch)]||(ch==='-'?'⁻':ch)).join('');
+const Nsci=(v,d=2)=>{if(!isFinite(v))return '—';if(v===0)return '0';let e=Math.floor(Math.log10(Math.abs(v)));if(e>=-2&&e<4)return v.toFixed(Math.max(0,d-e));let mt=(v/Math.pow(10,e)).toFixed(d);if(Math.abs(+mt)>=10){e++;mt=(v/Math.pow(10,e)).toFixed(d);}return mt+'×10'+Nsup(e);};
+const Nlam=nm=>nm>=1e6?Nsci(nm/1e6)+' mm':nm>=1e3?Nsci(nm/1e3)+' μm':nm>=1?Nsci(nm)+' nm':Nsci(nm*1e3)+' pm';
+const Ntime=s=>s>=1?Nsci(s)+' s':s>=1e-3?Nsci(s*1e3)+' ms':s>=1e-6?Nsci(s*1e6)+' μs':s>=1e-9?Nsci(s*1e9)+' ns':Nsci(s*1e12)+' ps';
+const Nfreq=f=>f>=1e9?Nsci(f/1e9)+' GHz':f>=1e6?Nsci(f/1e6)+' MHz':f>=1e3?Nsci(f/1e3)+' kHz':Nsci(f)+' Hz';
+const Nlen=m=>m>=1e3?Nsci(m/1e3)+' km':m>=1?Nsci(m)+' m':m>=1e-3?Nsci(m*1e3)+' mm':Nsci(m*1e6)+' μm';
+function Nwl2rgb(l){if(l<380||l>750)return null;const t=[[380,[120,0,200]],[440,[0,0,255]],[490,[0,200,255]],[510,[0,200,0]],[580,[230,200,0]],[645,[255,0,0]],[750,[160,0,0]]];for(let i=0;i<t.length-1;i++)if(l<=t[i+1][0]){const f=(l-t[i][0])/(t[i+1][0]-t[i][0]),a=t[i][1],b=t[i+1][1];return 'rgb('+a.map((v,j)=>Math.round(v+(b[j]-v)*f)).join(',')+')';}return '#a00';}
+/* إطار رسم: يحوّل القيم إلى بكسلات ويرسم المحاور */
+function Nfr(g,o){const Lx=o.logx?Math.log10:(v=>v),Ly=o.logy?Math.log10:(v=>v);const xa=Lx(o.xa),xb=Lx(o.xb),ya=Ly(o.ya),yb=Ly(o.yb);
+ const X=x=>o.x0+(Lx(x)-xa)/(xb-xa)*o.w,Y=y=>o.y0-(Ly(y)-ya)/(yb-ya)*o.h;
+ (o.xt||[]).forEach(t=>{const p=X(t);Nln(g,p,o.y0,p,o.y0-o.h,Nc('--grid'),1);Ntx(g,o.xf?o.xf(t):String(t),p,o.y0+24,Nc('--muted'),'center',17);});
+ (o.yt||[]).forEach(t=>{const p=Y(t);Nln(g,o.x0,p,o.x0+o.w,p,Nc('--grid'),1);Ntx(g,o.yf?o.yf(t):String(t),o.x0-8,p+6,Nc('--muted'),'right',17);});
+ Nln(g,o.x0,o.y0,o.x0+o.w,o.y0,Nc('--muted'),2);Nln(g,o.x0,o.y0,o.x0,o.y0-o.h,Nc('--muted'),2);
+ if(o.xl)Ntx(g,o.xl,o.x0+o.w,o.y0+50,Nc('--muted'),'right',18,o.xr);
+ if(o.yl)Ntx(g,o.yl,o.x0+6,o.y0-o.h-10,Nc('--muted'),'left',18,o.yr);
+ return {X,Y,o};}
+function Npl(g,F,f,a,b,n,col,w,dash,logx){const o=F.o;g.save();g.beginPath();g.rect(o.x0,o.y0-o.h-2,o.w+2,o.h+4);g.clip();g.setLineDash(dash||[]);g.beginPath();let st=false;
+ for(let i=0;i<=n;i++){const x=logx?Math.pow(10,Math.log10(a)+(Math.log10(b)-Math.log10(a))*i/n):a+(b-a)*i/n;const y=f(x);const py=F.Y(y),px=F.X(x);if(!isFinite(py)||!isFinite(px)){st=false;continue;}st?g.lineTo(px,py):g.moveTo(px,py);st=true;}
+ g.strokeStyle=col;g.lineWidth=w||2.5;g.stroke();g.setLineDash([]);g.restore();}
+function Narr(g,F,xs,ys,col,w,dash){const o=F.o;g.save();g.beginPath();g.rect(o.x0,o.y0-o.h-2,o.w+2,o.h+4);g.clip();g.setLineDash(dash||[]);g.beginPath();let st=false;for(let i=0;i<xs.length;i++){const px=F.X(xs[i]),py=F.Y(ys[i]);if(!isFinite(py)){st=false;continue;}st?g.lineTo(px,py):g.moveTo(px,py);st=true;}g.strokeStyle=col;g.lineWidth=w||2.5;g.stroke();g.setLineDash([]);g.restore();}
+function Ndot(g,x,y,r,col){g.fillStyle=col;g.beginPath();g.arc(x,y,r,0,7);g.fill();}
+function Nkey(g,items,x,y){items.forEach((it,i)=>{Nln(g,x-40,y+i*30-7,x-6,y+i*30-7,it[1],4,it[2]);Ntx(g,it[0],x-48,y+i*30,Nc('--ink'),'right',18);});}
+/* أزرار اختيار ضمن مجموعة */
+function Npick(sel,cb){document.querySelectorAll(sel).forEach(b=>b.addEventListener('click',()=>{document.querySelectorAll(sel).forEach(x=>x.setAttribute('aria-pressed',x===b));cb(b);}));}
+/* تكامل معادلات المعدل المعيارية (الزمن بوحدة τc) */
+function Nrate(P,tr,Tt,beta,dt){dt=dt||0.02;const n=Math.round(Tt/dt),stp=Math.max(1,Math.floor(n/900)),t=[],A=[],S=[],Pp=[];let a=0,b=1e-6;
+ for(let i=0;i<n;i++){const tt=i*dt,p=P(tt);a+=dt*(p-a-a*b)/tr;b+=dt*((a-1)*b+beta*a);if(b<0)b=0;if(i%stp===0){t.push(tt);A.push(a);S.push(b);Pp.push(p);}}return {t,A,S,P:Pp};}
+function Npeaks(S,frac){const m=Math.max(...S),pk=[];for(let i=1;i<S.length-1;i++)if(S[i]>S[i-1]&&S[i]>=S[i+1]&&S[i]>frac*m)pk.push(i);return pk;}
+
+/* 5 القابلة للفصل والمتجانسة */
+let M5=0;Npick('[data-m5]',b=>{M5=+b.dataset.m5;});
+function lab5(){const g=Ng('c5'),k=Nv('i5k','o5k',v=>v.toFixed(2)),y0=Nv('i5y','o5y',v=>v.toFixed(2));N$('i5k').disabled=M5===1;
+ const ink=Nc('--ink'),mu=Nc('--muted');
+ const f=M5===0?((x,y)=>k*x*y):((x,y)=>1+y/x),x0=M5===0?0:1,xa=M5===0?0:0.2,xb=3,ya=M5===0?0:-2,yb=6;
+ const ex=M5===0?(x=>y0*Math.exp(k*x*x/2)):(x=>x*(Math.log(x)+y0));
+ const F=Nfr(g,{x0:110,y0:530,w:640,h:460,xa,xb,ya,yb,xt:M5===0?[0,1,2,3]:[0.5,1,2,3],yt:M5===0?[0,2,4,6]:[-2,0,2,4,6],xl:'x',yl:'y'});
+ for(let i=0;i<16;i++)for(let j=0;j<11;j++){const x=xa+(xb-xa)*(i+0.5)/16,y=ya+(yb-ya)*(j+0.5)/11,s=f(x,y),h=0.01;
+  let dx=F.X(x+h)-F.X(x),dy=F.Y(y+s*h)-F.Y(y);const L=Math.hypot(dx,dy)||1;dx*=11/L;dy*=11/L;const px=F.X(x),py=F.Y(y);Nln(g,px-dx,py-dy,px+dx,py+dy,mu,1.4);}
+ Npl(g,F,ex,M5===0?xa:0.2,xb,300,Nc('--o'),3.5);
+ const rk=[];let x=x0,y=y0,h=0.05;rk.push([x,y]);while(x<xb-1e-9){const a=f(x,y),b=f(x+h/2,y+h/2*a),c=f(x+h/2,y+h/2*b),d=f(x+h,y+h*c);y+=h*(a+2*b+2*c+d)/6;x+=h;rk.push([x,y]);}
+ rk.forEach((p,i)=>{if(i%4===0&&p[1]<=yb&&p[1]>=ya)Ndot(g,F.X(p[0]),F.Y(p[1]),5,Nc('--b'));});
+ Ndot(g,F.X(x0),F.Y(y0),8,Nc('--r'));
+ Nkey(g,[['الحل التحليلي',Nc('--o')],['حل عددي (RK4)',Nc('--b'),[2,8]],['ميل المجال',mu]],1150,80);
+ const y2=ex(2),r2=rk[Math.round((2-x0)/h)][1];
+ if(M5===0){Nro('r5a','قابلة للفصل: y′ = g(x)h(y) = (kx)(y) ⟹ dy/y = k x dx');Nro('r5b','بالتكامل: ln y = k x²/2 + C ⟹ y = y₀ e^(k x²/2)');}
+ else{Nro('r5a','متجانسة: y′ = (x + y)/x = 1 + y/x دالة في y/x فقط');Nro('r5b','التعويض y = v x ⟹ v + x v′ = 1 + v ⟹ v′ = 1/x ⟹ y = x(ln x + y₀)');}
+ Nro('r5c','عند x = 2: التحليلي y = '+y2.toFixed(4)+' ، العددي y = '+r2.toFixed(4));
+ Ntx(g,M5===0?'y′ = k x y':'y′ = (x + y)/x',900,250,ink,'center',30);Ntx(g,M5===0?'y = y₀ e^(k x²/2)':'y = x(ln x + y₀)',900,310,Nc('--o'),'center',26);
+ Ntx(g,'الشرط الابتدائي ('+x0+', '+y0.toFixed(2)+')',900,370,Nc('--r'),'center',20);}
+
+const LABS={t1:lab1,t2:lab2,t3:lab3,t4:lab4,t5:lab5};
 function loop(t){T=reduce?0:t/1000;try{LABS[active]();}catch(e){console.error(e);}requestAnimationFrame(loop);}
 requestAnimationFrame(loop);
 })();
