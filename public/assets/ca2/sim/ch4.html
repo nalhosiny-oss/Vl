@@ -1,9 +1,11 @@
 <!DOCTYPE html>
-<html lang="ar" dir="rtl"><head><meta charset="utf-8"><script src="../../typo.js"></script><meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<html lang="ar" dir="rtl"><head><meta charset="utf-8"><script>try{if(localStorage.getItem('ca2theme')==='dark')document.documentElement.classList.add('dark')}catch(e){}</script><script src="../../typo.js"></script><meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>معمل التكامل العددي</title>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Arabic:wght@400;500;700&display=swap">
 <style>
-:root{--bg:#0F141A;--panel:#161D26;--ink:#E6EDF3;--muted:#8B98A5;--line:#2A3646;--blue:#4B8BBE;--yel:#FFD43B;--chip:#1C2633}
+:root{--bg:#F4F6F8;--panel:#FFFFFF;--ink:#1F2328;--muted:#57606A;--line:#D0D7DE;--blue:#306998;--yel:#9A6700;--chip:#EEF2F6;--well:#F6F8FA;--code:#24292F;--ck:#CF222E;--cs:#0A3069;--cn:#0550AE;--cc:#6E7781;--ci:#0550AE}
+html.dark{--bg:#0F141A;--panel:#161D26;--ink:#E6EDF3;--muted:#8B98A5;--line:#2A3646;--blue:#4B8BBE;--yel:#FFD43B;--chip:#1C2633;--well:var(--well);--code:#C9D1D9;--ck:#FF7B72;--cs:#A5D6FF;--cn:#79C0FF;--cc:#8B949E;--ci:#A5D6FF}
+.thm{position:absolute;top:40px;left:16px;z-index:9;font:inherit;font-size:.85rem;border:1px solid var(--line);background:var(--panel);color:var(--ink);border-radius:999px;padding:4px 12px;cursor:pointer;min-height:34px}
 *,*::before,*::after{box-sizing:border-box}
 body{margin:0;background:var(--bg);color:var(--ink);font-family:'IBM Plex Sans Arabic',Tahoma,Arial,sans-serif;line-height:1.6}
 .wrap{max-width:1180px;margin:0 auto;padding:18px 16px 44px}
@@ -20,23 +22,23 @@ button:focus-visible,input:focus-visible,select:focus-visible{outline:3px solid 
 .main{min-width:0;display:flex;flex-direction:column;gap:10px}
 canvas{width:100%;height:auto;display:block;border-radius:10px;border:1px solid var(--line)}
 .intro{background:var(--chip);border-radius:10px;padding:10px 14px;font-size:.95rem}
-pre.py{direction:ltr;text-align:left;font:13.5px/1.5 Consolas,'Courier New',monospace;background:#0B1016;color:#C9D1D9;border:1px solid var(--line);border-radius:10px;padding:10px 12px;margin:0;overflow:auto;white-space:pre}
-pre.py .k{color:#FF7B72}pre.py .s{color:#A5D6FF}pre.py .n{color:#79C0FF}pre.py .c{color:#8B949E;font-style:italic}
+pre.py{direction:ltr;text-align:left;font:13.5px/1.5 Consolas,'Courier New',monospace;background:var(--well);color:var(--code);border:1px solid var(--line);border-radius:10px;padding:10px 12px;margin:0;overflow:auto;white-space:pre}
+pre.py .k{color:var(--ck)}pre.py .s{color:var(--cs)}pre.py .n{color:var(--cn)}pre.py .c{color:var(--cc);font-style:italic}
 .ph{font-size:.8rem;color:var(--muted);margin:2px 0 -6px}
 .ctrl{display:flex;flex-direction:column;gap:8px;font-size:.95rem}
 .ctrl label{display:flex;justify-content:space-between;gap:8px;align-items:baseline}
 .ctrl label b{font-family:Consolas,monospace;direction:ltr;color:var(--yel)}
 .ctrl input[type=range]{width:100%;accent-color:var(--blue)}
-.ctrl select{font:inherit;padding:6px;border:1px solid var(--line);border-radius:8px;background:#0B1016;color:var(--ink)}
+.ctrl select{font:inherit;padding:6px;border:1px solid var(--line);border-radius:8px;background:var(--well);color:var(--ink)}
 .btn{font:inherit;border:1px solid var(--blue);background:var(--blue);color:#fff;border-radius:999px;padding:6px 14px;cursor:pointer;min-height:38px}
-.readout{background:#0B1016;border:1px solid var(--line);border-radius:10px;padding:8px 10px;font-size:.9rem}
+.readout{background:var(--well);border:1px solid var(--line);border-radius:10px;padding:8px 10px;font-size:.9rem}
 .readout .eq{display:block;direction:ltr;text-align:left;font-family:Consolas,monospace;color:var(--yel)}
 .task{border-top:2px dashed var(--line);padding-top:8px}.task h3{margin:0 0 4px;font-size:1rem;color:var(--yel)}
-code{font-family:Consolas,monospace;direction:ltr;unicode-bidi:isolate;background:#0B1016;padding:0 4px;border-radius:4px;color:#A5D6FF}
+code{font-family:Consolas,monospace;direction:ltr;unicode-bidi:isolate;background:var(--well);padding:0 4px;border-radius:4px;color:var(--ci)}
 footer{margin-top:22px;color:var(--muted);font-size:.85rem;text-align:center}
 </style>
 </head><body><div class="wrap"><div class="pstrip" aria-hidden="true"></div>
-<header><span class="badge">تطبيقات الحاسب في الفيزياء (2) · <bdi dir="ltr">2035001-3</bdi></span><h1>معمل التكامل العددي</h1>
+<header><button class="thm" type="button" onclick="try{var d=document.documentElement.classList.contains('dark');localStorage.setItem('ca2theme',d?'light':'dark')}catch(e){}location.reload()" aria-label="تبديل الوضع">◐ <span class="thm-l"></span></button><script>document.querySelector('.thm-l').textContent=document.documentElement.classList.contains('dark')?'الوضع الفاتح':'الوضع الداكن'</script><span class="badge">تطبيقات الحاسب في الفيزياء (2) · <bdi dir="ltr">2035001-3</bdi></span><h1>معمل التكامل العددي</h1>
 <p>الفصل الرابع. حرّك المنزلقات وراقب الطريقة العددية تعمل، واقرأ كود بايثون المكافئ تحت الرسم، ثم أجب عن السؤال في كل تجربة.</p></header>
 <nav class="tabs" role="tablist" aria-label="التجارب"><button role="tab" type="button" aria-selected="true" data-t="x1">1. شبه المنحرف وسمبسون</button><button role="tab" type="button" aria-selected="false" data-t="x2">2. تربيع غاوس</button><button role="tab" type="button" aria-selected="false" data-t="x3"><bdi dir="ltr">3</bdi>. الخطوة المتكيّفة والتكاملات الخاصة</button></nav>
 <section class="lab on" id="x1" role="tabpanel">
@@ -62,7 +64,7 @@ footer{margin-top:22px;color:var(--muted);font-size:.85rem;text-align:center}
 <footer>بُني بالذكاء الاصطناعي تحت إشراف أ.د. نجم الحصيني – تطبيقات الحاسب في الفيزياء (2)، الفصل الرابع. يعمل على الجوال دون تثبيت.</footer></div>
 <script>(function(){
 const $=id=>document.getElementById(id);
-const C={bg:'#0F141A',panel:'#161D26',ink:'#E6EDF3',mut:'#8B98A5',grid:'#253040',blue:'#4B8BBE',yel:'#FFD43B',grn:'#3FB950',red:'#F85149',vio:'#BC8CFF',cy:'#39C5CF',org:'#F0883E'};
+const C=document.documentElement.classList.contains('dark')?{bg:'#0F141A',panel:'#161D26',ink:'#E6EDF3',mut:'#8B98A5',grid:'#253040',blue:'#4B8BBE',yel:'#FFD43B',grn:'#3FB950',red:'#F85149',vio:'#BC8CFF',cy:'#39C5CF',org:'#F0883E'}:{bg:'#FFFFFF',panel:'#FFFFFF',ink:'#1F2328',mut:'#57606A',grid:'#E3E8EE',blue:'#306998',yel:'#C08400',grn:'#1A7F37',red:'#CF222E',vio:'#8250DF',cy:'#1B7C83',org:'#BC4C00'};
 let active='x1',dirty=true;const SIMS={};
 document.querySelectorAll('.tabs button').forEach(b=>b.addEventListener('click',()=>{document.querySelectorAll('.tabs button').forEach(x=>x.setAttribute('aria-selected',x===b));document.querySelectorAll('.lab').forEach(s=>s.classList.toggle('on',s.id===b.dataset.t));active=b.dataset.t;dirty=true;}));
 document.querySelectorAll('input,select').forEach(e=>{e.addEventListener('input',()=>dirty=true);});
