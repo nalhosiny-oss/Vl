@@ -72,8 +72,9 @@ html.vl-solo #vlFS,html.vl-solo #vlLaunch{display:none!important}
 <body>
 <div class="wrap">
 <header><h1>معمل الحركة الدائرية</h1><p>الفيزياء العامة (2) – الفصل الأول. غيّر القيم وراقب متجهي السرعة والتسارع، واستخدم الأمثلة للتحقق من حلولك.</p></header>
-<nav class="tabs" role="tablist" aria-label="المعامل"><button role="tab" aria-selected="true" data-t="t1">الحركة الدائرية المنتظمة</button><button role="tab" aria-selected="false" data-t="t2">التسارع الزاوي</button></nav>
-<section class="lab on" id="t1" role="tabpanel"><canvas id="c1" width="1200" height="600" aria-label="جسيم يدور في دائرة مع متجهي السرعة والتسارع المركزي"></canvas><div class="ctrl"><label>نصف القطر r (m) <b id="o1r"></b></label><input id="i1r" type="range" min="0.5" max="3" step="0.1" value="1.5"><label>السرعة الزاوية ω (rad/s) <b id="o1w"></b></label><input id="i1w" type="range" min="0.2" max="3" step="0.1" value="2"><div class="row"><button class="btn" type="button" id="p1">مثال: r = 1.5 m، ω = 2 rad/s</button></div><div class="readout"><span class="eq" id="r1a"></span><span class="eq" id="r1b"></span><span class="eq" id="r1c"></span><span class="eq" id="r1d"></span></div><div class="task"><h3>سؤال</h3>ثبّت r وضاعف ω. كم مرة تتضاعف السرعة الخطية؟ وكم مرة يتضاعف التسارع المركزي؟ ولماذا يختلف الجوابان؟</div></div></section><section class="lab" id="t2" role="tabpanel"><canvas id="c2" width="1200" height="600" aria-label="قرص يتسارع زاويًا مع التسارعين المماسي والمركزي"></canvas><div class="ctrl"><label>السرعة الزاوية الابتدائية ω₀ (rad/s) <b id="o2a"></b></label><input id="i2a" type="range" min="0" max="3" step="0.1" value="0.5"><label>التسارع الزاوي α (rad/s²) <b id="o2b"></b></label><input id="i2b" type="range" min="-1" max="2" step="0.05" value="0.4"><label>نصف القطر r (m) <b id="o2r"></b></label><input id="i2r" type="range" min="0.5" max="3" step="0.1" value="2"><div class="row"><button class="btn" type="button" id="p2">ابدأ من جديد</button></div><div class="readout"><span class="eq" id="r2a"></span><span class="eq" id="r2b"></span><span class="eq" id="r2c"></span><span class="eq" id="r2d"></span></div><div class="task"><h3>سؤال</h3>اجعل α سالبًا. متى تتوقف العجلة لحظيًا؟ احسب الزمن من <span dir="ltr">ω = ω₀ + αt</span> وتحقق من العدّاد.</div></div></section>
+<nav class="tabs" role="tablist" aria-label="المعامل"><button role="tab" aria-selected="true" data-t="t1">1. التسارع الزاوي</button>
+  <button role="tab" aria-selected="false" data-t="t2">2. الحركة الدائرية المنتظمة</button></nav>
+<section class="lab" id="t2" role="tabpanel"><canvas id="c1" width="1200" height="600" aria-label="جسيم يدور في دائرة مع متجهي السرعة والتسارع المركزي"></canvas><div class="ctrl"><label>نصف القطر r (m) <b id="o1r"></b></label><input id="i1r" type="range" min="0.5" max="3" step="0.1" value="1.5"><label>السرعة الزاوية ω (rad/s) <b id="o1w"></b></label><input id="i1w" type="range" min="0.2" max="3" step="0.1" value="2"><div class="row"><button class="btn" type="button" id="p1">مثال: r = 1.5 m، ω = 2 rad/s</button></div><div class="readout"><span class="eq" id="r1a"></span><span class="eq" id="r1b"></span><span class="eq" id="r1c"></span><span class="eq" id="r1d"></span></div><div class="task"><h3>سؤال</h3>ثبّت r وضاعف ω. كم مرة تتضاعف السرعة الخطية؟ وكم مرة يتضاعف التسارع المركزي؟ ولماذا يختلف الجوابان؟</div></div></section><section class="lab on" id="t1" role="tabpanel"><canvas id="c2" width="1200" height="600" aria-label="قرص يتسارع زاويًا مع التسارعين المماسي والمركزي"></canvas><div class="ctrl"><label>السرعة الزاوية الابتدائية ω₀ (rad/s) <b id="o2a"></b></label><input id="i2a" type="range" min="0" max="3" step="0.1" value="0.5"><label>التسارع الزاوي α (rad/s²) <b id="o2b"></b></label><input id="i2b" type="range" min="-1" max="2" step="0.05" value="0.4"><label>نصف القطر r (m) <b id="o2r"></b></label><input id="i2r" type="range" min="0.5" max="3" step="0.1" value="2"><div class="row"><button class="btn" type="button" id="p2">ابدأ من جديد</button></div><div class="readout"><span class="eq" id="r2a"></span><span class="eq" id="r2b"></span><span class="eq" id="r2c"></span><span class="eq" id="r2d"></span></div><div class="task"><h3>سؤال</h3>اجعل α سالبًا. متى تتوقف العجلة لحظيًا؟ احسب الزمن من <span dir="ltr">ω = ω₀ + αt</span> وتحقق من العدّاد.</div></div></section>
 <footer>المعامل الافتراضية · بُني بالذكاء الاصطناعي تحت إشراف أ.د. نجم الحصيني · قسم الفيزياء، جامعة الطائف</footer>
 </div>
 <script>
@@ -105,24 +106,24 @@ const f2=(v,d)=>{if(!isFinite(v))return '∞';const a=Math.abs(v);if(a!==0&&(a>=
 $('p1').onclick=()=>set({i1r:1.5,i1w:2});
 function lab1(){const g=ctx('c1'),r=sl('i1r','o1r',v=>v.toFixed(1)),w=sl('i1w','o1w',v=>v.toFixed(1));
  const v=w*r,ac=w*w*r,P=2*Math.PI/w;R('r1a','v = ωr = '+v.toFixed(2)+' m/s');R('r1b','ac = ω²r = v²/r = '+ac.toFixed(2)+' m/s²');R('r1c','T = 2π/ω = '+P.toFixed(2)+' s,  f = '+(1/P).toFixed(3)+' Hz');
- const th=w*el('t1'),cx=330,cy=300,s=80,rp=r*s;R('r1d','θ = ωt = '+(th%(2*Math.PI)).toFixed(2)+' rad');
+ const th=w*el('t2'),cx=330,cy=300,s=80,rp=r*s;R('r1d','θ = ωt = '+(th%(2*Math.PI)).toFixed(2)+' rad');
  ring(g,cx,cy,rp,css('--line'),2,[8,8]);dot(g,cx,cy,6,css('--muted'));const x=cx+rp*Math.cos(th),y=cy-rp*Math.sin(th);seg(g,cx,cy,x,y,css('--muted'),1.5,[5,5]);
  arrow(g,x,y,x-Math.sin(th)*Math.min(v*28,200),y-Math.cos(th)*Math.min(v*28,200),css('--b'),5);arrow(g,x,y,x-Math.cos(th)*Math.min(ac*9,rp-8),y+Math.sin(th)*Math.min(ac*9,rp-8),css('--r'),5);dot(g,x,y,14,css('--o'));
  text(g,'v',x-Math.sin(th)*Math.min(v*28,200)+10,y-Math.cos(th)*Math.min(v*28,200)-8,css('--b'),'left',24);text(g,'ac',(x+cx)/2+8,(y+cy)/2-10,css('--r'),'left',22);
- const X0=700,Y0=300,W=440,H=220;seg(g,X0,Y0,X0+W,Y0,css('--muted'),2);seg(g,X0,Y0-H,X0,Y0+H,css('--muted'),2);const tt=el('t1'),pts=[],pts2=[];
+ const X0=700,Y0=300,W=440,H=220;seg(g,X0,Y0,X0+W,Y0,css('--muted'),2);seg(g,X0,Y0-H,X0,Y0+H,css('--muted'),2);const tt=el('t2'),pts=[],pts2=[];
  for(let i=0;i<=220;i++){const tau=tt-6+6*i/220;pts.push([X0+i*2,Y0-H*0.9*Math.cos(w*tau)*r/3]);pts2.push([X0+i*2,Y0-H*0.9*Math.sin(w*tau)*r/3]);}
  poly(g,pts,css('--o'),3);poly(g,pts2,css('--b'),2,[6,6]);text(g,'x(t) = r cos ωt',X0+W,Y0-H-6,css('--o'),'right',20);text(g,'y(t) = r sin ωt',X0+W,Y0+H+24,css('--b'),'right',20);text(g,'t',X0+W+14,Y0+8,css('--muted'),'left',20);}
-$('p2').onclick=()=>rs('t2');
+$('p2').onclick=()=>rs('t1');
 function lab2(){const g=ctx('c2'),w0=sl('i2a','o2a',v=>v.toFixed(1)),al=sl('i2b','o2b',v=>v.toFixed(2)),r=sl('i2r','o2r',v=>v.toFixed(1));
- const t=Math.min(el('t2'),10),th=w0*t+0.5*al*t*t,w=w0+al*t,at=al*r,ac=w*w*r;
- R('r2a','t = '+t.toFixed(1)+' s'+(el('t2')>=10?' (انتهى، اضغط ابدأ من جديد)':''));R('r2b','θ = ω₀t + ½αt² = '+th.toFixed(2)+' rad = '+(th/(2*Math.PI)).toFixed(2)+' rev');R('r2c','ω = ω₀ + αt = '+w.toFixed(2)+' rad/s');R('r2d','at = αr = '+at.toFixed(2)+' m/s²,  ac = ω²r = '+ac.toFixed(2)+' m/s²');
+ const t=Math.min(el('t1'),10),th=w0*t+0.5*al*t*t,w=w0+al*t,at=al*r,ac=w*w*r;
+ R('r2a','t = '+t.toFixed(1)+' s'+(el('t1')>=10?' (انتهى، اضغط ابدأ من جديد)':''));R('r2b','θ = ω₀t + ½αt² = '+th.toFixed(2)+' rad = '+(th/(2*Math.PI)).toFixed(2)+' rev');R('r2c','ω = ω₀ + αt = '+w.toFixed(2)+' rad/s');R('r2d','at = αr = '+at.toFixed(2)+' m/s²,  ac = ω²r = '+ac.toFixed(2)+' m/s²');
  const cx=320,cy=300,rp=r*75;ring(g,cx,cy,rp,css('--ink'),3);for(let k=0;k<6;k++){const a=th+k*Math.PI/3;seg(g,cx,cy,cx+rp*Math.cos(a),cy-rp*Math.sin(a),css('--line'),2);}
  const x=cx+rp*Math.cos(th),y=cy-rp*Math.sin(th),sg=Math.sign(al)||0;arrow(g,x,y,x-Math.sin(th)*Math.min(Math.abs(at)*40,140)*sg,y-Math.cos(th)*Math.min(Math.abs(at)*40,140)*sg,css('--o'),5);
  arrow(g,x,y,x-Math.cos(th)*Math.min(ac*6,rp-10),y+Math.sin(th)*Math.min(ac*6,rp-10),css('--r'),5);dot(g,x,y,12,css('--b'));text(g,'at',x+14,y-14,css('--o'),'left',22);
  const X0=700,Y0=470,W=440,H=360;axes(g,X0,Y0,W,H,'t (s)','ω (rad/s)');const wm=Math.max(Math.abs(w0),Math.abs(w0+al*10),1);const ys=v=>Y0-H/2-v/wm*H/2*0.95;seg(g,X0,ys(0),X0+W,ys(0),css('--muted'),1,[4,4]);
  poly(g,[[X0,ys(w0)],[X0+W,ys(w0+al*10)]],css('--b'),3);dot(g,X0+t/10*W,ys(w),8,css('--o'));}
 
-const LABS={t1:lab1,t2:lab2};
+const LABS={t2:lab1,t1:lab2};
 function loop(t){T=reduce?0:t/1000;try{LABS[active]();}catch(e){console.error(e);}requestAnimationFrame(loop);}
 requestAnimationFrame(loop);
 })();
