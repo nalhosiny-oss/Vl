@@ -69,7 +69,7 @@ html.vl-solo #vlFS,html.vl-solo #vlLaunch{display:none!important}
 </style>
 <script id="vlGA" async src="https://www.googletagmanager.com/gtag/js?id=G-7Z27Z6GK0C"></script>
 <script id="vlGAcfg">window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments)}gtag("js",new Date());(function(){var t=(document.title||"lab").trim(),solo=!!window.__vlSolo;gtag("config","G-7Z27Z6GK0C",{page_title:"Lab: "+t,page_location:"https://sites.google.com/view/lasers-cha1/lab/"+encodeURIComponent(t)+(solo?"?fs=1":""),cookie_flags:"SameSite=None;Secure"});document.addEventListener("click",function(e){var b=e.target&&e.target.closest&&e.target.closest("button,[role=tab]");if(b)gtag("event","lab_click",{lab:t,control:(b.textContent||"").trim().slice(0,40)})},true);})();</script>
-</head>
+<style id="vlAdd2611">.readout .eq.ar{direction:rtl;text-align:right;font-family:'IBM Plex Sans Arabic',Tahoma,Arial,sans-serif;font-size:1rem;line-height:1.75;margin:2px 0}.readout .eq.ar bdi{font-family:'STIX Two Text',serif;font-size:1.08rem}.btn.sel[aria-pressed="true"]{background:var(--ink);color:var(--bg);border-color:var(--ink)}input[type=range]:disabled{opacity:.35}</style></head>
 <body>
 <div class="wrap">
 <header>
@@ -82,7 +82,7 @@ html.vl-solo #vlFS,html.vl-solo #vlLaunch{display:none!important}
   <button role="tab" aria-selected="false" data-t="t3">التلقائي مقابل المستحث</button>
   <button role="tab" aria-selected="false" data-t="t4">التشبع</button>
   <button role="tab" aria-selected="false" data-t="t5">إشعاع الجسم الأسود</button>
-</nav>
+<button role="tab" aria-selected="false" data-t="t6">الإشعاعي وغير الإشعاعي</button><button role="tab" aria-selected="false" data-t="t7">مستويات الجزيئات</button><button role="tab" aria-selected="false" data-t="t8">حزم الطاقة في المواد الصلبة</button></nav>
 
 <section class="lab on" id="t1" role="tabpanel">
   <canvas id="c1" width="1200" height="600" aria-label="تعداد الذرات على مستويات الطاقة"></canvas>
@@ -139,6 +139,7 @@ html.vl-solo #vlFS,html.vl-solo #vlLaunch{display:none!important}
   </div>
 </section>
 
+<section class="lab" id="t6" role="tabpanel"><canvas id="c6" width="1200" height="600" aria-label="الانتقالات الإشعاعية وغير الإشعاعية والكفاءة الكمية"></canvas><div class="ctrl"><label><span>العمر الإشعاعي <bdi dir="ltr">τ_r</bdi></span> <b id="o6r"></b></label><input id="i6r" type="range" min="-9" max="-1" step="0.01" value="-2.3665"><label><span>العمر غير الإشعاعي <bdi dir="ltr">τ_nr</bdi></span> <b id="o6n"></b></label><input id="i6n" type="range" min="-12" max="0" step="0.01" value="-2.0044"><div class="row"><button class="btn" type="button" id="p6a">مثال: الياقوت</button><button class="btn" type="button" id="p6b">مثال: حزمة ضخ تفرغ حراريًا</button></div><div class="readout"><span class="eq" id="r6a"></span><span class="eq" id="r6b"></span><span class="eq" id="r6c"></span></div><div class="task"><h3>سؤال</h3>لماذا نريد في الوسط الفعّال كفاءة كمية قريبة من <bdi dir="ltr">1</bdi> للمستوى العلوي لليزر، بينما نريد انتقالات غير إشعاعية سريعة من حزمة الضخ إلى المستوى العلوي ومن المستوى الأدنى إلى الأرضي؟</div></div></section><section class="lab" id="t7" role="tabpanel"><canvas id="c7" width="1200" height="600" aria-label="المستويات الاهتزازية والدورانية للجزيء وطيفه"></canvas><div class="ctrl"><label><span>التردد الاهتزازي <bdi dir="ltr">ω̃ (cm⁻¹)</bdi></span> <b id="o7w"></b></label><input id="i7w" type="range" min="100" max="4000" step="1" value="2143"><label><span>الثابت الدوراني <bdi dir="ltr">B (cm⁻¹)</bdi></span> <b id="o7b"></b></label><input id="i7b" type="range" min="0.1" max="15" step="0.01" value="1.93"><label><span>درجة الحرارة <bdi dir="ltr">T (K)</bdi></span> <b id="o7t"></b></label><input id="i7t" type="range" min="50" max="1500" step="1" value="300"><div class="row"><button class="btn" type="button" data-m7="2143,1.93"><bdi dir="ltr">CO</bdi></button><button class="btn" type="button" data-m7="2886,10.59"><bdi dir="ltr">HCl</bdi></button><button class="btn" type="button" data-m7="961,0.39"><bdi dir="ltr">CO₂</bdi> (خط الليزر <bdi dir="ltr">10.6 μm</bdi>)</button></div><div class="readout"><span class="eq" id="r7a"></span><span class="eq" id="r7b"></span><span class="eq" id="r7c"></span></div><div class="task"><h3>سؤال</h3>لماذا يتكون طيف الجزيء من خطوط كثيرة متقاربة (الفرعان <bdi dir="ltr">P</bdi> و<bdi dir="ltr">R</bdi>) بدل خط واحد؟ اختر <bdi dir="ltr">CO₂</bdi> وفسّر لماذا يستطيع ليزر <bdi dir="ltr">CO₂</bdi> أن يعمل على عشرات الخطوط حول <bdi dir="ltr">10.6 μm</bdi>. وماذا يحدث لتوزيع الخطوط عند رفع درجة الحرارة؟</div></div></section><section class="lab" id="t8" role="tabpanel"><canvas id="c8" width="1200" height="600" aria-label="تكوّن حزم الطاقة من المستويات الذرية"></canvas><div class="ctrl"><label><span>عدد الذرات <bdi dir="ltr">N</bdi></span> <b id="o8n"></b></label><input id="i8n" type="range" min="0" max="6" step="1" value="3"><label><span>المسافة بين الذرات <bdi dir="ltr">a/a₀</bdi></span> <b id="o8a"></b></label><input id="i8a" type="range" min="0.6" max="2.5" step="0.01" value="1"><div class="readout"><span class="eq" id="r8a"></span><span class="eq" id="r8b"></span><span class="eq" id="r8c"></span></div><div class="task"><h3>سؤال</h3>كيف يتغير عرض الحزمة عند زيادة عدد الذرات؟ وعند تقريب الذرات بعضها من بعض؟ وما علاقة فجوة الطاقة <bdi dir="ltr">E_g</bdi> بالطول الموجي لليزر أشباه الموصلات (الفصل السابع)؟</div></div></section>
 <footer>أ.د. نجم الحصيني – فيزياء الليزر وتطبيقاته، الفصل الثالث. يعمل على الجوال دون تثبيت.</footer>
 </div>
 
@@ -211,7 +212,107 @@ function lab5(){const g=$('c5').getContext('2d');g.clearRect(0,0,1200,600);const
  for(let l=0;l<=3000;l+=500)text(g,String(l),X0+l/lm*gx,Y0+30,css('--muted'),'center',20);text(g,'λ (nm)',X0+gx,Y0+55,css('--muted'),'center',20);
  g.setLineDash([8,6]);g.strokeStyle=css('--ink');g.lineWidth=2;g.beginPath();g.moveTo(X0+lp/lm*gx,Y0);g.lineTo(X0+lp/lm*gx,Y0-gy);g.stroke();g.setLineDash([]);}
 
-function loop(t){({t1:lab1,t2:lab2,t3:lab3,t4:lab4,t5:lab5})[active](t);requestAnimationFrame(loop);}requestAnimationFrame(loop);
+/* ===== إضافات نوفمبر 2026: أدوات رسم مشتركة ===== */
+const N$=id=>document.getElementById(id);
+const Nc=n=>getComputedStyle(document.documentElement).getPropertyValue(n).trim();
+const Nfill=()=>Nc('--fill')||Nc('--chip');
+const Ng=id=>{const g=N$(id).getContext('2d');g.clearRect(0,0,1200,600);return g;};
+const Nv=(id,out,fmt)=>{const v=+N$(id).value;if(out)N$(out).textContent=fmt?fmt(v):v;return v;};
+const Nset=o=>{for(const k in o)N$(k).value=o[k];};
+const Nnow=()=>reduce?0:performance.now()/1000;
+function Nbidi(s,a,b){return s.replace(/[^؀-ۿ]+/g,m=>{if(!/[A-Za-z0-9Ͱ-Ͽ⁰-₟√∞]/.test(m))return m;let pre='',post='',k=m;const cnt=(t,ch)=>t.split(ch).length-1,P=' :;,.=≈→';
+ for(;;){const c=k[0];if(c===undefined)break;if(P.includes(c)||(c===')'&&cnt(k,')')>cnt(k,'('))||(c==='('&&cnt(k,'(')>cnt(k,')'))){pre+=c;k=k.slice(1);}else break;}
+ for(;;){const c=k[k.length-1];if(c===undefined)break;if(' :;,.'.includes(c)||(c===')'&&cnt(k,')')>cnt(k,'('))||(c==='('&&cnt(k,'(')>cnt(k,')'))){post=c+post;k=k.slice(0,-1);}else break;}
+ return k?pre+a+k+b+post:pre+post;});}
+const Nesc=s=>s.replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;');
+function Nro(id,s){const el=N$(id);if(/[\u0600-\u06FF]/.test(s)){el.className='eq ar';el.innerHTML=Nbidi(Nesc(s),'<bdi dir="ltr">','</bdi>');}else{el.className='eq';el.textContent=s;}}
+function Ntx(g,s,x,y,col,al,sz,rtl,bold){if(rtl)s=Nbidi(s,'\u2066','\u2069');g.font=(bold?'bold ':'')+(sz||22)+'px Tahoma, Arial, sans-serif';g.fillStyle=col;g.textAlign=al||'left';g.direction=rtl?'rtl':'ltr';g.fillText(s,x,y);g.direction='ltr';}
+function Nln(g,x0,y0,x1,y1,col,w,d){g.setLineDash(d||[]);g.strokeStyle=col;g.lineWidth=w||2;g.beginPath();g.moveTo(x0,y0);g.lineTo(x1,y1);g.stroke();g.setLineDash([]);}
+function Nar(g,x0,y0,x1,y1,col,w,d){Nln(g,x0,y0,x1,y1,col,w,d);const L=Math.hypot(x1-x0,y1-y0);if(L<6)return;const a=Math.atan2(y1-y0,x1-x0),hh=10+(w||2)*2;g.fillStyle=col;g.beginPath();g.moveTo(x1,y1);g.lineTo(x1-hh*Math.cos(a-.42),y1-hh*Math.sin(a-.42));g.lineTo(x1-hh*Math.cos(a+.42),y1-hh*Math.sin(a+.42));g.closePath();g.fill();}
+function Nwav(g,x0,y0,x1,y1,col,ph,amp,w){const L=Math.hypot(x1-x0,y1-y0);if(L<24)return;const ux=(x1-x0)/L,uy=(y1-y0)/L,A=amp||9;g.beginPath();for(let s=0;s<=L-16;s+=2){const a=A*Math.sin(s/6+(ph||0));const X=x0+ux*s-uy*a,Y=y0+uy*s+ux*a;s?g.lineTo(X,Y):g.moveTo(X,Y);}g.strokeStyle=col;g.lineWidth=w||3;g.stroke();g.fillStyle=col;g.beginPath();g.moveTo(x1,y1);g.lineTo(x1-ux*16-uy*8,y1-uy*16+ux*8);g.lineTo(x1-ux*16+uy*8,y1-uy*16-ux*8);g.closePath();g.fill();}
+function Nlev(g,y,x0,x1,col,w){Nln(g,x0,y,x1,y,col,w||4);}
+const Nsup=e=>String(e).split('').map(ch=>'⁰¹²³⁴⁵⁶⁷⁸⁹'['0123456789'.indexOf(ch)]||(ch==='-'?'⁻':ch)).join('');
+const Nsci=(v,d=2)=>{if(!isFinite(v))return '—';if(v===0)return '0';let e=Math.floor(Math.log10(Math.abs(v)));if(e>=-2&&e<4)return v.toFixed(Math.max(0,d-e));let mt=(v/Math.pow(10,e)).toFixed(d);if(Math.abs(+mt)>=10){e++;mt=(v/Math.pow(10,e)).toFixed(d);}return mt+'×10'+Nsup(e);};
+const Nlam=nm=>nm>=1e6?Nsci(nm/1e6)+' mm':nm>=1e3?Nsci(nm/1e3)+' μm':nm>=1?Nsci(nm)+' nm':Nsci(nm*1e3)+' pm';
+const Ntime=s=>s>=1?Nsci(s)+' s':s>=1e-3?Nsci(s*1e3)+' ms':s>=1e-6?Nsci(s*1e6)+' μs':s>=1e-9?Nsci(s*1e9)+' ns':Nsci(s*1e12)+' ps';
+const Nfreq=f=>f>=1e9?Nsci(f/1e9)+' GHz':f>=1e6?Nsci(f/1e6)+' MHz':f>=1e3?Nsci(f/1e3)+' kHz':Nsci(f)+' Hz';
+const Nlen=m=>m>=1e3?Nsci(m/1e3)+' km':m>=1?Nsci(m)+' m':m>=1e-3?Nsci(m*1e3)+' mm':Nsci(m*1e6)+' μm';
+function Nwl2rgb(l){if(l<380||l>750)return null;const t=[[380,[120,0,200]],[440,[0,0,255]],[490,[0,200,255]],[510,[0,200,0]],[580,[230,200,0]],[645,[255,0,0]],[750,[160,0,0]]];for(let i=0;i<t.length-1;i++)if(l<=t[i+1][0]){const f=(l-t[i][0])/(t[i+1][0]-t[i][0]),a=t[i][1],b=t[i+1][1];return 'rgb('+a.map((v,j)=>Math.round(v+(b[j]-v)*f)).join(',')+')';}return '#a00';}
+/* إطار رسم: يحوّل القيم إلى بكسلات ويرسم المحاور */
+function Nfr(g,o){const Lx=o.logx?Math.log10:(v=>v),Ly=o.logy?Math.log10:(v=>v);const xa=Lx(o.xa),xb=Lx(o.xb),ya=Ly(o.ya),yb=Ly(o.yb);
+ const X=x=>o.x0+(Lx(x)-xa)/(xb-xa)*o.w,Y=y=>o.y0-(Ly(y)-ya)/(yb-ya)*o.h;
+ (o.xt||[]).forEach(t=>{const p=X(t);Nln(g,p,o.y0,p,o.y0-o.h,Nc('--grid'),1);Ntx(g,o.xf?o.xf(t):String(t),p,o.y0+24,Nc('--muted'),'center',17);});
+ (o.yt||[]).forEach(t=>{const p=Y(t);Nln(g,o.x0,p,o.x0+o.w,p,Nc('--grid'),1);Ntx(g,o.yf?o.yf(t):String(t),o.x0-8,p+6,Nc('--muted'),'right',17);});
+ Nln(g,o.x0,o.y0,o.x0+o.w,o.y0,Nc('--muted'),2);Nln(g,o.x0,o.y0,o.x0,o.y0-o.h,Nc('--muted'),2);
+ if(o.xl)Ntx(g,o.xl,o.x0+o.w,o.y0+50,Nc('--muted'),'right',18,o.xr);
+ if(o.yl)Ntx(g,o.yl,o.x0+6,o.y0-o.h-10,Nc('--muted'),'left',18,o.yr);
+ return {X,Y,o};}
+function Npl(g,F,f,a,b,n,col,w,dash,logx){const o=F.o;g.save();g.beginPath();g.rect(o.x0,o.y0-o.h-2,o.w+2,o.h+4);g.clip();g.setLineDash(dash||[]);g.beginPath();let st=false;
+ for(let i=0;i<=n;i++){const x=logx?Math.pow(10,Math.log10(a)+(Math.log10(b)-Math.log10(a))*i/n):a+(b-a)*i/n;const y=f(x);const py=F.Y(y),px=F.X(x);if(!isFinite(py)||!isFinite(px)){st=false;continue;}st?g.lineTo(px,py):g.moveTo(px,py);st=true;}
+ g.strokeStyle=col;g.lineWidth=w||2.5;g.stroke();g.setLineDash([]);g.restore();}
+function Narr(g,F,xs,ys,col,w,dash){const o=F.o;g.save();g.beginPath();g.rect(o.x0,o.y0-o.h-2,o.w+2,o.h+4);g.clip();g.setLineDash(dash||[]);g.beginPath();let st=false;for(let i=0;i<xs.length;i++){const px=F.X(xs[i]),py=F.Y(ys[i]);if(!isFinite(py)){st=false;continue;}st?g.lineTo(px,py):g.moveTo(px,py);st=true;}g.strokeStyle=col;g.lineWidth=w||2.5;g.stroke();g.setLineDash([]);g.restore();}
+function Ndot(g,x,y,r,col){g.fillStyle=col;g.beginPath();g.arc(x,y,r,0,7);g.fill();}
+function Nkey(g,items,x,y){items.forEach((it,i)=>{Nln(g,x-40,y+i*30-7,x-6,y+i*30-7,it[1],4,it[2]);Ntx(g,it[0],x-48,y+i*30,Nc('--ink'),'right',18,1);});}
+/* أزرار اختيار ضمن مجموعة */
+function Npick(sel,cb){document.querySelectorAll(sel).forEach(b=>b.addEventListener('click',()=>{document.querySelectorAll(sel).forEach(x=>x.setAttribute('aria-pressed',x===b));cb(b);}));}
+/* تكامل معادلات المعدل المعيارية (الزمن بوحدة τc) */
+function Nrate(P,tr,Tt,beta,dt){dt=dt||0.02;const n=Math.round(Tt/dt),stp=Math.max(1,Math.floor(n/900)),t=[],A=[],S=[],Pp=[];let a=0,b=1e-6;
+ for(let i=0;i<n;i++){const tt=i*dt,p=P(tt);a+=dt*(p-a-a*b)/tr;b+=dt*((a-1)*b+beta*a);if(b<0)b=0;if(i%stp===0){t.push(tt);A.push(a);S.push(b);Pp.push(p);}}return {t,A,S,P:Pp};}
+function Npeaks(S,frac){const m=Math.max(...S),pk=[];for(let i=1;i<S.length-1;i++)if(S[i]>S[i-1]&&S[i]>=S[i+1]&&S[i]>frac*m)pk.push(i);return pk;}
+
+/* 6 الانتقالات الإشعاعية وغير الإشعاعية */
+N$('p6a').onclick=()=>Nset({i6r:Math.log10(4.3e-3),i6n:Math.log10(9.9e-3)});
+N$('p6b').onclick=()=>Nset({i6r:Math.log10(1e-6),i6n:Math.log10(1e-11)});
+function lab6(){const g=Ng('c6'),tr=Math.pow(10,+N$('i6r').value),tn=Math.pow(10,+N$('i6n').value);N$('o6r').textContent=Ntime(tr);N$('o6n').textContent=Ntime(tn);
+ const tau=1/(1/tr+1/tn),eta=tau/tr;
+ Nro('r6a','1/τ = 1/τ_r + 1/τ_nr  →  τ = '+Ntime(tau));
+ Nro('r6b','الكفاءة الكمية η = τ/τ_r = '+(eta>=0.01?(eta*100).toFixed(1)+'%':Nsci(eta)));
+ Nro('r6c',eta>0.5?'معظم الإثارة تخرج ضوءًا: مناسب لمستوى ليزر علوي':'معظم الإثارة تتحول حرارة (فونونات): مناسب لتفريغ سريع لمستوى الضخ أو المستوى الأدنى');
+ const ink=Nc('--ink'),ph=Nnow()*6;
+ Nlev(g,140,110,470,ink);Nlev(g,470,110,470,ink);Ntx(g,'E₂',90,148,ink,'right',24);Ntx(g,'E₁',90,478,ink,'right',24);
+ Nwav(g,200,150,200,460,Nc('--o'),ph,10,2+7*eta);Ntx(g,'إشعاعي',200,520,Nc('--o'),'center',20,1);Ntx(g,'A = 1/τ_r',200,548,Nc('--o'),'center',18);
+ g.setLineDash([10,8]);Nar(g,380,150,380,460,Nc('--r'),2+7*(1-eta));g.setLineDash([]);Ntx(g,'غير إشعاعي (حرارة)',380,520,Nc('--r'),'center',20,1);Ntx(g,'1/τ_nr',380,548,Nc('--r'),'center',18);
+ const F=Nfr(g,{x0:600,y0:500,w:560,h:420,xa:0,xb:5,ya:0,yb:1,xt:[0,1,2,3,4,5],yt:[0,0.5,1],xf:v=>v+'τ',xl:'الزمن t',xr:1});
+ Npl(g,F,t=>Math.exp(-t),0,5,200,Nc('--b'),3);Npl(g,F,t=>eta*(1-Math.exp(-t)),0,5,200,Nc('--o'),3);Npl(g,F,t=>(1-eta)*(1-Math.exp(-t)),0,5,200,Nc('--r'),3,[8,6]);
+ Nkey(g,[['تعداد E₂',Nc('--b')],['فوتونات خارجة',Nc('--o')],['حرارة',Nc('--r'),[8,6]]],1150,60);}
+
+/* 7 مستويات الطاقة الجزيئية */
+document.querySelectorAll('[data-m7]').forEach(b=>b.onclick=()=>{const v=b.dataset.m7.split(',');Nset({i7w:v[0],i7b:v[1]});});
+function lab7(){const g=Ng('c7'),w=Nv('i7w','o7w',v=>v.toFixed(0)),B=Nv('i7b','o7b',v=>v.toFixed(2)),T=Nv('i7t','o7t',v=>v.toFixed(0)),kT=0.695*T;
+ const Jm=Math.max(0,Math.round(Math.sqrt(kT/(2*B))-0.5));
+ Nro('r7a','الحزمة الأساسية: ν̃₀ = '+w.toFixed(0)+' cm⁻¹  →  λ = '+(1e4/w).toFixed(2)+' μm');
+ Nro('r7b','تباعد الخطوط ≈ 2B = '+(2*B).toFixed(2)+' cm⁻¹ ؛ ν̃₀/2B = '+(w/(2*B)).toFixed(0));
+ Nro('r7c','أكثر المستويات الدورانية تعدادًا: J ≈ √(kT/2hcB) − ½ = '+Jm);
+ const ink=Nc('--ink'),mu=Nc('--muted'),Jn=Math.min(10,Math.max(4,Jm+4)),top=w+B*Jn*(Jn+1),sc=420/top,y0=540;
+ for(let v=0;v<2;v++){const E0=w*v;for(let J=0;J<=Jn;J++){const y=y0-sc*(E0+B*J*(J+1));Nln(g,70+(J?60:0),y,300,y,J?mu:ink,J?1.5:4);if(J===0)Ntx(g,'v = '+v,60,y+6,ink,'right',20);}
+  Ntx(g,'J = 0…'+Jn,310,y0-sc*(E0+B*Jn*(Jn+1))+6,mu,'left',16);}
+ const yA=J=>y0-sc*(B*J*(J+1)),yB=J=>y0-sc*(w+B*J*(J+1));Nar(g,200,yA(1),200,yB(0)+3,Nc('--b'),2.5);Ntx(g,'P(1)',200,(yA(1)+yB(0))/2,Nc('--b'),'left',17);Nar(g,250,yA(0),250,yB(1)+3,Nc('--r'),2.5);Ntx(g,'R(0)',256,(yA(0)+yB(1))/2+24,Nc('--r'),'left',17);
+ const K=Math.min(80,Math.ceil(3*Math.sqrt(kT/B))+2),span=2*B*(K+1),lines=[];let mx=0;
+ for(let J=0;J<=K;J++){const p=(2*J+1)*Math.exp(-B*J*(J+1)/kT);mx=Math.max(mx,p);lines.push([w+2*B*(J+1),p,'R']);if(J>0)lines.push([w-2*B*J,p,'P']);}
+ const F=Nfr(g,{x0:470,y0:500,w:690,h:400,xa:w-span,xb:w+span,ya:0,yb:1.1,xt:[w-span,w,w+span].map(v=>Math.round(v)),xl:'العدد الموجي (cm⁻¹)',xr:1});
+ lines.forEach(l=>{const x=F.X(l[0]);Nln(g,x,F.Y(0),x,F.Y(l[1]/mx),l[2]==='R'?Nc('--r'):Nc('--b'),l.length>40?1.5:2.5);});
+ Ntx(g,'الفرع P',F.X(w-span*0.55),80,Nc('--b'),'center',20,1);Ntx(g,'الفرع R',F.X(w+span*0.55),80,Nc('--r'),'center',20,1);Ntx(g,'ν̃₀ (لا خط)',F.X(w),130,mu,'center',16,1);}
+
+/* 8 حزم الطاقة في المواد الصلبة */
+const B8={E1:0,E2:4,t1:0.4,t2:0.8,l:0.35};
+function lab8(){const g=Ng('c8'),N=Math.round(Math.pow(2,+N$('i8n').value)),a=Nv('i8a','o8a',v=>v.toFixed(2));N$('o8n').textContent=N;
+ const t1=B8.t1*Math.exp(-(a-1)/B8.l),t2=B8.t2*Math.exp(-(a-1)/B8.l),lev=(E,t)=>Array.from({length:N},(_,k)=>E-2*t*Math.cos((k+1)*Math.PI/(N+1)));
+ const L1=lev(B8.E1,t1),L2=lev(B8.E2,t2),Eg=(B8.E2-2*t2)-(B8.E1+2*t1),EgN=Math.min(...L2)-Math.max(...L1);
+ Nro('r8a','عرض الحزمة السفلى = '+(4*t1*(N>1?Math.cos(Math.PI/(N+1)):0)).toFixed(2)+' eV ، العليا = '+(4*t2*(N>1?Math.cos(Math.PI/(N+1)):0)).toFixed(2)+' eV');
+ Nro('r8b',EgN>0?'الفجوة E_g = '+EgN.toFixed(2)+' eV  →  λ = 1240/E_g = '+Nlam(1240/EgN):'تتداخل الحزمتان: لا فجوة (سلوك فلزي)');
+ Nro('r8c',N===1?'ذرة واحدة: مستويان حادان':'كل مستوى ذري ينقسم إلى '+N+' مستوى متقارب، وعند N كبير تتشكل حزمة شبه متصلة');
+ const Emin=-3.5,Emax=8.5,Y=E=>540-(E-Emin)/(Emax-Emin)*500;
+ const F=Nfr(g,{x0:110,y0:540,w:480,h:500,xa:0.6,xb:2.5,ya:Emin,yb:Emax,xt:[0.6,1,1.5,2,2.5],yt:[-2,0,2,4,6,8],xl:'المسافة بين الذرات a/a₀',xr:1,yl:'E (eV)'});
+ const tt=(t0,x)=>t0*Math.exp(-(x-1)/B8.l);g.save();g.beginPath();g.rect(110,40,482,502);g.clip();
+ [[B8.E1,B8.t1,Nc('--b')],[B8.E2,B8.t2,Nc('--o')]].forEach(([E,t0,col])=>{g.beginPath();for(let i=0;i<=120;i++){const x=0.6+1.9*i/120;const px=F.X(x),py=F.Y(E+2*tt(t0,x));i?g.lineTo(px,py):g.moveTo(px,py);}for(let i=120;i>=0;i--){const x=0.6+1.9*i/120;g.lineTo(F.X(x),F.Y(E-2*tt(t0,x)));}g.closePath();g.globalAlpha=0.3;g.fillStyle=col;g.fill();g.globalAlpha=1;});g.restore();
+ Nln(g,F.X(a),40,F.X(a),540,Nc('--ink'),2,[6,6]);
+ const ink=Nc('--ink');Ntx(g,'المستويات عند a الحالية',920,40,Nc('--muted'),'center',18,1);
+ L1.forEach(E=>{Nln(g,700,Y(E),1140,Y(E),Nc('--b'),N>16?1.5:3);});L2.forEach(E=>{Nln(g,700,Y(E),1140,Y(E),Nc('--o'),N>16?1.5:3);});
+ if(N<=16)L1.forEach(E=>{Ndot(g,900,Y(E),5,ink);Ndot(g,940,Y(E),5,ink);});
+ Ntx(g,'حزمة التكافؤ (ممتلئة)',1150,Y(B8.E1)+40+Math.min(80,4*t1*60),Nc('--b'),'right',18,1);Ntx(g,'حزمة التوصيل (فارغة)',1150,Y(B8.E2)-30-Math.min(80,4*t2*40),Nc('--o'),'right',18,1);
+ if(EgN>0){Nar(g,680,Y(Math.max(...L1)),680,Y(Math.min(...L2)),Nc('--r'),2.5);Ntx(g,'E_g',670,(Y(Math.max(...L1))+Y(Math.min(...L2)))/2+6,Nc('--r'),'right',20);}}
+
+function loop(t){({t1:lab1,t2:lab2,t3:lab3,t4:lab4,t5:lab5,t6:lab6,t7:lab7,t8:lab8})[active](t);requestAnimationFrame(loop);}requestAnimationFrame(loop);
 })();
 </script>
 <script>(function(){document.documentElement.classList.add("vl-solo");function s(){try{parent.postMessage({__vlh:Math.ceil(document.body.getBoundingClientRect().height+24),id:"f2"},"*")}catch(e){}}addEventListener("load",s);addEventListener("click",function(){setTimeout(s,50);setTimeout(s,400)},true);if(window.ResizeObserver)new ResizeObserver(s).observe(document.body||document.documentElement);setInterval(s,1200);s();})()</script></body>

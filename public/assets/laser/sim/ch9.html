@@ -69,12 +69,13 @@ html.vl-solo #vlFS,html.vl-solo #vlLaunch{display:none!important}
 </style>
 <script id="vlGA" async src="https://www.googletagmanager.com/gtag/js?id=G-7Z27Z6GK0C"></script>
 <script id="vlGAcfg">window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments)}gtag("js",new Date());(function(){var t=(document.title||"lab").trim(),solo=!!window.__vlSolo;gtag("config","G-7Z27Z6GK0C",{page_title:"Lab: "+t,page_location:"https://sites.google.com/view/lasers-cha1/lab/"+encodeURIComponent(t)+(solo?"?fs=1":""),cookie_flags:"SameSite=None;Secure"});document.addEventListener("click",function(e){var b=e.target&&e.target.closest&&e.target.closest("button,[role=tab]");if(b)gtag("event","lab_click",{lab:t,control:(b.textContent||"").trim().slice(0,40)})},true);})();</script>
-</head>
+<style id="vlAdd2611">.readout .eq.ar{direction:rtl;text-align:right;font-family:'IBM Plex Sans Arabic',Tahoma,Arial,sans-serif;font-size:1rem;line-height:1.75;margin:2px 0}.readout .eq.ar bdi{font-family:'STIX Two Text',serif;font-size:1.08rem}.btn.sel[aria-pressed="true"]{background:var(--ink);color:var(--bg);border-color:var(--ink)}input[type=range]:disabled{opacity:.35}</style></head>
 <body>
 <div class="wrap">
 <header><h1>معمل تأثيرات الليزر والسلامة</h1><p>فيزياء الليزر وتطبيقاته – الفصل التاسع. غيّر القيم وراقب النتيجة، واستخدم أزرار المسائل للتحقق من حلولك.</p></header>
-<nav class="tabs" role="tablist" aria-label="المعامل"><button role="tab" aria-selected="true" data-t="t1">تصنيف الليزر</button><button role="tab" aria-selected="false" data-t="t2">تركيز العين</button><button role="tab" aria-selected="false" data-t="t3">النظارات الواقية</button></nav>
+<nav class="tabs" role="tablist" aria-label="المعامل"><button role="tab" aria-selected="true" data-t="t1">تصنيف الليزر</button><button role="tab" aria-selected="false" data-t="t2">تركيز العين</button><button role="tab" aria-selected="false" data-t="t3">النظارات الواقية</button><button role="tab" aria-selected="false" data-t="t4">مسافة الخطر <bdi dir="ltr">NOHD</bdi></button></nav>
 <section class="lab on" id="t1" role="tabpanel"><canvas id="c1" width="1200" height="600" aria-label="تصنيف الليزر بحسب القدرة"></canvas><div class="ctrl"><label>قدرة الليزر المرئي P (mW) <b id="o1p">3.000</b></label><input id="i1p" type="range" min="0.001" max="10000" step="0.001" value="3"><div class="readout"><span class="eq" id="r1a"></span><span class="eq" id="r1b"></span></div><div class="task"><h3>سؤال</h3>مؤشر ليزر أخضر مستمر مكتوب عليه 5 mW. ما صنفه وفق هذا النموذج المبسّط؟ وما الاحتياطات المطلوبة؟</div></div></section><section class="lab" id="t2" role="tabpanel"><canvas id="c2" width="1200" height="600" aria-label="تركيز العين للشعاع على الشبكية"></canvas><div class="ctrl"><label>القدرة P (mW) <b id="o2p">1.00</b></label><input id="i2p" type="range" min="0.01" max="100" step="0.01" value="1"><label>قطر بؤبؤ العين (mm) <b id="o2d">7.0</b></label><input id="i2d" type="range" min="2" max="7" step="0.1" value="7"><label>قطر البقعة على الشبكية (μm) <b id="o2s">20</b></label><input id="i2s" type="range" min="5" max="100" step="1" value="20"><div class="readout"><span class="eq" id="r2a"></span><span class="eq" id="r2b"></span><span class="eq" id="r2c"></span></div><div class="task"><h3>سؤال</h3>لماذا تكون العين أكثر عرضة للضرر من الجلد عند القدرة نفسها؟</div></div></section><section class="lab" id="t3" role="tabpanel"><canvas id="c3" width="1200" height="600" aria-label="الكثافة البصرية للنظارة الواقية"></canvas><div class="ctrl"><label>شدة الشعاع H (W/cm²) <b id="o3h">10</b></label><input id="i3h" type="range" min="0.0001" max="100000" step="0.0001" value="10"><label>الحد الأقصى المسموح MPE (W/cm²) <b id="o3m">0.0025</b></label><input id="i3m" type="range" min="1e-06" max="1" step="1e-06" value="0.0025"><div class="readout"><span class="eq" id="r3a"></span><span class="eq" id="r3b"></span></div><div class="task"><h3>سؤال</h3>لماذا لا تصلح نظارة واحدة لجميع الأطوال الموجية؟</div></div></section>
+<section class="lab" id="t4" role="tabpanel"><canvas id="c4" width="1200" height="600" aria-label="مسافة الخطر الاسمية للعين"></canvas><div class="ctrl"><label><span>قدرة الليزر <bdi dir="ltr">P</bdi></span> <b id="o4p"></b></label><input id="i4p" type="range" min="-1" max="4" step="0.01" value="0.699"><label><span>زاوية التباعد الكلية <bdi dir="ltr">φ (mrad)</bdi></span> <b id="o4d"></b></label><input id="i4d" type="range" min="0.1" max="10" step="0.1" value="1"><label><span>قطر الحزمة عند الخروج <bdi dir="ltr">a (mm)</bdi></span> <b id="o4a"></b></label><input id="i4a" type="range" min="0.5" max="10" step="0.1" value="1"><label><span>الحد الأقصى المسموح <bdi dir="ltr">MPE (W/m²)</bdi></span> <b id="o4m"></b></label><input id="i4m" type="range" min="10" max="100" step="0.1" value="25.4"><label><span>الكثافة البصرية للنظارة <bdi dir="ltr">OD</bdi></span> <b id="o4o"></b></label><input id="i4o" type="range" min="0" max="6" step="0.5" value="0"><div class="row"><button class="btn" type="button" data-p4="5,1,1">مؤشر <bdi dir="ltr">5 mW</bdi></button><button class="btn" type="button" data-p4="1000,1.5,2">ليزر عروض <bdi dir="ltr">1 W</bdi></button><button class="btn" type="button" data-p4="5000,1,3">ليزر <bdi dir="ltr">5 W</bdi></button></div><div class="readout"><span class="eq" id="r4a"></span><span class="eq" id="r4b"></span><span class="eq" id="r4c"></span></div><div class="task"><h3>سؤال</h3>احسب <bdi dir="ltr">NOHD</bdi> لمؤشر <bdi dir="ltr">5 mW</bdi>. لماذا تُمنع عروض الليزر الخارجية قرب مسارات الطائرات مع أن الشعاع آمن للعين على تلك المسافة؟ وكيف تغيّر النظارة الواقية هذه المسافة؟</div></div></section>
 <footer>أ.د. نجم الحصيني – فيزياء الليزر وتطبيقاته، الفصل التاسع. يعمل على الجوال دون تثبيت.</footer>
 </div>
 <script>
@@ -112,7 +113,71 @@ function lab2(){const g=ctx('c2'),P=sl('i2p','o2p',v=>v.toFixed(2))*1e-3,dp=sl('
 function lab3(){const g=ctx('c3'),H=sl('i3h','o3h',v=>sci(v)),M=sl('i3m','o3m',v=>sci(v)),OD=Math.log10(H/M);$('r3a').innerHTML=L('OD = log₁₀(H/MPE) = '+OD.toFixed(2));$('r3b').className='';$('r3b').textContent='اختر نظارة بكثافة بصرية لا تقل عن '+Math.max(0,Math.ceil(OD))+' عند الطول الموجي المستخدم (مثال حسابي: قيمة MPE الفعلية تُؤخذ من المعيار بحسب الطول الموجي وزمن التعرض ونمط التشغيل)';
  const od=Math.max(0,Math.ceil(OD));for(let i=0;i<=8;i++){g.fillStyle=i<=od&&od>0?'rgba(60,180,90,'+(0.15+i*0.08).toFixed(2)+')':css('--fill');g.fillRect(100+i*120,200,100,180);text(g,'OD '+i,150+i*120,420,css('--ink'),'center',20);}}
 
-function loop(t){T=reduce?0:t/1000;({t1:typeof lab1!=='undefined'?lab1:null,t2:typeof lab2!=='undefined'?lab2:null,t3:typeof lab3!=='undefined'?lab3:null,t4:typeof lab4!=='undefined'?lab4:null,t5:typeof lab5!=='undefined'?lab5:null})[active]();requestAnimationFrame(loop);}
+/* ===== إضافات نوفمبر 2026: أدوات رسم مشتركة ===== */
+const N$=id=>document.getElementById(id);
+const Nc=n=>getComputedStyle(document.documentElement).getPropertyValue(n).trim();
+const Nfill=()=>Nc('--fill')||Nc('--chip');
+const Ng=id=>{const g=N$(id).getContext('2d');g.clearRect(0,0,1200,600);return g;};
+const Nv=(id,out,fmt)=>{const v=+N$(id).value;if(out)N$(out).textContent=fmt?fmt(v):v;return v;};
+const Nset=o=>{for(const k in o)N$(k).value=o[k];};
+const Nnow=()=>reduce?0:performance.now()/1000;
+function Nbidi(s,a,b){return s.replace(/[^؀-ۿ]+/g,m=>{if(!/[A-Za-z0-9Ͱ-Ͽ⁰-₟√∞]/.test(m))return m;let pre='',post='',k=m;const cnt=(t,ch)=>t.split(ch).length-1,P=' :;,.=≈→';
+ for(;;){const c=k[0];if(c===undefined)break;if(P.includes(c)||(c===')'&&cnt(k,')')>cnt(k,'('))||(c==='('&&cnt(k,'(')>cnt(k,')'))){pre+=c;k=k.slice(1);}else break;}
+ for(;;){const c=k[k.length-1];if(c===undefined)break;if(' :;,.'.includes(c)||(c===')'&&cnt(k,')')>cnt(k,'('))||(c==='('&&cnt(k,'(')>cnt(k,')'))){post=c+post;k=k.slice(0,-1);}else break;}
+ return k?pre+a+k+b+post:pre+post;});}
+const Nesc=s=>s.replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;');
+function Nro(id,s){const el=N$(id);if(/[\u0600-\u06FF]/.test(s)){el.className='eq ar';el.innerHTML=Nbidi(Nesc(s),'<bdi dir="ltr">','</bdi>');}else{el.className='eq';el.textContent=s;}}
+function Ntx(g,s,x,y,col,al,sz,rtl,bold){if(rtl)s=Nbidi(s,'\u2066','\u2069');g.font=(bold?'bold ':'')+(sz||22)+'px Tahoma, Arial, sans-serif';g.fillStyle=col;g.textAlign=al||'left';g.direction=rtl?'rtl':'ltr';g.fillText(s,x,y);g.direction='ltr';}
+function Nln(g,x0,y0,x1,y1,col,w,d){g.setLineDash(d||[]);g.strokeStyle=col;g.lineWidth=w||2;g.beginPath();g.moveTo(x0,y0);g.lineTo(x1,y1);g.stroke();g.setLineDash([]);}
+function Nar(g,x0,y0,x1,y1,col,w,d){Nln(g,x0,y0,x1,y1,col,w,d);const L=Math.hypot(x1-x0,y1-y0);if(L<6)return;const a=Math.atan2(y1-y0,x1-x0),hh=10+(w||2)*2;g.fillStyle=col;g.beginPath();g.moveTo(x1,y1);g.lineTo(x1-hh*Math.cos(a-.42),y1-hh*Math.sin(a-.42));g.lineTo(x1-hh*Math.cos(a+.42),y1-hh*Math.sin(a+.42));g.closePath();g.fill();}
+function Nwav(g,x0,y0,x1,y1,col,ph,amp,w){const L=Math.hypot(x1-x0,y1-y0);if(L<24)return;const ux=(x1-x0)/L,uy=(y1-y0)/L,A=amp||9;g.beginPath();for(let s=0;s<=L-16;s+=2){const a=A*Math.sin(s/6+(ph||0));const X=x0+ux*s-uy*a,Y=y0+uy*s+ux*a;s?g.lineTo(X,Y):g.moveTo(X,Y);}g.strokeStyle=col;g.lineWidth=w||3;g.stroke();g.fillStyle=col;g.beginPath();g.moveTo(x1,y1);g.lineTo(x1-ux*16-uy*8,y1-uy*16+ux*8);g.lineTo(x1-ux*16+uy*8,y1-uy*16-ux*8);g.closePath();g.fill();}
+function Nlev(g,y,x0,x1,col,w){Nln(g,x0,y,x1,y,col,w||4);}
+const Nsup=e=>String(e).split('').map(ch=>'⁰¹²³⁴⁵⁶⁷⁸⁹'['0123456789'.indexOf(ch)]||(ch==='-'?'⁻':ch)).join('');
+const Nsci=(v,d=2)=>{if(!isFinite(v))return '—';if(v===0)return '0';let e=Math.floor(Math.log10(Math.abs(v)));if(e>=-2&&e<4)return v.toFixed(Math.max(0,d-e));let mt=(v/Math.pow(10,e)).toFixed(d);if(Math.abs(+mt)>=10){e++;mt=(v/Math.pow(10,e)).toFixed(d);}return mt+'×10'+Nsup(e);};
+const Nlam=nm=>nm>=1e6?Nsci(nm/1e6)+' mm':nm>=1e3?Nsci(nm/1e3)+' μm':nm>=1?Nsci(nm)+' nm':Nsci(nm*1e3)+' pm';
+const Ntime=s=>s>=1?Nsci(s)+' s':s>=1e-3?Nsci(s*1e3)+' ms':s>=1e-6?Nsci(s*1e6)+' μs':s>=1e-9?Nsci(s*1e9)+' ns':Nsci(s*1e12)+' ps';
+const Nfreq=f=>f>=1e9?Nsci(f/1e9)+' GHz':f>=1e6?Nsci(f/1e6)+' MHz':f>=1e3?Nsci(f/1e3)+' kHz':Nsci(f)+' Hz';
+const Nlen=m=>m>=1e3?Nsci(m/1e3)+' km':m>=1?Nsci(m)+' m':m>=1e-3?Nsci(m*1e3)+' mm':Nsci(m*1e6)+' μm';
+function Nwl2rgb(l){if(l<380||l>750)return null;const t=[[380,[120,0,200]],[440,[0,0,255]],[490,[0,200,255]],[510,[0,200,0]],[580,[230,200,0]],[645,[255,0,0]],[750,[160,0,0]]];for(let i=0;i<t.length-1;i++)if(l<=t[i+1][0]){const f=(l-t[i][0])/(t[i+1][0]-t[i][0]),a=t[i][1],b=t[i+1][1];return 'rgb('+a.map((v,j)=>Math.round(v+(b[j]-v)*f)).join(',')+')';}return '#a00';}
+/* إطار رسم: يحوّل القيم إلى بكسلات ويرسم المحاور */
+function Nfr(g,o){const Lx=o.logx?Math.log10:(v=>v),Ly=o.logy?Math.log10:(v=>v);const xa=Lx(o.xa),xb=Lx(o.xb),ya=Ly(o.ya),yb=Ly(o.yb);
+ const X=x=>o.x0+(Lx(x)-xa)/(xb-xa)*o.w,Y=y=>o.y0-(Ly(y)-ya)/(yb-ya)*o.h;
+ (o.xt||[]).forEach(t=>{const p=X(t);Nln(g,p,o.y0,p,o.y0-o.h,Nc('--grid'),1);Ntx(g,o.xf?o.xf(t):String(t),p,o.y0+24,Nc('--muted'),'center',17);});
+ (o.yt||[]).forEach(t=>{const p=Y(t);Nln(g,o.x0,p,o.x0+o.w,p,Nc('--grid'),1);Ntx(g,o.yf?o.yf(t):String(t),o.x0-8,p+6,Nc('--muted'),'right',17);});
+ Nln(g,o.x0,o.y0,o.x0+o.w,o.y0,Nc('--muted'),2);Nln(g,o.x0,o.y0,o.x0,o.y0-o.h,Nc('--muted'),2);
+ if(o.xl)Ntx(g,o.xl,o.x0+o.w,o.y0+50,Nc('--muted'),'right',18,o.xr);
+ if(o.yl)Ntx(g,o.yl,o.x0+6,o.y0-o.h-10,Nc('--muted'),'left',18,o.yr);
+ return {X,Y,o};}
+function Npl(g,F,f,a,b,n,col,w,dash,logx){const o=F.o;g.save();g.beginPath();g.rect(o.x0,o.y0-o.h-2,o.w+2,o.h+4);g.clip();g.setLineDash(dash||[]);g.beginPath();let st=false;
+ for(let i=0;i<=n;i++){const x=logx?Math.pow(10,Math.log10(a)+(Math.log10(b)-Math.log10(a))*i/n):a+(b-a)*i/n;const y=f(x);const py=F.Y(y),px=F.X(x);if(!isFinite(py)||!isFinite(px)){st=false;continue;}st?g.lineTo(px,py):g.moveTo(px,py);st=true;}
+ g.strokeStyle=col;g.lineWidth=w||2.5;g.stroke();g.setLineDash([]);g.restore();}
+function Narr(g,F,xs,ys,col,w,dash){const o=F.o;g.save();g.beginPath();g.rect(o.x0,o.y0-o.h-2,o.w+2,o.h+4);g.clip();g.setLineDash(dash||[]);g.beginPath();let st=false;for(let i=0;i<xs.length;i++){const px=F.X(xs[i]),py=F.Y(ys[i]);if(!isFinite(py)){st=false;continue;}st?g.lineTo(px,py):g.moveTo(px,py);st=true;}g.strokeStyle=col;g.lineWidth=w||2.5;g.stroke();g.setLineDash([]);g.restore();}
+function Ndot(g,x,y,r,col){g.fillStyle=col;g.beginPath();g.arc(x,y,r,0,7);g.fill();}
+function Nkey(g,items,x,y){items.forEach((it,i)=>{Nln(g,x-40,y+i*30-7,x-6,y+i*30-7,it[1],4,it[2]);Ntx(g,it[0],x-48,y+i*30,Nc('--ink'),'right',18,1);});}
+/* أزرار اختيار ضمن مجموعة */
+function Npick(sel,cb){document.querySelectorAll(sel).forEach(b=>b.addEventListener('click',()=>{document.querySelectorAll(sel).forEach(x=>x.setAttribute('aria-pressed',x===b));cb(b);}));}
+/* تكامل معادلات المعدل المعيارية (الزمن بوحدة τc) */
+function Nrate(P,tr,Tt,beta,dt){dt=dt||0.02;const n=Math.round(Tt/dt),stp=Math.max(1,Math.floor(n/900)),t=[],A=[],S=[],Pp=[];let a=0,b=1e-6;
+ for(let i=0;i<n;i++){const tt=i*dt,p=P(tt);a+=dt*(p-a-a*b)/tr;b+=dt*((a-1)*b+beta*a);if(b<0)b=0;if(i%stp===0){t.push(tt);A.push(a);S.push(b);Pp.push(p);}}return {t,A,S,P:Pp};}
+function Npeaks(S,frac){const m=Math.max(...S),pk=[];for(let i=1;i<S.length-1;i++)if(S[i]>S[i-1]&&S[i]>=S[i+1]&&S[i]>frac*m)pk.push(i);return pk;}
+
+/* 4 مسافة الخطر الاسمية للعين NOHD */
+document.querySelectorAll('[data-p4]').forEach(b=>b.onclick=()=>{const v=b.dataset.p4.split(',');Nset({i4p:Math.log10(+v[0]),i4d:v[1],i4a:v[2],i4o:0});});
+function lab4(){const g=Ng('c4'),P=Math.pow(10,+N$('i4p').value)*1e-3,phi=Nv('i4d','o4d',v=>v.toFixed(1))*1e-3,a=Nv('i4a','o4a',v=>v.toFixed(1))*1e-3,M=Nv('i4m','o4m',v=>v.toFixed(1)),OD=Nv('i4o','o4o',v=>v.toFixed(1));
+ N$('o4p').textContent=P<1?(P*1e3).toFixed(P<0.01?2:1)+' mW':Nsci(P)+' W';
+ const E=r=>4*P/(Math.PI*Math.pow(a+r*phi,2)),dist=Et=>Math.max(0,(Math.sqrt(4*P/(Math.PI*Et))-a)/phi),Me=M*Math.pow(10,OD),nohd=dist(Me);
+ Nro('r4a','الشدة عند فتحة الخروج = '+Nsci(E(0))+' W/m² ؛ MPE '+(OD>0?'الفعّال مع النظارة = MPE × 10^OD = ':'= ')+Nsci(Me)+' W/m²');
+ Nro('r4b','NOHD = [√(4P/πMPE) − a]/φ = '+(nohd>0?Nlen(nohd):'صفر: الشعاع دون MPE منذ خروجه'));
+ Nro('r4c','مناطق الطيران: الإبهار (0.05 W/m²) حتى '+Nlen(dist(0.05))+' ؛ العمى الوميضي (1 W/m²) حتى '+Nlen(dist(1)));
+ const F=Nfr(g,{x0:130,y0:520,w:1000,h:450,xa:0.1,xb:1e5,ya:1e-4,yb:1e5,logx:1,logy:1,xt:[0.1,1,10,100,1e3,1e4,1e5],xf:v=>v>=1000?v/1000+' km':v+' m',yt:[1e-4,1e-2,1,1e2,1e4],yf:v=>Nsci(v,0),xl:'المسافة من الليزر',xr:1,yl:'الشدة E (W/m²)'});
+ g.globalAlpha=0.12;g.fillStyle=Nc('--r');if(nohd>0.1)g.fillRect(130,70,F.X(Math.min(nohd,1e5))-130,450);g.globalAlpha=1;
+ Npl(g,F,E,0.1,1e5,400,Nc('--o'),3.5,null,1);
+ [[M,'MPE',Nc('--r'),[]],[1,'العمى الوميضي',Nc('--b'),[6,6]],[0.05,'الإبهار',Nc('--b'),[3,5]]].forEach(q=>{Nln(g,130,F.Y(q[0]),1130,F.Y(q[0]),q[2],2,q[3]);Ntx(g,q[1],1126,F.Y(q[0])-8,q[2],'right',16,1);});
+ if(OD>0){Nln(g,130,F.Y(Me),1130,F.Y(Me),Nc('--r'),1.5,[2,4]);Ntx(g,'MPE مع النظارة',136,F.Y(Me)-8,Nc('--r'),'left',15,1);}
+ if(nohd>0.1&&nohd<1e5){Nln(g,F.X(nohd),70,F.X(nohd),520,Nc('--r'),2.5);Ntx(g,'NOHD',F.X(nohd)+6,96,Nc('--r'),'left',18);}
+ if(nohd>0.1&&F.X(Math.min(nohd,1e5))-130>190)Ntx(g,'منطقة الخطر على العين',(130+F.X(Math.min(nohd,1e5)))/2,500,Nc('--r'),'center',17,1);}
+
+function loop(t){T=reduce?0:t/1000;const F_={t1:typeof lab1!=='undefined'?lab1:null,t2:typeof lab2!=='undefined'?lab2:null,t3:typeof lab3!=='undefined'?lab3:null,t4:typeof lab4!=='undefined'?lab4:null,t5:typeof lab5!=='undefined'?lab5:null,t6:typeof lab6!=='undefined'?lab6:null,t7:typeof lab7!=='undefined'?lab7:null,t8:typeof lab8!=='undefined'?lab8:null}[active];if(F_)F_();requestAnimationFrame(loop);}
 requestAnimationFrame(loop);
 })();
 </script>

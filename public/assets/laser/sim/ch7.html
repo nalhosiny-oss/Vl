@@ -67,12 +67,13 @@ html.vl-solo #vlFS,html.vl-solo #vlLaunch{display:none!important}
 </style>
 <script id="vlGA" async src="https://www.googletagmanager.com/gtag/js?id=G-7Z27Z6GK0C"></script>
 <script id="vlGAcfg">window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments)}gtag("js",new Date());(function(){var t=(document.title||"lab").trim(),solo=!!window.__vlSolo;gtag("config","G-7Z27Z6GK0C",{page_title:"Lab: "+t,page_location:"https://sites.google.com/view/lasers-cha1/lab/"+encodeURIComponent(t)+(solo?"?fs=1":""),cookie_flags:"SameSite=None;Secure"});document.addEventListener("click",function(e){var b=e.target&&e.target.closest&&e.target.closest("button,[role=tab]");if(b)gtag("event","lab_click",{lab:t,control:(b.textContent||"").trim().slice(0,40)})},true);})();</script>
-</head>
+<style id="vlAdd2611">.readout .eq.ar{direction:rtl;text-align:right;font-family:'IBM Plex Sans Arabic',Tahoma,Arial,sans-serif;font-size:1rem;line-height:1.75;margin:2px 0}.readout .eq.ar bdi{font-family:'STIX Two Text',serif;font-size:1.08rem}.btn.sel[aria-pressed="true"]{background:var(--ink);color:var(--bg);border-color:var(--ink)}input[type=range]:disabled{opacity:.35}</style></head>
 <body>
 <div class="wrap">
 <header><h1>معمل أنظمة الليزر الشائعة</h1><p>فيزياء الليزر وتطبيقاته – الفصل السابع. غيّر القيم وراقب النتيجة، واستخدم أزرار المسائل للتحقق من حلولك.</p></header>
-<nav class="tabs" role="tablist" aria-label="المعامل"><button role="tab" aria-selected="true" data-t="t1">ليزر أشباه الموصلات</button><button role="tab" aria-selected="false" data-t="t2">مقارنة الليزرات</button><button role="tab" aria-selected="false" data-t="t3">ليزر الصبغة</button></nav>
+<nav class="tabs" role="tablist" aria-label="المعامل"><button role="tab" aria-selected="true" data-t="t1">ليزر أشباه الموصلات</button><button role="tab" aria-selected="false" data-t="t2">مقارنة الليزرات</button><button role="tab" aria-selected="false" data-t="t3">ليزر الصبغة</button><button role="tab" aria-selected="false" data-t="t4">الليزرات الغازية</button><button role="tab" aria-selected="false" data-t="t5">ليزرات الحالة الصلبة</button><button role="tab" aria-selected="false" data-t="t6">الإلكترون الحر والأشعة السينية</button></nav>
 <section class="lab on" id="t1" role="tabpanel"><canvas id="c1" width="1200" height="600" aria-label="ليزر أشباه الموصلات وفجوة الطاقة"></canvas><div class="ctrl"><label>فجوة الطاقة Eg (eV) <b id="o1e">1.42</b></label><input id="i1e" type="range" min="0.5" max="3.5" step="0.01" value="1.42"><div class="row"><button class="btn" type="button" data-eg="1.42">GaAs</button><button class="btn" type="button" data-eg="1.34">InP</button><button class="btn" type="button" data-eg="3.4">GaN</button><button class="btn" type="button" data-eg="0.8">InGaAsP</button></div><div class="readout"><span class="eq" id="r1a"></span><span class="eq" id="r1b"></span></div><div class="task"><h3>سؤال</h3>ما فجوة الطاقة اللازمة لليزر يعمل عند 1550 nm المستخدم في الاتصالات؟</div></div></section><section class="lab" id="t2" role="tabpanel"><canvas id="c2" width="1200" height="600" aria-label="مقارنة الليزرات الشائعة"></canvas><div class="ctrl"><div class="row"><button class="btn" type="button" data-ls="0">He-Ne</button><button class="btn" type="button" data-ls="1">Ar⁺</button><button class="btn" type="button" data-ls="2">CO₂</button><button class="btn" type="button" data-ls="3">Dye</button><button class="btn" type="button" data-ls="4">Ruby</button><button class="btn" type="button" data-ls="5">Nd:YAG</button><button class="btn" type="button" data-ls="6">Diode</button></div><div class="readout"><span class="eq" id="r2a"></span><span class="eq" id="r2b"></span><span class="eq" id="r2c"></span></div><div class="task"><h3>سؤال</h3>رتّب هذه الليزرات بحسب الكفاءة. لماذا كفاءة الياقوت منخفضة جداً؟</div></div></section><section class="lab" id="t3" role="tabpanel"><canvas id="c3" width="1200" height="600" aria-label="توليف ليزر الصبغة"></canvas><div class="ctrl"><div class="row"><button class="btn" type="button" data-dy="391-435">Stilbene 1</button><button class="btn" type="button" data-dy="460-515">Coumarine 102</button><button class="btn" type="button" data-dy="500-550">Flioroscein</button><button class="btn" type="button" data-dy="500-700">Xanthene</button><button class="btn" type="button" data-dy="610-705">Dicyanomethylene</button></div><label>موضع التوليف داخل المدى <b id="o3t">0.50</b></label><input id="i3t" type="range" min="0" max="1" step="0.01" value="0.5"><div class="readout"><span class="eq" id="r3a"></span></div><div class="task"><h3>سؤال</h3>لماذا يُدفع محلول الصبغة باستمرار عبر الخلية؟</div></div></section>
+<section class="lab" id="t4" role="tabpanel"><canvas id="c4" width="1200" height="600" aria-label="مخططات مستويات الطاقة لليزرات الغازية"></canvas><div class="ctrl"><div class="row"><button class="btn sel" type="button" data-g4="0" aria-pressed="true"><bdi dir="ltr">He-Ne</bdi> (ذري)</button><button class="btn sel" type="button" data-g4="1" aria-pressed="false"><bdi dir="ltr">Ar⁺</bdi> (أيوني)</button><button class="btn sel" type="button" data-g4="2" aria-pressed="false"><bdi dir="ltr">CO₂</bdi> (جزيئي)</button></div><div class="readout"><span class="eq" id="r4a"></span><span class="eq" id="r4b"></span><span class="eq" id="r4c"></span></div><div class="task"><h3>سؤال</h3>قارن الحد الأعلى للكفاءة الكمية في الليزرات الثلاثة. لماذا يتفوق <bdi dir="ltr">CO₂</bdi> بفارق كبير؟ وما دور الهيليوم في ليزر <bdi dir="ltr">He-Ne</bdi> والنيتروجين في ليزر <bdi dir="ltr">CO₂</bdi>؟</div></div></section><section class="lab" id="t5" role="tabpanel"><canvas id="c5" width="1200" height="600" aria-label="مستويات ليزرات الحالة الصلبة"></canvas><div class="ctrl"><div class="row"><button class="btn sel" type="button" data-s5="0" aria-pressed="false">الياقوت</button><button class="btn sel" type="button" data-s5="1" aria-pressed="true"><bdi dir="ltr">Nd:YAG</bdi></button><button class="btn sel" type="button" data-s5="2" aria-pressed="false">التيتانيوم-سافير</button></div><label><span>درجة حرارة البلورة <bdi dir="ltr">T (K)</bdi></span> <b id="o5T"></b></label><input id="i5T" type="range" min="77" max="600" step="1" value="300"><div class="readout"><span class="eq" id="r5a"></span><span class="eq" id="r5b"></span><span class="eq" id="r5c"></span></div><div class="task"><h3>سؤال</h3>لماذا يحتاج الياقوت إلى ضخ أكثر من نصف الأيونات بينما يكفي <bdi dir="ltr">Nd:YAG</bdi> جزء ضئيل؟ برّد <bdi dir="ltr">Nd:YAG</bdi> إلى <bdi dir="ltr">77 K</bdi>: ماذا يحدث لإشغال المستوى الأدنى؟ ولماذا يصلح التيتانيوم-سافير للتوليف ولنبضات الفمتوثانية؟</div></div></section><section class="lab" id="t6" role="tabpanel"><canvas id="c6" width="1200" height="600" aria-label="ليزر الإلكترون الحر"></canvas><div class="ctrl"><label><span>طاقة الإلكترونات <bdi dir="ltr">E</bdi></span> <b id="o6E"></b></label><input id="i6E" type="range" min="0" max="4.3979" step="0.001" value="1.3979"><label><span>دورة المتموّج <bdi dir="ltr">λ_u (cm)</bdi></span> <b id="o6u"></b></label><input id="i6u" type="range" min="1" max="10" step="0.1" value="6.5"><label><span>معامل المتموّج <bdi dir="ltr">K</bdi></span> <b id="o6K"></b></label><input id="i6K" type="range" min="0.3" max="5" step="0.01" value="1"><div class="row"><button class="btn" type="button" id="p6a"><bdi dir="ltr">FEL</bdi> تحت أحمر</button><button class="btn" type="button" id="p6b"><bdi dir="ltr">XFEL</bdi> أشعة سينية</button></div><div class="readout"><span class="eq" id="r6a"></span><span class="eq" id="r6b"></span><span class="eq" id="r6c"></span></div><div class="task"><h3>سؤال</h3>لماذا يمكن توليف طول موجة ليزر الإلكترون الحر بتغيير طاقة الإلكترونات؟ ولماذا يصعب بناء ليزر أشعة سينية تقليدي بانقلاب سكاني؟ (تذكّر العلاقة <bdi dir="ltr">A/B ∝ ν³</bdi>)</div></div></section>
 <footer>أ.د. نجم الحصيني – فيزياء الليزر وتطبيقاته، الفصل السابع. يعمل على الجوال دون تثبيت.</footer>
 </div>
 <script>
@@ -112,7 +113,118 @@ let dy=[500,700];document.querySelectorAll('[data-dy]').forEach(b=>b.onclick=()=
 function lab3(){const g=ctx('c3'),u=sl('i3t','o3t',v=>v.toFixed(2)),l=dy[0]+(dy[1]-dy[0])*u;$('r3a').textContent='λ = '+l.toFixed(0)+' nm  (المدى '+dy[0]+'–'+dy[1]+' nm)';
  for(let q=380;q<=750;q+=2){g.fillStyle=wl(q);g.globalAlpha=(q>=dy[0]&&q<=dy[1])?1:0.15;g.fillRect(100+(q-380)/370*1000,200,6,120);}g.globalAlpha=1;seg(g,100+(Math.min(750,l)-380)/370*1000,180,100+(Math.min(750,l)-380)/370*1000,340,css('--ink'),4);g.fillStyle=wl(l);g.beginPath();g.arc(600,460,50,0,7);g.fill();}
 
-function loop(t){T=reduce?0:t/1000;({t1:typeof lab1!=='undefined'?lab1:null,t2:typeof lab2!=='undefined'?lab2:null,t3:typeof lab3!=='undefined'?lab3:null,t4:typeof lab4!=='undefined'?lab4:null,t5:typeof lab5!=='undefined'?lab5:null})[active]();requestAnimationFrame(loop);}
+/* ===== إضافات نوفمبر 2026: أدوات رسم مشتركة ===== */
+const N$=id=>document.getElementById(id);
+const Nc=n=>getComputedStyle(document.documentElement).getPropertyValue(n).trim();
+const Nfill=()=>Nc('--fill')||Nc('--chip');
+const Ng=id=>{const g=N$(id).getContext('2d');g.clearRect(0,0,1200,600);return g;};
+const Nv=(id,out,fmt)=>{const v=+N$(id).value;if(out)N$(out).textContent=fmt?fmt(v):v;return v;};
+const Nset=o=>{for(const k in o)N$(k).value=o[k];};
+const Nnow=()=>reduce?0:performance.now()/1000;
+function Nbidi(s,a,b){return s.replace(/[^؀-ۿ]+/g,m=>{if(!/[A-Za-z0-9Ͱ-Ͽ⁰-₟√∞]/.test(m))return m;let pre='',post='',k=m;const cnt=(t,ch)=>t.split(ch).length-1,P=' :;,.=≈→';
+ for(;;){const c=k[0];if(c===undefined)break;if(P.includes(c)||(c===')'&&cnt(k,')')>cnt(k,'('))||(c==='('&&cnt(k,'(')>cnt(k,')'))){pre+=c;k=k.slice(1);}else break;}
+ for(;;){const c=k[k.length-1];if(c===undefined)break;if(' :;,.'.includes(c)||(c===')'&&cnt(k,')')>cnt(k,'('))||(c==='('&&cnt(k,'(')>cnt(k,')'))){post=c+post;k=k.slice(0,-1);}else break;}
+ return k?pre+a+k+b+post:pre+post;});}
+const Nesc=s=>s.replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;');
+function Nro(id,s){const el=N$(id);if(/[\u0600-\u06FF]/.test(s)){el.className='eq ar';el.innerHTML=Nbidi(Nesc(s),'<bdi dir="ltr">','</bdi>');}else{el.className='eq';el.textContent=s;}}
+function Ntx(g,s,x,y,col,al,sz,rtl,bold){if(rtl)s=Nbidi(s,'\u2066','\u2069');g.font=(bold?'bold ':'')+(sz||22)+'px Tahoma, Arial, sans-serif';g.fillStyle=col;g.textAlign=al||'left';g.direction=rtl?'rtl':'ltr';g.fillText(s,x,y);g.direction='ltr';}
+function Nln(g,x0,y0,x1,y1,col,w,d){g.setLineDash(d||[]);g.strokeStyle=col;g.lineWidth=w||2;g.beginPath();g.moveTo(x0,y0);g.lineTo(x1,y1);g.stroke();g.setLineDash([]);}
+function Nar(g,x0,y0,x1,y1,col,w,d){Nln(g,x0,y0,x1,y1,col,w,d);const L=Math.hypot(x1-x0,y1-y0);if(L<6)return;const a=Math.atan2(y1-y0,x1-x0),hh=10+(w||2)*2;g.fillStyle=col;g.beginPath();g.moveTo(x1,y1);g.lineTo(x1-hh*Math.cos(a-.42),y1-hh*Math.sin(a-.42));g.lineTo(x1-hh*Math.cos(a+.42),y1-hh*Math.sin(a+.42));g.closePath();g.fill();}
+function Nwav(g,x0,y0,x1,y1,col,ph,amp,w){const L=Math.hypot(x1-x0,y1-y0);if(L<24)return;const ux=(x1-x0)/L,uy=(y1-y0)/L,A=amp||9;g.beginPath();for(let s=0;s<=L-16;s+=2){const a=A*Math.sin(s/6+(ph||0));const X=x0+ux*s-uy*a,Y=y0+uy*s+ux*a;s?g.lineTo(X,Y):g.moveTo(X,Y);}g.strokeStyle=col;g.lineWidth=w||3;g.stroke();g.fillStyle=col;g.beginPath();g.moveTo(x1,y1);g.lineTo(x1-ux*16-uy*8,y1-uy*16+ux*8);g.lineTo(x1-ux*16+uy*8,y1-uy*16-ux*8);g.closePath();g.fill();}
+function Nlev(g,y,x0,x1,col,w){Nln(g,x0,y,x1,y,col,w||4);}
+const Nsup=e=>String(e).split('').map(ch=>'⁰¹²³⁴⁵⁶⁷⁸⁹'['0123456789'.indexOf(ch)]||(ch==='-'?'⁻':ch)).join('');
+const Nsci=(v,d=2)=>{if(!isFinite(v))return '—';if(v===0)return '0';let e=Math.floor(Math.log10(Math.abs(v)));if(e>=-2&&e<4)return v.toFixed(Math.max(0,d-e));let mt=(v/Math.pow(10,e)).toFixed(d);if(Math.abs(+mt)>=10){e++;mt=(v/Math.pow(10,e)).toFixed(d);}return mt+'×10'+Nsup(e);};
+const Nlam=nm=>nm>=1e6?Nsci(nm/1e6)+' mm':nm>=1e3?Nsci(nm/1e3)+' μm':nm>=1?Nsci(nm)+' nm':Nsci(nm*1e3)+' pm';
+const Ntime=s=>s>=1?Nsci(s)+' s':s>=1e-3?Nsci(s*1e3)+' ms':s>=1e-6?Nsci(s*1e6)+' μs':s>=1e-9?Nsci(s*1e9)+' ns':Nsci(s*1e12)+' ps';
+const Nfreq=f=>f>=1e9?Nsci(f/1e9)+' GHz':f>=1e6?Nsci(f/1e6)+' MHz':f>=1e3?Nsci(f/1e3)+' kHz':Nsci(f)+' Hz';
+const Nlen=m=>m>=1e3?Nsci(m/1e3)+' km':m>=1?Nsci(m)+' m':m>=1e-3?Nsci(m*1e3)+' mm':Nsci(m*1e6)+' μm';
+function Nwl2rgb(l){if(l<380||l>750)return null;const t=[[380,[120,0,200]],[440,[0,0,255]],[490,[0,200,255]],[510,[0,200,0]],[580,[230,200,0]],[645,[255,0,0]],[750,[160,0,0]]];for(let i=0;i<t.length-1;i++)if(l<=t[i+1][0]){const f=(l-t[i][0])/(t[i+1][0]-t[i][0]),a=t[i][1],b=t[i+1][1];return 'rgb('+a.map((v,j)=>Math.round(v+(b[j]-v)*f)).join(',')+')';}return '#a00';}
+/* إطار رسم: يحوّل القيم إلى بكسلات ويرسم المحاور */
+function Nfr(g,o){const Lx=o.logx?Math.log10:(v=>v),Ly=o.logy?Math.log10:(v=>v);const xa=Lx(o.xa),xb=Lx(o.xb),ya=Ly(o.ya),yb=Ly(o.yb);
+ const X=x=>o.x0+(Lx(x)-xa)/(xb-xa)*o.w,Y=y=>o.y0-(Ly(y)-ya)/(yb-ya)*o.h;
+ (o.xt||[]).forEach(t=>{const p=X(t);Nln(g,p,o.y0,p,o.y0-o.h,Nc('--grid'),1);Ntx(g,o.xf?o.xf(t):String(t),p,o.y0+24,Nc('--muted'),'center',17);});
+ (o.yt||[]).forEach(t=>{const p=Y(t);Nln(g,o.x0,p,o.x0+o.w,p,Nc('--grid'),1);Ntx(g,o.yf?o.yf(t):String(t),o.x0-8,p+6,Nc('--muted'),'right',17);});
+ Nln(g,o.x0,o.y0,o.x0+o.w,o.y0,Nc('--muted'),2);Nln(g,o.x0,o.y0,o.x0,o.y0-o.h,Nc('--muted'),2);
+ if(o.xl)Ntx(g,o.xl,o.x0+o.w,o.y0+50,Nc('--muted'),'right',18,o.xr);
+ if(o.yl)Ntx(g,o.yl,o.x0+6,o.y0-o.h-10,Nc('--muted'),'left',18,o.yr);
+ return {X,Y,o};}
+function Npl(g,F,f,a,b,n,col,w,dash,logx){const o=F.o;g.save();g.beginPath();g.rect(o.x0,o.y0-o.h-2,o.w+2,o.h+4);g.clip();g.setLineDash(dash||[]);g.beginPath();let st=false;
+ for(let i=0;i<=n;i++){const x=logx?Math.pow(10,Math.log10(a)+(Math.log10(b)-Math.log10(a))*i/n):a+(b-a)*i/n;const y=f(x);const py=F.Y(y),px=F.X(x);if(!isFinite(py)||!isFinite(px)){st=false;continue;}st?g.lineTo(px,py):g.moveTo(px,py);st=true;}
+ g.strokeStyle=col;g.lineWidth=w||2.5;g.stroke();g.setLineDash([]);g.restore();}
+function Narr(g,F,xs,ys,col,w,dash){const o=F.o;g.save();g.beginPath();g.rect(o.x0,o.y0-o.h-2,o.w+2,o.h+4);g.clip();g.setLineDash(dash||[]);g.beginPath();let st=false;for(let i=0;i<xs.length;i++){const px=F.X(xs[i]),py=F.Y(ys[i]);if(!isFinite(py)){st=false;continue;}st?g.lineTo(px,py):g.moveTo(px,py);st=true;}g.strokeStyle=col;g.lineWidth=w||2.5;g.stroke();g.setLineDash([]);g.restore();}
+function Ndot(g,x,y,r,col){g.fillStyle=col;g.beginPath();g.arc(x,y,r,0,7);g.fill();}
+function Nkey(g,items,x,y){items.forEach((it,i)=>{Nln(g,x-40,y+i*30-7,x-6,y+i*30-7,it[1],4,it[2]);Ntx(g,it[0],x-48,y+i*30,Nc('--ink'),'right',18,1);});}
+/* أزرار اختيار ضمن مجموعة */
+function Npick(sel,cb){document.querySelectorAll(sel).forEach(b=>b.addEventListener('click',()=>{document.querySelectorAll(sel).forEach(x=>x.setAttribute('aria-pressed',x===b));cb(b);}));}
+/* تكامل معادلات المعدل المعيارية (الزمن بوحدة τc) */
+function Nrate(P,tr,Tt,beta,dt){dt=dt||0.02;const n=Math.round(Tt/dt),stp=Math.max(1,Math.floor(n/900)),t=[],A=[],S=[],Pp=[];let a=0,b=1e-6;
+ for(let i=0;i<n;i++){const tt=i*dt,p=P(tt);a+=dt*(p-a-a*b)/tr;b+=dt*((a-1)*b+beta*a);if(b<0)b=0;if(i%stp===0){t.push(tt);A.push(a);S.push(b);Pp.push(p);}}return {t,A,S,P:Pp};}
+function Npeaks(S,frac){const m=Math.max(...S),pk=[];for(let i=1;i<S.length-1;i++)if(S[i]>S[i-1]&&S[i]>=S[i+1]&&S[i]>frac*m)pk.push(i);return pk;}
+
+/* 4 مستويات الطاقة في الليزرات الغازية */
+const G4=[{n:'He-Ne (ذري)',lam:632.8,Ep:20.61,act:'0.1%',top:22,
+  L:[{x:200,E:0,t:'He: 1¹S₀'},{x:200,E:20.61,t:'He: 2¹S₀'},{x:200,E:19.82,t:'He: 2³S₁',dy:12}],
+  R:[{x:560,E:0,t:'Ne: الأرضي'},{x:560,E:20.66,t:'Ne: 3s₂'},{x:560,E:18.70,t:'Ne: 2p₄'},{x:560,E:16.67,t:'Ne: 1s'}],
+  pump:[200,0,20.61],xfer:[20.61,20.66],las:[20.66,18.70],dec:[[18.70,16.67],[16.67,0]],
+  note:'الإلكترونات تثير الهيليوم، فينقل طاقته بالتصادم إلى النيون (تطابق 20.61 و 20.66 eV).'},
+ {n:'Ar⁺ (أيوني)',lam:488,Ep:35.4,act:'0.05 – 0.1%',top:38,
+  L:[],R:[{x:560,E:0,t:'Ar: الأرضي'},{x:560,E:15.76,t:'Ar⁺: الأرضي'},{x:560,E:35.44,t:'Ar⁺: 4p'},{x:560,E:32.9,t:'Ar⁺: 4s'}],
+  pump:[560,0,35.44],xfer:null,las:[35.44,32.9],dec:[[32.9,15.76]],
+  note:'تصادمات إلكترونية متتالية: تأيين الذرة أولًا ثم إثارة الأيون، فيلزم تيار تفريغ كبير جدًا.'},
+ {n:'CO₂ (جزيئي)',lam:10600,Ep:0.291,act:'10 – 20%',top:0.34,
+  L:[{x:200,E:0,t:'N₂: v = 0'},{x:200,E:0.289,t:'N₂: v = 1'}],
+  R:[{x:560,E:0,t:'CO₂: 00⁰0'},{x:560,E:0.291,t:'CO₂: 00⁰1'},{x:560,E:0.172,t:'CO₂: 10⁰0'},{x:560,E:0.159,t:'CO₂: 02⁰0'},{x:560,E:0.083,t:'CO₂: 01¹0'}],
+  pump:[200,0,0.289],xfer:[0.289,0.291],las:[0.291,0.172],las2:[0.291,0.159],dec:[[0.172,0.083],[0.159,0.083],[0.083,0]],
+  note:'النيتروجين يُثار بالتفريغ وينقل طاقته إلى CO₂، والهيليوم يبرّد الغاز ويفرغ المستويات السفلى.'}];
+let K4=0;Npick('[data-g4]',b=>{K4=+b.dataset.g4;});
+function lab4(){const g=Ng('c4'),d=G4[K4],Eph=1239.84/d.lam,eq=Eph/d.Ep,ink=Nc('--ink'),mu=Nc('--muted'),ph=Nnow()*8,Y=E=>540-E/d.top*470;
+ Nro('r4a',d.n+': λ = '+Nlam(d.lam)+(d.las2?' و 9.4 μm':'')+' ، طاقة الفوتون = '+Nsci(Eph,3)+' eV');
+ Nro('r4b','الحد الأعلى للكفاءة الكمية = E_photon/E_excitation = '+Nsci(Eph,3)+' / '+Nsci(d.Ep,3)+' = '+(eq*100).toFixed(1)+'% ؛ الكفاءة الفعلية النموذجية '+d.act);
+ Nro('r4c',d.note);
+ d.L.forEach(l=>{Nlev(g,Y(l.E),l.x,l.x+200,ink,3);Ntx(g,l.t,l.x-10,Y(l.E)+6+(l.dy||0),mu,'right',16);});d.R.forEach(l=>{Nlev(g,Y(l.E),l.x,l.x+220,ink,3);Ntx(g,l.t,l.x+230,Y(l.E)+6+(l.dy||0),mu,'left',16);});
+ Nar(g,d.pump[0]+40,Y(d.pump[1]),d.pump[0]+40,Y(d.pump[2])+3,Nc('--b'),4);Ntx(g,'تصادم إلكتروني',d.pump[0]+50,(Y(d.pump[1])+Y(d.pump[2]))/2,Nc('--b'),'left',17,1);
+ if(d.xfer){g.setLineDash([8,6]);Nar(g,405,Y(d.xfer[0]),555,Y(d.xfer[1]),Nc('--b'),2.5);g.setLineDash([]);Ntx(g,'نقل طاقة بالتصادم',480,Y(d.xfer[0])+26,Nc('--b'),'center',16,1);}
+ const col=Nwl2rgb(d.lam)||Nc('--r');Nwav(g,640,Y(d.las[0])+4,640,Y(d.las[1])-4,col,ph,8,3);if(d.las2)Nwav(g,700,Y(d.las2[0])+4,660,Y(d.las2[1])-4,Nc('--o'),ph,8,3);
+ d.dec.forEach((q,i)=>{g.setLineDash([5,5]);Nar(g,740+i*14,Y(q[0])+3,740+i*14,Y(q[1])-3,Nc('--muted'),2);g.setLineDash([]);});
+ Ntx(g,'ليزر',628,(Y(d.las[0])+Y(d.las[1]))/2,col,'right',18,1);
+ const F=Nfr(g,{x0:60,y0:560,w:10,h:470,xa:0,xb:1,ya:0,yb:d.top,yt:[0,+(d.top/2).toPrecision(2),+d.top.toPrecision(2)],yl:'eV'});}
+
+/* 5 ليزرات الحالة الصلبة */
+const S5=[{n:'الياقوت Cr³⁺:Al₂O₃',type:'ثلاثي المستويات',lam:694.3,lp:550,tau:3e-3,lowE:0,top:3.4,
+  lv:[{E:0,t:'⁴A₂ (الأرضي، المستوى الأدنى لليزر)'},{E:1.79,t:'²E (شبه مستقر)'}],bands:[[2.15,2.45,'⁴F₂ (ضخ أخضر)'],[2.85,3.2,'⁴F₁ (ضخ أزرق)']],up:1.79,lo:0},
+ {n:'Nd:YAG',type:'رباعي المستويات',lam:1064,lp:808,tau:230e-6,lowE:2111,top:1.8,
+  lv:[{E:0,t:'⁴I₉/₂ (الأرضي)'},{E:0.262,t:'⁴I₁₁/₂ (المستوى الأدنى لليزر)'},{E:1.426,t:'⁴F₃/₂ (المستوى العلوي)'}],bands:[[1.50,1.56,'⁴F₅/₂ (ضخ 808 nm)']],up:1.426,lo:0.262},
+ {n:'التيتانيوم-سافير Ti³⁺:Al₂O₃',type:'اهتزازي-إلكتروني (يعمل كرباعي)',lam:800,lp:532,tau:3.2e-6,lowE:2500,top:2.9,
+  lv:[],bands:[[0,0.45,'²T₂ (حزمة اهتزازية)'],[1.75,2.55,'²E (حزمة اهتزازية)']],up:1.75,lo:0.3,tune:'قابل للتوليف 650 – 1100 nm'}];
+let K5=1;Npick('[data-s5]',b=>{K5=+b.dataset.s5;});
+function lab5(){const g=Ng('c5'),d=S5[K5],T=Nv('i5T','o5T',v=>v.toFixed(0)),ink=Nc('--ink'),mu=Nc('--muted'),Y=E=>540-E/d.top*470,ph=Nnow()*8;
+ const occ=d.lowE===0?1:Math.exp(-d.lowE*1.4388/T),eq=d.lp/d.lam;
+ Nro('r5a',d.n+' — '+d.type+' ؛ λ = '+d.lam+' nm'+(d.tune?' ، '+d.tune:'')+' ؛ عمر المستوى العلوي τ = '+Ntime(d.tau));
+ Nro('r5b','الكسر الحراري في المستوى الأدنى لليزر عند '+T.toFixed(0)+' K ≈ '+(d.lowE===0?'1 (هو المستوى الأرضي نفسه)':Nsci(occ)));
+ Nro('r5c',(d.lowE===0?'للانقلاب السكاني يجب ضخ أكثر من نصف الأيونات':'يكفي ضخ جزء ضئيل من الأيونات للانقلاب السكاني')+' ؛ العيب الكمي λ_p/λ_L = '+(eq*100).toFixed(0)+'%');
+ d.bands.forEach(b=>{g.fillStyle=Nfill();g.fillRect(160,Y(b[1]),330,Y(b[0])-Y(b[1]));g.strokeStyle=ink;g.lineWidth=1.5;g.strokeRect(160,Y(b[1]),330,Y(b[0])-Y(b[1]));Ntx(g,b[2],500,(Y(b[0])+Y(b[1]))/2+6,mu,'left',16);});
+ d.lv.forEach(l=>{Nlev(g,Y(l.E),160,490,ink,4);Ntx(g,l.t,500,Y(l.E)+6,mu,'left',16);});
+ const pt=d.bands[d.bands.length-1],pe=1239.84/d.lp;Nar(g,200,Y(0),200,Y(pe)+3,Nc('--b'),5);Ntx(g,'ضخ '+d.lp+' nm',190,(Y(0)+Y(pe))/2,Nc('--b'),'right',17,1);
+ g.setLineDash([6,6]);Nar(g,260,Y(pe),300,Y(d.up)-3,Nc('--r'),2);if(d.lo>0)Nar(g,430,Y(d.lo),430,Y(0)-3,Nc('--r'),2);g.setLineDash([]);
+ Nwav(g,360,Y(d.up)+4,360,Y(d.lo)-4,Nwl2rgb(d.lam)||Nc('--r'),ph,8,3);Ntx(g,'ليزر',350,(Y(d.up)+Y(d.lo))/2,Nwl2rgb(d.lam)||Nc('--r'),'right',18,1);
+ const F=Nfr(g,{x0:940,y0:520,w:200,h:400,xa:0,xb:1,ya:1e-12,yb:1,logy:1,yt:[1e-12,1e-9,1e-6,1e-3,1],yf:v=>Nsci(v,0),yl:'الإشغال الحراري للمستوى الأدنى',yr:1});
+ g.fillStyle=Nc('--o');const yb=F.Y(Math.max(occ,1e-12));g.fillRect(990,yb,100,520-yb);Ntx(g,'T = '+T.toFixed(0)+' K',1040,555,ink,'center',18);}
+
+/* 6 ليزر الإلكترون الحر والأشعة السينية */
+N$('p6a').onclick=()=>Nset({i6E:Math.log10(25),i6u:6.5,i6K:1});N$('p6b').onclick=()=>Nset({i6E:Math.log10(17500),i6u:4,i6K:3.9});
+function lab6(){const g=Ng('c6'),E=Math.pow(10,+N$('i6E').value),lu=Nv('i6u','o6u',v=>v.toFixed(1))*1e-2,K=Nv('i6K','o6K',v=>v.toFixed(2));N$('o6E').textContent=E>=1000?(E/1000).toFixed(2)+' GeV':E.toFixed(E<10?2:0)+' MeV';
+ const gam=1+E/0.511,lam=lu/(2*gam*gam)*(1+K*K/2),nm=lam*1e9,Eph=1239.84/nm,band=nm<10?'أشعة سينية':nm<400?'فوق بنفسجية':nm<=700?'مرئي':nm<1e6?'تحت الحمراء':'موجات ميكروية';
+ Nro('r6a','γ = 1 + E/(m_e c²) = '+Nsci(gam,3)+' ؛ λ = (λ_u/2γ²)(1 + K²/2) = '+Nlam(nm)+'  ('+band+')');
+ Nro('r6b','طاقة الفوتون = '+Nsci(Eph,3)+' eV');
+ Nro('r6c','مقارنة بليزر مرئي 600 nm: معدل الانبعاث التلقائي A ∝ ν³ أكبر بـ '+Nsci(Math.pow(600/nm,3))+' مرة، فيصعب الانقلاب السكاني');
+ const ink=Nc('--ink'),mu=Nc('--muted'),t=Nnow(),n=12,x0=120,w=960,per=w/n;
+ for(let i=0;i<n;i++){const N_=i%2===0;g.fillStyle=N_?Nc('--r'):Nc('--b');g.fillRect(x0+i*per+4,150,per-8,50);g.fillStyle=N_?Nc('--b'):Nc('--r');g.fillRect(x0+i*per+4,400,per-8,50);Ntx(g,N_?'N':'S',x0+i*per+per/2,182,'#fff','center',20);Ntx(g,N_?'S':'N',x0+i*per+per/2,432,'#fff','center',20);}
+ const amp=Math.min(80,18*K),yp=x=>300+amp*Math.sin(2*Math.PI*(x-x0)/(2*per));g.beginPath();for(let x=40;x<=x0+w;x+=4)g.lineTo(x,x<x0?300:yp(x));g.strokeStyle=mu;g.lineWidth=1.5;g.setLineDash([4,4]);g.stroke();g.setLineDash([]);
+ for(let k=0;k<6;k++){const u=((t*0.15+k/6)%1),x=40+u*(x0+w-40);Ndot(g,x,x<x0?300:yp(x),8,Nc('--b'));}
+ const col=Nwl2rgb(nm)||Nc('--o');Nwav(g,x0+w-60,300,1180,300,col,t*10,10,3);Ntx(g,'حزمة إلكترونات نسبوية',60,270,Nc('--b'),'left',18,1);Ntx(g,'المتموّج (مغانط متعاقبة)',600,130,mu,'center',18,1);Ntx(g,Nlam(nm),1180,350,col,'right',22);
+ Ntx(g,'λ_u',x0+per,560,ink,'center',20);Nln(g,x0+per/2+4,520,x0+2.5*per-4,520,ink,2);}
+
+function loop(t){T=reduce?0:t/1000;const F_={t1:typeof lab1!=='undefined'?lab1:null,t2:typeof lab2!=='undefined'?lab2:null,t3:typeof lab3!=='undefined'?lab3:null,t4:typeof lab4!=='undefined'?lab4:null,t5:typeof lab5!=='undefined'?lab5:null,t6:typeof lab6!=='undefined'?lab6:null,t7:typeof lab7!=='undefined'?lab7:null,t8:typeof lab8!=='undefined'?lab8:null}[active];if(F_)F_();requestAnimationFrame(loop);}
 requestAnimationFrame(loop);
 })();
 </script>
