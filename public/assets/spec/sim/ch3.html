@@ -53,7 +53,7 @@ footer{margin-top:20px;color:var(--muted);font-size:.85rem}
   <h1>معمل الأعداد الكمية والذرات متعددة الإلكترونات</h1>
   <p>الفصل الثالث. غيّر القيم وراقب النتيجة، وأجب عن السؤال في أسفل كل تجربة.</p>
 </header>
-<nav class="tabs" role="tablist" aria-label="التجارب"><button role="tab" aria-selected="true" data-t="t1">١. المدارات والأعداد الكمية</button><button role="tab" aria-selected="false" data-t="t2">٢. التوزيع الإلكتروني</button><button role="tab" aria-selected="false" data-t="t3">٣. قواعد هوند ورمز الحد</button><button role="tab" aria-selected="false" data-t="t4">٤. ازدواج الزخم الزاوي</button></nav>
+<nav class="tabs" role="tablist" aria-label="التجارب"><button role="tab" aria-selected="true" data-t="t1">1. المدارات والأعداد الكمية</button><button role="tab" aria-selected="false" data-t="t2">2. التوزيع الإلكتروني</button><button role="tab" aria-selected="false" data-t="t3">3. قواعد هوند ورمز الحد</button><button role="tab" aria-selected="false" data-t="t4">4. ازدواج الزخم الزاوي</button></nav>
 
 <section class="lab on" id="t1" role="tabpanel">
   <canvas id="c1" width="1200" height="620" aria-label="كثافة احتمال الإلكترون في مدار هيدروجيني"></canvas>
@@ -193,7 +193,7 @@ function lab3(){const g=$('c3').getContext('2d');g.clearRect(0,0,1200,620);const
  const term=(2*S+1)+LET[L]+fr(J);txt(g,'رمز الحد الأرضي',600,420,css('--muted'),'center',22,1);
  g.font='700 70px "STIX Two Text", serif';g.fillStyle=css('--ink');g.textAlign='center';g.direction='ltr';const sup=String(2*S+1),bodyW=g.measureText(LET[L]).width;g.fillText(LET[L],600,520);g.font='700 38px "STIX Two Text", serif';g.fillText(sup,600-bodyW/2-14,480);g.fillText(fr(J),600+bodyW/2+22,540);
  const half=k<nb?'أقل من النصف ⇐ J = |L − S|':(k>nb?'أكثر من النصف ⇐ J = L + S':'نصف ممتلئ ⇐ L = 0 و J = S');
- $('r3').innerHTML='<div class="note">١) أكبر S: المغازل متوازية ما أمكن ⇐ <b>S = '+fr(S)+'</b><br>٢) أكبر L: ⇐ <span class="eq" style="display:inline">L = |Σm<sub>l</sub>| = '+L+'</span> ('+LET[L]+')<br>٣) المستوى الفرعي '+half+' ⇐ <b>J = '+fr(J)+'</b></div><span class="eq">'+'<sup>'+(2*S+1)+'</sup>'+LET[L]+'<sub>'+fr(J)+'</sub></span>';}
+ $('r3').innerHTML='<div class="note">1) أكبر S: المغازل متوازية ما أمكن ⇐ <b>S = '+fr(S)+'</b><br>2) أكبر L: ⇐ <span class="eq" style="display:inline">L = |Σm<sub>l</sub>| = '+L+'</span> ('+LET[L]+')<br>3) المستوى الفرعي '+half+' ⇐ <b>J = '+fr(J)+'</b></div><span class="eq">'+'<sup>'+(2*S+1)+'</sup>'+LET[L]+'<sub>'+fr(J)+'</sub></span>';}
 /* 4. vector coupling */
 document.querySelectorAll('[data-j]').forEach(b=>b.onclick=()=>{const [a,c]=b.dataset.j.split(',');$('i4a').value=a;$('i4b').value=c;$('i4j').value=10;dirty=true;});
 function lab4(t){const g=$('c4').getContext('2d');g.clearRect(0,0,1200,620);const a=+$('i4a').value,b=+$('i4b').value,sj=$('i4j'),nJ=Math.round(2*Math.min(a,b))+1;sj.max=nJ-1;if(+sj.value>nJ-1)sj.value=nJ-1;const J=Math.abs(a-b)+(+sj.value);

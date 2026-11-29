@@ -54,11 +54,11 @@ footer{margin-top:20px;color:var(--muted);font-size:.85rem}
   <p>الفصل الأول. غيّر القيم وراقب الطيف، وأجب عن السؤال في أسفل كل تجربة.</p>
 </header>
 <nav class="tabs" role="tablist" aria-label="التجارب">
-  <button role="tab" aria-selected="true" data-t="t1">١. الطيف الكهرومغناطيسي</button>
-  <button role="tab" aria-selected="false" data-t="t2">٢. أشكال الطيف</button>
-  <button role="tab" aria-selected="false" data-t="t3">٣. الانبعاث والامتصاص</button>
-  <button role="tab" aria-selected="false" data-t="t4">٤. بناء المطياف</button>
-  <button role="tab" aria-selected="false" data-t="t5">٥. قانون بير-لامبرت</button>
+  <button role="tab" aria-selected="true" data-t="t1">1. الطيف الكهرومغناطيسي</button>
+  <button role="tab" aria-selected="false" data-t="t2">2. أشكال الطيف</button>
+  <button role="tab" aria-selected="false" data-t="t3">3. الانبعاث والامتصاص</button>
+  <button role="tab" aria-selected="false" data-t="t4">4. بناء المطياف</button>
+  <button role="tab" aria-selected="false" data-t="t5">5. قانون بير-لامبرت</button>
 </nav>
 
 <!-- 1 -->
@@ -114,9 +114,9 @@ footer{margin-top:20px;color:var(--muted);font-size:.85rem}
 <section class="lab" id="t4" role="tabpanel">
   <canvas id="c4" width="1200" height="620" aria-label="مطياف من مصدر ووحدة تفريق وشق وكاشف"></canvas>
   <div class="ctrl">
-    <label for="s4s">١) المصدر</label><select id="s4s">
+    <label for="s4s">1) المصدر</label><select id="s4s">
       <option value="W">مصباح التنغستن (متصل)</option><option value="D2">مصباح الديوتيريوم (فوق بنفسجي)</option><option value="Na" selected>مصباح الصوديوم (خطي)</option><option value="Hg">مصباح الزئبق (خطي)</option></select>
-    <label for="s4d">٢) وحدة التفريق</label><select id="s4d"><option value="g" selected>محزوز حيود</option><option value="p">منشور زجاجي</option></select>
+    <label for="s4d">2) وحدة التفريق</label><select id="s4d"><option value="g" selected>محزوز حيود</option><option value="p">منشور زجاجي</option></select>
     <div id="g4g">
       <label>عدد الخطوط لكل mm <b id="o4n"></b></label><input id="i4n" type="range" min="150" max="2400" step="10" value="600">
       <label>العرض المضاء من المحزوز W (mm) <b id="o4w"></b></label><input id="i4w" type="range" min="0.5" max="50" step="0.1" value="2">
@@ -124,7 +124,7 @@ footer{margin-top:20px;color:var(--muted);font-size:.85rem}
     </div>
     <div id="g4p" class="hide"><label>طول قاعدة المنشور b (cm) <b id="o4b"></b></label><input id="i4b" type="range" min="0.5" max="10" step="0.1" value="3"></div>
     <label>عرض الشق s (µm) <b id="o4s"></b></label><input id="i4s" type="range" min="5" max="500" step="5" value="50">
-    <label for="s4k">٣) الكاشف</label><select id="s4k"><option value="eye">العين</option><option value="ccd" selected>كاميرا CCD سيليكونية</option><option value="pmt">مضاعف ضوئي PMT</option></select>
+    <label for="s4k">3) الكاشف</label><select id="s4k"><option value="eye">العين</option><option value="ccd" selected>كاميرا CCD سيليكونية</option><option value="pmt">مضاعف ضوئي PMT</option></select>
     <label><span>مركز نافذة العرض λ<sub>c</sub> (nm)</span> <b id="o4c"></b></label><input id="i4c" type="range" min="200" max="1000" step="0.1" value="589.3">
     <label>عرض نافذة العرض (nm) <b id="o4z"></b></label><input id="i4z" type="range" min="0" max="2.5" step="0.01" value="0.6">
     <div class="row"><button class="btn" type="button" id="p4a">اختبار خطّي الصوديوم D</button><button class="btn" type="button" id="p4b">مطياف بسيط</button></div>
