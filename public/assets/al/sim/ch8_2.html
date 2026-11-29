@@ -52,7 +52,7 @@ html.vl-solo #vlFS,html.vl-solo #vlLaunch{display:none!important}
 <script id="vlGA" async src="https://www.googletagmanager.com/gtag/js?id=G-7Z27Z6GK0C"></script>
 <script id="vlGAcfg">window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments)}gtag("js",new Date());(function(){var t=(document.title||"lab").trim(),solo=!!window.__vlSolo;gtag("config","G-7Z27Z6GK0C",{page_title:"Lab: "+t,page_location:"https://sites.google.com/view/lasers-cha1/lab/"+encodeURIComponent(t)+(solo?"?fs=1":""),cookie_flags:"SameSite=None;Secure"});document.addEventListener("click",function(e){var b=e.target&&e.target.closest&&e.target.closest("button,[role=tab]");if(b)gtag("event","lab_click",{lab:t,control:(b.textContent||"").trim().slice(0,40)})},true);})();</script>
 </head><body>
-<header><small>ADVANCED LASER PHYSICS 203670-3 · CHAPTER 8 · SIMULATOR 2</small><h1>Active Q-switching: the giant pulse</h1></header>
+<header><small>ADVANCED LASER PHYSICS 203670-3 · CHAPTER 8 · SIMULATOR 2</small><h1>Experiment 2 — Active Q-switching: the giant pulse</h1></header>
 <div class="wrap"><div class="grid"><div class="card">
  <div class="eq">dn/dt = −nφ ,  dφ/dt = (n − 1)φ  (t in units of τ<sub>c</sub>, n = N/N<sub>th</sub>, φ = photon density/N<sub>th</sub>)<br>φ<sub>max</sub> = r − 1 − ln r ,  r − n<sub>f</sub> = ln(r/n<sub>f</sub>) ,  η = (r − n<sub>f</sub>)/r</div>
  <label>Initial inversion ratio r = N<sub>i</sub>/N<sub>th</sub>: <span class="val" id="v1"></span></label><input type="range" id="r" min="1.2" max="10" step="0.05" value="3">

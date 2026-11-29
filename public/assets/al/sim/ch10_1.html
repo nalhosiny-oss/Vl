@@ -52,7 +52,7 @@ html.vl-solo #vlFS,html.vl-solo #vlLaunch{display:none!important}
 <script id="vlGA" async src="https://www.googletagmanager.com/gtag/js?id=G-7Z27Z6GK0C"></script>
 <script id="vlGAcfg">window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments)}gtag("js",new Date());(function(){var t=(document.title||"lab").trim(),solo=!!window.__vlSolo;gtag("config","G-7Z27Z6GK0C",{page_title:"Lab: "+t,page_location:"https://sites.google.com/view/lasers-cha1/lab/"+encodeURIComponent(t)+(solo?"?fs=1":""),cookie_flags:"SameSite=None;Secure"});document.addEventListener("click",function(e){var b=e.target&&e.target.closest&&e.target.closest("button,[role=tab]");if(b)gtag("event","lab_click",{lab:t,control:(b.textContent||"").trim().slice(0,40)})},true);})();</script>
 </head><body>
-<header><small>ADVANCED LASER PHYSICS 203670-3 · CHAPTER 10 · SIMULATOR 1</small><h1>Laser cooling: optical molasses and the Doppler limit (⁸⁷Rb, 780 nm)</h1></header>
+<header><small>ADVANCED LASER PHYSICS 203670-3 · CHAPTER 10 · SIMULATOR 1</small><h1>Experiment 1 — Laser cooling: optical molasses and the Doppler limit (⁸⁷Rb, 780 nm)</h1></header>
 <div class="wrap"><div class="grid"><div class="card">
  <div class="eq">R<sub>±</sub>(v) = (Γ/2)s/[1 + s + (2(δ ∓ kv)/Γ)<sup>2</sup>] ,  F = ħk(R<sub>+</sub> − R<sub>−</sub>) ≈ −αv<br>k<sub>B</sub>T = (ħΓ/4)(1 + s + x<sup>2</sup>)/|x| ,  x = 2δ/Γ ;  minimum T<sub>D</sub> = ħΓ/2k<sub>B</sub> at δ = −Γ/2 (weak saturation, s → 0); for finite s: T<sub>min</sub> = (ħΓ/2k<sub>B</sub>)√(1 + s) at |x| = √(1 + s)</div>
  <label>Detuning δ/Γ: <span class="val" id="v1"></span></label><input type="range" id="d" min="-3" max="-0.1" step="0.05" value="-0.5">

@@ -1,6 +1,6 @@
 <!DOCTYPE html>
 <html lang="en"><head><meta charset="utf-8"><script src="../../typo.js"></script><meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Line broadening: Doppler (Monte Carlo), Lorentz and Voigt profiles · ALP Ch6</title>
+<title>Light–matter interaction: rate equations and absorption saturation · ALP Ch6</title>
 <style>:root{--ink:#111315;--paper:#F2F4F3;--green:#1E8E4E;--neon:#3DDC84;--mint:#DDF3E6;--deep:#0F5C32;--grey:#5B6360;--line:#C9D1CD;--orange:#D9541A}
 *{box-sizing:border-box}body{margin:0;font-family:Calibri,Arial,sans-serif;background:var(--paper);color:var(--ink)}
 header{background:var(--ink);color:#F2F4F3;padding:14px 18px;border-bottom:3px solid var(--neon)}header small{color:var(--neon);font-weight:bold;letter-spacing:.5px}
@@ -52,21 +52,20 @@ html.vl-solo #vlFS,html.vl-solo #vlLaunch{display:none!important}
 <script id="vlGA" async src="https://www.googletagmanager.com/gtag/js?id=G-7Z27Z6GK0C"></script>
 <script id="vlGAcfg">window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments)}gtag("js",new Date());(function(){var t=(document.title||"lab").trim(),solo=!!window.__vlSolo;gtag("config","G-7Z27Z6GK0C",{page_title:"Lab: "+t,page_location:"https://sites.google.com/view/lasers-cha1/lab/"+encodeURIComponent(t)+(solo?"?fs=1":""),cookie_flags:"SameSite=None;Secure"});document.addEventListener("click",function(e){var b=e.target&&e.target.closest&&e.target.closest("button,[role=tab]");if(b)gtag("event","lab_click",{lab:t,control:(b.textContent||"").trim().slice(0,40)})},true);})();</script>
 </head><body>
-<header><small>ADVANCED LASER PHYSICS 203670-3 · CHAPTER 6 · SIMULATOR 2</small><h1>Line broadening: Doppler (Monte Carlo), Lorentz and Voigt profiles</h1></header>
+<header><small>ADVANCED LASER PHYSICS 203670-3 · CHAPTER 6 · SIMULATOR 3</small><h1>Experiment 2 — Light–matter interaction: rate equations and absorption saturation</h1></header>
 <div class="wrap"><div class="grid"><div class="card">
- <div class="eq">Δν<sub>D</sub> = 2ν<sub>0</sub>[2kT ln2/(Mc<sup>2</sup>)]<sup>1/2</sup> ,  Lorentz: Δν<sub>L</sub> ,  Voigt = Lorentz ⊗ Gauss<br>Δν<sub>V</sub> ≈ 0.5346Δν<sub>L</sub> + (0.2166Δν<sub>L</sub><sup>2</sup> + Δν<sub>D</sub><sup>2</sup>)<sup>1/2</sup> (Olivero–Longbothum)</div>
- <label>Temperature T (K): <span class="val" id="v1"></span></label><input type="range" id="T" min="50" max="2000" step="10" value="400">
- <label>Atomic mass M (u): <span class="val" id="v2"></span></label><input type="range" id="M" min="1" max="200" step="0.1" value="20.2">
- <label>Wavelength λ (nm): <span class="val" id="v3"></span></label><input type="range" id="lam" min="200" max="11000" step="0.1" value="632.8">
- <label>Homogeneous (Lorentz) width Δν<sub>L</sub> (MHz): <span class="val" id="v4"></span></label><input type="range" id="dL" min="1" max="3000" step="1" value="200">
- <label>Atoms in the Monte-Carlo sample: <span class="val" id="v5"></span></label><input type="range" id="Na" min="3" max="5.5" step="0.1" value="5">
- <div class="stats"><div class="s"><span>Doppler FWHM: Monte Carlo / formula</span><b id="s1">—</b></div><div class="s"><span>Voigt FWHM: numerical / Olivero</span><b id="s2">—</b></div>
- <div class="s"><span>Δν<sub>L</sub>/Δν<sub>D</sub></span><b id="s3">—</b></div><div class="s"><span>Voigt area (should be 1)</span><b id="s4">—</b></div></div>
- <div class="ar">كل ذرة تتحرك بسرعة مختلفة فترى تردداً مزاحاً بأثر دوبلر؛ مجموع الذرات يعطي توسعاً غاوسياً غير متجانس. أما التصادمات وعمر المستوى فتوسع خط كل ذرة توسعاً لورنتزياً متجانساً، والشكل الكلي هو التلافيف بينهما: خط فويت.</div>
- <div class="task"><b>Try:</b> (1) For Ne at 400 K, how many atoms are needed for the Monte-Carlo width to be within 1%? (2) For CO<sub>2</sub> (M = 44, 10.6 µm), find Δν<sub>L</sub> where both widths are equal.</div>
+ <div class="eq">dN<sub>2</sub>/dt = (σI/hν)(N<sub>1</sub> − N<sub>2</sub>) − N<sub>2</sub>/τ ⇒ α = α<sub>0</sub>/(1 + I/I<sub>sat</sub>) ,  I<sub>sat</sub> = hν/(2στ)<br>dI/dz = −α<sub>0</sub>I/(1 + I/I<sub>sat</sub>) ⇒ ln(I/I<sub>0</sub>) + (I − I<sub>0</sub>)/I<sub>sat</sub> = −α<sub>0</sub>z</div>
+ <label>Input intensity I<sub>0</sub>/I<sub>sat</sub>: <span class="val" id="v1"></span></label><input type="range" id="I0" min="-2" max="2.5" step="0.02" value="0">
+ <label>Small-signal optical depth α<sub>0</sub>L: <span class="val" id="v2"></span></label><input type="range" id="aL" min="0.1" max="5" step="0.05" value="1.5">
+ <label>Integration steps for the numerical solution: <span class="val" id="v3"></span></label><input type="range" id="ns" min="5" max="400" step="5" value="40">
+ <div class="stats"><div class="s"><span>transmission: exact (implicit)</span><b id="s1">—</b></div><div class="s"><span>transmission: RK4 integration</span><b id="s2">—</b></div>
+ <div class="s"><span>small-signal e<sup>−α₀L</sup></span><b id="s3">—</b></div><div class="s"><span>population difference ΔN/ΔN<sub>0</sub> at the input</span><b id="s4">—</b></div>
+ <div class="s"><span>rise rate 1/τ + 2σI/hν (units of 1/τ)</span><b id="s5">—</b></div><div class="s"><span>RK4 relative error</span><b id="s6">—</b></div></div>
+ <div class="ar">عند الشدة العالية تمتلئ المستويات العليا بسرعة تقارب سرعة إفراغها فيتساوى الإسكانان تقريباً ويصبح الوسط شفافاً؛ هذا هو الامتصاص القابل للتشبع الذي نستخدمه مفتاحاً سلبياً لتبديل Q وقفل الأنماط في الفصل الثامن.</div>
+ <div class="task"><b>Try:</b> (1) Find I<sub>0</sub> at which the transmission reaches 50% for α<sub>0</sub>L = 1.5. (2) How many steps does RK4 need for 10⁻⁶ accuracy?</div>
 </div>
-<div class="card"><canvas id="p1" width="800" height="300"></canvas><canvas id="p2" width="800" height="270"></canvas></div></div></div>
-<footer>Built with AI under the supervision of Prof. Najm Al-Hosiny · companion of MATLAB Lab 6.2</footer>
+<div class="card"><canvas id="p1" width="800" height="280"></canvas><canvas id="p2" width="800" height="280"></canvas></div></div></div>
+<footer>Built with AI under the supervision of Prof. Najm Al-Hosiny · companion of MATLAB Lab 6.3</footer>
 <script>const $=id=>document.getElementById(id);
 const C={ink:'#111315',green:'#1E8E4E',neon:'#3DDC84',orange:'#D9541A',grey:'#5B6360',line:'#C9D1CD',blue:'#2E6F8E',plum:'#7A3E8E'};
 function niceStep(r){const p=Math.pow(10,Math.floor(Math.log10(r)));const f=r/p;return (f<1.5?1:f<3?2:f<7?5:10)*p}
@@ -103,20 +102,13 @@ function bind(ids,f){ids.forEach(id=>{const e=$(id);if(e)e.addEventListener('inp
 function setv(id,t){$(id).textContent=t}
 const K={h:6.62607015e-34,c:299792458,kB:1.380649e-23,u:1.66053907e-27,e:1.602176634e-19};K.hb=K.h/2/Math.PI;
 
-const P1=Plot('p1',{xlab:'frequency offset (MHz)',ylab:'g(ν) (1/MHz)',title:'Monte-Carlo Doppler histogram and the Gaussian formula'}),P2=Plot('p2',{xlab:'frequency offset (MHz)',ylab:'g(ν) (1/MHz)',title:'Gaussian (grey), Lorentzian (orange) and their convolution: Voigt (green)'});
-function draw(){const T=+$('T').value,M=$('M').value*K.u,lam=$('lam').value*1e-9,dL=+$('dL').value,Na=Math.round(Math.pow(10,+$('Na').value));
- setv('v1',T);setv('v2',(+$('M').value).toFixed(1));setv('v3',(+$('lam').value).toFixed(1));setv('v4',dL);setv('v5',Na.toLocaleString('en'));
- const nu0=K.c/lam,sv=Math.sqrt(K.kB*T/M),dD=2*nu0*Math.sqrt(2*K.kB*T*Math.log(2)/(M*K.c*K.c))/1e6;_s=12345;
- const span=3*Math.max(dD,dL),nb=121,bw=2*span/nb,h=new Array(nb).fill(0);for(let i=0;i<Na;i++){const f=nu0*sv*gauss()/K.c/1e6;const k=Math.floor((f+span)/bw);if(k>=0&&k<nb)h[k]++}
- const hc=h.map((_,k)=>-span+(k+0.5)*bw),hd=h.map(v=>v/(Na*bw));const G=f=>2*Math.sqrt(Math.log(2)/Math.PI)/dD*Math.exp(-4*Math.log(2)*(f/dD)**2),Lz=f=>(dL/2/Math.PI)/(f*f+dL*dL/4);
- // MC width from sample variance
- let s2=0;_s=12345;for(let i=0;i<Math.min(Na,300000);i++){const f=nu0*sv*gauss()/K.c/1e6;s2+=f*f}const dMC=2*Math.sqrt(2*Math.log(2)*s2/Math.min(Na,300000));
- const fs=lin(-span,span,600);P1.axes(-span,span,0,Math.max(G(0),...hd)*1.15).bars(hc,hd,bw).line(fs,fs.map(G),C.green);
- const df=span/1500,F=lin(-2*span,2*span,6001),gv=F.map(G),lv=F.map(Lz);const V=fs.map(f=>{let s=0;for(let i=0;i<F.length;i++)s+=gv[i]*Lz(f-F[i]);return s*(F[1]-F[0])});
- const Vf=F.filter((_,i)=>i%5==0),VV=Vf.map(f=>{let s=0;for(let i=0;i<F.length;i+=2)s+=gv[i]*Lz(f-F[i]);return s*2*(F[1]-F[0])});let area=0;for(let i=1;i<Vf.length;i++)area+=0.5*(VV[i]+VV[i-1])*(Vf[i]-Vf[i-1]);
- const fV=fwhm(fs,V),fO=0.5346*dL+Math.sqrt(0.2166*dL*dL+dD*dD);
- setv('s1',dMC.toFixed(1)+' / '+dD.toFixed(1)+' MHz');setv('s2',fV.toFixed(1)+' / '+fO.toFixed(1)+' MHz');setv('s3',(dL/dD).toFixed(3));setv('s4',area.toFixed(3));
- P2.axes(-span,span,0,Math.max(...V,G(0),Lz(0))*1.1).line(fs,fs.map(G),C.grey,1.8).line(fs,fs.map(Lz),C.orange,1.8).line(fs,V,C.green,2.6);
- window.CHECK={dMC:dMC,dD:dD,fV:fV,fO:fO}}
-bind(['T','M','lam','dL','Na'],draw);
+const P1=Plot('p1',{xlab:'input intensity I₀/I_sat',ylab:'transmission',title:'Saturable absorber: transmission against input (exact)',xlog:true}),P2=Plot('p2',{xlab:'z / L',ylab:'I / I_sat',title:'Intensity inside the absorber: exact (line), RK4 (dots)'});
+function exact(I0,aLz){let I=I0*Math.exp(-aLz);for(let k=0;k<100;k++){const f=Math.log(I/I0)+(I-I0)+aLz,fp=1/I+1;const In=I-f/fp;I=In>0?In:I/2}return I}
+function rk4(I0,aL,n){const h=aL/n,f=I=>-I/(1+I);let I=I0;const out=[I];for(let k=0;k<n;k++){const k1=f(I),k2=f(I+h*k1/2),k3=f(I+h*k2/2),k4=f(I+h*k3);I+=h*(k1+2*k2+2*k3+k4)/6;out.push(I)}return out}
+function draw(){const I0=Math.pow(10,+$('I0').value),aL=+$('aL').value,n=+$('ns').value;setv('v1',I0.toPrecision(3));setv('v2',aL.toFixed(2));setv('v3',n);
+ const Ie=exact(I0,aL),R=rk4(I0,aL,n);setv('s1',(Ie/I0).toFixed(6));setv('s2',(R[n]/I0).toFixed(6));setv('s3',Math.exp(-aL).toFixed(6));setv('s4',(1/(1+I0)).toFixed(4));setv('s5',(1+I0).toFixed(3));setv('s6',(Math.abs(R[n]-Ie)/Ie).toExponential(2));
+ const xs=logsp(1e-2,1e3,200);P1.axes(1e-2,1e3,0,1.02).line(xs,xs.map(x=>exact(x,aL)/x),C.green).hline(Math.exp(-aL),C.grey).vline(I0,C.orange);
+ const zs=lin(0,1,120);P2.axes(0,1,0,I0*1.05).line(zs,zs.map(z=>exact(I0,aL*z)),C.green).dots(lin(0,1,n+1),R,C.orange,n>80?1.5:3);
+ window.CHECK={T_exact:Ie/I0,T_rk4:R[n]/I0}}
+bind(['I0','aL','ns'],draw);
 </script><script>(function(){document.documentElement.classList.add("vl-solo");function s(){try{parent.postMessage({__vlh:Math.ceil(document.body.getBoundingClientRect().height+24),id:"f3"},"*")}catch(e){}}addEventListener("load",s);addEventListener("click",function(){setTimeout(s,50);setTimeout(s,400)},true);if(window.ResizeObserver)new ResizeObserver(s).observe(document.body||document.documentElement);setInterval(s,1200);s();})()</script></body></html>

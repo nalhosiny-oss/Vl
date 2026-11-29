@@ -52,7 +52,7 @@ html.vl-solo #vlFS,html.vl-solo #vlLaunch{display:none!important}
 <script id="vlGA" async src="https://www.googletagmanager.com/gtag/js?id=G-7Z27Z6GK0C"></script>
 <script id="vlGAcfg">window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments)}gtag("js",new Date());(function(){var t=(document.title||"lab").trim(),solo=!!window.__vlSolo;gtag("config","G-7Z27Z6GK0C",{page_title:"Lab: "+t,page_location:"https://sites.google.com/view/lasers-cha1/lab/"+encodeURIComponent(t)+(solo?"?fs=1":""),cookie_flags:"SameSite=None;Secure"});document.addEventListener("click",function(e){var b=e.target&&e.target.closest&&e.target.closest("button,[role=tab]");if(b)gtag("event","lab_click",{lab:t,control:(b.textContent||"").trim().slice(0,40)})},true);})();</script>
 </head><body>
-<header><small>ADVANCED LASER PHYSICS 203670-3 · CHAPTER 4 · SIMULATOR 2</small><h1>Focusing a Gaussian beam: the q-law against geometric optics</h1></header>
+<header><small>ADVANCED LASER PHYSICS 203670-3 · CHAPTER 4 · SIMULATOR 2</small><h1>Experiment 2 — Focusing a Gaussian beam: the q-law against geometric optics</h1></header>
 <div class="wrap"><div class="grid"><div class="card">
  <div class="eq">q<sub>2</sub> = (Aq<sub>1</sub> + B)/(Cq<sub>1</sub> + D) ,  lens: 1/q′ = 1/q − 1/f<br>z<sub>2</sub> = f + (d<sub>1</sub> − f)f<sup>2</sup>/[(d<sub>1</sub> − f)<sup>2</sup> + z<sub>R</sub><sup>2</sup>] ,  w<sub>2</sub> = w<sub>0</sub>f/[(d<sub>1</sub> − f)<sup>2</sup> + z<sub>R</sub><sup>2</sup>]<sup>1/2</sup></div>
  <label>Input waist w<sub>0</sub> (mm): <span class="val" id="v1"></span></label><input type="range" id="w0" min="0.05" max="3" step="0.01" value="0.3">

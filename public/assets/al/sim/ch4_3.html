@@ -52,7 +52,7 @@ html.vl-solo #vlFS,html.vl-solo #vlLaunch{display:none!important}
 <script id="vlGA" async src="https://www.googletagmanager.com/gtag/js?id=G-7Z27Z6GK0C"></script>
 <script id="vlGAcfg">window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments)}gtag("js",new Date());(function(){var t=(document.title||"lab").trim(),solo=!!window.__vlSolo;gtag("config","G-7Z27Z6GK0C",{page_title:"Lab: "+t,page_location:"https://sites.google.com/view/lasers-cha1/lab/"+encodeURIComponent(t)+(solo?"?fs=1":""),cookie_flags:"SameSite=None;Secure"});document.addEventListener("click",function(e){var b=e.target&&e.target.closest&&e.target.closest("button,[role=tab]");if(b)gtag("event","lab_click",{lab:t,control:(b.textContent||"").trim().slice(0,40)})},true);})();</script>
 </head><body>
-<header><small>ADVANCED LASER PHYSICS 203670-3 · CHAPTER 4 · SIMULATOR 3</small><h1>Higher-order modes: Hermite–Gauss, Laguerre–Gauss and M²</h1></header>
+<header><small>ADVANCED LASER PHYSICS 203670-3 · CHAPTER 4 · SIMULATOR 3</small><h1>Experiment 3 — Higher-order modes: Hermite–Gauss, Laguerre–Gauss and M²</h1></header>
 <div class="wrap"><div class="grid"><div class="card">
  <div class="eq">HG<sub>mn</sub> ∝ H<sub>m</sub>(√2x/w)H<sub>n</sub>(√2y/w)e<sup>−(x²+y²)/w²</sup> ,  LG<sub>pl</sub> ∝ (√2r/w)<sup>|l|</sup>L<sub>p</sub><sup>|l|</sup>(2r²/w²)e<sup>−r²/w²</sup>e<sup>ilφ</sup><br>σ<sub>x</sub><sup>2</sup> = (2m + 1)w<sup>2</sup>/4 ⇒ M<sub>x</sub><sup>2</sup> = 2m + 1 ;  LG: M<sup>2</sup> = 2p + |l| + 1</div>
  <label>Family <select id="fam"><option value="HG">Hermite–Gauss HG<sub>mn</sub> (rectangular)</option><option value="LG">Laguerre–Gauss LG<sub>pl</sub> (cylindrical)</option></select></label>

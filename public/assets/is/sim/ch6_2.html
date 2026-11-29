@@ -89,14 +89,14 @@ html.vl-solo #vlFS,html.vl-solo #vlLaunch{display:none!important}
   <p>Interferometric Systems and Their Applications (203673-3) · MSc in Physics · Prof. Najm Al-Hosiny</p>
 </header>
 <nav>
-  <button class="on" data-t="e1">1 · Diffraction and beam propagation</button>
-  <button data-t="e2">2 · Coherence</button>
+  <button data-t="e2">1 · Coherence</button>
+  <button class="on" data-t="e1">2 · Diffraction and beam propagation</button>
   <button data-t="e3">3 · Hologram and holographic interferometry</button>
 </nav>
 <main>
 <!-- ================= Experiment 1 ================= -->
 <section class="exp on" id="e1">
-  <h2>Experiment 1 — Scalar diffraction: Fresnel and Fraunhofer regions</h2>
+  <h2>Experiment 2 — Scalar diffraction: Fresnel and Fraunhofer regions</h2>
   <p class="lead">A slit of width a is lit by a plane wave. The field at distance z is computed with the angular-spectrum method (exact scalar solution) and compared with the Fresnel integral and the Fraunhofer (far-field) sinc² law. The Fresnel number N_F = (a/2)²/(λz) tells which approximation holds. A second mode follows a Gaussian beam.</p>
   <div class="seg" id="e1seg"><button class="on" data-m="s">Slit</button><button data-m="g">Gaussian beam</button></div>
   <div class="grid">
@@ -133,7 +133,7 @@ html.vl-solo #vlFS,html.vl-solo #vlLaunch{display:none!important}
 
 <!-- ================= Experiment 2 ================= -->
 <section class="exp" id="e2">
-  <h2>Experiment 2 — Coherence: what a hologram needs from its light source</h2>
+  <h2>Experiment 1 — Coherence: what a hologram needs from its light source</h2>
   <p class="lead">Temporal coherence limits the path difference between object and reference beams; spatial coherence limits the source size; a multi-mode laser gives fringes that fade and return with path difference.</p>
   <div class="seg" id="e2seg"><button class="on" data-m="t">Temporal</button><button data-m="s">Spatial (Young)</button><button data-m="m">Multi-mode laser</button></div>
   <div class="grid">
@@ -471,6 +471,6 @@ document.querySelectorAll('input[type=range]').forEach(r => r.oninput = draw);
 window.addEventListener('resize', draw);
 draw();
 </script>
-<script>(function(){var b=document.querySelector('nav button[data-t="e2"]'); if(b) b.click();})();</script>
+<script>(function(){var b=document.querySelector('nav button[data-t="e1"]'); if(b) b.click();})();</script>
 <script>(function(){document.documentElement.classList.add("vl-solo");function s(){try{parent.postMessage({__vlh:Math.ceil(document.body.getBoundingClientRect().height+24),id:"f3"},"*")}catch(e){}}addEventListener("load",s);addEventListener("click",function(){setTimeout(s,50);setTimeout(s,400)},true);if(window.ResizeObserver)new ResizeObserver(s).observe(document.body||document.documentElement);setInterval(s,1200);s();})()</script></body>
 </html>

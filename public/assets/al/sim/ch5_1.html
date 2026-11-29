@@ -52,7 +52,7 @@ html.vl-solo #vlFS,html.vl-solo #vlLaunch{display:none!important}
 <script id="vlGA" async src="https://www.googletagmanager.com/gtag/js?id=G-7Z27Z6GK0C"></script>
 <script id="vlGAcfg">window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments)}gtag("js",new Date());(function(){var t=(document.title||"lab").trim(),solo=!!window.__vlSolo;gtag("config","G-7Z27Z6GK0C",{page_title:"Lab: "+t,page_location:"https://sites.google.com/view/lasers-cha1/lab/"+encodeURIComponent(t)+(solo?"?fs=1":""),cookie_flags:"SameSite=None;Secure"});document.addEventListener("click",function(e){var b=e.target&&e.target.closest&&e.target.closest("button,[role=tab]");if(b)gtag("event","lab_click",{lab:t,control:(b.textContent||"").trim().slice(0,40)})},true);})();</script>
 </head><body>
-<header><small>ADVANCED LASER PHYSICS 203670-3 · CHAPTER 5 · SIMULATOR 1</small><h1>The eigenmode of a two-mirror resonator and its frequency spectrum</h1></header>
+<header><small>ADVANCED LASER PHYSICS 203670-3 · CHAPTER 5 · SIMULATOR 1</small><h1>Experiment 1 — The eigenmode of a two-mirror resonator and its frequency spectrum</h1></header>
 <div class="wrap"><div class="grid"><div class="card">
  <div class="eq">q = (Aq + B)/(Cq + D) ⇒ 1/q = (D − A)/2B − i(1 − m<sup>2</sup>)<sup>1/2</sup>/B ,  m = (A + D)/2<br>w<sub>1</sub><sup>2</sup> = (λL/π)[g<sub>2</sub>/(g<sub>1</sub>(1 − g<sub>1</sub>g<sub>2</sub>))]<sup>1/2</sup> ,  ν = (c/2L)[q + (m + n + 1) arccos(±√(g<sub>1</sub>g<sub>2</sub>))/π]</div>
  <label>Mirror radius R<sub>1</sub> (m): <span class="val" id="v1"></span></label><input type="range" id="R1" min="0.2" max="10" step="0.05" value="10">

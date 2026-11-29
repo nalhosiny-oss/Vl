@@ -52,7 +52,7 @@ html.vl-solo #vlFS,html.vl-solo #vlLaunch{display:none!important}
 <script id="vlGA" async src="https://www.googletagmanager.com/gtag/js?id=G-7Z27Z6GK0C"></script>
 <script id="vlGAcfg">window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments)}gtag("js",new Date());(function(){var t=(document.title||"lab").trim(),solo=!!window.__vlSolo;gtag("config","G-7Z27Z6GK0C",{page_title:"Lab: "+t,page_location:"https://sites.google.com/view/lasers-cha1/lab/"+encodeURIComponent(t)+(solo?"?fs=1":""),cookie_flags:"SameSite=None;Secure"});document.addEventListener("click",function(e){var b=e.target&&e.target.closest&&e.target.closest("button,[role=tab]");if(b)gtag("event","lab_click",{lab:t,control:(b.textContent||"").trim().slice(0,40)})},true);})();</script>
 </head><body>
-<header><small>ADVANCED LASER PHYSICS 203670-3 · CHAPTER 8 · SIMULATOR 3</small><h1>Mode locking: from N random modes to a pulse train</h1></header>
+<header><small>ADVANCED LASER PHYSICS 203670-3 · CHAPTER 8 · SIMULATOR 3</small><h1>Experiment 3 — Mode locking: from N random modes to a pulse train</h1></header>
 <div class="wrap"><div class="grid"><div class="card">
  <div class="eq">E(t) = Σ<sub>q</sub> A<sub>q</sub> exp[i(2πqΔν t + φ<sub>q</sub>)] ,  Δν = c/2L<br>locked (φ<sub>q</sub> = 0): period T<sub>rt</sub> = 1/Δν ,  pulse width ≈ T<sub>rt</sub>/N ,  peak/average = N (equal amplitudes)</div>
  <label>Number of oscillating modes N: <span class="val" id="v1"></span></label><input type="range" id="N" min="1" max="101" step="1" value="21">

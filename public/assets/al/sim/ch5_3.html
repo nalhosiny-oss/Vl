@@ -52,7 +52,7 @@ html.vl-solo #vlFS,html.vl-solo #vlLaunch{display:none!important}
 <script id="vlGA" async src="https://www.googletagmanager.com/gtag/js?id=G-7Z27Z6GK0C"></script>
 <script id="vlGAcfg">window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments)}gtag("js",new Date());(function(){var t=(document.title||"lab").trim(),solo=!!window.__vlSolo;gtag("config","G-7Z27Z6GK0C",{page_title:"Lab: "+t,page_location:"https://sites.google.com/view/lasers-cha1/lab/"+encodeURIComponent(t)+(solo?"?fs=1":""),cookie_flags:"SameSite=None;Secure"});document.addEventListener("click",function(e){var b=e.target&&e.target.closest&&e.target.closest("button,[role=tab]");if(b)gtag("event","lab_click",{lab:t,control:(b.textContent||"").trim().slice(0,40)})},true);})();</script>
 </head><body>
-<header><small>ADVANCED LASER PHYSICS 203670-3 · CHAPTER 5 · SIMULATOR 3</small><h1>Fabry–Perot cavity: finesse, linewidth, photon lifetime and ring-down</h1></header>
+<header><small>ADVANCED LASER PHYSICS 203670-3 · CHAPTER 5 · SIMULATOR 3</small><h1>Experiment 3 — Fabry–Perot cavity: finesse, linewidth, photon lifetime and ring-down</h1></header>
 <div class="wrap"><div class="grid"><div class="card">
  <div class="eq">T = (1 − R)<sup>2</sup>/[(1 − R)<sup>2</sup> + 4R sin<sup>2</sup>(δ/2)] ,  δ = 4πLν/c ,  F = π√R/(1 − R)<br>τ<sub>p</sub> = 2L/[c ln(1/R<sub>1</sub>R<sub>2</sub>)] ,  Δν<sub>c</sub> = FSR/F ≈ 1/(2πτ<sub>p</sub>)</div>
  <label>Mirror reflectance R (both mirrors): <span class="val" id="v1"></span></label><input type="range" id="R" min="0.5" max="0.9999" step="0.0001" value="0.99">

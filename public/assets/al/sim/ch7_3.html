@@ -52,7 +52,7 @@ html.vl-solo #vlFS,html.vl-solo #vlLaunch{display:none!important}
 <script id="vlGA" async src="https://www.googletagmanager.com/gtag/js?id=G-7Z27Z6GK0C"></script>
 <script id="vlGAcfg">window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments)}gtag("js",new Date());(function(){var t=(document.title||"lab").trim(),solo=!!window.__vlSolo;gtag("config","G-7Z27Z6GK0C",{page_title:"Lab: "+t,page_location:"https://sites.google.com/view/lasers-cha1/lab/"+encodeURIComponent(t)+(solo?"?fs=1":""),cookie_flags:"SameSite=None;Secure"});document.addEventListener("click",function(e){var b=e.target&&e.target.closest&&e.target.closest("button,[role=tab]");if(b)gtag("event","lab_click",{lab:t,control:(b.textContent||"").trim().slice(0,40)})},true);})();</script>
 </head><body>
-<header><small>ADVANCED LASER PHYSICS 203670-3 · CHAPTER 7 · SIMULATOR 3</small><h1>Amplified spontaneous emission: gain narrowing and gain depletion</h1></header>
+<header><small>ADVANCED LASER PHYSICS 203670-3 · CHAPTER 7 · SIMULATOR 3</small><h1>Experiment 3 — Amplified spontaneous emission: gain narrowing and gain depletion</h1></header>
 <div class="wrap"><div class="grid"><div class="card">
  <div class="eq">I(ν) ∝ exp[G<sub>0</sub>g(ν)] − 1 ,  g(ν) = exp[−4 ln2 (ν/Δν)<sup>2</sup>] ,  G<sub>0</sub> = g<sub>0</sub>L<br>dI<sub>±</sub>/dz = ±(gI<sub>±</sub> + S) ,  g = g<sub>0</sub>/[1 + (I<sub>+</sub> + I<sub>−</sub>)/I<sub>sat</sub>] ,  S = εg</div>
  <label>Small-signal gain G<sub>0</sub> = g<sub>0</sub>L: <span class="val" id="v1"></span></label><input type="range" id="G" min="0.5" max="25" step="0.1" value="8">

@@ -52,7 +52,7 @@ html.vl-solo #vlFS,html.vl-solo #vlLaunch{display:none!important}
 <script id="vlGA" async src="https://www.googletagmanager.com/gtag/js?id=G-7Z27Z6GK0C"></script>
 <script id="vlGAcfg">window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments)}gtag("js",new Date());(function(){var t=(document.title||"lab").trim(),solo=!!window.__vlSolo;gtag("config","G-7Z27Z6GK0C",{page_title:"Lab: "+t,page_location:"https://sites.google.com/view/lasers-cha1/lab/"+encodeURIComponent(t)+(solo?"?fs=1":""),cookie_flags:"SameSite=None;Secure"});document.addEventListener("click",function(e){var b=e.target&&e.target.closest&&e.target.closest("button,[role=tab]");if(b)gtag("event","lab_click",{lab:t,control:(b.textContent||"").trim().slice(0,40)})},true);})();</script>
 </head><body>
-<header><small>ADVANCED LASER PHYSICS 203670-3 · CHAPTER 6 · SIMULATOR 1</small><h1>Blackbody radiation: counting modes, Planck's law and why lasers need inversion</h1></header>
+<header><small>ADVANCED LASER PHYSICS 203670-3 · CHAPTER 6 · SIMULATOR 1</small><h1>Experiment 1 — Blackbody radiation: counting modes, Planck's law and why lasers need inversion</h1></header>
 <div class="wrap"><div class="grid"><div class="card">
  <div class="eq">N(ν) = 8πν<sup>3</sup>V/(3c<sup>3</sup>) ,  ρ(ν,T) = (8πhν<sup>3</sup>/c<sup>3</sup>) / [e<sup>hν/kT</sup> − 1]<br>stimulated/spontaneous = n̄ = 1/[e<sup>hν/kT</sup> − 1] ,  peak: hν<sub>max</sub> = 2.821 kT</div>
  <label>Temperature T (K): <span class="val" id="v1"></span></label><input type="range" id="T" min="300" max="10000" step="10" value="5800">

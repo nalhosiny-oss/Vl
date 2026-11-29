@@ -52,7 +52,7 @@ html.vl-solo #vlFS,html.vl-solo #vlLaunch{display:none!important}
 <script id="vlGA" async src="https://www.googletagmanager.com/gtag/js?id=G-7Z27Z6GK0C"></script>
 <script id="vlGAcfg">window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments)}gtag("js",new Date());(function(){var t=(document.title||"lab").trim(),solo=!!window.__vlSolo;gtag("config","G-7Z27Z6GK0C",{page_title:"Lab: "+t,page_location:"https://sites.google.com/view/lasers-cha1/lab/"+encodeURIComponent(t)+(solo?"?fs=1":""),cookie_flags:"SameSite=None;Secure"});document.addEventListener("click",function(e){var b=e.target&&e.target.closest&&e.target.closest("button,[role=tab]");if(b)gtag("event","lab_click",{lab:t,control:(b.textContent||"").trim().slice(0,40)})},true);})();</script>
 </head><body>
-<header><small>ADVANCED LASER PHYSICS 203670-3 · CHAPTER 2 · SIMULATOR 1</small><h1>Lorentz oscillator: dispersion, absorption, gain and Kramers–Kronig</h1></header>
+<header><small>ADVANCED LASER PHYSICS 203670-3 · CHAPTER 2 · SIMULATOR 1</small><h1>Experiment 1 — Lorentz oscillator: dispersion, absorption, gain and Kramers–Kronig</h1></header>
 <div class="wrap"><div class="grid"><div class="card">
  <div class="eq">χ(ω) = ω<sub>p</sub><sup>2</sup>/(ω<sub>0</sub><sup>2</sup> − ω<sup>2</sup> − iγω) ,  n + iκ = (1 + χ)<sup>1/2</sup><br>χ′(ω) = (2/π) P∫ ω′χ″(ω′)/(ω′<sup>2</sup> − ω<sup>2</sup>) dω′</div>
  <label>Plasma frequency ω<sub>p</sub>/ω<sub>0</sub>: <span class="val" id="v1"></span></label><input type="range" id="wp" min="0.05" max="0.8" step="0.01" value="0.3">

@@ -1,6 +1,6 @@
 <!DOCTYPE html>
 <html lang="en"><head><meta charset="utf-8"><script src="../../typo.js"></script><meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Random-number generator lab · DMP Ch2</title>
+<title>Queue explorer · DMP Ch2</title>
 <style>
 :root{--ink:#1E1E22;--cream:#FAF8F3;--amber:#F2A33A;--orange:#E07B1A;--tint:#FCEBD3;--brown:#6B3A08;--grey:#5A5650;--line:#E2DCCF;--teal:#2E6F8E}
 *{box-sizing:border-box}body{margin:0;font-family:Calibri,Arial,sans-serif;background:var(--cream);color:var(--ink)}
@@ -19,7 +19,7 @@ button.main{background:var(--orange);color:#fff}button:hover{opacity:.85}
 .s{background:var(--cream);border-radius:8px;padding:8px}.s span{display:block;font-size:12px;color:var(--grey)}.s b{font-family:Cambria,serif;font-size:18px}
 .eq{font-family:Cambria,serif;background:var(--cream);border:1px solid var(--line);border-radius:8px;padding:8px;text-align:center;margin:8px 0}
 .ar{direction:rtl;text-align:right;background:var(--tint);color:var(--brown);border-radius:8px;padding:10px;margin-top:12px;font-family:Arial,sans-serif;font-size:15px;line-height:1.6}
-input[type=number]{font:inherit;padding:4px;border:1px solid #E2DCCF;border-radius:6px}</style><style id="vlMobCss">
+</style><style id="vlMobCss">
 #vlFS{position:fixed;top:8px;right:8px;z-index:9999;background:#14284b;color:#fff;border:1px solid #fff6;
   border-radius:8px;padding:5px 10px;font:600 13px system-ui,Tahoma,sans-serif;cursor:pointer;opacity:.9;box-shadow:0 2px 8px #0004}
 #vlFS:hover{opacity:1}
@@ -51,65 +51,57 @@ html.vl-solo #vlFS,html.vl-solo #vlLaunch{display:none!important}
 <script id="vlGA" async src="https://www.googletagmanager.com/gtag/js?id=G-7Z27Z6GK0C"></script>
 <script id="vlGAcfg">window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments)}gtag("js",new Date());(function(){var t=(document.title||"lab").trim(),solo=!!window.__vlSolo;gtag("config","G-7Z27Z6GK0C",{page_title:"Lab: "+t,page_location:"https://sites.google.com/view/lasers-cha1/lab/"+encodeURIComponent(t)+(solo?"?fs=1":""),cookie_flags:"SameSite=None;Secure"});document.addEventListener("click",function(e){var b=e.target&&e.target.closest&&e.target.closest("button,[role=tab]");if(b)gtag("event","lab_click",{lab:t,control:(b.textContent||"").trim().slice(0,40)})},true);})();</script>
 </head><body>
-<header><small>DIGITAL METHODS IN PHOTONICS · CHAPTER 2 · SIMULATOR 2</small><h1>Random-number generator lab: period, lattice and tests</h1></header>
+<header><small>DIGITAL METHODS IN PHOTONICS · CHAPTER 2 · SIMULATOR 3</small><h1>Experiment 2 — Queue explorer: an optical switch output port</h1></header>
 <div class="wrap">
 <div class="grid">
  <div class="card">
-  <div class="eq">X<sub>i+1</sub> = (a X<sub>i</sub> + c) mod m ,   R<sub>i</sub> = X<sub>i</sub>/m</div>
-  <label>Preset</label>
-  <button data-p="hand">Hand example (5, 3, 16)</button><button data-p="bad">Broken (4, 3, 16)</button><button data-p="small">Small (65, 1, 2048)</button><button data-p="minstd">MINSTD</button><button data-p="randu">RANDU</button>
-  <label>a <input id="a" type="number" value="5" style="width:110px"> &nbsp; c <input id="c" type="number" value="3" style="width:110px"> &nbsp; m <input id="mm" type="number" value="16" style="width:130px"> &nbsp; X<sub>0</sub> <input id="x0" type="number" value="7" style="width:90px"></label>
-  <label>Numbers N for the tests: <span class="val" id="nv"></span></label><input type="range" id="n" min="2" max="5" step="0.5" value="4">
-  <button class="main" id="go">Generate and test</button>
-  <div class="eq" id="seq" style="text-align:left;font-size:15px;min-height:46px"></div>
+  <canvas id="tr" width="800" height="300"></canvas>
+  <div class="eq">W<sub>Q,n+1</sub> = max(0, W<sub>Q,n</sub> + S<sub>n</sub> − A<sub>n+1</sub>)   ·   P–K: W<sub>Q</sub> = ρ(1 + c<sub>s</sub><sup>2</sup>) / [2μ(1 − ρ)]</div>
+  <label>Utilization ρ = λ/μ: <span class="val" id="rv"></span></label><input type="range" id="rho" min="0.1" max="0.97" step="0.01" value="0.8">
+  <label>Service-time distribution</label>
+  <button data-s="D" class="main">Constant (D), c<sub>s</sub><sup>2</sup> = 0</button><button data-s="M">Exponential (M), c<sub>s</sub><sup>2</sup> = 1</button><button data-s="H">Bursty (H<sub>2</sub>), c<sub>s</sub><sup>2</sup> = 4</button>
+  <label>Packets simulated: <span class="val" id="nv"></span></label><input type="range" id="n" min="3" max="6" step="0.5" value="5">
+  <button class="main" id="go">Simulate</button>
   <div class="stats">
-   <div class="s"><span>Period</span><b id="tP">—</b></div>
-   <div class="s"><span>Mean (0.5)</span><b id="tM">—</b></div>
-   <div class="s"><span>Variance (0.0833)</span><b id="tV">—</b></div>
-   <div class="s"><span>χ² (10 classes; crit 16.9)</span><b id="tC">—</b></div>
-   <div class="s"><span>KS D (crit 1.36/√N)</span><b id="tK">—</b></div>
-   <div class="s"><span>Lag-1 autocorrelation Z₀</span><b id="tZ">—</b></div>
+   <div class="s"><span>Simulated W<sub>Q</sub></span><b id="q1">—</b></div>
+   <div class="s"><span>Theory W<sub>Q</sub></span><b id="q2">—</b></div>
+   <div class="s"><span>Max wait seen</span><b id="q3">—</b></div>
   </div>
+  <div class="eq" style="font-size:14px">Time unit: mean service time 1/μ. Example: 1/μ = 1.2 ms and ρ = 0.96 is the lecture switch port.</div>
  </div>
  <div class="card">
-  <canvas id="lat" width="800" height="420"></canvas>
-  <canvas id="pl" width="800" height="260"></canvas>
-  <div class="ar">الشكل العلوي يرسم كل عدد مقابل العدد الذي يليه: المولد الجيد يملأ المربع، والرديء يرسم خطوطاً. الشكل السفلي يحسب مقداراً واحداً من كل ثلاثة أعداد متتالية (معادلته تحت المحور): في مولد RANDU يأخذ هذا المقدار 15 قيمة صحيحة فقط، أي أن الثلاثيات تقع على 15 مستوى.</div>
+  <canvas id="th" width="800" height="420"></canvas>
+  <div class="ar">لاحظ أن الانتظار ينفجر عندما يقترب ρ من الواحد رغم أن الخادم ليس محمّلاً فوق طاقته في المتوسط. وعند الحمل نفسه يقلّ الانتظار إلى النصف عندما تكون الرزم متساوية الطول، ويتضاعف تقريباً مع الحركة المتفجرة.</div>
  </div>
 </div>
 </div>
 <script>
-const $=id=>document.getElementById(id);
-const P={hand:[5,3,16,7],bad:[4,3,16,7],small:[65,1,2048,1],minstd:[16807,0,2147483647,12345],randu:[65539,0,2147483648,1]};
-document.querySelectorAll('button[data-p]').forEach(b=>b.onclick=()=>{const v=P[b.dataset.p];['a','c','mm','x0'].forEach((id,i)=>$(id).value=v[i]);run()});
+const $=id=>document.getElementById(id);let sv='D',last=null;
+const cs2={D:0,M:1,H:4};
+const exp1=()=>-Math.log(1-Math.random());
+function serv(){if(sv==='D')return 1;if(sv==='M')return exp1();
+ // H2 with mean 1 and cs2 = 4 (balanced means): p = 0.5(1 + sqrt((c2-1)/(c2+1)))
+ const p=0.5*(1+Math.sqrt(3/5));return Math.random()<p?exp1()/(2*p):exp1()/(2*(1-p))}
+const theo=(r,c2)=>r*(1+c2)/(2*(1-r));
+document.querySelectorAll('button[data-s]').forEach(b=>b.onclick=()=>{sv=b.dataset.s;document.querySelectorAll('button[data-s]').forEach(x=>x.classList.toggle('main',x===b));run()});
+$('rho').oninput=()=>{$('rv').textContent=(+$('rho').value).toFixed(2);drawT()};
 $('n').oninput=()=>$('nv').textContent=Math.round(10**+$('n').value).toLocaleString();
-function mod(x,m){return x-Math.floor(x/m)*m}
-function run(){const a=+$('a').value,c=+$('c').value,m=+$('mm').value,x0=+$('x0').value,N=Math.round(10**+$('n').value);
- if(!(m>1&&a>0&&a*m<9e15)){$('seq').textContent='Choose m > 1 and a·m < 9×10^15 so that the arithmetic is exact.';return}
- let x=x0,first=[];for(let i=0;i<20;i++){x=mod(a*x+c,m);first.push(x)}
- $('seq').textContent='X: '+first.join(', ')+' …';
- // period by Brent's cycle detection (no memory needed), limit 4e6 steps
- let per='> 4 000 000';{const F=z=>mod(a*z+c,m);let pw=1,lam=1,t=x0,h=F(x0),steps=0;
-  while(t!==h&&steps<4e6){if(pw===lam){t=h;pw*=2;lam=0}h=F(h);lam++;steps++}
-  if(t===h)per=lam.toLocaleString()}
- $('tP').textContent=per;
- const R=new Float64Array(N);x=x0;for(let i=0;i<N;i++){x=mod(a*x+c,m);R[i]=x/m}
- let mu=0;for(const r of R)mu+=r;mu/=N;let v=0;for(const r of R)v+=(r-mu)**2;v/=N-1;
- const O=new Array(10).fill(0);for(const r of R)O[Math.min(9,Math.floor(r*10))]++;let chi=0;O.forEach(o=>chi+=(o-N/10)**2/(N/10));
- const S=Array.from(R).sort((p,q)=>p-q);let D=0;for(let i=0;i<N;i++)D=Math.max(D,(i+1)/N-S[i],S[i]-i/N);
- const M=N-2;let rho=0;for(let k=0;k<=M;k++)rho+=R[k]*R[k+1];rho=rho/(M+1)-0.25;const Z=rho/(Math.sqrt(13*M+7)/(12*(M+1)));
- $('tM').textContent=mu.toFixed(4);$('tV').textContent=v.toFixed(4);
- $('tC').textContent=chi.toFixed(1)+(chi>16.92?' reject':' ok');$('tK').textContent=D.toFixed(4)+(D>1.36/Math.sqrt(N)?' reject':' ok');$('tZ').textContent=Z.toFixed(2)+(Math.abs(Z)>1.96?' reject':' ok');
- // lattice
- const g=$('lat').getContext('2d');g.clearRect(0,0,800,420);const s=380,ox=210,oy=20;g.strokeStyle='#5A5650';g.strokeRect(ox,oy,s,s);
- g.fillStyle='#E07B1A';const np=Math.min(N-1,5000);for(let i=0;i<np;i++)g.fillRect(ox+R[i]*s-1,oy+(1-R[i+1])*s-1,2.4,2.4);
- g.fillStyle='#5A5650';g.font='14px Calibri';g.fillText('R_i',ox+s/2,oy+s+18);g.fillText('R_(i+1)',ox-60,oy+s/2);g.fillText(np+' pairs',ox+s+10,oy+15);
- // plane detector
- const h=$('pl').getContext('2d');h.clearRect(0,0,800,260);const bins=new Array(160).fill(0);let nt=0;
- for(let i=0;i+2<Math.min(N,30000);i+=3){const w=9*R[i]-6*R[i+1]+R[i+2];const b=Math.floor((w+6)/16*160);if(b>=0&&b<160){bins[b]++;nt++}}
- const bm=Math.max(...bins);h.fillStyle='#2E6F8E';for(let b=0;b<160;b++){const hh=bins[b]/bm*200;h.fillRect(40+b*4.6,225-hh,3.6,hh)}
- h.strokeStyle='#5A5650';h.beginPath();h.moveTo(40,225);h.lineTo(780,225);h.stroke();h.fillStyle='#5A5650';
- for(let t=-6;t<=10;t+=2)h.fillText(t,40+(t+6)/16*736-5,245);h.fillText('9u(k) − 6u(k+1) + u(k+2)',300,18);
- const spikes=bins.filter(b=>b>0).length;h.fillText(spikes<=20?'only '+spikes+' occupied bins → planes':'spread out → no plane structure',560,18)}
-$('go').onclick=run;$('n').oninput();run();
+function run(){const r=+$('rho').value,N=Math.round(10**+$('n').value),lam=r;let w=0,sum=0,mx=0;const keep=Math.min(N,600),tr=[];const run=[];
+ for(let i=0;i<N;i++){const S=serv(),A=exp1()/lam;if(i<keep)tr.push(w);sum+=w;mx=Math.max(mx,w);if(i%Math.max(1,Math.floor(N/300))===0)run.push([i+1,sum/(i+1)]);w=Math.max(0,w+S-A)}
+ last={r,sim:sum/N,s:sv};$('q1').textContent=(sum/N).toFixed(2);$('q2').textContent=theo(r,cs2[sv]).toFixed(2);$('q3').textContent=mx.toFixed(1);
+ const g=$('tr').getContext('2d');g.clearRect(0,0,800,300);const ym=Math.max(...tr,1)*1.1;g.strokeStyle='#5A5650';g.beginPath();g.moveTo(50,10);g.lineTo(50,270);g.lineTo(790,270);g.stroke();
+ g.strokeStyle='#E07B1A';g.lineWidth=1.5;g.beginPath();tr.forEach((v,i)=>{const x=50+i/keep*740,y=270-v/ym*255;i?g.lineTo(x,y):g.moveTo(x,y)});g.stroke();g.lineWidth=1;
+ g.fillStyle='#5A5650';g.font='14px Calibri';g.fillText('waiting time of the first '+keep+' packets (units of 1/μ)',60,22);g.fillText(ym.toFixed(1),8,18);g.fillText('0',30,272);
+ const t=theo(r,cs2[sv]);g.strokeStyle='#2E6F8E';g.setLineDash([6,4]);g.beginPath();g.moveTo(50,270-t/ym*255);g.lineTo(790,270-t/ym*255);g.stroke();g.setLineDash([]);
+ drawT()}
+function drawT(){const c=$('th').getContext('2d'),W=800,H=420;c.clearRect(0,0,W,H);const x0=60,y0=H-40,ymax=20;
+ c.strokeStyle='#5A5650';c.beginPath();c.moveTo(x0,10);c.lineTo(x0,y0);c.lineTo(W-10,y0);c.stroke();c.fillStyle='#5A5650';c.font='14px Calibri';
+ const X=r=>x0+r*(W-x0-20),Y=w=>y0-Math.min(w,ymax)/ymax*(y0-15);
+ for(let w=0;w<=ymax;w+=5)c.fillText(w,30,Y(w)+5);for(let r=0;r<=1.001;r+=0.2)c.fillText(r.toFixed(1),X(r)-8,y0+18);c.fillText('utilization ρ',W/2-30,H-5);
+ const col={D:'#2E6F8E',M:'#1E1E22',H:'#E07B1A'},nm={D:'M/D/1',M:'M/M/1',H:'M/H₂/1'};
+ Object.keys(cs2).forEach((k,j)=>{c.strokeStyle=col[k];c.lineWidth=2.5;c.beginPath();let st=false;for(let r=0.01;r<0.995;r+=0.005){const w=theo(r,cs2[k]);if(w>ymax)break;st?c.lineTo(X(r),Y(w)):c.moveTo(X(r),Y(w));st=true}c.stroke();c.fillStyle=col[k];c.fillText(nm[k],x0+20,30+j*20)});c.lineWidth=1;
+ const r=+$('rho').value;c.strokeStyle='#8C8C84';c.setLineDash([4,4]);c.beginPath();c.moveTo(X(r),10);c.lineTo(X(r),y0);c.stroke();c.setLineDash([]);
+ if(last){c.fillStyle=col[last.s];c.beginPath();c.arc(X(last.r),Y(last.sim),7,0,7);c.fill();c.strokeStyle='#fff';c.stroke()}
+ c.fillStyle='#1E1E22';c.fillText('mean wait W_Q (units of 1/μ) — lines: theory, dot: your simulation',x0+150,30)}
+$('go').onclick=run;$('rho').oninput();$('n').oninput();run();
 </script><script>(function(){document.documentElement.classList.add("vl-solo");function s(){try{parent.postMessage({__vlh:Math.ceil(document.body.getBoundingClientRect().height+24),id:"f3"},"*")}catch(e){}}addEventListener("load",s);addEventListener("click",function(){setTimeout(s,50);setTimeout(s,400)},true);if(window.ResizeObserver)new ResizeObserver(s).observe(document.body||document.documentElement);setInterval(s,1200);s();})()</script></body></html>
