@@ -40,7 +40,7 @@ footer{margin-top:22px;color:var(--muted);font-size:.85rem;text-align:center}
 </head><body><div class="wrap"><div class="pstrip" aria-hidden="true"></div>
 <header><button class="thm" type="button" onclick="try{var d=document.documentElement.classList.contains('dark');localStorage.setItem('ca2theme',d?'light':'dark')}catch(e){}location.reload()" aria-label="تبديل الوضع">◐ <span class="thm-l"></span></button><script>document.querySelector('.thm-l').textContent=document.documentElement.classList.contains('dark')?'الوضع الفاتح':'الوضع الداكن'</script><span class="badge">تطبيقات الحاسب في الفيزياء (2) · <bdi dir="ltr">2035001-3</bdi></span><h1>معمل المعادلات التفاضلية العادية</h1>
 <p>الفصل السادس. حرّك المنزلقات وراقب الطريقة العددية تعمل، واقرأ كود بايثون المكافئ تحت الرسم، ثم أجب عن السؤال في كل تجربة.</p></header>
-<nav class="tabs" role="tablist" aria-label="التجارب"><button role="tab" type="button" aria-selected="true" data-t="x1">1. أويلر ورونغ–كوتا</button><button role="tab" type="button" aria-selected="false" data-t="x2">2. البندول غير الخطي المخمّد</button><button role="tab" type="button" aria-selected="false" data-t="x3"><bdi dir="ltr">3</bdi>. القيم الذاتية الكمومية: طريقة الإطلاق</button><button role="tab" type="button" aria-selected="false" data-t="x4"><bdi dir="ltr">4</bdi>. مسألة الأجسام الثلاثة</button></nav>
+<nav class="tabs" role="tablist" aria-label="التجارب"><button role="tab" type="button" aria-selected="true" data-t="x1">1. أويلر ورونغ–كوتا</button><button role="tab" type="button" aria-selected="false" data-t="x2">2. البندول غير الخطي المخمّد</button><button role="tab" type="button" aria-selected="false" data-t="x3">3. مسألة الأجسام الثلاثة</button><button role="tab" type="button" aria-selected="false" data-t="x4">4. القيم الذاتية الكمومية: طريقة الإطلاق</button></nav>
 <section class="lab on" id="x1" role="tabpanel">
  <div class="main"><div class="intro">نحل المذبذب التوافقي <code>x&#x27;&#x27; = −ω²x</code> بثلاث طرائق ونرسم فضاء الطور (x, v). المسار الدقيق دائرة؛ أويلر يتباعد للخارج (طاقة تزداد)، وRK4 يبقى على الدائرة تقريبًا.</div>
   <canvas dir="ltr" id="c1" width="1100" height="560" aria-label="1. أويلر ورونغ–كوتا"></canvas>
@@ -54,14 +54,14 @@ footer{margin-top:22px;color:var(--muted);font-size:.85rem;text-align:center}
  <div class="ctrl"><label>الزاوية الابتدائية (درجة) <b id="o2_th"></b></label><input type="range" id="i2_th" min="5" max="175" step="5" value="120"><label>معامل التخميد γ (1/s) <b id="o2_gam"></b></label><input type="range" id="i2_gam" min="0" max="1" step="0.05" value="0.1"><div class="readout" id="r2"></div>
   <div class="task"><h3>سؤال</h3>قِس الدور عند 10° ثم عند 150°. لماذا لا يصح التقريب <code>sin θ ≈ θ</code> للزوايا الكبيرة؟</div></div>
 </section>
-<section class="lab" id="x3" role="tabpanel">
+<section class="lab" id="x4" role="tabpanel">
  <div class="main"><div class="intro">مسألة قيم حدية: نحل <code>ψ″ = 2(V − E)ψ</code> بطريقة نوميروف من الطرف الأيسر، ونغيّر E حتى تحقق الدالة الشرط <code>ψ → 0</code> في الطرف الأيمن. لا يتحقق ذلك إلا عند قيم ذاتية محددة (<code>ħ = m = 1</code>).</div>
   <canvas dir="ltr" id="c3" width="1100" height="600" aria-label="3. القيم الذاتية الكمومية: طريقة الإطلاق"></canvas>
   <div class="ph">كود بايثون المكافئ (يتحدّث مع القيم):</div><pre class="py" id="p3"></pre></div>
  <div class="ctrl"><label>الجهد</label><select id="i3_V"><option value="ho">المتذبذب التوافقي V = x²/2</option><option value="fw">بئر منتهٍ V₀ = 10</option></select><label>الطاقة التجريبية <bdi dir="ltr">E</bdi> <b id="o3_E"></b></label><input type="range" id="i3_E" min="0.1" max="8" step="0.001" value="1.6"><button class="btn" type="button" id="b3">ابحث عن أقرب قيمة ذاتية (تنصيف)</button><div class="readout" id="r3x" style="border:0;padding:0"></div><div class="readout" id="r3"></div>
   <div class="task"><h3>سؤال</h3>حرّك E ببطء ولاحظ انقلاب اتجاه تباعد ψ عند الطرف الأيمن. ما القيم الذاتية الأربع الأولى للمتذبذب التوافقي؟ وما علاقة رقم الحالة بعدد العُقد؟</div></div>
 </section>
-<section class="lab" id="x4" role="tabpanel">
+<section class="lab" id="x3" role="tabpanel">
  <div class="main"><div class="intro">ثلاثة أجسام متساوية الكتلة تتجاذب بالجاذبية. مدار «الثمانية» حل دوري مستقر نادر؛ وأي اضطراب صغير في السرعة يكشف الحساسية للشروط الابتدائية. التكامل بطريقة فيرليه التي تحفظ الطاقة جيدًا.</div>
   <canvas dir="ltr" id="c4" width="1100" height="560" aria-label="4. مسألة الأجسام الثلاثة"></canvas>
   <div class="ph">كود بايثون المكافئ (يتحدّث مع القيم):</div><pre class="py" id="p4"></pre></div>
@@ -130,7 +130,7 @@ function shoot3(E,kind){const L=kind==='ho'?5:4,N=1000,h=2*L/N,Vf=x=>kind==='ho'
  for(let i=1;i<N;i++){const x=-L+i*h,k0=2*(E-Vf(x-h)),k1=2*(E-Vf(x)),k2=2*(E-Vf(x+h));const p2=(2*p1*(1-5*h*h*k1/12)-p0*(1+h*h*k0/12))/(1+h*h*k2/12);xs.push(x+h);ps.push(p2);p0=p1;p1=p2;}return {xs,ps,end:ps[ps.length-1]};}
 $('b3').onclick=()=>{const kind=$('i3_V').value;let a=+$('i3_E').value-0.25,b=a+0.5;let fa=shoot3(a,kind).end,fb=shoot3(b,kind).end;if(fa*fb>0){out('r3x','<span class="eq">no sign change within ±0.25 — move E closer</span>');return;}
  for(let i=0;i<60;i++){const m=(a+b)/2,fm=shoot3(m,kind).end;if(fa*fm<=0){b=m;fb=fm;}else{a=m;fa=fm;}}$('i3_E').value=((a+b)/2).toFixed(4);out('r3x','');dirty=true;};
-SIMS['x3']={anim:false,draw:function(){const v=n=>V('i3_'+n);const cv=$('c3');const E=v('E'),kind=$('i3_V').value,S=shoot3(E,kind),L=kind==='ho'?5:4;
+SIMS['x4']={anim:false,draw:function(){const v=n=>V('i3_'+n);const cv=$('c3');const E=v('E'),kind=$('i3_V').value,S=shoot3(E,kind),L=kind==='ho'?5:4;
  const inner=S.ps.filter((_,i)=>Math.abs(S.xs[i])<L*0.7),mx=Math.max(...inner.map(Math.abs),1e-30);let nodes=0;for(let i=1;i<S.ps.length;i++)if(Math.abs(S.xs[i])<L*0.85&&S.ps[i]*S.ps[i-1]<0)nodes++;
  const P=Plot(cv,-L,L,-1.6,1.6,{xl:'x',yl:'psi (normalized in the well)'});P.hline(0,C.mut);
  P.fn(x=>kind==='ho'?0.5*x*x/8-1.4:(Math.abs(x)<1?-1.4:-0.4),C.mut,1.5,[5,4]);
@@ -147,7 +147,7 @@ function tb4(eps,T){const m=[1,1,1];let r=[[-0.97000436,0.24308753],[0.97000436,
  const dt=0.001,n=Math.round(T/dt),tr=[[],[],[]],E0=En(r,vv);let a=acc(r);
  for(let s=0;s<n;s++){vv=vv.map((q,i)=>[q[0]+0.5*dt*a[i][0],q[1]+0.5*dt*a[i][1]]);r=r.map((q,i)=>[q[0]+dt*vv[i][0],q[1]+dt*vv[i][1]]);a=acc(r);vv=vv.map((q,i)=>[q[0]+0.5*dt*a[i][0],q[1]+0.5*dt*a[i][1]]);if(s%20===0)r.forEach((q,i)=>tr[i].push([q[0],q[1]]));}
  return {tr,dE:Math.abs((En(r,vv)-E0)/E0)};}
-SIMS['x4']={anim:true,draw:function(time){const v=n=>V('i4_'+n);const cv=$('c4');const eps=v('eps'),T=v('T'),key=eps+'_'+T;if(key!==K4){C4=tb4(eps,T);K4=key;}
+SIMS['x3']={anim:true,draw:function(time){const v=n=>V('i4_'+n);const cv=$('c4');const eps=v('eps'),T=v('T'),key=eps+'_'+T;if(key!==K4){C4=tb4(eps,T);K4=key;}
  const P=Plot(cv,-2.2,2.2,-1.2,1.2,{xl:'x',yl:'y'});const col=[C.blue,C.yel,C.red];const N=C4.tr[0].length,k=Math.floor((time*60)%N);
  C4.tr.forEach((t,i)=>{P.line(t.slice(0,k+1).map(p=>p[0]),t.slice(0,k+1).map(p=>p[1]),col[i],1.6);P.pts([t[k][0]],[t[k][1]],col[i],8);});
  py('p4',`import numpy as np\nr = np.array([[-0.97000436, 0.24308753], [0.97000436, -0.24308753], [0., 0.]])\nv = np.array([[0.46620368, 0.43236573], [0.46620368, 0.43236573], [-0.93240737 + ${eps}, -0.86473146]])\ndef acc(r):\n    a = np.zeros_like(r)\n    for i in range(3):\n        for j in range(3):\n            if i != j:\n                d = r[j] - r[i]; a[i] += d/np.linalg.norm(d)**3   # G = m = 1\n    return a\ndt = 1e-3\nfor step in range(int(${T}/dt)):   # velocity Verlet (leapfrog)\n    v += 0.5*dt*acc(r); r += dt*v; v += 0.5*dt*acc(r)`);

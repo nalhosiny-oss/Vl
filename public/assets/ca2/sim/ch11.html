@@ -40,35 +40,35 @@ footer{margin-top:22px;color:var(--muted);font-size:.85rem;text-align:center}
 </head><body><div class="wrap"><div class="pstrip" aria-hidden="true"></div>
 <header><button class="thm" type="button" onclick="try{var d=document.documentElement.classList.contains('dark');localStorage.setItem('ca2theme',d?'light':'dark')}catch(e){}location.reload()" aria-label="تبديل الوضع">◐ <span class="thm-l"></span></button><script>document.querySelector('.thm-l').textContent=document.documentElement.classList.contains('dark')?'الوضع الفاتح':'الوضع الداكن'</script><span class="badge">تطبيقات الحاسب في الفيزياء (2) · <bdi dir="ltr">2035001-3</bdi></span><h1>معمل طرائق مونت كارلو</h1>
 <p>الفصل الحادي عشر. حرّك المنزلقات وراقب الطريقة العددية تعمل، واقرأ كود بايثون المكافئ تحت الرسم، ثم أجب عن السؤال في كل تجربة.</p></header>
-<nav class="tabs" role="tablist" aria-label="التجارب"><button role="tab" type="button" aria-selected="true" data-t="x1">1. تقدير π والتكامل العشوائي</button><button role="tab" type="button" aria-selected="false" data-t="x2">2. المشي العشوائي والانتشار</button><button role="tab" type="button" aria-selected="false" data-t="x3"><bdi dir="ltr">3</bdi>. توزيعات غير منتظمة</button><button role="tab" type="button" aria-selected="false" data-t="x4"><bdi dir="ltr">4</bdi>. عيّنة متروبوليس: نموذج آيزنغ</button><button role="tab" type="button" aria-selected="false" data-t="x5"><bdi dir="ltr">5</bdi>. المشي العشوائي ذاتي التجنب</button></nav>
-<section class="lab on" id="x1" role="tabpanel">
+<nav class="tabs" role="tablist" aria-label="التجارب"><button role="tab" type="button" aria-selected="true" data-t="x1">1. توزيعات غير منتظمة</button><button role="tab" type="button" aria-selected="false" data-t="x2">2. تقدير π والتكامل العشوائي</button><button role="tab" type="button" aria-selected="false" data-t="x3">3. المشي العشوائي والانتشار</button><button role="tab" type="button" aria-selected="false" data-t="x4">4. المشي العشوائي ذاتي التجنب</button><button role="tab" type="button" aria-selected="false" data-t="x5">5. عيّنة متروبوليس: نموذج آيزنغ</button></nav>
+<section class="lab" id="x2" role="tabpanel">
  <div class="main"><div class="intro">نرمي نقاطًا عشوائية في مربع؛ نسبة ما يقع داخل ربع الدائرة تقترب من <code>π/4</code>. الخطأ يتناقص كـ <code>1/√N</code> مهما كان بُعد المسألة.</div>
   <canvas dir="ltr" id="c1" width="1100" height="560" aria-label="1. تقدير π والتكامل العشوائي"></canvas>
   <div class="ph">كود بايثون المكافئ (يتحدّث مع القيم):</div><pre class="py" id="p1"></pre></div>
  <div class="ctrl"><label>عدد النقاط (قوة 10) <b id="o1_lg"></b></label><input type="range" id="i1_lg" min="2" max="5" step="0.25" value="3"><label>بذرة المولد العشوائي <b id="o1_seed"></b></label><input type="range" id="i1_seed" min="1" max="50" step="1" value="1"><div class="readout" id="r1"></div>
   <div class="task"><h3>سؤال</h3>كم نقطة تحتاج لتحسين الدقة خانة عشرية واحدة؟ لماذا تُفضَّل مونت كارلو للتكاملات متعددة الأبعاد؟</div></div>
-</section><section class="lab" id="x2" role="tabpanel">
+</section><section class="lab" id="x3" role="tabpanel">
  <div class="main"><div class="intro">جسيم يخطو خطوة عشوائية في كل لحظة (حركة براونية). متوسط مربع الإزاحة يتناسب خطيًّا مع عدد الخطوات: <code>&lt;r²&gt; = N</code>، وهو أساس قانون الانتشار.</div>
   <canvas dir="ltr" id="c2" width="1100" height="560" aria-label="2. المشي العشوائي والانتشار"></canvas>
   <div class="ph">كود بايثون المكافئ (يتحدّث مع القيم):</div><pre class="py" id="p2"></pre></div>
  <div class="ctrl"><label>عدد السائرين <b id="o2_W"></b></label><input type="range" id="i2_W" min="1" max="500" step="1" value="200"><label>عدد الخطوات <b id="o2_N"></b></label><input type="range" id="i2_N" min="10" max="1000" step="10" value="400"><div class="readout" id="r2"></div>
   <div class="task"><h3>سؤال</h3>ما ميل منحنى <code>&lt;r²&gt;</code> مقابل N؟ وكيف ترتبط الإزاحة الجذرية بـ <code>√N</code>؟</div></div>
 </section>
-<section class="lab" id="x3" role="tabpanel">
+<section class="lab on" id="x1" role="tabpanel">
  <div class="main"><div class="intro">من أعداد عشوائية منتظمة نولّد توزيعات أخرى: بطريقة <b>التحويل العكسي</b> (الأسي)، أو <b>بوكس–مولر</b> (الطبيعي)، أو <b>القبول والرفض</b> لأي دالة كثافة.</div>
   <canvas dir="ltr" id="c3" width="1100" height="560" aria-label="3. توزيعات غير منتظمة"></canvas>
   <div class="ph">كود بايثون المكافئ (يتحدّث مع القيم):</div><pre class="py" id="p3"></pre></div>
  <div class="ctrl"><label>التوزيع</label><select id="i3_d"><option value="exp">أسي: التحويل العكسي</option><option value="gau">طبيعي: بوكس–مولر</option><option value="rej">¾(1 − x²): القبول والرفض</option></select><label>عدد العينات: قوة <bdi dir="ltr">10</bdi> <b id="o3_n"></b></label><input type="range" id="i3_n" min="2" max="5.5" step="0.1" value="3.5"><div class="readout" id="r3"></div>
   <div class="task"><h3>سؤال</h3>زد عدد العينات: كيف يقترب المدرج التكراري من دالة الكثافة؟ ولماذا تساوي نسبة القبول في طريقة الرفض هنا 2/3؟</div></div>
 </section>
-<section class="lab" id="x4" role="tabpanel">
+<section class="lab" id="x5" role="tabpanel">
  <div class="main"><div class="intro">شبكة 48×48 من العزوم المغزلية. خوارزمية متروبوليس تقلب العزم دائمًا إذا خفض الطاقة، وباحتمال <code>e^(−ΔE/T)</code> إذا رفعها. التحول الطوري عند <code>T_c ≈ 2.269</code>.</div>
   <canvas dir="ltr" id="c4" width="1100" height="560" aria-label="4. عيّنة متروبوليس: نموذج آيزنغ"></canvas>
   <div class="ph">كود بايثون المكافئ (يتحدّث مع القيم):</div><pre class="py" id="p4"></pre></div>
  <div class="ctrl"><label>درجة الحرارة <bdi dir="ltr">T</bdi> <b id="o4_T"></b></label><input type="range" id="i4_T" min="1" max="4" step="0.01" value="2.0"><button class="btn" type="button" id="b4">ابدأ من حالة عشوائية</button><button class="btn" type="button" id="b4o">ابدأ من حالة مرتبة</button><div class="readout" id="r4"></div>
   <div class="task"><h3>سؤال</h3>قارن المغنطة عند T = 1.5 وT = 2.27 وT = 3.5. ماذا يحدث للمناطق المغناطيسية قرب درجة الحرارة الحرجة؟ ولماذا لا نقلب العزوم دائمًا عند رفعها للطاقة؟</div></div>
 </section>
-<section class="lab" id="x5" role="tabpanel">
+<section class="lab" id="x4" role="tabpanel">
  <div class="main"><div class="intro">سلسلة بوليمر لا تعبر نفسها: مشي عشوائي يُرفض إذا عاد إلى موقع سبق زيارته. يتباعد طرفاه أسرع من المشي العادي: <code>⟨R²⟩ ∝ N^(2ν)</code> مع <code>ν = 3/4</code> في بعدين.</div>
   <canvas dir="ltr" id="c5" width="1100" height="560" aria-label="5. المشي العشوائي ذاتي التجنب"></canvas>
   <div class="ph">كود بايثون المكافئ (يتحدّث مع القيم):</div><pre class="py" id="p5"></pre></div>
@@ -112,7 +112,7 @@ function out(id,html){const e=$(id);if(e)e.innerHTML=html;}
 function loop(){if(dirty||(SIMS[active]&&SIMS[active].anim)){dirty=false;const S=SIMS[active];if(S)S.draw(performance.now()/1000);}requestAnimationFrame(loop);}
 requestAnimationFrame(loop);
 
-SIMS['x1']={anim:false,draw:function(time){const k=1;const v=n=>V('i1_'+n);const cv=$('c1');
+SIMS['x2']={anim:false,draw:function(time){const k=1;const v=n=>V('i1_'+n);const cv=$('c1');
 const N=Math.round(Math.pow(10,v('lg')));let s=v('seed')*7919;const rnd=()=>{s=(s*16807)%2147483647;return s/2147483647;};
 const g=cv.getContext('2d');g.fillStyle=C.panel;g.fillRect(0,0,cv.width,cv.height);const sz=cv.height-60,ox=40,oy=30;g.strokeStyle=C.mut;g.strokeRect(ox,oy,sz,sz);
 let inn=0;const Ns=[],Es=[];let nx=10;for(let i=1;i<=N;i++){const x=rnd(),y=rnd();const ins=x*x+y*y<=1;if(ins)inn++;if(i<=6000){g.fillStyle=ins?C.yel:C.blue;g.fillRect(ox+x*sz-1,oy+(1-y)*sz-1,2.2,2.2);}if(i===nx||i===N){Ns.push(i);Es.push(Math.abs(4*inn/i-Math.PI)||1e-6);nx=Math.ceil(nx*1.3);}}
@@ -121,7 +121,7 @@ const P=Plot(cv,10,1e5,1e-4,3,{keep:true,logx:true,logy:true,xl:'N',yl:'|pi_est 
 py('p1',`rng = np.random.default_rng(${v('seed')})\nN = ${N}\nx, y = rng.random(N), rng.random(N)\ninside = np.sum(x**2 + y**2 <= 1)\npi_est = 4*inside/N`);
 out('r1','<span class="eq">N = '+N+'</span><span class="eq">pi_est = '+fmt(4*inn/N,6)+'</span><span class="eq">error = '+fmt(Math.abs(4*inn/N-Math.PI))+'</span>');
 }};
-SIMS['x2']={anim:false,draw:function(time){const k=2;const v=n=>V('i2_'+n);const cv=$('c2');
+SIMS['x3']={anim:false,draw:function(time){const k=2;const v=n=>V('i2_'+n);const cv=$('c2');
 const W=v('W'),N=v('N');let s=12345;const rnd=()=>{s=(s*16807)%2147483647;return s/2147483647;};const r2=new Array(N+1).fill(0);const paths=[];
 for(let w=0;w<W;w++){let x=0,y=0;const px=[0],pyy=[0];for(let n=1;n<=N;n++){const a=2*Math.PI*rnd();x+=Math.cos(a);y+=Math.sin(a);r2[n]+=x*x+y*y;if(w<6){px.push(x);pyy.push(y);}}if(w<6)paths.push([px,pyy]);}
 for(let n=0;n<=N;n++)r2[n]/=W;const g=cv.getContext('2d');g.fillStyle=C.panel;g.fillRect(0,0,cv.width,cv.height);
@@ -132,7 +132,7 @@ py('p2',`rng = np.random.default_rng()\nW, N = ${W}, ${N}\nang = 2*np.pi*rng.ran
 out('r2','<span class="eq">&lt;r^2&gt; = '+fmt(r2[N],5)+'</span><span class="eq">N = '+N+'</span><span class="eq">r_rms = '+fmt(Math.sqrt(r2[N]),4)+'</span>');
 }};
 
-SIMS['x3']={anim:false,draw:function(){const v=n=>V('i3_'+n);const cv=$('c3');const kind=$('i3_d').value,N=Math.round(Math.pow(10,v('n')));$('o3_n').textContent=N;let xs=[],tries=0;
+SIMS['x1']={anim:false,draw:function(){const v=n=>V('i3_'+n);const cv=$('c3');const kind=$('i3_d').value,N=Math.round(Math.pow(10,v('n')));$('o3_n').textContent=N;let xs=[],tries=0;
  if(kind==='exp'){for(let i=0;i<N;i++)xs.push(-Math.log(1-Math.random()));}
  else if(kind==='gau'){for(let i=0;i<N;i+=2){const u1=1-Math.random(),u2=Math.random(),r=Math.sqrt(-2*Math.log(u1));xs.push(r*Math.cos(2*Math.PI*u2));xs.push(r*Math.sin(2*Math.PI*u2));}xs=xs.slice(0,N);}
  else{while(xs.length<N){tries++;const x=2*Math.random()-1,y=0.75*Math.random();if(y<=0.75*(1-x*x))xs.push(x);}}
@@ -146,7 +146,7 @@ SIMS['x3']={anim:false,draw:function(){const v=n=>V('i3_'+n);const cv=$('c3');co
 const IL=48;let IS=null,IT=-1,IM=[],ISW=0;
 function iInit(){IS=Array.from({length:IL},()=>Array.from({length:IL},()=>Math.random()<0.5?1:-1));IM=[];ISW=0;}
 $('b4').onclick=()=>{iInit();dirty=true;};$('b4o').onclick=()=>{IS=Array.from({length:IL},()=>new Array(IL).fill(1));IM=[];ISW=0;dirty=true;};
-SIMS['x4']={anim:true,draw:function(){const v=n=>V('i4_'+n);const cv=$('c4');const T=v('T');if(!IS)iInit();
+SIMS['x5']={anim:true,draw:function(){const v=n=>V('i4_'+n);const cv=$('c4');const T=v('T');if(!IS)iInit();
  for(let s=0;s<IL*IL;s++){const i=Math.floor(Math.random()*IL),j=Math.floor(Math.random()*IL),nb=IS[(i+1)%IL][j]+IS[(i+IL-1)%IL][j]+IS[i][(j+1)%IL]+IS[i][(j+IL-1)%IL],dE=2*IS[i][j]*nb;if(dE<=0||Math.random()<Math.exp(-dE/T))IS[i][j]*=-1;}
  ISW++;let M=0,E=0;for(let i=0;i<IL;i++)for(let j=0;j<IL;j++){M+=IS[i][j];E-=IS[i][j]*(IS[(i+1)%IL][j]+IS[i][(j+1)%IL]);}const m=Math.abs(M)/(IL*IL);IM.push(m);if(IM.length>300)IM.shift();
  const g=cv.getContext('2d');g.fillStyle=C.panel;g.fillRect(0,0,cv.width,cv.height);const s=500/IL;for(let i=0;i<IL;i++)for(let j=0;j<IL;j++){g.fillStyle=IS[i][j]>0?C.yel:C.blue;g.fillRect(30+j*s,30+i*s,s,s);}
@@ -164,7 +164,7 @@ function saw5(){const Nm=24,A=60000,s2=new Array(Nm+1).fill(0),cnt=new Array(Nm+
  const fit=(X,Y)=>{const lx=X.map(Math.log),ly=Y.map(Math.log),mx=lx.reduce((a,b)=>a+b)/lx.length,my=ly.reduce((a,b)=>a+b)/ly.length;let num=0,den=0;lx.forEach((u,i)=>{num+=(u-mx)*(ly[i]-my);den+=(u-mx)*(u-mx);});return num/den;};
  return {Ns,S,R,ex,pS:fit(Ns.slice(3),S.slice(3)),pR:fit(Ns,R)};}
 $('b5').onclick=()=>{SAW5=null;dirty=true;};
-SIMS['x5']={anim:false,draw:function(){const cv=$('c5');if(!SAW5)SAW5=saw5();const g=cv.getContext('2d');g.fillStyle=C.panel;g.fillRect(0,0,cv.width,cv.height);
+SIMS['x4']={anim:false,draw:function(){const cv=$('c5');if(!SAW5)SAW5=saw5();const g=cv.getContext('2d');g.fillStyle=C.panel;g.fillRect(0,0,cv.width,cv.height);
  if(SAW5.ex){const s=14,ox=240,oy=280;g.strokeStyle=C.yel;g.lineWidth=3;g.beginPath();SAW5.ex.forEach((p,i)=>i?g.lineTo(ox+p[0]*s,oy-p[1]*s):g.moveTo(ox+p[0]*s,oy-p[1]*s));g.stroke();g.fillStyle=C.red;g.beginPath();g.arc(ox,oy,6,0,7);g.fill();g.fillStyle=C.mut;g.font='16px Tahoma';g.textAlign='center';g.fillText('one self-avoiding walk, N = 24',ox,540);}
  const P=Plot({getContext:()=>g,width:cv.width,height:cv.height},2,24,1,200,{keep:true,L:600,logx:true,logy:true,xl:'N',yl:'<R^2>'});P.line(SAW5.Ns,SAW5.R,C.blue,2.5);P.pts(SAW5.Ns,SAW5.R,C.blue,4);P.line(SAW5.Ns,SAW5.S,C.yel,2.5);P.pts(SAW5.Ns,SAW5.S,C.yel,4);P.legend([['random walk',C.blue],['self-avoiding',C.yel]]);
  py('p5',`import numpy as np\nrng = np.random.default_rng()\nsteps = np.array([[1, 0], [-1, 0], [0, 1], [0, -1]])\nR2 = {n: [] for n in range(1, 25)}\nfor attempt in range(60000):        # simple sampling: discard on self-intersection\n    pos = np.zeros(2, int); seen = {(0, 0)}\n    for n in range(1, 25):\n        pos = pos + steps[rng.integers(4)]\n        if tuple(pos) in seen: break\n        seen.add(tuple(pos)); R2[n].append(pos @ pos)\n# fit log<R^2> vs log N  ->  slope 2*nu (nu = 3/4 in 2D)`);

@@ -40,34 +40,34 @@ footer{margin-top:22px;color:var(--muted);font-size:.85rem;text-align:center}
 </head><body><div class="wrap"><div class="pstrip" aria-hidden="true"></div>
 <header><button class="thm" type="button" onclick="try{var d=document.documentElement.classList.contains('dark');localStorage.setItem('ca2theme',d?'light':'dark')}catch(e){}location.reload()" aria-label="تبديل الوضع">◐ <span class="thm-l"></span></button><script>document.querySelector('.thm-l').textContent=document.documentElement.classList.contains('dark')?'الوضع الفاتح':'الوضع الداكن'</script><span class="badge">تطبيقات الحاسب في الفيزياء (2) · <bdi dir="ltr">2035001-3</bdi></span><h1>معمل المعادلات التفاضلية الجزئية</h1>
 <p>الفصل الثامن. حرّك المنزلقات وراقب الطريقة العددية تعمل، واقرأ كود بايثون المكافئ تحت الرسم، ثم أجب عن السؤال في كل تجربة.</p></header>
-<nav class="tabs" role="tablist" aria-label="التجارب"><button role="tab" type="button" aria-selected="true" data-t="x1">1. معادلة الحرارة (FTCS)</button><button role="tab" type="button" aria-selected="false" data-t="x2">2. معادلة لابلاس بالاسترخاء</button><button role="tab" type="button" aria-selected="false" data-t="x3">3. معادلة الموجة لوتر مشدود</button><button role="tab" type="button" aria-selected="false" data-t="x4"><bdi dir="ltr">4</bdi>. حركة حزمة موجية كمومية</button><button role="tab" type="button" aria-selected="false" data-t="x5"><bdi dir="ltr">5</bdi>. معادلة بواسون: شحنات في صندوق</button></nav>
-<section class="lab on" id="x1" role="tabpanel">
+<nav class="tabs" role="tablist" aria-label="التجارب"><button role="tab" type="button" aria-selected="true" data-t="x1">1. معادلة لابلاس بالاسترخاء</button><button role="tab" type="button" aria-selected="false" data-t="x2">2. معادلة بواسون: شحنات في صندوق</button><button role="tab" type="button" aria-selected="false" data-t="x3">3. معادلة الحرارة (FTCS)</button><button role="tab" type="button" aria-selected="false" data-t="x4">4. معادلة الموجة لوتر مشدود</button><button role="tab" type="button" aria-selected="false" data-t="x5">5. حركة حزمة موجية كمومية</button></nav>
+<section class="lab" id="x3" role="tabpanel">
  <div class="main"><div class="intro">نحل <code>∂T/∂t = D ∂²T/∂x²</code> لقضيب طرفاه عند 0 بطريقة الفروق الصريحة. الطريقة مستقرة فقط إذا كان <code>r = D·dt/dx² ≤ 0.5</code>.</div>
   <canvas dir="ltr" id="c1" width="1100" height="560" aria-label="1. معادلة الحرارة (FTCS)"></canvas>
   <div class="ph">كود بايثون المكافئ (يتحدّث مع القيم):</div><pre class="py" id="p1"></pre></div>
  <div class="ctrl"><label>رقم الاستقرار r <b id="o1_r"></b></label><input type="range" id="i1_r" min="0.1" max="0.7" step="0.02" value="0.4"><label>عدد الخطوات الزمنية <b id="o1_steps"></b></label><input type="range" id="i1_steps" min="10" max="400" step="10" value="100"><div class="readout" id="r1"></div>
   <div class="task"><h3>سؤال</h3>اجعل r = 0.52 ثم 0.6: ماذا يحدث للحل؟ ولماذا يتناقص الحد الأقصى للحرارة مع الزمن في الحالة المستقرة؟</div></div>
-</section><section class="lab" id="x2" role="tabpanel">
+</section><section class="lab on" id="x1" role="tabpanel">
  <div class="main"><div class="intro">الجهد داخل صندوق ضلعه العلوي عند <code>V₀</code> وبقية الأضلاع مؤرّضة يحقق <code>∇²V = 0</code>. طريقة جاكوبي تستبدل كل نقطة بمتوسط جيرانها الأربعة حتى يستقر الحل.</div>
   <canvas dir="ltr" id="c2" width="1100" height="560" aria-label="2. معادلة لابلاس بالاسترخاء"></canvas>
   <div class="ph">كود بايثون المكافئ (يتحدّث مع القيم):</div><pre class="py" id="p2"></pre></div>
  <div class="ctrl"><label>عدد التكرارات <b id="o2_it"></b></label><input type="range" id="i2_it" min="0" max="1500" step="25" value="200"><div class="readout" id="r2"></div>
   <div class="task"><h3>سؤال</h3>كم تكرارًا يلزم حتى يتوقف الحل عن التغير؟ قارن الجهد في المركز بالقيمة التحليلية <code>V₀/4</code>.</div></div>
-</section><section class="lab" id="x3" role="tabpanel">
+</section><section class="lab" id="x4" role="tabpanel">
  <div class="main"><div class="intro">نحل <code>∂²y/∂t² = c² ∂²y/∂x²</code> بالفروق المركزية في الزمان والمكان لوتر مثبت الطرفين ومسحوب من نقطة. شرط كورانت <code>c·dt/dx ≤ 1</code> يضمن الاستقرار.</div>
   <canvas dir="ltr" id="c3" width="1100" height="560" aria-label="3. معادلة الموجة لوتر مشدود"></canvas>
   <div class="ph">كود بايثون المكافئ (يتحدّث مع القيم):</div><pre class="py" id="p3"></pre></div>
  <div class="ctrl"><label>موضع السحب (من طول الوتر) <b id="o3_p"></b></label><input type="range" id="i3_p" min="0.1" max="0.9" step="0.05" value="0.3"><label>رقم كورانت c·dt/dx <b id="o3_cfl"></b></label><input type="range" id="i3_cfl" min="0.5" max="1.05" step="0.05" value="1"><div class="readout" id="r3"></div>
   <div class="task"><h3>سؤال</h3>لاحظ انقسام النبضة إلى موجتين متعاكستين. ماذا يحدث عند رقم كورانت أكبر من 1؟</div></div>
 </section>
-<section class="lab" id="x4" role="tabpanel">
+<section class="lab" id="x5" role="tabpanel">
  <div class="main"><div class="intro">نحل معادلة شرودنغر المعتمدة على الزمن بطريقة كرانك–نيكلسون (ضمنية ومستقرة وتحفظ الاحتمال). حزمة غاوسية زخمها k₀ تصطدم بحاجز جهد عرضه 1.</div>
   <canvas dir="ltr" id="c4" width="1100" height="560" aria-label="4. حركة حزمة موجية كمومية"></canvas>
   <div class="ph">كود بايثون المكافئ (يتحدّث مع القيم):</div><pre class="py" id="p4"></pre></div>
  <div class="ctrl"><label>ارتفاع الحاجز <bdi dir="ltr">V₀</bdi> <b id="o4_V0"></b></label><input type="range" id="i4_V0" min="0" max="3" step="0.05" value="1"><label>العدد الموجي <bdi dir="ltr">k₀</bdi> <b id="o4_k0"></b></label><input type="range" id="i4_k0" min="0.5" max="3" step="0.05" value="1.4"><div class="readout" id="r4"></div>
   <div class="task"><h3>سؤال</h3>اجعل طاقة الحزمة k₀²/2 أقل من V₀: هل يعبر جزء منها؟ (النفق الكمومي). ثم اجعلها أكبر من V₀: هل تعبر كلها كما في الفيزياء الكلاسيكية؟ ولماذا يبقى T + R = 1؟</div></div>
 </section>
-<section class="lab" id="x5" role="tabpanel">
+<section class="lab" id="x2" role="tabpanel">
  <div class="main"><div class="intro">نحل <code>∇²φ = −ρ</code> على شبكة بطريقة الاسترخاء المتتالي المفرط (SOR) مع φ = 0 على الحواف. الأحمر جهد موجب والأزرق سالب.</div>
   <canvas dir="ltr" id="c5" width="1100" height="560" aria-label="5. معادلة بواسون: شحنات في صندوق"></canvas>
   <div class="ph">كود بايثون المكافئ (يتحدّث مع القيم):</div><pre class="py" id="p5"></pre></div>
@@ -111,7 +111,7 @@ function out(id,html){const e=$(id);if(e)e.innerHTML=html;}
 function loop(){if(dirty||(SIMS[active]&&SIMS[active].anim)){dirty=false;const S=SIMS[active];if(S)S.draw(performance.now()/1000);}requestAnimationFrame(loop);}
 requestAnimationFrame(loop);
 
-SIMS['x1']={anim:false,draw:function(time){const k=1;const v=n=>V('i1_'+n);const cv=$('c1');
+SIMS['x3']={anim:false,draw:function(time){const k=1;const v=n=>V('i1_'+n);const cv=$('c1');
 const r=v('r'),S=v('steps'),N=41;let T=[];for(let i=0;i<N;i++){const x=i/(N-1);T.push(x>0.3&&x<0.7?1:0);}const xs=T.map((_,i)=>i/(N-1));
 const P=Plot(cv,0,1,-0.6,1.3,{xl:'x / L',yl:'T'});const cols=[C.mut,C.blue,C.cy,C.grn,C.yel];P.line(xs,T,cols[0],2);let mx=0;
 for(let s=1;s<=S;s++){const Tn=T.slice();for(let i=1;i<N-1;i++)Tn[i]=T[i]+r*(T[i+1]-2*T[i]+T[i-1]);T=Tn;const q=[Math.round(S/4),Math.round(S/2),Math.round(3*S/4),S].indexOf(s);if(q>=0)P.line(xs,T.map(t=>Math.max(-0.6,Math.min(1.3,t))),cols[q+1],2.2);}
@@ -119,7 +119,7 @@ mx=Math.max(...T.map(Math.abs));P.legend([['t = 0',C.mut],['S/4',C.blue],['S/2',
 py('p1',`N, r = 41, ${r}            # r = D*dt/dx**2\nx = np.linspace(0, 1, N)\nT = np.where((x > 0.3) & (x < 0.7), 1.0, 0.0)\nfor n in range(${S}):\n    T[1:-1] = T[1:-1] + r*(T[2:] - 2*T[1:-1] + T[:-2])`);
 out('r1','<span class="eq">r = '+r+(r<=0.5?'  (stable)':'  (UNSTABLE)')+'</span><span class="eq">max |T| = '+fmt(mx)+'</span>');
 }};
-SIMS['x2']={anim:false,draw:function(time){const k=2;const v=n=>V('i2_'+n);const cv=$('c2');
+SIMS['x1']={anim:false,draw:function(time){const k=2;const v=n=>V('i2_'+n);const cv=$('c2');
 const it=v('it'),n=30;let Vg=[];for(let i=0;i<n;i++){Vg.push(new Array(n).fill(0));}for(let j=0;j<n;j++)Vg[0][j]=1;let dlt=0;
 for(let s=0;s<it;s++){const W=Vg.map(r=>r.slice());dlt=0;for(let i=1;i<n-1;i++)for(let j=1;j<n-1;j++){W[i][j]=(Vg[i+1][j]+Vg[i-1][j]+Vg[i][j+1]+Vg[i][j-1])/4;dlt=Math.max(dlt,Math.abs(W[i][j]-Vg[i][j]));}for(let j=0;j<n;j++)W[0][j]=1;Vg=W;}
 const g=cv.getContext('2d');g.fillStyle=C.panel;g.fillRect(0,0,cv.width,cv.height);const sz=Math.min(cv.height-60,cv.width-200),cs=sz/n,ox=(cv.width-sz)/2-60,oy=30;
@@ -130,7 +130,7 @@ const c=Vg[Math.floor(n/2)][Math.floor(n/2)];
 py('p2',`n = 30\nV = np.zeros((n, n)); V[0, :] = 1.0     # top side at V0 = 1\nfor k in range(${it}):\n    V[1:-1, 1:-1] = 0.25*(V[2:, 1:-1] + V[:-2, 1:-1]\n                        + V[1:-1, 2:] + V[1:-1, :-2])`);
 out('r2','<span class="eq">V(center) = '+fmt(c,4)+' V0</span><span class="eq">exact = 0.25 V0</span><span class="eq">max change = '+fmt(dlt)+'</span>');
 }};
-SIMS['x3']={anim:true,draw:function(time){const k=3;const v=n=>V('i3_'+n);const cv=$('c3');
+SIMS['x4']={anim:true,draw:function(time){const k=3;const v=n=>V('i3_'+n);const cv=$('c3');
 const p=v('p'),cfl=v('cfl'),N=101;const y0=[];for(let i=0;i<N;i++){const x=i/(N-1);y0.push(x<p?x/p:(1-x)/(1-p));}
 const per=Math.round(2*(N-1)/cfl);const nst=Math.floor((time*60)%per);let ym=y0.slice(),y=y0.slice();const c2=cfl*cfl;
 y=y0.map((_,i)=>i===0||i===N-1?0:y0[i]+0.5*c2*(y0[i+1]-2*y0[i]+y0[i-1]));if(nst===0)y=y0;
@@ -157,14 +157,14 @@ function wp4(V0,k0){const N=400,dx=0.1,dt=0.02,xs=[],V=[];for(let i=0;i<N;i++){c
    let rR=dr[i],rI=di[i];if(i>0){/* r - a*d'_{i-1} */const pR=dpR[i-1],pI=dpI[i-1];rR-=od*pI;rI-=-od*pR;}dpR.push((rR*mR+rI*mI)/den);dpI.push((rI*mR-rR*mI)/den);}
   for(let i=N-1;i>=0;i--){if(i===N-1){re[i]=dpR[i];im[i]=dpI[i];}else{const cR=cpR[i],cI=cpI[i],xR=re[i+1],xI=im[i+1];re[i]=dpR[i]-(cR*xR-cI*xI);im[i]=dpI[i]-(cR*xI+cI*xR);}}}
  const last=frames[frames.length-1],T=last.reduce((s,p,i)=>s+(xs[i]>20.5?p:0),0)*dx,R=last.reduce((s,p,i)=>s+(xs[i]<19.5?p:0),0)*dx;return {xs,V,frames,T,R};}
-SIMS['x4']={anim:true,draw:function(time){const v=n=>V('i4_'+n);const cv=$('c4');const V0=v('V0'),k0=v('k0'),key=V0+'_'+k0;if(key!==K84){C84=wp4(V0,k0);K84=key;}
+SIMS['x5']={anim:true,draw:function(time){const v=n=>V('i4_'+n);const cv=$('c4');const V0=v('V0'),k0=v('k0'),key=V0+'_'+k0;if(key!==K84){C84=wp4(V0,k0);K84=key;}
  const fr=C84.frames,i=Math.min(fr.length-1,Math.floor((time*25)%(fr.length+30)));const P=Plot(cv,0,40,0,0.45,{xl:'x',yl:'|psi|^2'});
  P.line(C84.xs,C84.V.map(a=>a*0.15),C.red,2);P.line(C84.xs,fr[i],C.yel,2.5);P.vline(20,C.mut);
  py('p4',`import numpy as np\nfrom scipy.sparse import diags\nfrom scipy.sparse.linalg import splu\nN, dx, dt = 400, 0.1, 0.02          # hbar = m = 1\nx = np.arange(N)*dx\nV = np.where(abs(x - 20) < 0.5, ${V0}, 0.0)\npsi = np.exp(-((x - 10)/2)**2/2 + 1j*${k0}*x); psi /= np.sqrt(np.sum(abs(psi)**2)*dx)\nH = diags([-0.5/dx**2, 1/dx**2 + V, -0.5/dx**2], [-1, 0, 1], shape=(N, N))\nA = splu((np.eye(N) + 0.5j*dt*H).tocsc()); B = np.eye(N) - 0.5j*dt*H   # Crank-Nicolson\nfor n in range(${Math.round(22/Math.max(k0,0.3)/0.02)}):\n    psi = A.solve(B @ psi)`);
  out('r4','<span class="eq">E = k0^2/2 = '+fmt(k0*k0/2,4)+'   V0 = '+V0+'</span><span class="eq">transmitted T = '+fmt(C84.T,3)+'</span><span class="eq">reflected   R = '+fmt(C84.R,3)+'</span><span class="eq">T + R = '+fmt(C84.T+C84.R,4)+'</span>');}};
 
 
-SIMS['x5']={anim:false,draw:function(){const v=n=>V('i5_'+n);const cv=$('c5');const it=v('it'),w=v('w'),cfg=$('i5_q').value,N=51,h=1/(N-1);
+SIMS['x2']={anim:false,draw:function(){const v=n=>V('i5_'+n);const cv=$('c5');const it=v('it'),w=v('w'),cfg=$('i5_q').value,N=51,h=1/(N-1);
  const rho=Array.from({length:N},()=>new Float64Array(N));const q=cfg==='dip'?[[17,25,1],[33,25,-1]]:cfg==='two'?[[17,25,1],[33,25,1]]:[[25,25,1]];q.forEach(c=>rho[c[1]][c[0]]=c[2]/(h*h));
  const p=Array.from({length:N},()=>new Float64Array(N));let res=0;
  for(let k=0;k<it;k++){res=0;for(let j=1;j<N-1;j++)for(let i=1;i<N-1;i++){const nw=0.25*(p[j][i+1]+p[j][i-1]+p[j+1][i]+p[j-1][i]+h*h*rho[j][i]),d=nw-p[j][i];p[j][i]+=w*d;res=Math.max(res,Math.abs(d));}}
