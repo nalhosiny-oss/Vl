@@ -173,7 +173,7 @@ function fid(N,sig,trials){let s=0;for(let t=0;t<trials;t++){const P=layout(N).m
 function e3(){const N=val('e3N'),sg=val('e3s'),lo=val('e3l');show('e3N',N+' × '+N);show('e3s',sg.toFixed(3)+' rad');show('e3l',lo.toFixed(2)+' dB');
  seed=11;const P=layout(N).map(()=>[Math.acos(Math.sqrt(rnd())),2*Math.PI*rnd()]);const U=mesh(N,P,0);let ue=0;for(let i=0;i<N;i++)for(let j=0;j<N;j++){let s=cx(0);for(let k=0;k<N;k++)s=cadd(s,cmul(cx(U[k][i].re,-U[k][i].im),U[k][j]));ue=Math.max(ue,Math.hypot(s.re-(i===j?1:0),s.im))}
  seed=500;const F=fid(N,sg,20);
- cards('e3cards',[['MZIs N(N−1)/2',String(N*(N-1)/2)],['Phase shifters',N*(N-1)+' (+'+N+')'],['Loss: Clements / Reck',(N*lo).toFixed(1)+' / '+((2*N-3)*lo).toFixed(1)+' dB'],['max |U†U − I|',fmt(ue,2),'ok'],['Mean fidelity at σ',F.toFixed(4),'th']]);
+ cards('e3cards',[['MZIs N(N−1)/2',String(N*(N-1)/2)],['Phase shifters',N*(N-1)+' (+'+N+')'],['Loss: Clements / Reck',((N===2?1:N)*lo).toFixed(1)+' / '+((2*N-3)*lo).toFixed(1)+' dB'],['max |U†U − I|',fmt(ue,2),'ok'],['Mean fidelity at σ',F.toFixed(4),'th']]);
  const cv=$('e3m');const {g,w,h}=prep(cv);const pad=30,dx=(w-2*pad)/N,dy=(h-30)/(N-1||1);g.strokeStyle=C.grey;g.lineWidth=1.2;
  for(let i=0;i<N;i++){for(let c=0;c<N;c++){g.globalAlpha=Math.max(0.12,Math.pow(10,-(c+1)*lo/10*2));g.beginPath();g.moveTo(pad+c*dx-(c?0:10),15+i*dy);g.lineTo(pad+(c+1)*dx+(c===N-1?10:0),15+i*dy);g.stroke()}}g.globalAlpha=1;
  layout(N).forEach(([c,m])=>{g.fillStyle='rgba(194,24,91,.85)';g.fillRect(pad+c*dx+dx*0.15,15+m*dy-3,dx*0.7,dy+6)});
