@@ -159,9 +159,9 @@ function lab3(){const g=ctx('c3'),q1=sl('i3a','o3a',v=>v.toFixed(1))*1e-6,y1=sl(
  text(g,'E₁ (red), E₂ (blue), net E (black)',1180,40,css('--muted'),'right',20);}
 let pt='e';document.querySelectorAll('[data-pt]').forEach(b=>b.onclick=()=>{pt=b.dataset.pt;document.querySelectorAll('[data-pt]').forEach(x=>x.setAttribute('aria-pressed',x===b));});
 function lab4(){const g=ctx('c4'),E=sl('i4e','o4e'),vi=sl('i4v','o4v',v=>v.toFixed(1))*1e6,L=sl('i4l','o4l',v=>v.toFixed(1))*1e-2,q=pt==='e'?-1.6e-19:1.6e-19,m=pt==='e'?9.11e-31:1.67e-27,a=-q*E/m,tt=L/vi,y=0.5*a*tt*tt;
- $('r4a').textContent=(pt==='e'?'Electron: ':'Proton: ')+'a_y = −qE/m = '+sci(a)+' m/s² (E points down)';$('r4b').textContent='t = L/vᵢ = '+sci(tt)+' s';$('r4c').textContent=Math.abs(y)>0.01?'Hits a plate before leaving (|y| > 1 cm, half the plate gap)':'y = ½at² = '+sci(y*100)+' cm';
- g.fillStyle=css('--r');g.fillRect(200,100,800,14);g.fillStyle=css('--b');g.fillRect(200,486,800,14);const vs=372/0.02,hs=800/L,yp=Math.max(-186,Math.min(186,-y*vs));for(let k=0;k<6;k++){const xx=260+k*140;arrow(g,xx,130,xx,190,'rgba(120,120,140,.6)',2);}curve(g,q=>{const s=(q-200)/800,yy=300+yp*s*s;return Math.abs(yy-300)>186?NaN:yy;},200,1000,css('--o'),3);seg(g,60,300,200,300,css('--o'),3);
- text(g,'+ + + + + + +',600,90,css('--r'),'center',22);text(g,'− − − − − − −',600,530,css('--b'),'center',22);text(g,'Vertical axis magnified ×'+(vs/hs).toFixed(0)+' relative to horizontal (plate gap 2 cm)',1000,575,css('--muted'),'right',18);}
+ $('r4a').textContent=(pt==='e'?'Electron: ':'Proton: ')+'a_y = −qE/m = '+sci(a)+' m/s² (E points down)';$('r4b').textContent='t = L/vᵢ = '+sci(tt)+' s';$('r4c').textContent=Math.abs(y)>0.03?'Hits a plate before leaving (|y| > 3 cm, half the plate gap)':'y = ½at² = '+sci(y*100)+' cm';
+ g.fillStyle=css('--r');g.fillRect(200,100,800,14);g.fillStyle=css('--b');g.fillRect(200,486,800,14);const vs=372/0.06,hs=800/L,yp=Math.max(-186,Math.min(186,-y*vs));for(let k=0;k<6;k++){const xx=260+k*140;arrow(g,xx,130,xx,190,'rgba(120,120,140,.6)',2);}curve(g,q=>{const s=(q-200)/800,yy=300+yp*s*s;return Math.abs(yy-300)>186?NaN:yy;},200,1000,css('--o'),3);seg(g,60,300,200,300,css('--o'),3);
+ text(g,'+ + + + + + +',600,90,css('--r'),'center',22);text(g,'− − − − − − −',600,530,css('--b'),'center',22);text(g,'Vertical scale = '+(vs/hs).toFixed(2)+'× horizontal (plate gap 6 cm)',1000,575,css('--muted'),'right',18);}
 const LABS={t2:lab1,t3:lab2,t4:lab3,t6:lab4};
 /* ===== إضافات نوفمبر 2026: أدوات رسم مشتركة ===== */
 const N$=id=>document.getElementById(id);
