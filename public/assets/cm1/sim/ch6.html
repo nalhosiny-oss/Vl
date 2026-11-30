@@ -96,13 +96,13 @@ function arrow(g,x0,y0,x1,y1,col,w){if(Math.hypot(x1-x0,y1-y0)<4)return;seg(g,x0
 function poly(g,pts,col,w,d){if(pts.length<2)return;g.setLineDash(d||[]);g.beginPath();g.moveTo(pts[0][0],pts[0][1]);for(const p of pts)g.lineTo(p[0],p[1]);g.strokeStyle=col;g.lineWidth=w||2;g.stroke();g.setLineDash([]);}
 function box(g,x0,y0,w,h,fc){g.fillStyle=fc||css('--fill');g.fillRect(x0,y0,w,h);g.strokeStyle=css('--ink');g.lineWidth=2.5;g.strokeRect(x0,y0,w,h);}
 function floor(g,y,x0,x1){seg(g,x0,y,x1,y,css('--muted'),3);for(let q=x0+20;q<=x1;q+=30)seg(g,q,y,q-16,y+18,css('--muted'),1.5);}
-function axes(g,x0,y0,w,h,xl,yl){g.fillStyle=css('--plot');seg(g,x0,y0,x0+w,y0,css('--muted'),2);seg(g,x0,y0,x0,y0-h,css('--muted'),2);for(let i=1;i<=4;i++){seg(g,x0+i*w/4,y0,x0+i*w/4,y0-h,css('--grid'),1);seg(g,x0,y0-i*h/4,x0+w,y0-i*h/4,css('--grid'),1);}text(g,xl,x0+w,y0+30,css('--muted'),'right',20);text(g,yl,x0+6,y0-h-10,css('--muted'),'left',20);}
+function axes(g,x0,y0,w,h,xl,yl){g.fillStyle=css('--plot');seg(g,x0,y0,x0+w,y0,css('--muted'),2);seg(g,x0,y0,x0,y0-h,css('--muted'),2);for(let i=1;i<=4;i++){seg(g,x0+i*w/4,y0,x0+i*w/4,y0-h,css('--grid'),1);seg(g,x0,y0-i*h/4,x0+w,y0-i*h/4,css('--grid'),1);}text(g,xl,x0+w,Math.min(594,y0+54),css('--muted'),'right',18);text(g,yl,x0+6,y0-h-10,css('--muted'),'left',20);}
 const ctx=id=>{const g=$(id).getContext('2d');g.clearRect(0,0,1200,600);return g;};
 const sl=(id,out,fmt)=>{const v=+$(id).value;if(out)$(out).textContent=fmt?fmt(v):v;return v;};
 const set=(o)=>{for(const k in o)$(k).value=o[k];};
 const deg=Math.PI/180,G=9.8;
 const R=(id,s)=>{const e=$(id);if(!/[؀-ۿ]/.test(s)){e.dir='ltr';e.textContent=s;return;}e.dir='rtl';const esc=x=>x.replace(/&/g,'&amp;').replace(/</g,'&lt;');
- e.innerHTML=s.split(/(?<=[^\u0600-\u06FF\s])\s*[؛،]\s+/).map(ln=>ln.split(/([؀-ۿ](?:[؀-ۿ\s⚠]|\([؀-ۿ\s]*\))*)/).map((p,i)=>{if(i%2)return esc(p);const t=p.trim();if(!t)return p;return (/^\s/.test(p)?' ':'')+'<span class="ltr">'+esc(t)+'</span>'+(/\s$/.test(p)?' ':'');}).join('')).join('<br>');};
+ e.innerHTML=s.split(/(?<=[^\u0600-\u06FF\s])\s*[؛،]\s+/).map(ln=>ln.split(/(\(?[؀-ۿ](?:[؀-ۿ\s⚠]|\([؀-ۿ\s]*\))*\)?)/).map((p,i)=>{if(i%2)return esc(p);let t=p.trim();if(!t)return p;let lead='';while(/^[:،؛]/.test(t)){lead+=t[0];t=t.slice(1).trimStart();}if(!t)return p;return lead+(lead||/^\s/.test(p)?' ':'')+'<span class="ltr">'+esc(t)+'</span>'+(/\s$/.test(p)?' ':'');}).join('')).join('<br>');};
 const f2=(v,d)=>{if(!isFinite(v))return '∞';const a=Math.abs(v);if(a!==0&&(a>=1e5||a<1e-3))return v.toExponential(d===undefined?2:d).replace('e','×10^').replace('+','');return v.toFixed(d===undefined?2:d);};
 
 
@@ -122,7 +122,7 @@ function lab2(){const g=ctx('c2'),L=sl('i2l','o2l',v=>v.toFixed(2)),E=sl('i2e','
 const PLN=[['عطارد',0.387,0.241],['الزهرة',0.723,0.615],['الأرض',1,1],['المريخ',1.524,1.881],['المشتري',5.203,11.86],['زحل',9.537,29.45],['أورانوس',19.19,84.02],['نبتون',30.07,164.8]];
 function lab3(){const g=ctx('c3'),a=sl('i3a','o3a',v=>v.toFixed(1));const T=Math.pow(a,1.5);R('r3a','T² = a³ (بالسنوات ووحدة فلكية)');R('r3b','عند a = '+a.toFixed(1)+' AU:  T = '+T.toFixed(2)+' سنة');R('r3c','T² = (4π²/GM)a³  ⇒  من الميل نحسب كتلة الشمس M ≈ 2×10³⁰ kg');
  const X0=140,Y0=520,W=980,H=440,xs=v=>X0+(Math.log10(v)+0.5)/2.2*W,ys=v=>Y0-(Math.log10(v)+1)/3.4*H;axes(g,X0,Y0,W,H,'a (AU، لوغاريتمي)','T (سنة، لوغاريتمي)');poly(g,[[xs(0.3),ys(Math.pow(0.3,1.5))],[xs(45),ys(Math.pow(45,1.5))]],css('--b'),2,[6,5]);
- PLN.forEach(([n,aa,tt])=>{dot(g,xs(aa),ys(tt),7,css('--o'));text(g,n,xs(aa)+10,ys(tt)+20,css('--ink'),'left',16,true);});dot(g,xs(a),ys(T),10,css('--r'));text(g,'ميل الخط 3/2',X0+W-20,Y0-H+20,css('--b'),'right',18,true);}
+ PLN.forEach(([n,aa,tt])=>{dot(g,xs(aa),ys(tt),7,css('--o'));text(g,n,xs(aa)+10,ys(tt)+20,css('--ink'),'left',16,true);});dot(g,xs(a),ys(T),10,css('--r'));text(g,'ميل الخط 3/2',X0+W*0.45,Y0-H+30,css('--b'),'right',18,true);[0.3,1,3,10,40].forEach(v=>{seg(g,xs(v),Y0,xs(v),Y0+7,css('--muted'),1.5);text(g,String(v),xs(v),Y0+24,css('--muted'),'center',15);});[0.1,1,10,100,250].forEach(v=>{seg(g,X0-7,ys(v),X0,ys(v),css('--muted'),1.5);text(g,String(v),X0-10,ys(v)+5,css('--muted'),'right',15);});}
 
 const LABS={t1:lab1,t2:lab2,t3:lab3};
 function loop(t){T=reduce?0:t/1000;try{LABS[active]();}catch(e){console.error(e);}requestAnimationFrame(loop);}
