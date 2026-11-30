@@ -96,6 +96,6 @@ function draw(){const eps=+$('eps').value,del=+$('del').value;$('nv').textConten
  g.strokeStyle='#2E6F8E';g.lineWidth=2.5;g.beginPath();for(let k=0;k<=150;k++){const d=k/150*0.3;k?g.lineTo(Xq(d),Yq(pw(d))):g.moveTo(Xq(d),Yq(pw(d)))}g.stroke();
  g.fillStyle='#E07B1A';g.beginPath();g.arc(Xq(del),Yq(pw(del)),6,0,7);g.fill()}
 $('go').onclick=()=>{const n=+$('n').value,cv=+$('sv').value;Ys=[];for(let r=0;r<n;r++)Ys.push(rep(cv));draw()};
-['eps','del'].forEach(id=>$(id).oninput=draw);$('n').oninput=()=>{$('nv').textContent=$('n').value};$('sv').onchange=()=>{Ys=[];draw()};$('sv').value='1';draw();
+['eps','del'].forEach(id=>$(id).oninput=draw);$('n').oninput=()=>{$('nv').textContent=$('n').value};$('n').addEventListener('change',()=>$('go').click());$('sv').onchange=()=>{Ys=[];draw()};$('sv').value='1';draw();
 </script>
 <script>(function(){document.documentElement.classList.add("vl-solo");function s(){try{parent.postMessage({__vlh:Math.ceil(document.body.getBoundingClientRect().height+24),id:"f4"},"*")}catch(e){}}addEventListener("load",s);addEventListener("click",function(){setTimeout(s,50);setTimeout(s,400)},true);if(window.ResizeObserver)new ResizeObserver(s).observe(document.body||document.documentElement);setInterval(s,1200);s();})()</script></body></html>

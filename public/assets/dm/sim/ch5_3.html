@@ -83,7 +83,7 @@ function draw(o){const c=$('c').getContext('2d'),W=800,H=380,L=60,B=40;c.clearRe
  g.strokeStyle='#5A5650';g.setLineDash([5,5]);g.beginPath();g.moveTo(Xb(0),15);g.lineTo(Xb(0),H2-30);g.stroke();g.setLineDash([]);g.fillStyle='#5A5650';g.font='14px Calibri';g.fillText('0',Xb(0)-4,H2-12);g.fillText('95% interval for E − P (μs)',W-220,H2-12);
  [[o.dc,o.hc,'CRN paired-t','#E07B1A',70],[o.dw,o.hw,'independent Welch','#2E6F8E',150]].forEach(a=>{g.strokeStyle=a[3];g.lineWidth=4;g.beginPath();g.moveTo(Xb(a[0]-a[1]),a[4]);g.lineTo(Xb(a[0]+a[1]),a[4]);g.stroke();g.fillStyle=a[3];g.beginPath();g.arc(Xb(a[0]),a[4],7,0,7);g.fill();g.font='14px Calibri';g.fillText(a[2],8,a[4]+5)});
  $('s1').textContent=o.dc.toFixed(2)+' ± '+o.hc.toFixed(2);$('s2').textContent=o.dw.toFixed(2)+' ± '+o.hw.toFixed(2);$('s3').textContent=o.rho.toFixed(3)}
-$('R').oninput=()=>$('rv').textContent=$('R').value;$('rv').textContent=$('R').value;
+$('R').oninput=()=>$('rv').textContent=$('R').value;$('R').addEventListener('change',()=>$('go').click());$('rv').textContent=$('R').value;
 $('go').onclick=()=>{last=one(+$('R').value);draw(last);$('det').textContent=(last.dc-last.hc>0?'CRN detects the difference':'CRN misses it')+' · '+(last.dw-last.hw>0?'independent streams detect it':'independent streams miss it (interval contains 0)')};
 $('rep').onclick=()=>{const R=+$('R').value;let a=0,b=0,wa=0,wb=0;for(let k=0;k<100;k++){const o=one(R);if(o.dc-o.hc>0)a++;if(o.dw-o.hw>0)b++;wa+=2*o.hc;wb+=2*o.hw;last=o}draw(last);$('det').textContent='Out of 100 comparisons: CRN detected the difference '+a+' times (mean width '+(wa/100).toFixed(2)+'), independent streams '+b+' times (mean width '+(wb/100).toFixed(2)+').'};
 $('go').click();

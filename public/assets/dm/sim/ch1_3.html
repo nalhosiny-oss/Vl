@@ -117,7 +117,7 @@ function makeInput(){const v=$('preset').value;
  if(v==='lec')return{ia:[0,2,4,1,2,6],sv:[3,2,4,1,3,2]};
  if(v==='hw')return{ia:[0,1,3,1,4,2,1],sv:[2,3,1,2,2,3,1]};
  const rho=+$('rho').value,ia=[0],sv=[];for(let i=0;i<15;i++){if(i)ia.push(+rexp(1/rho).toFixed(2));sv.push(+rexp(1).toFixed(2));}return{ia,sv};}
-function initA(){const inp=makeInput();const arr=[];let t=0;inp.ia.forEach(d=>{t=+(t+d).toFixed(2);arr.push(t);});
+function initA(){$('rho').disabled=$('preset').value!=='rnd';const inp=makeInput();const arr=[];let t=0;inp.ia.forEach(d=>{t=+(t+d).toFixed(2);arr.push(t);});
  S={arr,sv:inp.sv,n:arr.length,clock:0,FEL:[{t:arr[0],type:'A',id:0}],queue:[],busy:false,inS:-1,nSys:0,area:0,next:1,begin:[],fin:[],prevEnd:0,idle:[],trace:[[0,0]],log:'Initialised: first arrival scheduled.'};
  $('tb').innerHTML='';renderA();}
 function stepA(){if(!S.FEL.length)return false;S.FEL.sort((a,b)=>a.t-b.t||(a.type==='D'?-1:1));const ev=S.FEL.shift();

@@ -93,7 +93,7 @@ function loop(){if(!running)return;const per=Math.max(4,Math.round(st.nT/400));l
  if(st.t<st.nT)anim=requestAnimationFrame(loop);else{running=false;drawSpec(false)}}
 function drawField(m,e2,bad){const c=$('c').getContext('2d'),W=800,H=300;c.clearRect(0,0,W,H);c.font='14px Calibri';const X=k=>20+k/(N-1)*(W-40),Y=v=>H/2-Math.max(-1.3,Math.min(1.3,v))*(H/2-30)/1.1;
  c.fillStyle='#E9E4D8';c.fillRect(X(0),20,X(st.np)-X(0),H-40);c.fillRect(X(N-st.np),20,X(N)-X(N-st.np),H-40);
- c.fillStyle='#FCEBD3';c.fillRect(X(st.f0),20,Math.max(2,X(st.f1)-X(st.f0)),H-40);
+ c.fillStyle='rgba(224,123,26,'+(0.12+0.5*(st.q?(st.q.n-1)/2.6:0.3)).toFixed(2)+')';c.fillRect(X(st.f0),20,Math.max(2,X(st.f1)-X(st.f0)),H-40);c.fillStyle='#5A5650';c.fillText('film n = '+(st.q?st.q.n.toFixed(2):''),X(st.f0),H-8);
  c.strokeStyle='#E2DCCF';c.beginPath();c.moveTo(20,H/2);c.lineTo(W-20,H/2);c.stroke();
  c.strokeStyle='#2E6F8E';c.lineWidth=1;c.beginPath();c.moveTo(X(st.pr),25);c.lineTo(X(st.pr),H-25);c.stroke();
  c.strokeStyle='#E07B1A';c.lineWidth=2;c.beginPath();for(let k=0;k<N;k++){const v=st.E[k]/0.5;k?c.lineTo(X(k),Y(v)):c.moveTo(X(k),Y(v))}c.stroke();
