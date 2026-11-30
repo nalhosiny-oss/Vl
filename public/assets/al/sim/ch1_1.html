@@ -104,7 +104,7 @@ const K={h:6.62607015e-34,c:299792458,kB:1.380649e-23,u:1.66053907e-27,e:1.60217
 
 const P1=Plot('p1',{xlab:'path difference ΔL (m)',ylab:'fringe visibility V',title:'Michelson fringe visibility'}),P2=Plot('p2',{xlab:'frequency offset (MHz)',ylab:'S(ν) (normalised)',title:'Spectrum'});
 function Vs(t,dn,sh){const a=Math.PI*dn*Math.abs(t);return sh=='G'?Math.exp(-a*a/(4*Math.log(2))):Math.exp(-a)}
-function draw(){const sh=$('shape').value,dn=Math.pow(10,+$('dnu').value),N=sh=='M'?+$('N').value:1,F=+$('fsr').value*1e6;
+function draw(){$('N').disabled=$('shape').value!='M';$('fsr').disabled=$('shape').value!='M';const sh=$('shape').value,dn=Math.pow(10,+$('dnu').value),N=sh=='M'?+$('N').value:1,F=+$('fsr').value*1e6;
  setv('v1',dn>=1e9?(dn/1e9).toPrecision(3)+' GHz':dn>=1e6?(dn/1e6).toPrecision(3)+' MHz':(dn/1e3).toPrecision(3)+' kHz');setv('v2',N);setv('v3',$('fsr').value);
  const w=[];for(let k=0;k<N;k++){const d=k-(N-1)/2;w.push(Math.exp(-d*d/Math.max(1,(N/2.5)**2)))}const sw=w.reduce((a,b)=>a+b,0);
  const V=t=>{let re=0,im=0;for(let k=0;k<N;k++){const ph=2*Math.PI*(k-(N-1)/2)*F*t;re+=w[k]*Math.cos(ph);im+=w[k]*Math.sin(ph)}return Math.hypot(re,im)/sw*Vs(t,dn,sh=='M'?'L':sh)};

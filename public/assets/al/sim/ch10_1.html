@@ -108,12 +108,12 @@ function Tth(d,s){const x=2*d;return K.hb*G/4*(1+s+x*x)/Math.abs(x)/K.kB}
 function alpha(d,s){const x=2*d;return 8*K.hb*k*k*s*(-d)/(1+s+x*x)**2}
 function draw(){const d=+$('d').value,s=+$('s').value;setv('v1',d.toFixed(2));setv('v2',s.toFixed(2));setv('v3',$('Na').value);
  const a=alpha(d,s);setv('s1',a.toExponential(3));setv('s2',(m/(2*a)*1e6).toFixed(1)+' µs');setv('s4',(K.hb*G/(2*K.kB)*1e6).toFixed(1)+' µK (s→0) / '+(K.hb*G/(2*K.kB)*Math.sqrt(1+s)*1e6).toFixed(1)+' µK at δ/Γ = '+(-Math.sqrt(1+s)/2).toFixed(3));
- setv('s3',(Tth(d,s)*1e6).toFixed(1)+' / '+(mc&&mc.d==d&&mc.s==s?(mc.T*1e6).toFixed(1):'run →')+' µK');
+ setv('s3',(Tth(d,s)*1e6).toFixed(1)+' / '+(mc&&mc.d==d&&mc.s==s&&mc.Na==+$('Na').value?(mc.T*1e6).toFixed(1):'run →')+' µK');
  const vm=3*G/k,vs=lin(-vm,vm,400);P1.axes(-vm,vm,-K.hb*k*G/2*s/(1+s)*1.2e21,K.hb*k*G/2*s/(1+s)*1.2e21).hline(0,C.grey,[]).line(vs,vs.map(v=>K.hb*k*(Rp(v,d,s)-Rm(v,d,s))*1e21),C.green).line(vs,vs.map(v=>-a*v*1e21),C.orange,1.6,[6,4]);
- const ds=lin(-3,-0.1,200),Tt=ds.map(x=>Tth(x,s)*1e6);P2.axes(-3,0,0,Math.min(Math.max(...Tt),2000)).line(ds,Tt,C.green).hline(K.hb*G/(2*K.kB)*1e6,C.grey).vline(d,C.ink);if(mc)P2.dots([mc.d],[mc.T*1e6],C.orange,6)}
+ const ds=lin(-3,-0.1,200),Tt=ds.map(x=>Tth(x,s)*1e6);P2.axes(-3,0,0,Math.min(Math.max(...Tt),2000)).line(ds,Tt,C.green).hline(K.hb*G/(2*K.kB)*1e6,C.grey).vline(d,C.ink);if(mc)P2.dots([mc.d],[mc.T*1e6],(mc.s==s&&mc.Na==+$('Na').value)?C.orange:C.grey,6)}
 function run(){const d=+$('d').value,s=+$('s').value,Na=+$('Na').value,a=alpha(d,s),vr=K.hb*k/m;_s=4242;
  const v=new Float64Array(Na).fill(0.3),Rmax=G/2*s/(1+s),dt=0.05/(2*Rmax),tEnd=8*m/(2*a);let t=0;
  while(t<tEnd){for(let i=0;i<Na;i++){const p=Rp(v[i],d,s)*dt,q=Rm(v[i],d,s)*dt;if(rnd()<p){v[i]+=vr;v[i]+=rnd()<0.5?vr:-vr}if(rnd()<q){v[i]-=vr;v[i]+=rnd()<0.5?vr:-vr}}t+=dt}
- let s2=0;for(let i=0;i<Na;i++)s2+=v[i]*v[i];mc={d,s,T:m*s2/Na/K.kB};draw();window.CHECK={T_mc:mc.T*1e6,T_th:Tth(d,s)*1e6,steps:Math.round(tEnd/dt)}}
+ let s2=0;for(let i=0;i<Na;i++)s2+=v[i]*v[i];mc={d,s,Na,T:m*s2/Na/K.kB};draw();window.CHECK={T_mc:mc.T*1e6,T_th:Tth(d,s)*1e6,steps:Math.round(tEnd/dt)}}
 $('run').onclick=run;bind(['d','s','Na'],draw);
 </script><script>(function(){document.documentElement.classList.add("vl-solo");function s(){try{parent.postMessage({__vlh:Math.ceil(document.body.getBoundingClientRect().height+24),id:"f2"},"*")}catch(e){}}addEventListener("load",s);addEventListener("click",function(){setTimeout(s,50);setTimeout(s,400)},true);if(window.ResizeObserver)new ResizeObserver(s).observe(document.body||document.documentElement);setInterval(s,1200);s();})()</script></body></html>
