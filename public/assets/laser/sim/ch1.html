@@ -133,8 +133,9 @@ html.vl-solo #vlFS,html.vl-solo #vlLaunch{display:none!important}
     <label>المسافة بين المرآتين L (mm) <b id="o5L"></b></label><input id="i5L" type="range" min="-2.5" max="2.3" step="0.0001" value="-1.699">
     <label>انعكاسية المرآتين R <b id="o5R"></b></label><input id="i5R" type="range" min="0.3" max="0.995" step="0.001" value="0.99">
     <label>الطول الموجي λ (nm) <b id="o5l"></b></label><input id="i5l" type="range" min="400" max="1600" step="1" value="650">
+    <div class="row"><button class="btn" type="button" id="m5">−λ/8</button><button class="btn" type="button" id="q5">+λ/8</button><button class="btn" type="button" id="k5" aria-pressed="false">تثبيت مقياس المحور</button></div>
     <div class="row"><button class="btn" type="button" id="p8">المسألة 8</button><button class="btn" type="button" id="p9">المسألة 9</button></div>
-    <div class="readout"><span class="eq" id="r5a"></span><span class="eq" id="r5b"></span><span class="eq" id="r5c"></span><span class="eq" id="r5d"></span></div>
+    <div class="readout"><span class="eq" id="r5a"></span><span class="eq" id="r5b"></span><span class="eq" id="r5c"></span><span class="eq" id="r5d"></span><span class="eq" id="r5e"></span></div>
     <div class="task"><h3>سؤال</h3>ماذا يحدث للنطاق الطيفي الحر عند مضاعفة L؟ وماذا يحدث لحدة القمم عند رفع R؟ ولماذا يُستخدم هذا التركيب مرنانًا لليزر؟</div>
   </div>
 </section>
@@ -234,19 +235,41 @@ function lab4(){const g=$('c4').getContext('2d');g.clearRect(0,0,1200,600);const
  g.putImageData(img,cx-Rm,cy-Rm);g.strokeStyle=css('--ink');g.lineWidth=2;g.beginPath();g.arc(cx,cy,Rm,0,7);g.stroke();text(g,'حلقات التداخل على الشاشة',cx,585,css('--muted'),'center',18,1);}
 
 /* 5 Fabry-Perot */
-$('p8').onclick=()=>{$('i5L').value=Math.log10(0.02);$('i5R').value=0.99;$('i5l').value=650;};
-$('p9').onclick=()=>{$('i5L').value=Math.log10(0.03125);$('i5R').value=0.99;$('i5l').value=625;};
-function lab5(){const g=$('c5').getContext('2d');g.clearRect(0,0,1200,600);const L=Math.pow(10,+$('i5L').value)*1e-3,R=+$('i5R').value,l=+$('i5l').value*1e-9;
- const fsr=c/(2*L),lfsr=l*l/(2*L),m=2*L/l,Fin=Math.PI*Math.sqrt(R)/(1-R),res=l*(1-R)/(m*Math.PI*Math.sqrt(R)),Fc=4*R/(1-R)**2;
- $('o5L').textContent=sci(L*1e3,3);$('o5R').textContent=R.toFixed(3);$('o5l').textContent=Math.round(l*1e9);
+let dL5=0,span5=0;
+$('i5L').addEventListener('input',()=>{dL5=0;});$('i5l').addEventListener('input',()=>{dL5=0;});
+$('q5').onclick=()=>{dL5+=(+$('i5l').value)/8;};$('m5').onclick=()=>{dL5-=(+$('i5l').value)/8;};
+$('k5').onclick=()=>{const on=$('k5').getAttribute('aria-pressed')!=='true';$('k5').setAttribute('aria-pressed',on);$('k5').textContent=on?'المقياس مثبّت (اضغط للتلقائي)':'تثبيت مقياس المحور';if(!on)span5=0;};
+$('p8').onclick=()=>{$('i5L').value=Math.log10(0.02);$('i5R').value=0.99;$('i5l').value=650;dL5=0;};
+$('p9').onclick=()=>{$('i5L').value=Math.log10(0.03125);$('i5R').value=0.99;$('i5l').value=625;dL5=0;};
+function fUnit(v){const a=Math.abs(v);const u=a>=1e12?[1e12,'THz']:a>=1e9?[1e9,'GHz']:a>=1e6?[1e6,'MHz']:a>=1e3?[1e3,'kHz']:[1,'Hz'];return [u[0],u[1]];}
+function lab5(){const g=$('c5').getContext('2d');g.clearRect(0,0,1200,600);const L0=Math.pow(10,+$('i5L').value)*1e-3,L=L0+dL5*1e-9,R=+$('i5R').value,l=+$('i5l').value*1e-9;
+ const nu0=c/l,fsr=c/(2*L),lfsr=l*l/(2*L),m=2*L/l,Fin=Math.PI*Math.sqrt(R)/(1-R),res=l*(1-R)/(m*Math.PI*Math.sqrt(R)),Fc=4*R/(1-R)**2;
+ $('o5L').textContent=sci(L0*1e3,3);$('o5R').textContent=R.toFixed(3);$('o5l').textContent=Math.round(l*1e9);
  $('r5a').textContent='Δf_FSR = c/2L = '+sci(fsr)+' Hz,  Δλ_FSR = λ²/2L = '+sci(lfsr*1e9)+' nm';$('r5b').textContent='رتبة النمط m = 2L/λ = '+sci(m,3);
  $('r5c').textContent='الدقة Δλ = λ(1 − R)/(mπ√R) = '+sci(res*1e9)+' nm';$('r5d').textContent='الدقة النسبية (finesse) F = π√R/(1 − R) = '+sci(Fin,3)+' = Δλ_FSR/Δλ';
- const X0=80,X1=1120,Y0=470,H=360;seg(g,X0,Y0,X1,Y0,css('--muted'),2);seg(g,X0,Y0,X0,Y0-H,css('--muted'),2);
- curve(g,q=>{const x=(q-X0)/(X1-X0)*3;return Y0-H/(1+Fc*Math.sin(Math.PI*x)**2);},X0,X1,css('--o'),3,0.5);
- for(let k=0;k<=3;k++){seg(g,X0+k*(X1-X0)/3,Y0,X0+k*(X1-X0)/3,Y0+10,css('--muted'),2);}
- const x1=X0+(X1-X0)/3,x2=X0+2*(X1-X0)/3;seg(g,x1,Y0+40,x2,Y0+40,css('--b'),3);text(g,'Δf_FSR = c/2L',(x1+x2)/2,Y0+70,css('--b'),'center',20);
- text(g,'1',X0-10,Y0-H+6,css('--muted'),'right',16);text(g,'النفاذية',X0,Y0-H-14,css('--muted'),'left',18,1);text(g,'التردد (بوحدات النطاق الطيفي الحر)',X1,Y0+110,css('--muted'),'right',18,1);
- const w=(X1-X0)/3/Fin;text(g,'عرض القمة ≈ Δf_FSR/F'+(w<3?' (أضيق من بكسل الرسم)':''),X1,60,css('--muted'),'right',18,1);}
+ $('r5e').textContent='إزاحة دقيقة للمرآة ΔL = '+(dL5>=0?'+':'')+dL5.toFixed(1)+' nm ← تنزاح القمم بمقدار 2ΔL/λ = '+(2*dL5*1e-9/l).toFixed(3)+' من Δf_FSR';
+ // window width: auto (a decade that holds 2.5 to 25 FSR) or locked
+ const locked=$('k5').getAttribute('aria-pressed')==='true';
+ if(!locked||!span5)span5=Math.pow(10,Math.ceil(Math.log10(2.5*fsr)));const span=span5;
+ const X0=80,X1=1120,Y0=450,H=340,W=X1-X0;seg(g,X0,Y0,X1,Y0,css('--muted'),2);seg(g,X0,Y0,X0,Y0-H,css('--muted'),2);
+ // phase in units of π: φ(ν) = 2Lν/c = m + 2L·δν/c ; resonance at integer φ ; T = 1/(1+Fc sin²(πφ))
+ const ph=d=>m+2*L*d/c,Tf=p=>1/(1+Fc*Math.sin(Math.PI*p)**2),dx=d=>X0+(d/span+0.5)*W;
+ g.beginPath();for(let x=X0;x<=X1;x++){const da=((x-0.5-X0)/W-0.5)*span,db=((x+0.5-X0)/W-0.5)*span,pa=ph(da),pb=ph(db);
+  const Tm=Math.floor(pa)!==Math.floor(pb)?1:Math.max(Tf(pa),Tf(pb));const y=Y0-H*Tm;x===X0?g.moveTo(x,y):g.lineTo(x,y);}
+ g.strokeStyle=css('--o');g.lineWidth=2.5;g.stroke();
+ // axis ticks (ν − ν0)
+ const [us,un]=fUnit(span/4);
+ for(let k=-2;k<=2;k++){const d=k*span/4,x=dx(d);seg(g,x,Y0,x,Y0+10,css('--muted'),2);text(g,(k===0?'0':(d/us).toPrecision(3).replace(/\.?0+$/,'')),x,Y0+34,css('--muted'),'center',16);}
+ text(g,'ν − ν₀ ('+un+')',X1,Y0+105,css('--muted'),'right',18);
+ // ν0 marker (laser line c/λ)
+ seg(g,dx(0),Y0,dx(0),Y0-H-10,wl(l*1e9),2,[6,6]);text(g,'ν₀ = c/λ ('+Math.round(l*1e9)+' nm)',dx(0)+8,Y0-H-14,css('--muted'),'left',16);
+ // FSR bracket between the two resonances nearest the centre
+ const qc=Math.floor(m),xa=dx((qc-m)*c/(2*L)),xb=dx((qc+1-m)*c/(2*L));
+ if(xb-xa>=24&&xa>=X0-1&&xb<=X1+1){seg(g,xa,Y0+58,xb,Y0+58,css('--b'),3);seg(g,xa,Y0+50,xa,Y0+66,css('--b'),3);seg(g,xb,Y0+50,xb,Y0+66,css('--b'),3);text(g,'Δf_FSR = c/2L',(xa+xb)/2,Y0+86,css('--b'),'center',18);}
+ else if(xb-xa<24)text(g,'القمم متقاربة جدًا في هذا المقياس — ألغِ التثبيت للعودة للمقياس التلقائي',X1,Y0+86,css('--b'),'right',16,1);
+ text(g,'1',X0-10,Y0-H+6,css('--muted'),'right',16);text(g,'0',X0-10,Y0+6,css('--muted'),'right',16);text(g,'النفاذية',X0,Y0-H-40,css('--muted'),'left',18,1);
+ const nP=span/fsr;text(g,'عرض النافذة '+sci(span/us,3)+' '+un+' ≈ '+nP.toFixed(1)+' × Δf_FSR'+(locked?' (مثبّت)':''),X1,30,css('--muted'),'right',16,1);
+ const w=W/nP/Fin;text(g,'عرض القمة ≈ Δf_FSR/F'+(w<3?' (أضيق من بكسل الرسم)':''),X1,56,css('--muted'),'right',16,1);}
 
 function loop(t){T=reduce?0:t/1000;({t1:lab1,t2:lab2,t3:lab3,t4:lab4,t5:lab5})[active]();requestAnimationFrame(loop);}requestAnimationFrame(loop);
 })();
