@@ -36,7 +36,7 @@ input[type=range]{width:100%;accent-color:var(--b)}
 .task h3{margin:0 0 4px;font-size:1rem}
 footer{margin-top:22px;color:var(--muted);font-size:.85rem}
 
-/* shared readout fixes (Nov 2026) */.readout>span{display:block}.eq.ar bdi{display:inline-block}
+/* shared readout fixes (Nov 2026) */.readout>span{display:block}.eq.ar bdi{display:inline-block}.btn[aria-pressed="true"]{background:var(--ink);color:var(--bg);border-color:var(--ink)}
 
 /* mixed Arabic/formula readouts */.readout span.ar{direction:rtl;text-align:right;font-family:'IBM Plex Sans Arabic',Tahoma,Arial,sans-serif;font-size:1rem;line-height:1.75}.readout span.ar .ltr{display:inline-block;direction:ltr;font-family:'STIX Two Text',serif;font-size:1.08rem}
 </style>
@@ -179,8 +179,8 @@ function lab1(t){const c=$('c1').getContext('2d'),W=1200,H=600;c.clearRect(0,0,W
  const sg=Math.abs(Math.cos(r))<1e-6||F===0||d===0?0:Math.sign(Wk);
  $('r1s').textContent=sg>0?'شغل موجب':(sg<0?'شغل سالب':'الشغل = صفر');
  const fy=430,u=reduce?0.5:(t*0.00025)%1,xb=80+u*(d/5)*620,cx=xb+70,cy=fy-55;floor(c,fy,30,900);box(c,xb,fy-110,140,110);
- const L=40+F*2.4;arrow(c,cx,cy,cx+L*Math.cos(r),cy-L*Math.sin(r),css('--o'),6);text(c,'F',cx+L*Math.cos(r)+10,cy-L*Math.sin(r)-8,css('--o'));
- const col=sg>0?css('--o'):(sg<0?css('--r'):css('--muted'));arrow(c,cx,fy+50,cx+L*Math.cos(r),fy+50,col,6);text(c,'F cosθ',cx,fy+95,col);
+ const L=F>0?40+F*2.4:0,col=sg>0?css('--o'):(sg<0?css('--r'):css('--muted'));if(F>0){arrow(c,cx,cy,cx+L*Math.cos(r),cy-L*Math.sin(r),css('--o'),6);text(c,'F',cx+L*Math.cos(r)+10,cy-L*Math.sin(r)-8,css('--o'));
+ arrow(c,cx,fy+50,cx+L*Math.cos(r),fy+50,col,6);text(c,'F cosθ',cx,fy+95,col);}
  arrow(c,80,fy+140,80+Math.max(d/5*620,6),fy+140,css('--b'),5);text(c,'d',90+d/5*620,fy+150,css('--b'));
  const yb=300;c.strokeStyle=css('--muted');c.lineWidth=2;c.beginPath();c.moveTo(980,yb);c.lineTo(1160,yb);c.stroke();bar(c,1070,yb,Wk*0.45,col,90);text(c,'W',1070,40,css('--ink'),'center');text(c,Wk.toFixed(0)+' J',1070,Wk>=0?yb+40:yb-12,col,'center');}
 
@@ -192,7 +192,7 @@ function lab2(){const c=$('c2').getContext('2d'),W=1200,H=600;c.clearRect(0,0,W,
  const fy=200,wx=60,eq=420,xb=eq+xx*800;floor(c,fy,wx,1150);c.strokeStyle=css('--muted');c.lineWidth=3;c.beginPath();c.moveTo(wx,40);c.lineTo(wx,fy);c.stroke();
  spring(c,wx,fy-45,xb,11,18);box(c,xb,fy-90,100,90);c.setLineDash([8,6]);c.strokeStyle=css('--muted');c.lineWidth=2;c.beginPath();c.moveTo(eq,fy-120);c.lineTo(eq,fy+20);c.stroke();c.setLineDash([]);
  if(xx>0){arrow(c,xb,fy-45,xb-Math.min(30+k*xx*0.6,300),fy-45,css('--o'),6);text(c,'Fs = −kx',xb-20,fy-110,css('--o'),'right');}
- const X0=120,Y0=560,gx=700,gy=280,Fmax=250;arrow(c,X0,Y0,X0+gx+40,Y0,css('--muted'),2);arrow(c,X0,Y0,X0,Y0-gy-30,css('--muted'),2);text(c,'x',X0+gx+50,Y0+8,css('--muted'));text(c,'F',X0-12,Y0-gy-30,css('--muted'),'right');
+ const X0=120,Y0=560,gx=700,gy=280,Fmax=250;arrow(c,X0,Y0,X0+gx+40,Y0,css('--muted'),2);arrow(c,X0,Y0,X0,Y0-gy-30,css('--muted'),2);text(c,'x (m)',X0+gx+50,Y0+8,css('--muted'),'left',18);text(c,'F (N)',X0-12,Y0-gy-30,css('--muted'),'right',18);for(let v=0.1;v<=0.5001;v+=0.1){c.fillStyle=css('--muted');text(c,v.toFixed(1),X0+v/0.5*gx,Y0+26,css('--muted'),'center',15);}for(let F_=50;F_<=250;F_+=50){text(c,String(F_),X0-10,Y0-F_/Fmax*gy+5,css('--muted'),'right',15);c.strokeStyle=css('--muted');c.lineWidth=1.5;c.beginPath();c.moveTo(X0-6,Y0-F_/Fmax*gy);c.lineTo(X0,Y0-F_/Fmax*gy);c.stroke();}
  const px=X0+xx/0.5*gx,py=Y0-k*xx/Fmax*gy;c.fillStyle=css('--o');c.globalAlpha=.35;c.beginPath();c.moveTo(X0,Y0);c.lineTo(px,Y0);c.lineTo(px,py);c.closePath();c.fill();c.globalAlpha=1;
  c.strokeStyle=css('--ink');c.lineWidth=3;c.beginPath();c.moveTo(X0,Y0);c.lineTo(X0+gx,Y0-k*0.5/Fmax*gy);c.stroke();text(c,'W = area = ½kx²',870,420,css('--ink'));}
 
@@ -208,11 +208,11 @@ function lab3(t){const c=$('c3').getContext('2d'),W=1200,H=600;c.clearRect(0,0,W
  $('r3b').textContent=moves?('ΔK = '+(net*d).toFixed(1)+' J, v = '+vf.toFixed(2)+' m/s'):'F ≤ f : لا يتحرك الجسم';
  const fy=330,sc=600/5,xb=60+s*sc;floor(c,fy,30,820);if(mu>0){c.strokeStyle=css('--muted');c.lineWidth=1.5;for(let q=40;q<820;q+=14){c.beginPath();c.moveTo(q,fy-1);c.lineTo(q+7,fy-9);c.stroke();}}
  for(let q=0;q<=5;q++){text(c,q+' m',60+50+q*sc,fy+50,css('--muted'),'center',22);}
- box(c,xb,fy-100,100,100);arrow(c,xb+100,fy-50,xb+100+Math.min(30+F*3,240),fy-50,css('--o'),6);if(f>0&&s<d||f>0&&!moves)arrow(c,xb,fy-15,xb-Math.min(20+f*3,200),fy-15,css('--r'),5);
+ box(c,xb,fy-100,100,100);if(F>0)arrow(c,xb+100,fy-50,xb+100+Math.min(30+F*3,240),fy-50,css('--o'),6);{const fr=moves?f:F;/* static friction equals F when the block does not move */if(fr>0&&(s<d||!moves))arrow(c,xb,fy-15,xb-Math.min(20+fr*3,200),fy-15,css('--r'),5);}
  if(v>0.01)arrow(c,xb+50,fy-140,xb+50+v*35,fy-140,css('--b'),5);text(c,'v = '+v.toFixed(2)+' m/s',40,50,css('--b'));
- const yb=300,h=x=>Math.max(-260,Math.min(260,x*2.2));c.strokeStyle=css('--muted');c.lineWidth=2;c.beginPath();c.moveTo(880,yb);c.lineTo(1180,yb);c.stroke();
+ const yb=300,Mx=Math.max(Math.abs(F*d),1),h=x=>x/Mx*240;/* bars scaled to the largest energy */c.strokeStyle=css('--muted');c.lineWidth=2;c.beginPath();c.moveTo(880,yb);c.lineTo(1180,yb);c.stroke();
  bar(c,930,yb,h(WF),css('--o'),70);bar(c,1030,yb,h(Q),css('--r'),70);bar(c,1130,yb,h(K),css('--b'),70);
- text(c,'W',930,yb+40,css('--o'),'center');text(c,'Q',1030,yb+40,css('--r'),'center');text(c,'K',1130,yb+40,css('--b'),'center');
+ text(c,'W',930,yb+40,css('--o'),'center');text(c,'Q',1030,yb+40,css('--r'),'center');text(c,'K',1130,yb+40,css('--b'),'center');[[930,WF],[1030,Q],[1130,K]].forEach(([x,v])=>text(c,v.toFixed(0)+' J',x,yb-h(v)-10,css('--muted'),'center',16));
  text(c,'W − Q = ΔK',1030,560,css('--ink'),'center');}
 
 /* 4: power and elevator */
@@ -238,9 +238,9 @@ function lab5(){const c=$('c5').getContext('2d'),W=1200,H=600;c.clearRect(0,0,W,
  c.setLineDash([10,8]);c.strokeStyle=css('--o');c.lineWidth=3;c.beginPath();c.moveTo(100,X(y0));c.lineTo(700,X(y0));c.stroke();c.setLineDash([]);text(c,'y = 0 (ref)',700,X(y0)-10,css('--o'),'right',22);
  c.globalAlpha=.4;c.fillStyle=css('--b');c.beginPath();c.arc(300,X(yi),26,0,7);c.fill();c.globalAlpha=1;c.fillStyle=css('--ink');c.beginPath();c.arc(500,X(yf),26,0,7);c.fill();
  text(c,'i',300,X(yi)+9,css('--panel'),'center',24);text(c,'f',500,X(yf)+9,css('--panel'),'center',24);
- const yb=330,h=v=>Math.max(-250,Math.min(250,v*1.2));c.strokeStyle=css('--muted');c.beginPath();c.moveTo(800,yb);c.lineTo(1180,yb);c.stroke();
+ const yb=330,Mx=Math.max(Math.abs(Ui),Math.abs(Uf),Math.abs(dU),1),h=v=>v/Mx*240;/* bars scaled to the largest energy */c.strokeStyle=css('--muted');c.beginPath();c.moveTo(800,yb);c.lineTo(1180,yb);c.stroke();
  bar(c,860,yb,h(Ui),css('--b'),70);bar(c,980,yb,h(Uf),css('--ink'),70);bar(c,1110,yb,h(dU),css('--o'),70);
- text(c,'Ui',860,40,css('--b'),'center');text(c,'Uf',980,40,css('--ink'),'center');text(c,'ΔU',1110,40,css('--o'),'center');}
+ text(c,'Ui',860,40,css('--b'),'center');text(c,'Uf',980,40,css('--ink'),'center');text(c,'ΔU',1110,40,css('--o'),'center');[[860,Ui],[980,Uf],[1110,dU]].forEach(([x,v])=>text(c,v.toFixed(0)+' J',x,v>=0?yb-h(v)-10:yb-h(v)+24,css('--muted'),'center',16));}
 
 function loop(t){({t1:lab1,t2:lab2,t3:lab3,t5:lab4,t4:lab5})[active](t);requestAnimationFrame(loop);}
 requestAnimationFrame(loop);
