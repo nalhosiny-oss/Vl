@@ -103,7 +103,7 @@ function run(){const a=+$('a').value,c=+$('c').value,m=+$('mm').value,x0=+$('x0'
  // lattice
  const g=$('lat').getContext('2d');g.clearRect(0,0,800,420);const s=380,ox=210,oy=20;g.strokeStyle='#5A5650';g.strokeRect(ox,oy,s,s);
  g.fillStyle='#E07B1A';const np=Math.min(N-1,5000);for(let i=0;i<np;i++)g.fillRect(ox+R[i]*s-1,oy+(1-R[i+1])*s-1,2.4,2.4);
- g.fillStyle='#5A5650';g.font='14px Calibri';g.fillText('R_i',ox+s/2,oy+s+18);g.fillText('R_(i+1)',ox-60,oy+s/2);g.fillText(np+' pairs',ox+s+10,oy+15);
+ g.fillStyle='#5A5650';g.font=Math.round(14*800/Math.max(300,$('lat').clientWidth||800))+'px Calibri';/* readable at the displayed size */g.fillText('R_i',ox+s/2,oy+s+18);g.fillText('R_(i+1)',ox-60,oy+s/2);g.fillText(np+' pairs',ox+s+10,oy+15);
  // plane detector
  const h=$('pl').getContext('2d');h.clearRect(0,0,800,260);const bins=new Array(160).fill(0);let nt=0;
  for(let i=0;i+2<Math.min(N,30000);i+=3){const w=9*R[i]-6*R[i+1]+R[i+2];const b=Math.floor((w+6)/16*160);if(b>=0&&b<160){bins[b]++;nt++}}

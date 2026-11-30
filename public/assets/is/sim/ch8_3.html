@@ -197,7 +197,7 @@ html.vl-solo #vlFS,html.vl-solo #vlLaunch{display:none!important}
 </section>
 </main>
 
-<footer>All results are computed in your browser from the equations of Chapter 8 (Schnars et al., Digital Holography and Wavefront Sensing, 2nd ed.). The MATLAB versions of these experiments are Labs 8.1–8.2. · Built with AI under the supervision of Prof. Najm Al-Hosiny</footer>
+<footer>All results are computed in your browser from the equations of Chapter 8 (Schnars et al., Digital Holography and Wavefront Sensing, 2nd ed.). The MATLAB versions of these experiments are Labs 8.1–8.3. · Built with AI under the supervision of Prof. Najm Al-Hosiny</footer>
 
 <script>
 "use strict";
@@ -324,7 +324,7 @@ function e3() {
   if (m3 === 'd') {
     const v = +$('e3v').value * 1e-6, te = +$('e3e').value * 1e-3, Dl = v * te; $('e3vv').textContent = (v * 1e6).toFixed(1) + ' µm/s'; $('e3ev').textContent = (te * 1e3).toFixed(1) + ' ms';
     phases = Array.from({ length: K }, (_, k) => 4 * Math.PI * Dl * (k + 0.5) / K / lam); Vth = Math.abs(sinc(2 * Dl / lam));
-    xs = linspace(0, 1.5, 300); ys = xs.map(q => Math.abs(sinc(2 * q))); cur = Dl / lam; label = 'Drift during the exposure Δ/λ  (theory |sinc(2Δ/λ)|)';
+    cur = Dl / lam; xs = linspace(0, Math.max(1.5, 1.1 * cur), 300); ys = xs.map(q => Math.abs(sinc(2 * q))); label = 'Drift during the exposure Δ/λ  (theory |sinc(2Δ/λ)|)';
     var extra = [['Drift Δ = v t_exp', lenStr(Dl)], ['Longest t_exp for V ≥ 0.9', v > 0 ? tStr(lam / (8 * v)) : '∞']];
   } else if (m3 === 'v') {
     const a = +$('e3a').value * 1e-9; $('e3av').textContent = (a * 1e9).toFixed(0) + ' nm';

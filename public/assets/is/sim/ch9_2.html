@@ -358,7 +358,7 @@ function e2() {
       { xmin: 5, xmax: 80, ymin: 0, ymax: Math.min(Math.max(...P.map(p => p[0])) * 1e9, 8 * pe[0] * 1e9) * 1.05, xlabel: 'Illumination angle α  [deg]', ylabel: 'rms error  [nm]', legend: true });
     $('e2t2').textContent = 'Phase sensitivity per µm of displacement for each illumination: components of (2π/λ)S';
     const comp = ['u', 'v', 'w']; const ser = [0, 1, 2].map(k => ({ x: [k + 0.75, k + 1, k + 1.25], y: M.map(r => 2 * Math.PI / lam * r[k] * 1e-6), color: [C.teal, C.gold, C.coral][k], points: true, r: 6, label: comp[k] + ' (three illuminations)' }));
-    plot($('e2plot2'), ser, { xmin: 0.5, xmax: 3.5, ymin: -10, ymax: 35, xlabel: 'Displacement component  u · v · w', ylabel: 'rad per µm', legend: true });
+    plot($('e2plot2'), ser, { xmin: 0.5, xmax: 3.5, ymin: -10, ymax: 35, xlabel: 'Displacement component  u · v · w', ylabel: 'rad per µm', legend: true, legendBottom: true });
   } else {
     const l1 = +$('e2l1').value * 1e-9, l2 = +$('e2l2').value * 1e-9, sp = +$('e2p').value; $('e2l1v').textContent = (l1 * 1e9).toFixed(1) + ' nm'; $('e2l2v').textContent = (l2 * 1e9).toFixed(1) + ' nm'; $('e2pv').textContent = sp.toFixed(3) + ' rad';
     const Lam = l1 * l2 / Math.abs(l1 - l2), x = linspace(0, 10e-3, 1000);

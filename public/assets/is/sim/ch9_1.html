@@ -333,7 +333,7 @@ function e1() {
   const rms = Math.sqrt(se / c);
   const amp = G1.re.map((v, i) => Math.hypot(v, G1.im[i]));
   panels($('e1img'), [{ data: amp, n, min: 0, max: 2.5, title: '|Γ₁|' }, { data: raw, n, min: -Math.PI, max: Math.PI, title: 'raw Δφ' }, { data: filt, n, min: -Math.PI, max: Math.PI, title: 'filtered Δφ' }, { data: wm.map(v => (v - off) * 1e6), n, min: 0, max: w0 * 1e6, map: 'jet', title: 'w [µm]' }]);
-  cards('e1cards', [['RMS error (r < 0.68R)', fmt(rms * 1e9, 3) + ' nm', 'ok'], ['Fringes 2w₀/λ', fmt(2 * w0 / lam, 3)], ['Mean quality Q', (qs / c).toFixed(3), 'th'], ['One fringe', lenStr(lam / 2)]]);
+  cards('e1cards', [['RMS error (r < 0.68R)', fmt(rms * 1e9, 3) + ' nm', 'ok'], ['Fringes 2w₀/λ', fmt(2 * w0 / lam, 3)], ['Mean quality Q', k<=1?'— (needs a filter window > 1)':(qs / c).toFixed(3), 'th'], ['One fringe', lenStr(lam / 2)]]);
   const xs = Array.from({ length: n }, (_, x) => x), yc = n / 2;
   plot($('e1plot'), [{ x: xs, y: xs.map(x => wTrue[yc * n + x] * 1e6), color: C.navy, dash: [6, 4], width: 1.5 }, { x: xs, y: xs.map(x => (wm[yc * n + x] - off) * 1e6), color: C.coral, width: 1.5 }], { xmin: 0, xmax: n - 1, ymin: -0.3 * w0 * 1e6, ymax: 1.3 * w0 * 1e6, xlabel: 'x  [pixels]', ylabel: 'w  [µm]' });
 }

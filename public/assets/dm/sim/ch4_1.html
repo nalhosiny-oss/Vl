@@ -59,7 +59,7 @@ html.vl-solo #vlFS,html.vl-solo #vlLaunch{display:none!important}
  <label>Carrier lifetime τ<sub>n</sub> (ns): <span class="val" id="tv"></span></label><input type="range" id="tau" min="1" max="4" step="0.1" value="2.2">
  <label>Time step Δt (ns): <span class="val" id="dv"></span></label><input type="range" id="dt" min="-2" max="-0.2" step="0.05" value="-0.7">
  <div><button class="main" data-m="E">Euler</button><button data-m="H">Heun</button><button data-m="R">RK4</button></div>
- <label><input type="checkbox" id="bug"> Insert a bug in the method (wrong stage)</label>
+ <label><input type="checkbox" id="bug"> Insert a bug in the method (wrong stage; Heun and RK4 only)</label>
  <div class="stats"><div class="s"><span>Error at t = 2 ns</span><b id="s1">—</b></div><div class="s"><span>Observed order p</span><b id="s2">—</b></div><div class="s"><span>t<sub>d</sub> numeric / exact (ns)</span><b id="s3">—</b></div></div>
  <div class="ar">التحقق لا يحتاج إلى قياس: نقارن الحل العددي بالحل الدقيق. انظر إلى رتبة التقارب <bdi dir="ltr">p</bdi>: أويلر <bdi dir="ltr">1</bdi>، هيون <bdi dir="ltr">2</bdi>، رانج-كوتا <bdi dir="ltr">4</bdi>. فعّل «الخطأ المتعمد» ولاحظ كيف تكشفه الرتبة حتى لو بدا المنحنى قريباً من الصحيح.</div>
 </div>
@@ -94,7 +94,7 @@ function draw(){const r=+$('r').value,tau=+$('tau').value,h=Math.pow(10,+$('dt')
   for(let lv=lx0;lv<=lx1+1e-9;lv+=0.1){const e=errAt(m,r,tau,Math.pow(10,lv),bug&&m===M);if(e<=0)continue;const y=Math.log10(e);first?g.moveTo(XX(lv),YY(y)):g.lineTo(XX(lv),YY(y));first=false}g.stroke()}
  g.fillStyle='#E07B1A';g.beginPath();g.arc(XX(Math.log10(h)),YY(Math.log10(e1)),6,0,7);g.fill();
  g.font='14px Calibri';[['E','Euler'],['H','Heun'],['R','RK4']].forEach((a,i)=>{g.fillStyle=col[a[0]];g.fillText(a[1],W2-160+i*52,24)})}
-document.querySelectorAll('button[data-m]').forEach(b=>b.onclick=()=>{M=b.dataset.m;document.querySelectorAll('button[data-m]').forEach(x=>x.classList.toggle('main',x===b));draw()});
+document.querySelectorAll('button[data-m]').forEach(b=>b.onclick=()=>{M=b.dataset.m;$('bug').disabled=M==='E';if(M==='E')$('bug').checked=false;document.querySelectorAll('button[data-m]').forEach(x=>x.classList.toggle('main',x===b));draw()});
 ['r','tau','dt','bug'].forEach(id=>$(id).oninput=draw);draw();
 </script>
 <script>(function(){document.documentElement.classList.add("vl-solo");function s(){try{parent.postMessage({__vlh:Math.ceil(document.body.getBoundingClientRect().height+24),id:"f2"},"*")}catch(e){}}addEventListener("load",s);addEventListener("click",function(){setTimeout(s,50);setTimeout(s,400)},true);if(window.ResizeObserver)new ResizeObserver(s).observe(document.body||document.documentElement);setInterval(s,1200);s();})()</script></body></html>

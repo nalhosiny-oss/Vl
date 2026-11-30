@@ -152,7 +152,7 @@ html.vl-solo #vlFS,html.vl-solo #vlLaunch{display:none!important}
     <li>W = 50 mm, 2048 pixels of 3.45 µm: read d_min for in-line and off-axis recording.</li>
     <li>What is the resolution at d_min in each case? What is the price of the off-axis geometry?</li>
     <li>Replace the camera by 4096 pixels of 2.2 µm. By how much do d_min and the resolution improve?</li>
-    <li>Place d below d_min (the dot in the red region): which part of the object will alias?</li>
+    <li>Place d below d_min (left of the dashed red d_min line): which part of the object will alias?</li>
   </ol></div>
   <div class="ar"><b>الحدس الفيزيائي:</b> الجسم الكبير القريب يرسل أشعة بزوايا واسعة لا تتحملها الكاميرا. لذلك نُبعده حتى تصغر الزوايا، لكن الصورة المعاد بناؤها تفقد من دقتها كلما ابتعد.</div>
 </section>
@@ -197,7 +197,7 @@ html.vl-solo #vlFS,html.vl-solo #vlLaunch{display:none!important}
 </section>
 </main>
 
-<footer>All results are computed in your browser from the equations of Chapter 8 (Schnars et al., Digital Holography and Wavefront Sensing, 2nd ed.). The MATLAB versions of these experiments are Labs 8.1–8.2. · Built with AI under the supervision of Prof. Najm Al-Hosiny</footer>
+<footer>All results are computed in your browser from the equations of Chapter 8 (Schnars et al., Digital Holography and Wavefront Sensing, 2nd ed.). The MATLAB versions of these experiments are Labs 8.1–8.3. · Built with AI under the supervision of Prof. Najm Al-Hosiny</footer>
 
 <script>
 "use strict";
@@ -307,7 +307,7 @@ function e2() {
   g.strokeStyle = C.navy; g.lineWidth = 6; g.beginPath(); g.moveTo(X(d), Y(-A / 2)); g.lineTo(X(d), Y(A / 2)); g.stroke();
   g.strokeStyle = C.coral; g.lineWidth = 1.5; g.beginPath(); g.moveTo(X(0), Y(off + W / 2)); g.lineTo(X(d), Y(-A / 2)); g.stroke();
   if (m2 === 'o') { g.beginPath(); g.moveTo(X(0), Y(off - W / 2)); g.lineTo(X(d), Y(A / 2)); g.strokeStyle = 'rgba(232,96,76,0.4)'; g.stroke(); }
-  g.fillStyle = C.navy; g.font = '12.5px "Source Sans 3", Arial'; g.fillText('object W', X(0) + 6, Y(off + W / 2) - 4); g.fillText('camera NΔx', X(d) - 70, Y(A / 2) - 6);
+  g.fillStyle = C.navy; g.font = '12.5px "Source Sans 3", Arial'; g.fillText('object W', X(0) + 6, Y(off + W / 2) - 4); g.fillText('camera NΔx', Math.max(4, X(d) - 70), Y(A / 2) - 6);
   g.fillText('d = ' + d.toFixed(2) + ' m   (d_min = ' + lenStr(dmin) + ')', X(0) + 10, h - 8);
   if (dmin < Math.max(d, dmin * 1.05)) { g.strokeStyle = C.coral; g.setLineDash([5, 4]); g.beginPath(); g.moveTo(X(dmin), 6); g.lineTo(X(dmin), h - 20); g.stroke(); g.setLineDash([]); g.fillStyle = C.coral; g.fillText('d_min', X(dmin) + 3, 16); }
   const Z = linspace(0.05, 3, 300), fN = 1 / (2 * D);

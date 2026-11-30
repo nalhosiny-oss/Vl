@@ -73,7 +73,7 @@ function draw(){const m1=+$('m1').value,m2=+$('m2').value,tl2=+$('tl2').value,te
  const am=t=>1+m1*(tl2+m2*t),cpi=t=>CPI0+f*(am(t)-1);const ce=cpi(te),cp=cpi(tp),lim=ce/cpi(0);
  $('s1').textContent=am(te).toFixed(2)+' / '+am(tp).toFixed(2);$('s2').textContent=ce.toFixed(3)+' / '+cp.toFixed(3);$('s3').textContent=(ce/cp).toFixed(2)+' ('+lim.toFixed(2)+')';
  const c=$('c').getContext('2d'),W=800,H=330;c.clearRect(0,0,W,H);const mx=Math.max(ce,cp)*1.1,Yh=v=>v/mx*(W-260);
- c.fillStyle='#5A5650';c.font='15px Calibri';c.fillText('CPI stack: base · L2 time · memory time',20,22);
+ c.fillStyle='#5A5650';c.font='15px Calibri';c.fillText('CPI stack: base · L2 time · memory time (t_L1 = 1 cycle, CPI₀ = 1.1)',20,22);
  [['Electronic',te,60],['Photonic',tp,170]].forEach(a=>{const t=a[1],y=a[2],parts=[CPI0,f*m1*tl2,f*m1*m2*t],cols=['#5A5650','#2E6F8E','#E07B1A'];let x=130;
   c.fillStyle='#1E1E22';c.font='16px Calibri';c.fillText(a[0],20,y+35);parts.forEach((v,i)=>{c.fillStyle=cols[i];c.fillRect(x,y,Yh(v),60);x+=Yh(v)});c.fillStyle='#1E1E22';c.font='17px Cambria';c.fillText(cpi(t).toFixed(2),x+8,y+36)});
  c.font='14px Calibri';[['base CPI₀','#5A5650'],['L2','#2E6F8E'],['memory','#E07B1A']].forEach((a,i)=>{c.fillStyle=a[1];c.fillRect(130+i*130,290,16,16);c.fillStyle='#1E1E22';c.fillText(a[0],152+i*130,303)});

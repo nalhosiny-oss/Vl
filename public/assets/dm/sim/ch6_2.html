@@ -82,7 +82,7 @@ function step(o){const {E,Hh,er,ls,S}=o;
  o.t++;}
 function airy(n,d,l){const R=Math.pow((n-1)/(n+1),2),F=4*R/Math.pow(1-R,2);return 1/(1+F*Math.pow(Math.sin(2*Math.PI*n*d/l),2))}
 function read(){const S=+$('S').value,n=+$('n').value,d=+$('d').value,np=+$('np').value;$('v1').textContent=S.toFixed(2);$('v2').textContent=n.toFixed(2);$('v3').textContent=d.toFixed(2);return {S,n,d,np}}
-function start(){cancelAnimationFrame(anim);const q=read();st=setup(q.S,q.n,q.d,q.np,true);ref=setup(q.S,q.n,q.d,q.np,false);
+function start(){cancelAnimationFrame(anim);$('s3').textContent='— (running…)';const q=read();st=setup(q.S,q.n,q.d,q.np,true);ref=setup(q.S,q.n,q.d,q.np,false);
  for(let i=0;i<ref.nT;i++){step(ref);if(!isFinite(ref.E[ref.src])||Math.abs(ref.E[ref.src])>1e8)break}
  st.q=q;running=true;loop()}
 function loop(){if(!running)return;const per=Math.max(4,Math.round(st.nT/400));let bad=false;

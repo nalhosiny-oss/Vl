@@ -153,7 +153,7 @@ function drawNt(){const c=$('nt').getContext('2d'),W=700,H=200,pd={l:44,r:10,t:1
  const Tm=Math.max(S.arr[S.n-1]+S.sv.reduce((a,b)=>a+b,0)*0.5,S.clock,1),ym=Math.max(4,...S.trace.map(x=>x[1]));
  const X=t=>pd.l+(W-pd.l-pd.r)*t/Tm,Y=v=>H-pd.b-(H-pd.t-pd.b)*v/ym;c.strokeStyle='#E2DCCF';c.font='13px Calibri';c.fillStyle='#5A5650';
  for(let v=0;v<=ym;v++){c.beginPath();c.moveTo(pd.l,Y(v));c.lineTo(W-pd.r,Y(v));c.stroke();c.fillText(v,pd.l-16,Y(v)+4);}
- c.fillText('number in system vs t (μs)',pd.l+6,H-8);
+ c.textAlign='right';c.fillText('number in system vs t (μs)',W-pd.r-4,pd.t+14);c.textAlign='left';{const st=Tm>16?4:Tm>8?2:1;c.textAlign='center';for(let t=st;t<Tm;t+=st){c.fillText(String(t),X(t),H-pd.b+16);}c.textAlign='left';}
  c.strokeStyle='#E07B1A';c.lineWidth=2.2;c.beginPath();S.trace.forEach(([t,v],i)=>{if(!i)c.moveTo(X(t),Y(v));else{c.lineTo(X(t),Y(S.trace[i-1][1]));c.lineTo(X(t),Y(v));}});c.stroke();}
 $('next').onclick=()=>stepA();$('all').onclick=()=>{while(stepA());};$('rst').onclick=initA;$('preset').onchange=initA;
 $('rho').oninput=()=>{$('rhov').textContent=(+$('rho').value).toFixed(2);if($('preset').value==='rnd')initA();};

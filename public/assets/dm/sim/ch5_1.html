@@ -78,7 +78,7 @@ function sim(tr,C,W,pol,keep){if(W===0||W>C)W=C;const S=C/W,sets=Array.from({len
 function draw(){$('L').disabled=$('pat').value!=='loop';const p=$('pat').value,L=+$('L').value,W=+$('W').value,pol=$('pol').value;let C=Math.pow(2,+$('C').value);if(p==='hand')C=4;
  $('lv').textContent=L;$('cv').textContent=C;const tr=trace(p,L);const r=sim(tr,C,W,pol,true);
  $('s1').textContent=(1-r.m/tr.length).toFixed(3);$('s2').textContent=r.m+' / '+tr.length;
- let th='—';if(p==='rand'&&W===0)th=(C/256).toFixed(3)+' (C/N)';if(p==='ws')th='≤ 0.700';if(p==='hand')th=['5','4','3'][W===1?0:W===2?1:2]+' misses (LRU)';if(p==='loop'&&W===0&&pol==='lru')th=L<=C?'≈ 1':'0';$('s3').textContent=th;
+ let th='—';if(p==='rand'&&W===0)th=(C/256).toFixed(3)+' (C/N)';if(p==='ws')th='≈ 0.70 (working-set share of the trace)';if(p==='hand')th=['5','4','3'][W===1?0:W===2?1:2]+' misses (LRU)';if(p==='loop'&&W===0&&pol==='lru')th=L<=C?'≈ 1':'0';$('s3').textContent=th;
  const c=$('c').getContext('2d'),Wd=800,H=360,Lm=60,B=40;c.clearRect(0,0,Wd,H);const X=k=>Lm+(k-1)/7*(Wd-Lm-30),Y=v=>H-B-v*(H-B-20);
  c.strokeStyle='#E2DCCF';c.beginPath();c.moveTo(Lm,H-B);c.lineTo(Wd-20,H-B);c.moveTo(Lm,H-B);c.lineTo(Lm,10);c.stroke();
  c.fillStyle='#5A5650';c.font='15px Calibri';for(let k=1;k<=8;k++)c.fillText(Math.pow(2,k),X(k)-8,H-B+18);for(let v=0;v<=1;v+=0.25)c.fillText(v.toFixed(2),Lm-40,Y(v)+5);c.fillText('cache size C (blocks)',Wd-170,H-6);c.fillText('hit ratio',8,22);

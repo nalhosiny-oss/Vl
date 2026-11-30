@@ -76,7 +76,7 @@ function draw(){const Q=Math.pow(10,+$('q').value),T=Math.pow(10,+$('T').value)*
  const sl=k>5?(k*sxy-sx*sy)/(k*sxx-sx*sx):NaN,Qfit=-1/(2*sl)*2*Math.PI*f0;
  // spectrum (baseband detuning), zero padded
  const span=Math.max(6*df,6/T),NF=401,fs=[],P=[];for(let j=0;j<NF;j++){const f=-span+2*span*j/(NF-1);let a=0,b=0;for(let i=0;i<Ns;i++){const w=-2*Math.PI*f*t[i];a+=re[i]*Math.cos(w)-im[i]*Math.sin(w);b+=re[i]*Math.sin(w)+im[i]*Math.cos(w)}fs.push(f);P.push(a*a+b*b)}
- const pm=Math.max(...P);let jl=200,jr=200;while(jl>0&&P[jl]>pm/2)jl--;while(jr<NF-1&&P[jr]>pm/2)jr++;const fw=fs[jr]-fs[jl],Qfft=f0/fw;
+ const pm=Math.max(...P);let jl=200,jr=200;while(jl>0&&P[jl]>pm/2)jl--;while(jr<NF-1&&P[jr]>pm/2)jr++;/* linear interpolation of the half-maximum crossings */const xl=fs[jl]+(pm/2-P[jl])/(P[jl+1]-P[jl])*(fs[jl+1]-fs[jl]),xr=fs[jr-1]+(pm/2-P[jr-1])/(P[jr]-P[jr-1])*(fs[jr]-fs[jr-1]);const fw=xr-xl,Qfft=f0/fw;
  $('s1').textContent=Math.round(Q).toLocaleString('en')+' / '+(isFinite(Qfit)&&Qfit>0?Math.round(Qfit).toLocaleString('en'):'—');$('s2').textContent=Math.round(Qfft).toLocaleString('en');$('s3').textContent=(df/1e9).toFixed(2)+' · '+(1/T/1e9).toFixed(1);
  const c=$('c').getContext('2d'),W=800,H=300,L=60,B=36;c.clearRect(0,0,W,H);c.font='14px Calibri';
  const X=tt=>L+tt/T*(W-L-20),lo=Math.log10(nz)-0.5,Y=a=>H-B-(Math.log10(Math.max(a,Math.pow(10,lo)))-lo)/(0.2-lo)*(H-B-25);

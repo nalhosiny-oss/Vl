@@ -63,7 +63,7 @@ html.vl-solo #vlFS,html.vl-solo #vlLaunch{display:none!important}
  <label>Fitted family</label>
  <button data-f="N" class="main">Normal</button><button data-f="E">Exponential</button><button data-f="L">Lognormal</button>
  <label>Kernel bandwidth (× Silverman): <span class="val" id="hv"></span></label><input type="range" id="hk" min="0.2" max="3" step="0.1" value="1">
- <div class="stats"><div class="s"><span>n</span><b id="t1">—</b></div><div class="s"><span>MLE parameters</span><b id="t2">—</b></div><div class="s"><span>KS D (5% crit)</span><b id="t3">—</b></div></div>
+ <div class="stats"><div class="s"><span>n</span><b id="t1">—</b></div><div class="s"><span>Fitted parameters (sample SD)</span><b id="t2">—</b></div><div class="s"><span>KS D (5% crit)</span><b id="t3">—</b></div></div>
  <div class="ar">جرّب ملاءمة التوزيع الأسي لبيانات العرض، ثم ملاءمة التوزيع الطبيعي للفجوات بين الفوتونات: يكشف مخطط <bdi dir="ltr">Q–Q</bdi> الاختيار الخاطئ فوراً. ثم صغّر عرض النواة وكبّره وراقب كيف يظهر الضجيج أو يختفي الشكل.</div>
 </div>
 <div class="card"><canvas id="h" width="800" height="330"></canvas><canvas id="q" width="800" height="330"></canvas></div>
@@ -95,12 +95,12 @@ function draw(){$('nv').textContent=$('n').value;$('hv').textContent=(+$('hk').v
  g.fillStyle='#E2DCCF';cnt.forEach((c,i)=>{const y=Y(c/(n*bw));g.fillRect(X(lo+i*bw)+1,y,740/k-2,300-y)});
  const line=(arr,col,dash)=>{g.strokeStyle=col;g.lineWidth=2.5;g.setLineDash(dash||[]);g.beginPath();arr.forEach((v,i)=>{i?g.lineTo(X(grid[i]),Y(v)):g.moveTo(X(grid[i]),Y(v))});g.stroke();g.setLineDash([])};
  line(kde,'#2E6F8E',[6,4]);if(F.ok)line(pd,'#E07B1A');g.fillStyle='#5A5650';g.font='14px Calibri';g.fillText('bars: histogram   orange: fitted pdf   blue dashed: kernel estimate (h = '+h.toPrecision(3)+')',40,18);
- for(let i=0;i<=4;i++){const v=lo+(hi-lo)*i/4;g.fillText(v.toPrecision(4),X(v)-15,318)}
+ for(let i=0;i<=4;i++){const v=lo+(hi-lo)*i/4;g.fillText(v.toPrecision(4),X(v)-15,318)}g.textAlign='right';[0.5,1].forEach(f=>{g.fillText((ym*f).toPrecision(2),36,Y(ym*f)+4)});g.textAlign='left';
  const q=$('q').getContext('2d');q.clearRect(0,0,800,330);
  if(!F.ok){q.fillStyle='#8A2E1F';q.font='16px Calibri';q.fillText('This family cannot be fitted: the data contain values ≤ 0.',60,160);$('t2').textContent='—';$('t3').textContent='—';return}
  const tq=x.map((_,i)=>F.q((i+0.5)/n));const a=Math.min(tq[0],x[0]),b=Math.max(tq[n-1],x[n-1]);const QX=v=>60+(v-a)/(b-a)*700,QY=v=>300-(v-a)/(b-a)*270;
  q.strokeStyle='#8C8C84';q.beginPath();q.moveTo(QX(a),QY(a));q.lineTo(QX(b),QY(b));q.stroke();q.fillStyle='#E07B1A';tq.forEach((t,i)=>{q.beginPath();q.arc(QX(t),QY(x[i]),4,0,7);q.fill()});
- q.fillStyle='#5A5650';q.font='14px Calibri';q.fillText('Q–Q plot: ordered data (vertical) vs fitted quantiles (horizontal) — points on the line = good fit',60,18);
+ q.fillStyle='#5A5650';q.font='13px Calibri';for(let i=0;i<=4;i++){const v=a+(b-a)*i/4;q.textAlign='center';q.fillText(v.toPrecision(3),QX(v),318);q.textAlign='right';q.fillText(v.toPrecision(3),54,QY(v)+4);}q.textAlign='left';q.font='14px Calibri';q.fillText('Q–Q plot: ordered data (vertical) vs fitted quantiles (horizontal) — points on the line = good fit',60,18);
  let D=0;x.forEach((v,i)=>{const Fv=F.cdf(v);D=Math.max(D,(i+1)/n-Fv,Fv-i/n)});$('t2').textContent=F.txt;$('t3').textContent=D.toFixed(3)+' ('+F.crit.toFixed(3)+') '+(D>F.crit?'reject':'ok')}
 document.querySelectorAll('button[data-d]').forEach(b=>b.onclick=()=>{ds=b.dataset.d;document.querySelectorAll('button[data-d]').forEach(x=>x.classList.toggle('main',x===b));$('sbox').style.display=ds==='S'?'block':'none';if(ds==='S'&&!S.length)newSample();draw()});
 document.querySelectorAll('button[data-f]').forEach(b=>b.onclick=()=>{fam=b.dataset.f;document.querySelectorAll('button[data-f]').forEach(x=>x.classList.toggle('main',x===b));draw()});
