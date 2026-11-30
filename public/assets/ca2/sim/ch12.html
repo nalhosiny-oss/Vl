@@ -107,7 +107,7 @@ for(let i=0;i<=700;i++){const rr=2.5+1.5*i/700;let x=0.4;for(let n=0;n<300;n++)x
 let x=0.4;const ns=[],xs=[];for(let n=0;n<80;n++){ns.push(n);xs.push(x);x=r*x*(1-x);}
 const T=Plot({getContext:()=>g,width:cv.width,height:H},0,80,0,1,{keep:true,T:H*0.58+10,xl:'n',yl:'x_n'});T.line(ns,xs,C.yel,1.6);T.pts(ns,xs,C.yel,2.5);
 let lam=0;x=0.4;for(let n=0;n<1000;n++){x=r*x*(1-x);if(n>100)lam+=Math.log(Math.abs(r*(1-2*x))+1e-300);}lam/=899;
-py('p1',`r = ${r}\nx = 0.4\nlam = 0.0\nfor n in range(1000):\n    x = r*x*(1 - x)\n    if n > 100:\n        lam += np.log(abs(r*(1 - 2*x)))\nlam /= 899      # Lyapunov exponent`);
+py('p1',`import numpy as np\nr = ${r}\nx = 0.4\nlam = 0.0\nfor n in range(1000):\n    x = r*x*(1 - x)\n    if n > 100:\n        lam += np.log(abs(r*(1 - 2*x)))\nlam /= 899      # Lyapunov exponent`);
 out('r1','<span class="eq">Lyapunov = '+fmt(lam,4)+'</span><span class="eq">'+(lam>0.005?'CHAOTIC':'periodic / stable')+'</span>');
 }};
 SIMS['x2']={anim:true,draw:function(time){const k=2;const v=n=>V('i2_'+n);const cv=$('c2');
@@ -118,7 +118,7 @@ for(let n=0;n<Tm/dt;n++){a=rk(a);b=rk(b);const d=Math.hypot(a[0]-b[0],a[1]-b[1],
 const g=cv.getContext('2d');g.fillStyle=C.panel;g.fillRect(0,0,cv.width,cv.height);
 const P1=Plot({getContext:()=>g,width:540,height:cv.height},-25,25,0,55,{keep:true,xl:'x',yl:'z'});P1.line(ax,az,C.yel,1.2);P1.line(bx,bz,C.cy,1.2);P1.pts([ax[ax.length-1]],[az[az.length-1]],C.yel,5);P1.pts([bx[bx.length-1]],[bz[bz.length-1]],C.cy,5);
 const P2=Plot(cv,0,Tm,1e-11,100,{keep:true,logy:true,xl:'t',yl:'separation',L:620});P2.line(ts,ds,C.red,1.8);P2.vline(nT*dt,C.mut);
-py('p2',`from scipy.integrate import solve_ivp\ns, rho, b = 10, ${rho}, 8/3\nf = lambda t, u: [s*(u[1]-u[0]), u[0]*(rho-u[2])-u[1], u[0]*u[1]-b*u[2]]\nt = np.linspace(0, 30, 6000)\nA = solve_ivp(f, [0, 30], [1, 1, 20], t_eval=t, rtol=1e-10).y\nB = solve_ivp(f, [0, 30], [1 + ${d0.toExponential(0)}, 1, 20], t_eval=t, rtol=1e-10).y\nd = np.linalg.norm(A - B, axis=0)`);
+py('p2',`import numpy as np\nfrom scipy.integrate import solve_ivp\ns, rho, b = 10, ${rho}, 8/3\nf = lambda t, u: [s*(u[1]-u[0]), u[0]*(rho-u[2])-u[1], u[0]*u[1]-b*u[2]]\nt = np.linspace(0, 30, 6000)\nA = solve_ivp(f, [0, 30], [1, 1, 20], t_eval=t, rtol=1e-10).y\nB = solve_ivp(f, [0, 30], [1 + ${d0.toExponential(0)}, 1, 20], t_eval=t, rtol=1e-10).y\nd = np.linalg.norm(A - B, axis=0)`);
 out('r2','<span class="eq">separation reaches 1 at t = '+(tsep!==null?fmt(tsep,3):'never')+'</span>');
 }};
 

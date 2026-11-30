@@ -120,7 +120,7 @@ const g=cv.getContext('2d');g.fillStyle=C.panel;g.fillRect(0,0,cv.width,cv.heigh
 let inn=0;const Ns=[],Es=[];let nx=10;for(let i=1;i<=N;i++){const x=rnd(),y=rnd();const ins=x*x+y*y<=1;if(ins)inn++;if(i<=6000){g.fillStyle=ins?C.yel:C.blue;g.fillRect(ox+x*sz-1,oy+(1-y)*sz-1,2.2,2.2);}if(i===nx||i===N){Ns.push(i);Es.push(Math.abs(4*inn/i-Math.PI)||1e-6);nx=Math.ceil(nx*1.3);}}
 g.strokeStyle=C.ink;g.lineWidth=2;g.beginPath();g.arc(ox,oy+sz,sz,-Math.PI/2,0);g.stroke();g.lineWidth=1;
 const P=Plot(cv,10,1e5,1e-4,3,{keep:true,logx:true,logy:true,xl:'N',yl:'|pi_est - pi|',L:sz+130});P.line(Ns,Es,C.yel,2);P.fn(n=>1.64/Math.sqrt(n),C.grn,2,[6,4]);P.legend([['error',C.yel],['1.64/sqrt(N)',C.grn]]);
-py('p1',`rng = np.random.default_rng(${v('seed')})\nN = ${N}\nx, y = rng.random(N), rng.random(N)\ninside = np.sum(x**2 + y**2 <= 1)\npi_est = 4*inside/N`);
+py('p1',`import numpy as np\nrng = np.random.default_rng(${v('seed')})\nN = ${N}\nx, y = rng.random(N), rng.random(N)\ninside = np.sum(x**2 + y**2 <= 1)\npi_est = 4*inside/N`);
 out('r1','<span class="eq">N = '+N+'</span><span class="eq">pi_est = '+fmt(4*inn/N,6)+'</span><span class="eq">error = '+fmt(Math.abs(4*inn/N-Math.PI))+'</span>');
 }};
 SIMS['x3']={anim:false,draw:function(time){const k=2;const v=n=>V('i2_'+n);const cv=$('c2');
@@ -130,7 +130,7 @@ for(let n=0;n<=N;n++)r2[n]/=W;const g=cv.getContext('2d');g.fillStyle=C.panel;g.
 const R=2.5*Math.sqrt(N);const cols=[C.yel,C.blue,C.grn,C.red,C.vio,C.cy];
 const P1b=Plot({getContext:()=>g,width:520,height:cv.height},-R,R,-R,R,{keep:true,xl:'x',yl:'y'});paths.forEach((p,i)=>P1b.line(p[0],p[1],cols[i],1.3));
 const ns=r2.map((_,i)=>i);const P2=Plot(cv,0,N,0,N*1.6,{keep:true,xl:'N steps',yl:'<r^2>',L:600});P2.line(ns,r2,C.yel,2.2);P2.fn(n=>n,C.grn,2,[6,4]);P2.legend([['simulation',C.yel],['<r^2> = N',C.grn]]);
-py('p2',`rng = np.random.default_rng()\nW, N = ${W}, ${N}\nang = 2*np.pi*rng.random((W, N))\nx = np.cumsum(np.cos(ang), axis=1)\ny = np.cumsum(np.sin(ang), axis=1)\nr2 = np.mean(x**2 + y**2, axis=0)     # ~ N`);
+py('p2',`import numpy as np\nrng = np.random.default_rng()\nW, N = ${W}, ${N}\nang = 2*np.pi*rng.random((W, N))\nx = np.cumsum(np.cos(ang), axis=1)\ny = np.cumsum(np.sin(ang), axis=1)\nr2 = np.mean(x**2 + y**2, axis=0)     # ~ N`);
 out('r2','<span class="eq">&lt;r^2&gt; = '+fmt(r2[N],5)+'</span><span class="eq">N = '+N+'</span><span class="eq">r_rms = '+fmt(Math.sqrt(r2[N]),4)+'</span>');
 }};
 

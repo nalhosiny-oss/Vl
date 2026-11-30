@@ -112,7 +112,7 @@ const dt=v('dt'),T=v('T')*2*Math.PI;const F=(s)=>[s[1],-s[0]];
 const step={eu:(s)=>{const a=F(s);return[s[0]+dt*a[0],s[1]+dt*a[1]];},rk2:(s)=>{const a=F(s),m=[s[0]+dt/2*a[0],s[1]+dt/2*a[1]],b=F(m);return[s[0]+dt*b[0],s[1]+dt*b[1]];},rk4:(s)=>{const k1=F(s),k2=F([s[0]+dt/2*k1[0],s[1]+dt/2*k1[1]]),k3=F([s[0]+dt/2*k2[0],s[1]+dt/2*k2[1]]),k4=F([s[0]+dt*k3[0],s[1]+dt*k3[1]]);return[s[0]+dt/6*(k1[0]+2*k2[0]+2*k3[0]+k4[0]),s[1]+dt/6*(k1[1]+2*k2[1]+2*k3[1]+k4[1])];}};
 const res={};for(const m in step){let s=[1,0];const X=[1],Y=[0];for(let t=0;t<T;t+=dt){s=step[m](s);X.push(s[0]);Y.push(s[1]);}res[m]=[X,Y,(s[0]*s[0]+s[1]*s[1])-1];}
 const P=Plot(cv,-2.2,2.2,-1.6,1.6,{xl:'x',yl:'v',L:90});P.line(res.eu[0],res.eu[1],C.red,1.5);P.line(res.rk2[0],res.rk2[1],C.grn,2);P.line(res.rk4[0],res.rk4[1],C.yel,2.5);P.legend([['Euler',C.red],['RK2 (midpoint)',C.grn],['RK4',C.yel]]);
-py('p1',`def f(s): return np.array([s[1], -s[0]])     # x' = v, v' = -x\ndt = ${dt}\ns = np.array([1.0, 0.0])\nfor i in range(int(${fmt(T,4)}/dt)):\n    k1 = f(s); k2 = f(s + dt/2*k1)\n    k3 = f(s + dt/2*k2); k4 = f(s + dt*k3)\n    s = s + dt/6*(k1 + 2*k2 + 2*k3 + k4)     # RK4`);
+py('p1',`import numpy as np\ndef f(s): return np.array([s[1], -s[0]])     # x' = v, v' = -x\ndt = ${dt}\ns = np.array([1.0, 0.0])\nfor i in range(int(${fmt(T,4)}/dt)):\n    k1 = f(s); k2 = f(s + dt/2*k1)\n    k3 = f(s + dt/2*k2); k4 = f(s + dt*k3)\n    s = s + dt/6*(k1 + 2*k2 + 2*k3 + k4)     # RK4`);
 out('r1','<span class="eq">dE/E Euler = '+fmt(res.eu[2])+'</span><span class="eq">dE/E RK2 = '+fmt(res.rk2[2])+'</span><span class="eq">dE/E RK4 = '+fmt(res.rk4[2])+'</span>');
 }};
 SIMS['x2']={anim:true,draw:function(time){const k=2;const v=n=>V('i2_'+n);const cv=$('c2');
@@ -123,7 +123,7 @@ const g=cv.getContext('2d');const P=Plot(cv,0,Tmax,-3.3,3.3,{xl:'t (s)',yl:'thet
 const i=Math.min(ys.length-1,Math.round(tt/dt));P.vline(tt,C.mut);P.pts([tt],[ys[i]],C.red,5);
 const cx=200,cy=130,Lp=180,a=ys[i];g.fillStyle=C.panel;g.fillRect(0,0,395,cv.height);g.strokeStyle=C.mut;g.lineWidth=3;g.beginPath();g.moveTo(cx-60,cy);g.lineTo(cx+60,cy);g.stroke();
 g.strokeStyle=C.ink;g.lineWidth=2.5;g.beginPath();g.moveTo(cx,cy);g.lineTo(cx+Lp*Math.sin(a),cy+Lp*Math.cos(a));g.stroke();g.fillStyle=C.yel;g.beginPath();g.arc(cx+Lp*Math.sin(a),cy+Lp*Math.cos(a),16,0,7);g.fill();
-py('p2',`from scipy.integrate import solve_ivp\ng_L, gamma = 9.81, ${gam}\ndef rhs(t, s):\n    th, w = s\n    return [w, -g_L*np.sin(th) - gamma*w]\nsol = solve_ivp(rhs, [0, 12], [np.radians(${v('th')}), 0], method='RK45', max_step=0.01)`);
+py('p2',`import numpy as np\nfrom scipy.integrate import solve_ivp\ng_L, gamma = 9.81, ${gam}\ndef rhs(t, s):\n    th, w = s\n    return [w, -g_L*np.sin(th) - gamma*w]\nsol = solve_ivp(rhs, [0, 12], [np.radians(${v('th')}), 0], method='RK45', max_step=0.01)`);
 out('r2','<span class="eq">T (small angle) = '+fmt(2*Math.PI/Math.sqrt(w2),4)+' s</span><span class="eq">T (numerical) = '+(per?fmt(per,4)+' s':'—')+'</span>');
 }};
 

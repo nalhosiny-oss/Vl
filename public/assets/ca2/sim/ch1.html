@@ -108,11 +108,11 @@ out('r1','<span class="eq">sum = '+s.toPrecision(17)+'</span><span class="eq">er
 }};
 SIMS['x2']={anim:false,draw:function(time){const k=2;const v=n=>V('i2_'+n);const cv=$('c2');
 const dt=v('dt'),b=v('b'),g=9.81,T=8;const ta=[],va=[];for(let i=0;i<=200;i++){const t=T*i/200;ta.push(t);va.push(g/b*(1-Math.exp(-b*t)));}
-const tn=[0],vn=[0];let vv=0,t=0;while(t<T-1e-9){vv+=(g-b*vv)*dt;t+=dt;tn.push(t);vn.push(vv);}
+const tn=[0],vn=[0],ns=Math.round(T/dt);let vv=0,t=0;for(let i=0;i<ns;i++){vv+=(g-b*vv)*dt;t+=dt;tn.push(t);vn.push(vv);}/* n = round(T/dt) steps */
 const P=Plot(cv,0,T,0,g/b*1.15,{xl:'t (s)',yl:'v (m/s)'});P.line(ta,va,C.blue,2.5);P.line(tn,vn,C.yel,2);P.pts(tn,vn,C.yel,3);P.hline(g/b,C.mut);P.legend([['analytic',C.blue],['Euler',C.yel]]);
 const err=Math.abs(vn[vn.length-1]-g/b*(1-Math.exp(-b*t)));
-py('p2',`g, b, dt = 9.81, ${b}, ${dt}\nv, t = 0.0, 0.0\nwhile t < ${T}:\n    v += (g - b*v)*dt   # Euler step\n    t += dt\nimport math\nexact = g/b*(1 - math.exp(-b*t))\nprint(v, exact)`);
-out('r2','<span class="eq">v_terminal = '+fmt(g/b)+' m/s</span><span class="eq">error at t=8 s: '+fmt(err)+' m/s</span>');
+py('p2',`g, b, dt = 9.81, ${b}, ${dt}\nv, t = 0.0, 0.0\nfor _ in range(round(${T}/dt)):\n    v += (g - b*v)*dt   # Euler step\n    t += dt\nimport math\nexact = g/b*(1 - math.exp(-b*t))\nprint(v, exact)`);
+out('r2','<span class="eq">v_terminal = '+fmt(g/b)+' m/s</span><span class="eq">error at t = '+fmt(t)+' s: '+fmt(err)+' m/s</span>');
 }};
 SIMS['x3']={anim:false,draw:function(time){const k=3;const v=n=>V('i3_'+n);const cv=$('c3');
 const n=v('n');const P=Plot(cv,10,1000,10,1e9,{logx:true,logy:true,xl:'n',yl:'operations'});P.fn(x=>x,C.grn,2.2);P.fn(x=>x*x,C.yel,2.2);P.fn(x=>x*x*x/3,C.red,2.2);P.vline(n,C.mut);P.legend([['O(n)',C.grn],['O(n^2)',C.yel],['O(n^3)',C.red]]);

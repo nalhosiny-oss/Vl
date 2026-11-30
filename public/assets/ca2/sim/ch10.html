@@ -105,7 +105,7 @@ const v0=v('v0'),an=v('ang')*Math.PI/180,c=v('c'),g=9.81,dt=0.005;
 const run=(cc,a)=>{let x=0,y=0,vx=v0*Math.cos(a),vy=v0*Math.sin(a);const X=[0],Y=[0];while(y>=0&&X.length<20000){const s=Math.hypot(vx,vy);vx+=-cc*s*vx*dt;vy+=(-g-cc*s*vy)*dt;x+=vx*dt;y+=vy*dt;X.push(x);Y.push(y);}return[X,Y,x];};
 const A=run(0,an),B=run(c,an);let best=[0,0];for(let d=10;d<=80;d+=1){const r=run(c,d*Math.PI/180)[2];if(r>best[1])best=[d,r];}
 const xm=Math.max(...A[0])*1.05,ym=Math.max(...A[1])*1.15+1;const P=Plot(cv,0,xm,0,ym,{xl:'x (m)',yl:'y (m)'});P.line(A[0],A[1],C.mut,2,[6,4]);P.line(B[0],B[1],C.yel,2.6);P.legend([['no drag',C.mut],['with drag',C.yel]]);
-py('p1',`g, c, dt = 9.81, ${c}, 0.005\nx, y = 0.0, 0.0\nvx, vy = ${v0}*np.cos(np.radians(${v('ang')})), ${v0}*np.sin(np.radians(${v('ang')}))\nwhile y >= 0:\n    s = np.hypot(vx, vy)\n    vx += -c*s*vx*dt\n    vy += (-g - c*s*vy)*dt\n    x += vx*dt; y += vy*dt`);
+py('p1',`import numpy as np\ng, c, dt = 9.81, ${c}, 0.005\nx, y = 0.0, 0.0\nvx, vy = ${v0}*np.cos(np.radians(${v('ang')})), ${v0}*np.sin(np.radians(${v('ang')}))\nwhile y >= 0:\n    s = np.hypot(vx, vy)\n    vx += -c*s*vx*dt\n    vy += (-g - c*s*vy)*dt\n    x += vx*dt; y += vy*dt`);
 out('r1','<span class="eq">range (no drag) = '+fmt(A[2],4)+' m</span><span class="eq">range (drag) = '+fmt(B[2],4)+' m</span><span class="eq">best angle with drag ~ '+best[0]+' deg</span>');
 }};
 SIMS['x2']={anim:true,draw:function(time){const k=2;const v=n=>V('i2_'+n);const cv=$('c2');
@@ -115,7 +115,7 @@ const E=0.5*(vx*vx+vy*vy)-GM/Math.hypot(x,y);const R=Math.max(1.2,...X.map(Math.
 const asp=(cv.width-90)/(cv.height-74);const P=Plot(cv,-R*asp,R*asp,-R,R,{xl:'x (AU)',yl:'y (AU)'});P.line(X,Y,C.blue,1.5);P.pts([0],[0],C.yel,10);
 const per=Tp?Tp:6;const i=Math.floor(((time*0.6)%per)/dt);P.pts([X[Math.min(i,X.length-1)]],[Y[Math.min(i,X.length-1)]],C.cy,6);
 const amaj=-GM/(2*E0);
-py('p2',`GM, dt = 4*np.pi**2, ${dt}\nr = np.array([1.0, 0.0]); v = np.array([0.0, ${vy0}])\nacc = lambda r: -GM*r/np.linalg.norm(r)**3\na = acc(r)\nfor n in range(${nmax}):\n    r = r + v*dt + 0.5*a*dt**2\n    a_new = acc(r)\n    v = v + 0.5*(a + a_new)*dt\n    a = a_new`);
+py('p2',`import numpy as np\nGM, dt = 4*np.pi**2, ${dt}\nr = np.array([1.0, 0.0]); v = np.array([0.0, ${vy0}])\nacc = lambda r: -GM*r/np.linalg.norm(r)**3\na = acc(r)\nfor n in range(${nmax}):\n    r = r + v*dt + 0.5*a*dt**2\n    a_new = acc(r)\n    v = v + 0.5*(a + a_new)*dt\n    a = a_new`);
 out('r2','<span class="eq">period T = '+(Tp?fmt(Tp,4)+' yr':'(open orbit)')+'</span>'+(E0<0?'<span class="eq">a^1.5 = '+fmt(Math.pow(amaj,1.5),4)+' yr</span>':'')+'<span class="eq">dE/E = '+fmt(Math.abs((E-E0)/E0))+'</span>');
 }};
 

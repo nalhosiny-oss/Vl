@@ -100,7 +100,7 @@ let S=N,Sx=0,Sy=0,Sxx=0,Sxy=0;for(let i=0;i<N;i++){Sx+=x[i];Sy+=y[i];Sxx+=x[i]*x
 const da=sig*Math.sqrt(Sxx/D),db=sig*Math.sqrt(S/D);let chi=0;for(let i=0;i<N;i++)chi+=Math.pow((y[i]-a-b*x[i])/sig,2);
 const P=Plot(cv,-0.5,10.5,-5,25,{xl:'x',yl:'y'});const g=P.g;g.strokeStyle=C.mut;x.forEach((q,i)=>{g.beginPath();g.moveTo(P.tx(q),P.ty(y[i]-sig));g.lineTo(P.tx(q),P.ty(y[i]+sig));g.stroke();});
 P.pts(x,y,C.blue,4.5);P.fn(t=>a+b*t,C.yel,2.5);P.fn(t=>a0+b0*t,C.grn,1.5,[6,4]);P.legend([['fit',C.yel],['true line',C.grn]]);
-py('p1',`x = np.linspace(0, 10, ${N})\ny = 2 + 1.5*x + ${sig}*rng.standard_normal(${N})\nsigma = ${sig}\n(b, a), cov = np.polyfit(x, y, 1, cov='unscaled')\nda, db = sigma*np.sqrt(cov[1, 1]), sigma*np.sqrt(cov[0, 0])\nchi2 = np.sum(((y - a - b*x)/sigma)**2)`);
+py('p1',`import numpy as np\nrng = np.random.default_rng(1)\nx = np.linspace(0, 10, ${N})\ny = 2 + 1.5*x + ${sig}*rng.standard_normal(${N})\nsigma = ${sig}\n(b, a), cov = np.polyfit(x, y, 1, cov='unscaled')\nda, db = sigma*np.sqrt(cov[1, 1]), sigma*np.sqrt(cov[0, 0])\nchi2 = np.sum(((y - a - b*x)/sigma)**2)`);
 out('r1','<span class="eq">a = '+fmt(a,4)+' ± '+fmt(da,2)+'</span><span class="eq">b = '+fmt(b,4)+' ± '+fmt(db,2)+'</span><span class="eq">chi2/dof = '+fmt(chi/(N-2),3)+'</span>');
 }};
 SIMS['x2']={anim:false,draw:function(time){const k=2;const v=n=>V('i2_'+n);const cv=$('c2');
@@ -109,7 +109,7 @@ const t=[],A=[];for(let i=0;i<20;i++){t.push(i*0.75);A.push(100*Math.exp(-t[i]/t
 const ok=A.map(a=>a>0);let S=0,Sx=0,Sy=0,Sxx=0,Sxy=0;t.forEach((q,i)=>{if(!ok[i])return;const yy=Math.log(A[i]);S++;Sx+=q;Sy+=yy;Sxx+=q*q;Sxy+=q*yy;});const D=S*Sxx-Sx*Sx,bb=(S*Sxy-Sx*Sy)/D,aa=(Sxx*Sy-Sx*Sxy)/D;const tfit=-1/bb;
 let A0=Math.exp(aa),tt=tfit;for(let it=0;it<30;it++){let J11=0,J12=0,J22=0,r1=0,r2=0;t.forEach((q,i)=>{const e=Math.exp(-q/tt),f=A0*e,r=A[i]-f,j1=e,j2=A0*e*q/(tt*tt);J11+=j1*j1;J12+=j1*j2;J22+=j2*j2;r1+=j1*r;r2+=j2*r;});const det=J11*J22-J12*J12;A0+=(J22*r1-J12*r2)/det;tt+=(J11*r2-J12*r1)/det;}
 const P=Plot(cv,0,15,0,130,{xl:'t (s)',yl:'A (counts/s)'});P.pts(t,A,C.blue,5);P.fn(q=>Math.exp(aa)*Math.exp(-q/tfit),C.org,2,[6,4]);P.fn(q=>A0*Math.exp(-q/tt),C.yel,2.5);P.legend([['log-linear fit',C.org],['curve_fit',C.yel]]);
-py('p2',`from scipy.optimize import curve_fit\nmodel = lambda t, A0, tau: A0*np.exp(-t/tau)\n(A0, tau), cov = curve_fit(model, t, A, p0=[100, 3])\n# log-linear alternative:\nb, a = np.polyfit(t, np.log(A), 1)\ntau_lin = -1/b`);
+py('p2',`import numpy as np\nfrom scipy.optimize import curve_fit\nmodel = lambda t, A0, tau: A0*np.exp(-t/tau)\n(A0, tau), cov = curve_fit(model, t, A, p0=[100, 3])\n# log-linear alternative:\nb, a = np.polyfit(t, np.log(A), 1)\ntau_lin = -1/b`);
 out('r2','<span class="eq">tau (true) = '+tau+' s</span><span class="eq">tau (log-linear) = '+fmt(tfit,4)+' s</span><span class="eq">tau (curve_fit) = '+fmt(tt,4)+' s</span>');
 }};
 })();</script><script>(function(){document.documentElement.classList.add("vl-solo");function s(){try{parent.postMessage({__vlh:Math.ceil(document.body.getBoundingClientRect().height+24),id:"f2"},"*")}catch(e){}}addEventListener("load",s);addEventListener("click",function(){setTimeout(s,50);setTimeout(s,400)},true);if(window.ResizeObserver)new ResizeObserver(s).observe(document.body||document.documentElement);setInterval(s,1200);s();})()</script></body></html>

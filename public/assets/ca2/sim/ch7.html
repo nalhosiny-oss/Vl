@@ -101,11 +101,11 @@ const g=cv.getContext('2d');g.fillStyle=C.panel;g.fillRect(0,0,cv.width,cv.heigh
 const show=(Mx,y0,title)=>{g.fillStyle=C.mut;g.fillText(title,40,y0);Mx.forEach((r,i)=>{r.forEach((x,j)=>{g.fillStyle=j===3?C.yel:(Math.abs(x)<1e-12&&j<i?C.grn:C.ink);g.textAlign='right';g.fillText(fmt(x,3),150+j*130,y0+34+i*32);});});g.strokeStyle=C.mut;g.beginPath();g.moveTo(465,y0+10);g.lineTo(465,y0+110);g.stroke();g.textAlign='left';};
 show(A.map((r,i)=>r.concat([bb[i]])),40,'augmented matrix [R | V]');show(M,210,'after forward elimination (upper triangular)');
 g.fillStyle=C.cy;g.fillText(steps.join('   '),40,370);g.fillStyle=C.yel;g.font='24px Consolas,monospace';g.fillText('I = ['+I.map(x=>fmt(x,4)).join(', ')+'] A',40,440);
-py('p1',`R = np.array([[${A[0]}], [${A[1]}], [${A[2]}]], float)\nV = np.array([${V0}, 0, 0], float)\nI = np.linalg.solve(R, V)\nprint(I)`);
+py('p1',`import numpy as np\nR = np.array([[${A[0]}], [${A[1]}], [${A[2]}]], float)\nV = np.array([${V0}, 0, 0], float)\nI = np.linalg.solve(R, V)\nprint(I)`);
 out('r1','<span class="eq">I1 = '+fmt(I[0],4)+' A</span><span class="eq">I2 = '+fmt(I[1],4)+' A</span><span class="eq">I3 = '+fmt(I[2],4)+' A</span>');
 }};
 SIMS['x2']={anim:true,draw:function(time){const k=2;const v=n=>V('i2_'+n);const cv=$('c2');
-const N=v('N'),md=Math.min(v('mode'),N);
+const N=v('N');{const e=$('i2_mode');e.max=N;if(+e.value>N){e.value=N;e.dispatchEvent(new Event('input'));}}const md=Math.min(v('mode'),N);
 const Kmat=[];for(let i=0;i<N;i++){Kmat.push(new Array(N).fill(0));Kmat[i][i]=2;if(i>0)Kmat[i][i-1]=-1;if(i<N-1)Kmat[i][i+1]=-1;}
 const A=Kmat.map(r=>r.slice()),Vv=Kmat.map((r,i)=>r.map((_,j)=>i===j?1:0));for(let sw=0;sw<60;sw++)for(let p=0;p<N;p++)for(let q=p+1;q<N;q++){if(Math.abs(A[p][q])<1e-14)continue;const th=0.5*Math.atan2(2*A[p][q],A[q][q]-A[p][p]),c=Math.cos(th),s=Math.sin(th);for(let i=0;i<N;i++){const a=A[i][p],b=A[i][q];A[i][p]=c*a-s*b;A[i][q]=s*a+c*b;}for(let i=0;i<N;i++){const a=A[p][i],b=A[q][i];A[p][i]=c*a-s*b;A[q][i]=s*a+c*b;}for(let i=0;i<N;i++){const a=Vv[i][p],b=Vv[i][q];Vv[i][p]=c*a-s*b;Vv[i][q]=s*a+c*b;}}
 const ev=A.map((r,i)=>[r[i],i]).sort((a,b)=>a[0]-b[0]);const [lam,ix]=ev[md-1];const vec=Vv.map(r=>r[ix]);const w=Math.sqrt(lam);
@@ -115,7 +115,7 @@ g.fillStyle=C.mut;g.fillRect(x0-12,y-50,12,100);g.fillRect(x1,y-50,12,100);
 for(let i=0;i<=N;i++){const a=pos[i]+(i?16:0),b=pos[i+1]-(i<N?16:0);g.strokeStyle=C.cy;g.lineWidth=2;g.beginPath();const nz=12;for(let k2=0;k2<=nz;k2++){const xx=a+(b-a)*k2/nz,yy=y+(k2%2?10:-10)*(k2>0&&k2<nz);k2?g.lineTo(xx,yy):g.moveTo(xx,yy);}g.stroke();}
 for(let i=1;i<=N;i++){g.fillStyle=C.yel;g.fillRect(pos[i]-16,y-16,32,32);}
 const P=Plot(cv,0,N+1,-1,1,{keep:true,T:270,xl:'mass index',yl:'eigenvector'});const xs=[0],ys=[0];vec.forEach((q,i)=>{xs.push(i+1);ys.push(q/Math.max(...vec.map(Math.abs)));});xs.push(N+1);ys.push(0);P.line(xs,ys,C.yel,2);P.pts(xs.slice(1,-1),ys.slice(1,-1),C.red,5);P.hline(0,C.mut);
-py('p2',`N = ${N}\nK = 2*np.eye(N) - np.eye(N, k=1) - np.eye(N, k=-1)   # k/m = 1\nw2, vecs = np.linalg.eigh(K)\nomega = np.sqrt(w2)\nprint(omega)\nprint(vecs[:, ${md-1}])   # mode ${md}`);
+py('p2',`import numpy as np\nN = ${N}\nK = 2*np.eye(N) - np.eye(N, k=1) - np.eye(N, k=-1)   # k/m = 1\nw2, vecs = np.linalg.eigh(K)\nomega = np.sqrt(w2)\nprint(omega)\nprint(vecs[:, ${md-1}])   # mode ${md}`);
 out('r2','<span class="eq">mode '+md+':  omega = '+fmt(w,5)+'</span><span class="eq">formula: '+fmt(2*Math.sin(md*Math.PI/(2*(N+1))),5)+'</span>');
 }};
 })();</script><script>(function(){document.documentElement.classList.add("vl-solo");function s(){try{parent.postMessage({__vlh:Math.ceil(document.body.getBoundingClientRect().height+24),id:"f2"},"*")}catch(e){}}addEventListener("load",s);addEventListener("click",function(){setTimeout(s,50);setTimeout(s,400)},true);if(window.ResizeObserver)new ResizeObserver(s).observe(document.body||document.documentElement);setInterval(s,1200);s();})()</script></body></html>

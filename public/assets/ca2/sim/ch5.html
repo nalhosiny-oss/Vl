@@ -123,7 +123,7 @@ out('r2','<span class="eq">r_min ~ '+fmt(m,6)+'</span><span class="eq">exact = 1
 SIMS['x2']={anim:false,draw:function(){const v=n=>V('i3_'+n);const cv=$('c3');let x=v('x0'),y=v('y0');const it=v('it');
 const F=(x,y)=>[x*x+y*y-4,Math.exp(x)+y-1],J=(x,y)=>[[2*x,2*y],[Math.exp(x),1]];const path=[[x,y]];let conv=null;
 for(let k=0;k<it;k++){const f=F(x,y),j=J(x,y),det=j[0][0]*j[1][1]-j[0][1]*j[1][0];if(Math.abs(det)<1e-12)break;const dx=(f[0]*j[1][1]-f[1]*j[0][1])/det,dy=(j[0][0]*f[1]-j[1][0]*f[0])/det;x-=dx;y-=dy;path.push([x,y]);if(conv===null&&Math.hypot(...F(x,y))<1e-10)conv=k+1;}
-const P=Plot(cv,-3.2,3.2,-3,3,{xl:'x',yl:'y'});const th=[],cx=[],cy=[];for(let i=0;i<=400;i++){const a=2*Math.PI*i/400;cx.push(2*Math.cos(a));cy.push(2*Math.sin(a));}
+const P=Plot(cv,-6.25,6.25,-3,3,{xl:'x',yl:'y'});/* equal x and y scales so the circle looks round */const th=[],cx=[],cy=[];for(let i=0;i<=400;i++){const a=2*Math.PI*i/400;cx.push(2*Math.cos(a));cy.push(2*Math.sin(a));}
 P.line(cx,cy,C.blue,2.5);P.fn(t=>1-Math.exp(t),C.grn,2.5);P.line(path.map(p=>p[0]),path.map(p=>p[1]),C.yel,2);P.pts(path.map(p=>p[0]),path.map(p=>p[1]),C.yel,4.5);P.pts([path[0][0]],[path[0][1]],C.red,7);
 P.legend([['x^2 + y^2 = 4',C.blue],['exp(x) + y = 1',C.grn],['Newton steps',C.yel]]);
 const r=Math.hypot(...F(x,y));

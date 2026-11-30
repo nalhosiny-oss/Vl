@@ -118,7 +118,7 @@ const r=v('r'),S=v('steps'),N=41;let T=[];for(let i=0;i<N;i++){const x=i/(N-1);T
 const P=Plot(cv,0,1,-0.6,1.3,{xl:'x / L',yl:'T'});const cols=[C.mut,C.blue,C.cy,C.grn,C.yel];P.line(xs,T,cols[0],2);let mx=0;
 for(let s=1;s<=S;s++){const Tn=T.slice();for(let i=1;i<N-1;i++)Tn[i]=T[i]+r*(T[i+1]-2*T[i]+T[i-1]);T=Tn;const q=[Math.round(S/4),Math.round(S/2),Math.round(3*S/4),S].indexOf(s);if(q>=0)P.line(xs,T.map(t=>Math.max(-0.6,Math.min(1.3,t))),cols[q+1],2.2);}
 mx=Math.max(...T.map(Math.abs));P.legend([['t = 0',C.mut],['S/4',C.blue],['S/2',C.cy],['3S/4',C.grn],['S',C.yel]]);
-py('p1',`N, r = 41, ${r}            # r = D*dt/dx**2\nx = np.linspace(0, 1, N)\nT = np.where((x > 0.3) & (x < 0.7), 1.0, 0.0)\nfor n in range(${S}):\n    T[1:-1] = T[1:-1] + r*(T[2:] - 2*T[1:-1] + T[:-2])`);
+py('p1',`import numpy as np\nN, r = 41, ${r}            # r = D*dt/dx**2\nx = np.linspace(0, 1, N)\nT = np.where((x > 0.3) & (x < 0.7), 1.0, 0.0)\nfor n in range(${S}):\n    T[1:-1] = T[1:-1] + r*(T[2:] - 2*T[1:-1] + T[:-2])`);
 out('r1','<span class="eq">r = '+r+(r<=0.5?'  (stable)':'  (UNSTABLE)')+'</span><span class="eq">max |T| = '+fmt(mx)+'</span>');
 }};
 SIMS['x1']={anim:false,draw:function(time){const k=2;const v=n=>V('i2_'+n);const cv=$('c2');
@@ -129,7 +129,7 @@ const cmap=t=>{const a=[[15,20,26],[75,139,190],[57,197,207],[255,212,59]];const
 for(let i=0;i<n;i++)for(let j=0;j<n;j++){g.fillStyle=cmap(Vg[i][j]);g.fillRect(ox+j*cs,oy+i*cs,cs+0.5,cs+0.5);}
 for(let q=0;q<100;q++){g.fillStyle=cmap(1-q/100);g.fillRect(ox+sz+40,oy+q*sz/100,26,sz/100+1);}g.fillStyle=C.ink;g.font='16px Consolas';g.textAlign='left';g.fillText('V0',ox+sz+72,oy+12);g.fillText('0',ox+sz+72,oy+sz);
 const h2=Math.floor(n/2),c=n%2?Vg[h2][h2]:(Vg[h2-1][h2-1]+Vg[h2-1][h2]+Vg[h2][h2-1]+Vg[h2][h2])/4;/* even grid: the centre lies between four nodes */
-py('p2',`n = 30\nV = np.zeros((n, n)); V[0, :] = 1.0     # top side at V0 = 1\nfor k in range(${it}):\n    V[1:-1, 1:-1] = 0.25*(V[2:, 1:-1] + V[:-2, 1:-1]\n                        + V[1:-1, 2:] + V[1:-1, :-2])`);
+py('p2',`import numpy as np\nn = 30\nV = np.zeros((n, n)); V[0, :] = 1.0     # top side at V0 = 1\nfor k in range(${it}):\n    V[1:-1, 1:-1] = 0.25*(V[2:, 1:-1] + V[:-2, 1:-1]\n                        + V[1:-1, 2:] + V[1:-1, :-2])`);
 out('r2','<span class="eq">V(center) = '+fmt(c,4)+' V0</span><span class="eq">exact = 0.25 V0</span><span class="eq">max change = '+fmt(dlt)+'</span>');
 }};
 SIMS['x4']={anim:true,draw:function(time){const k=3;const v=n=>V('i3_'+n);const cv=$('c3');
@@ -138,7 +138,7 @@ const per=Math.round(2*(N-1)/cfl);const nst=Math.floor((time*60)%per);let ym=y0.
 y=y0.map((_,i)=>i===0||i===N-1?0:y0[i]+0.5*c2*(y0[i+1]-2*y0[i]+y0[i-1]));if(nst===0)y=y0;
 for(let s=1;s<nst;s++){const yn=new Array(N).fill(0);for(let i=1;i<N-1;i++)yn[i]=2*y[i]-ym[i]+c2*(y[i+1]-2*y[i]+y[i-1]);ym=y;y=yn.map(q=>Math.max(-5,Math.min(5,q)));}
 const xs=y.map((_,i)=>i/(N-1));const P=Plot(cv,0,1,-1.3,1.3,{xl:'x / L',yl:'y'});P.line(xs,y0,C.mut,1.2,[4,4]);P.line(xs,y,C.yel,3);P.hline(0,C.grid);
-py('p3',`N, C = 101, ${cfl}          # Courant number c*dt/dx\nx = np.linspace(0, 1, N)\ny0 = np.where(x < ${p}, x/${p}, (1 - x)/(1 - ${p}))\nyold = y0.copy(); y = y0.copy()\nfor n in range(steps):\n    ynew = np.zeros(N)\n    ynew[1:-1] = 2*y[1:-1] - yold[1:-1] + C**2*(y[2:] - 2*y[1:-1] + y[:-2])\n    yold, y = y, ynew`);
+py('p3',`import numpy as np\nN, C = 101, ${cfl}          # Courant number c*dt/dx\nx = np.linspace(0, 1, N)\ny0 = np.where(x < ${p}, x/${p}, (1 - x)/(1 - ${p}))\nyold = y0.copy(); y = y0.copy()\nsteps = ${per}   # one full period\nfor n in range(steps):\n    ynew = np.zeros(N)\n    ynew[1:-1] = 2*y[1:-1] - yold[1:-1] + C**2*(y[2:] - 2*y[1:-1] + y[:-2])\n    yold, y = y, ynew`);
 out('r3','<span class="eq">step = '+nst+'</span><span class="eq">C = '+cfl+(cfl<=1?'  (stable)':'  (UNSTABLE)')+'</span>');
 }};
 
@@ -162,7 +162,7 @@ function wp4(V0,k0){const N=1200,dx=0.1,dt=0.02,xs=[],V=[];for(let i=0;i<N;i++){
 SIMS['x5']={anim:true,draw:function(time){const v=n=>V('i4_'+n);const cv=$('c4');const V0=v('V0'),k0=v('k0'),key=V0+'_'+k0;if(key!==K84){C84=wp4(V0,k0);K84=key;}
  const fr=C84.frames,i=Math.min(fr.length-1,Math.floor((time*25)%(fr.length+30)));const P=Plot(cv,0,120,0,0.2,{xl:'x',yl:'|psi|^2'});
  P.line(C84.xs,C84.V.map(a=>a*0.15),C.red,2);P.line(C84.xs,fr[i],C.yel,2.5);P.vline(40,C.mut);
- py('p4',`import numpy as np\nfrom scipy.sparse import diags\nfrom scipy.sparse.linalg import splu\nN, dx, dt = 1200, 0.1, 0.02          # hbar = m = 1\nx = np.arange(N)*dx\nV = np.where(abs(x - 40) < 0.5, ${V0}, 0.0)\npsi = np.exp(-((x - 20)/5)**2/2 + 1j*${k0}*x); psi /= np.sqrt(np.sum(abs(psi)**2)*dx)\nH = diags([-0.5/dx**2, 1/dx**2 + V, -0.5/dx**2], [-1, 0, 1], shape=(N, N))\nA = splu((np.eye(N) + 0.5j*dt*H).tocsc()); B = np.eye(N) - 0.5j*dt*H   # Crank-Nicolson\nfor n in range(${Math.round(90/Math.max(k0,0.3)/0.02)}):   # stop once the packet has left the barrier\n    psi = A.solve(B @ psi)`);
+ py('p4',`import numpy as np\nfrom scipy.sparse import diags, identity\nfrom scipy.sparse.linalg import splu\nN, dx, dt = 1200, 0.1, 0.02          # hbar = m = 1\nx = np.arange(N)*dx\nV = np.where(abs(x - 40) < 0.5, ${V0}, 0.0)\npsi = np.exp(-((x - 20)/5)**2/2 + 1j*${k0}*x); psi /= np.sqrt(np.sum(abs(psi)**2)*dx)\nH = diags([-0.5/dx**2, 1/dx**2 + V, -0.5/dx**2], [-1, 0, 1], shape=(N, N))\nA = splu((identity(N) + 0.5j*dt*H).tocsc()); B = identity(N) - 0.5j*dt*H   # Crank-Nicolson\nfor n in range(${Math.round(90/Math.max(k0,0.3)/0.02)}):   # stop once the packet has left the barrier\n    psi = A.solve(B @ psi)`);
  out('r4','<span class="eq">E = k0^2/2 = '+fmt(k0*k0/2,4)+'   V0 = '+V0+'</span><span class="eq">transmitted T = '+fmt(C84.T,3)+'</span><span class="eq">reflected   R = '+fmt(C84.R,3)+'</span><span class="eq">T + R = '+fmt(C84.T+C84.R,4)+'</span>');}};
 
 
