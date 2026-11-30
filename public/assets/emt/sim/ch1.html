@@ -128,8 +128,8 @@ function lab1(){const g=ctx('c1'),qx=sl('i1x','o1x',v=>v.toFixed(2)),qy=sl('i1y'
  for(let a=0;a<24;a++){const th=a*Math.PI/12;plot(g,M,[[qx+0.15*Math.cos(th),qy+0.15*Math.sin(th)],[qx+6*Math.cos(th),qy+6*Math.sin(th)]],'#E3C9CE',1.2);}
  const pts=[],N=720;for(let i=0;i<=N;i++){const t=i/N;if(FS===0){pts.push([1.6*Math.cos(2*Math.PI*t),1.6*Math.sin(2*Math.PI*t)]);}else{const s=t*4,k=Math.min(3,Math.floor(s)),f=s-k,C=[[-1.6,-1.6],[1.6,-1.6],[1.6,1.6],[-1.6,1.6],[-1.6,-1.6]];pts.push([C[k][0]+(C[k+1][0]-C[k][0])*f,C[k][1]+(C[k+1][1]-C[k][1])*f]);}}
  let fl=0;for(let i=0;i<N;i++){const [x1,y1]=pts[i],[x2,y2]=pts[i+1],mx=(x1+x2)/2-qx,my=(y1+y2)/2-qy,r2=mx*mx+my*my,nx=(y2-y1),ny=-(x2-x1);fl+=(mx*nx+my*ny)/r2;}
- plot(g,M,pts,css('--b'),3.5);dot(g,M.X(qx),M.Y(qy),10,css('--r'));const inside=Math.abs(fl)>1;
- R('r1a','في هذا المقطع ثنائي الأبعاد نحسب ∮(r̂/r)·n̂ dl (نظير التدفق في ثلاثة أبعاد)');R('r1b','التدفق المحسوب/(2π) = '+(fl/(2*Math.PI)).toFixed(3));R('r1c',inside?'الشحنة داخل السطح: التدفق الكلي ثابت (4π في ثلاثة أبعاد)':'الشحنة خارج السطح: ما يدخل يساوي ما يخرج، التدفق صفر');R('r1d','∇·(r̂/r²) = 4πδ³(r)  ⇒  قانون جاوس ∮E·dA = Q/ε₀');}
+ plot(g,M,pts,css('--b'),3.5);dot(g,M.X(qx),M.Y(qy),10,css('--r'));const inside=Math.abs(fl)>1,edge=Math.abs(Math.abs(fl)/(2*Math.PI)-0.5)<0.05;
+ R('r1a','في هذا المقطع ثنائي الأبعاد نحسب ∮(r̂/r)·n̂ dl (نظير التدفق في ثلاثة أبعاد)');R('r1b','التدفق المحسوب/(2π) = '+(fl/(2*Math.PI)).toFixed(3));R('r1c',edge?'الشحنة على السطح: حالة حدّية (يمر نصف التدفق تقريبًا)':inside?'الشحنة داخل السطح: التدفق الكلي ثابت (4π في ثلاثة أبعاد)':'الشحنة خارج السطح: ما يدخل يساوي ما يخرج، التدفق صفر');R('r1d','∇·(r̂/r²) = 4πδ³(r)  ⇒  قانون جاوس ∮E·dA = Q/ε₀');}
 
 const LABS={t1:lab1};
 function loop(t){T=reduce?0:t/1000;try{LABS[active]();}catch(e){console.error(e);}requestAnimationFrame(loop);}
