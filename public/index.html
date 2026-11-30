@@ -120,7 +120,7 @@ footer .wrap{padding-top:18px;padding-bottom:24px;font-size:13px;color:var(--mut
     <div>
       <div class="brand"><span class="dot"></span><span>vl.najmalhosiny.com</span></div>
       <h1>معامل الفيزياء الافتراضية</h1>
-      <p class="tag">أكثر من 280 معملًا تفاعليًا في 32 مقررًا، من الفيزياء العامة إلى الماجستير. جرّبها بيدك من أي جهاز.</p>
+      <p class="tag" id="tagline">مئات التجارب التفاعلية في عشرات المقررات، من الفيزياء العامة إلى الماجستير. جرّبها بيدك من أي جهاز.</p>
     <div class="who"><b>أ.د. نجم الحصيني</b><span>أستاذ البصريات الكمية والليزر · جامعة الطائف</span><em>✦ بُني بالذكاء الاصطناعي تحت إشرافه</em></div>
       <div class="search">
         <svg viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round"><circle cx="11" cy="11" r="7"/><path d="M20 20l-3.5-3.5"/></svg>
@@ -200,11 +200,15 @@ const norm = s => String(s).toLowerCase()
   .replace(/[ً-ْـ]/g,'')
   .replace(/[أإآ]/g,'ا').replace(/ى/g,'ي').replace(/ة/g,'ه');
 
-/* stats */
+/* stats: all computed from the data; NEXP (simulated experiments = tabs in all lab pages) is written by tools/update_counts.py */
+const NEXP = 826;
+const NCRS = new Set([...COURSES.map(c=>c.k),...LABS.map(l=>l.c)]).size, NPRAC = COURSES.reduce((s,c)=>s+c.lab,0);
+$('#tagline').textContent = 'أكثر من '+Math.floor(NEXP/100)*100+' تجربة تفاعلية في '+LABS.length+' معملًا عبر '+NCRS+' مقررًا، من الفيزياء العامة إلى الماجستير. جرّبها بيدك من أي جهاز.';
 $('#stats').innerHTML =
-  `<div class="stat"><b>${new Set([...COURSES.map(c=>c.k),...LABS.map(l=>l.c)]).size}</b>مقرراً</div>
-   <div class="stat"><b>${LABS.length}</b>معملاً نظرياً</div>
-   <div class="stat"><b>${COURSES.reduce((s,c)=>s+c.lab,0)}</b>تجربة عملية</div>
+  `<div class="stat"><b>${NCRS}</b>مقرراً</div>
+   <div class="stat"><b>${LABS.length}</b>معملاً</div>
+   <div class="stat"><b>${NEXP}</b>تجربة محاكاة</div>
+   <div class="stat"><b>${NPRAC}</b>تجربة عملية</div>
    <div class="stat live" id="st-vis" hidden><b>–</b>الزوار</div>
    <div class="stat live" id="st-hit" hidden><b>–</b>الزيارات</div>`;
 /* visitor counter (Cloudflare) */
