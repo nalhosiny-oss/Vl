@@ -101,7 +101,7 @@ const sl=(id,out,fmt)=>{const v=+$(id).value;if(out)$(out).textContent=fmt?fmt(v
 const set=(o)=>{for(const k in o)$(k).value=o[k];};
 const deg=Math.PI/180,G=9.8;
 const R=(id,s)=>{const e=$(id);if(!/[؀-ۿ]/.test(s)){e.dir='ltr';e.textContent=s;return;}e.dir='rtl';const esc=x=>x.replace(/&/g,'&amp;').replace(/</g,'&lt;');
- e.innerHTML=s.split(/(?<=[^\u0600-\u06FF\s])\s*[؛،]\s+(?![0-9−±+-])(?![^(]*\))/).map(ln=>ln.split(/(\(?[؀-ۿ](?:[؀-ۿ\s⚠]|\([؀-ۿ\s]*\))*\)?)/).map((p,i)=>{if(i%2)return esc(p);let t=p.trim();if(!t)return p;let lead='';while(/^[:،؛=≈]/.test(t)){lead+=t[0];t=t.slice(1).trimStart();}if(!t)return p;return lead+(lead||/^\s/.test(p)?' ':'')+'<span class="ltr">'+esc(t)+'</span>'+(/\s$/.test(p)?' ':'');}).join('')).join('<br>');};
+ e.innerHTML=s.split(/(?<=[^\u0600-\u06FF\s])\s*[؛،]\s+(?![0-9−±+-])(?![^(]*\))(?![^\s،؛]{1,2}[\s،؛])/).map(ln=>ln.split(/(\(?[؀-ۿ](?:[؀-ۿ\s⚠]|\([؀-ۿ\s]*\))*\)?)/).map((p,i)=>{if(i%2)return esc(p);let t=p.trim();if(!t)return p;let lead='';while(/^[:،؛=≈]/.test(t)){lead+=t[0];t=t.slice(1).trimStart();}if(!t)return p;let tail='';while(/[:،؛]$/.test(t)&&t.length>1){tail=t.slice(-1)+tail;t=t.slice(0,-1).trimEnd();}return lead+(lead||/^\s/.test(p)?' ':'')+'<span class="ltr">'+esc(t)+'</span>'+tail+(/\s$/.test(p)?' ':'');}).join('')).join('<br>');};
 const f2=(v,d)=>{if(!isFinite(v))return '∞';const a=Math.abs(v);if(a!==0&&(a>=1e5||a<1e-3))return v.toExponential(d===undefined?2:d).replace('e','×10^').replace('+','');return v.toFixed(d===undefined?2:d);};
 
 
@@ -140,7 +140,7 @@ function lab1(){const g=ctx('c1'),t=sl('i1t','o1t',v=>v.toFixed(3));const f=x=>t
  const pts=fn(M,x=>Math.sqrt(x)*f(x)*0.8,600);g.fillStyle='rgba(255,102,99,.3)';g.beginPath();g.moveTo(M.X(0),M.Y(0));pts.forEach(p=>g.lineTo(M.X(p[0]),M.Y(p[1])));g.lineTo(M.X(2),M.Y(0));g.closePath();g.fill();
  plot(g,M,fn(M,x=>Math.sqrt(x)*0.8),css('--muted'),2,[5,5]);plot(g,M,fn(M,f,800),css('--b'),3.5);if(t>0)plot(g,M,[[1-2*t,0],[1-2*t,1.15]],css('--o'),1.5,[3,4]);if(t>0)plot(g,M,[[1+2*t,0],[1+2*t,1.15]],css('--o'),1.5,[3,4]);
  R('r1a','f(E) = 1/(e^((E − E_F)/kT) + 1)،  f(E_F) = ½ دائمًا');R('r1b','kT/E_F = '+t.toFixed(3)+'  (للنحاس عند 300 K: 0.0037)');R('r1c','الجزء المثار ≈ kT/E_F ≈ '+(t*100).toFixed(1)+'%');R('r1d','⟨E⟩ عند T = 0: (3/5)E_F لكل إلكترون');}
-function lab2(){const g=ctx('c2'),W=sl('i2w','o2w',v=>v.toFixed(2)),Tk=sl('i2t','o2t',v=>v.toFixed(0)),A0=1.2e6,k=8.617e-5;const J=(T,w)=>A0*T*T*Math.exp(-w/(k*T));const M=frame(g,90,555,1060,510,1000,3000,-20,8,'T (K)','log₁₀ J (A/m²)');
+function lab2(){const g=ctx('c2'),W=sl('i2w','o2w',v=>v.toFixed(2)),Tk=sl('i2t','o2t',v=>v.toFixed(0)),A0=1.2e6,k=8.617e-5;const J=(T,w)=>A0*T*T*Math.exp(-w/(k*T));const M=frame(g,90,555,1060,510,1000,3000,-20,10,'T (K)','log₁₀ J (A/m²)');
  [2,3,4,5].forEach(w=>plot(g,M,fn(M,T=>Math.log10(J(T,w))),'#C3CBD6',1.5));plot(g,M,fn(M,T=>Math.log10(J(T,W))),css('--r'),3.5);mark(g,M,Tk,Math.log10(J(Tk,W)),css('--b'),9);
  R('r2a','J = A₀T² e^(−W/kT)،  A₀ = 1.2×10⁶ A/m²K²');R('r2b','J = '+J(Tk,W).toExponential(2).replace('e','×10^')+' A/m²');R('r2c','ميل ln(J/T²) مقابل 1/T = −W/k');R('r2d','التنغستن W ≈ 4.5 eV؛ الأكاسيد W ≈ 1–2 eV فتبعث عند حرارة أقل');}
 

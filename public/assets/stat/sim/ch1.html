@@ -100,7 +100,7 @@ const sl=(id,out,fmt)=>{const v=+$(id).value;if(out)$(out).textContent=fmt?fmt(v
 const set=(o)=>{for(const k in o)$(k).value=o[k];};
 const deg=Math.PI/180,G=9.8;
 const R=(id,s)=>{const e=$(id);if(!/[؀-ۿ]/.test(s)){e.dir='ltr';e.textContent=s;return;}e.dir='rtl';const esc=x=>x.replace(/&/g,'&amp;').replace(/</g,'&lt;');
- e.innerHTML=s.split(/(?<=[^\u0600-\u06FF\s])\s*[؛،]\s+(?![0-9−±+-])(?![^(]*\))/).map(ln=>ln.split(/(\(?[؀-ۿ](?:[؀-ۿ\s⚠]|\([؀-ۿ\s]*\))*\)?)/).map((p,i)=>{if(i%2)return esc(p);let t=p.trim();if(!t)return p;let lead='';while(/^[:،؛=≈]/.test(t)){lead+=t[0];t=t.slice(1).trimStart();}if(!t)return p;return lead+(lead||/^\s/.test(p)?' ':'')+'<span class="ltr">'+esc(t)+'</span>'+(/\s$/.test(p)?' ':'');}).join('')).join('<br>');};
+ e.innerHTML=s.split(/(?<=[^\u0600-\u06FF\s])\s*[؛،]\s+(?![0-9−±+-])(?![^(]*\))(?![^\s،؛]{1,2}[\s،؛])/).map(ln=>ln.split(/(\(?[؀-ۿ](?:[؀-ۿ\s⚠]|\([؀-ۿ\s]*\))*\)?)/).map((p,i)=>{if(i%2)return esc(p);let t=p.trim();if(!t)return p;let lead='';while(/^[:،؛=≈]/.test(t)){lead+=t[0];t=t.slice(1).trimStart();}if(!t)return p;let tail='';while(/[:،؛]$/.test(t)&&t.length>1){tail=t.slice(-1)+tail;t=t.slice(0,-1).trimEnd();}return lead+(lead||/^\s/.test(p)?' ':'')+'<span class="ltr">'+esc(t)+'</span>'+tail+(/\s$/.test(p)?' ':'');}).join('')).join('<br>');};
 const f2=(v,d)=>{if(!isFinite(v))return '∞';const a=Math.abs(v);if(a!==0&&(a>=1e5||a<1e-3))return v.toExponential(d===undefined?2:d).replace('e','×10^').replace('+','');return v.toFixed(d===undefined?2:d);};
 
 
@@ -139,8 +139,8 @@ let PR=0;['kp1','kp2','kp3'].forEach((id,i)=>$(id).onclick=()=>PR=i);
 function lab1(){const g=ctx('c1'),r=sl('i1r','o1r',v=>v.toFixed(1)),T1=300,Cv=1.5*8.314,Cp=2.5*8.314;let dU,dH,dS,dF,dG,T2=T1;const Rg=8.314;
  if(PR===0){dU=0;dH=0;dS=Rg*Math.log(r);dF=-T1*dS;dG=-T1*dS;}else{T2=T1*r;const C=PR===1?Cv:Cp;dU=Cv*(T2-T1);dH=Cp*(T2-T1);dS=C*Math.log(r);const S1=100;dF=dU-(T2*(S1+dS)-T1*S1);dG=dH-(T2*(S1+dS)-T1*S1);}
  const vals=[['ΔU',dU],['ΔH',dH],['TΔS',PR===0?T1*dS:T2*dS],['ΔF',dF],['ΔG',dG]],mx=Math.max(...vals.map(v=>Math.abs(v[1])),1);const y0=320;seg(g,100,y0,1100,y0,css('--muted'),2);
- vals.forEach(([n,v],i)=>{const x=180+i*190,h=v/mx*230;g.fillStyle=v>=0?css('--b'):css('--r');g.fillRect(x-50,h>=0?y0-h:y0,100,Math.abs(h));text(g,n,x,y0+(h>=0?40:-Math.abs(h)-15)+(h<0?0:0),css('--ink'),'center',22);text(g,(v/1000).toFixed(2)+' kJ',x,h>=0?y0-h-12:y0+Math.abs(h)+28,css('--muted'),'center',16);});
- R('r1a','مول من غاز مثالي أحادي الذرة، T₁ = 300 K'+(PR?'، T₂ = '+T2.toFixed(0)+' K':''));R('r1b','F = U − TS،  G = H − TS،  H = U + PV');R('r1c','dF = −S dT − P dV،  dG = −S dT + V dP');R('r1d','الاتزان: F أصغر ما يمكن (T, V ثابتان)، G أصغر ما يمكن (T, P ثابتان)');}
+ vals.forEach(([n,v],i)=>{const x=180+i*190,h=v/mx*230;g.fillStyle=v>=0?css('--b'):css('--r');g.fillRect(x-50,h>=0?y0-h:y0,100,Math.abs(h));text(g,n,x,h>=0?y0+40:y0-12,css('--ink'),'center',22);text(g,(v/1000).toFixed(2)+' kJ',x,h>=0?y0-h-12:y0+Math.abs(h)+28,css('--muted'),'center',16);});
+ R('r1a','مول من غاز مثالي أحادي الذرة، T₁ = 300 K'+(PR?'، T₂ = '+T2.toFixed(0)+' K، و ΔF وΔG محسوبتان بإنتروبيا ابتدائية S₁ = 100 J/K (قيمة مفترضة)':''));R('r1b','F = U − TS،  G = H − TS،  H = U + PV');R('r1c','dF = −S dT − P dV،  dG = −S dT + V dP');R('r1d','الاتزان: F أصغر ما يمكن (T, V ثابتان)، G أصغر ما يمكن (T, P ثابتان)');}
 
 const LABS={t1:lab1};
 function loop(t){T=reduce?0:t/1000;try{LABS[active]();}catch(e){console.error(e);}requestAnimationFrame(loop);}
