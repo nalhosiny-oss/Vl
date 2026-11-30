@@ -116,7 +116,7 @@ function lab2(){const g=ctx('c2'),rd=sl('i2a','o2a',v=>v.toFixed(2)),w=sl('i2w',
  R('r2a','v = ṙ r̂ + rθ̇ θ̂ = ('+vr.toFixed(2)+')r̂ + ('+vt.toFixed(2)+')θ̂ m/s');R('r2b','a_r = r̈ − rθ̇² = '+ar.toFixed(2)+' m/s²');R('r2c','a_θ = rθ̈ + 2ṙθ̇ = '+at.toFixed(2)+' m/s²  (حد كوريوليس)');R('r2d','r = '+r.toFixed(2)+' m،  θ = '+(th%(2*Math.PI)).toFixed(2)+' rad');
  const cx=600,cy=300,s=Math.min(50,270/(r0+8*Math.abs(rd))),pts=[];/* scaled so the whole 8-s spiral fits */const cap=L=>Math.max(-150,Math.min(150,L));for(let tt=0;tt<=t;tt+=0.02){const rr=r0+rd*tt,a=w*tt;pts.push([cx+rr*s*Math.cos(a),cy-rr*s*Math.sin(a)]);}poly(g,pts,css('--line'),2);const X=cx+r*s*Math.cos(th),Y=cy-r*s*Math.sin(th);
  const ex=[Math.cos(th),-Math.sin(th)],et=[-Math.sin(th),-Math.cos(th)];/* shorten an arrow so its tip stays on the canvas */const AR=(u,L,c,w)=>{let dx=u[0]*L,dy=u[1]*L,k=1;if(X+dx<15)k=Math.min(k,(X-15)/-dx);if(X+dx>1185)k=Math.min(k,(1185-X)/dx);if(Y+dy<15)k=Math.min(k,(Y-15)/-dy);if(Y+dy>555)k=Math.min(k,(555-Y)/dy);k=Math.max(0,k);arrow(g,X,Y,X+dx*k,Y+dy*k,c,w);};AR(ex,cap(vr*80),css('--r'),4);AR(et,cap(vt*25),css('--b'),4);AR(ex,cap(ar*12),css('--o'),3);dot(g,X,Y,10,css('--ink'));dot(g,cx,cy,4,css('--muted'));
- text(g,'أحمر: ṙ r̂ · أزرق: rθ̇ θ̂ · برتقالي: a_r',600,580,css('--muted'),'center',18,true);}
+ text(g,'أحمر: ṙ r̂ · أزرق: rθ̇ θ̂ · برتقالي: a_r',1185,585,css('--muted'),'right',18,true);}
 
 const LABS={t1:lab1,t2:lab2};
 function loop(t){T=reduce?0:t/1000;try{LABS[active]();}catch(e){console.error(e);}requestAnimationFrame(loop);}

@@ -214,7 +214,7 @@ function lab4(t){const g=$('c4').getContext('2d');g.clearRect(0,0,1200,620);cons
  /* list of J */
  const X=700;txt(g,'قيم J الممكنة:',1140,60,css('--ink'),'right',20,1,1);txt(g,'|j₁ − j₂| ≤ J ≤ j₁ + j₂',1140,92,css('--ink'),'right',20);
  Js.forEach((j,i)=>{const y=120+i*52+10;g.fillStyle=Math.abs(j-J)<1e-9?'rgba(184,134,43,.18)':css('--chip');g.fillRect(X,y,440,42);txt(g,'J = '+fr(j),X+420,y+28,css('--ink'),'right',20,0,1);txt(g,'عدد الحالات 2J + 1 = '+(2*j+1),X+250,y+28,css('--ink'),'right',18,1);});
- const yb=140+Js.length*52;txt(g,'مجموع الحالات:',X+420,yb+20,css('--golddk'),'right',20,1,1);txt(g,sum+' = ('+(2*a+1)+') × ('+(2*b+1)+')',X+420,yb+52,css('--golddk'),'right',20,1,1);
+ const yb=140+Js.length*52;txt(g,'مجموع الحالات:',X+420,yb+20,css('--golddk'),'right',20,1,1);txt(g,(2*a+1)+' × '+(2*b+1)+' = '+sum,X+420,yb+52,css('--golddk'),'right',20,0,1);
  $('r4').innerHTML='<span class="eq">|J| = √(J(J+1)) ħ = '+H(mJ,3)+' ħ</span><span class="eq">J = '+Js.map(fr).join(', ')+'</span><div class="note">عدد الحالات لا يتغير بالازدواج: هو '+sum+' قبل الجمع وبعده، وإنما يُعاد تنظيمها في مستويات J.</div>';}
 
 const LABS={t1:lab1,t2:lab2,t3:lab3,t4:lab4};const ANIM=new Set(["t4"]);let T0=performance.now();

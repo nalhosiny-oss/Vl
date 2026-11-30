@@ -311,7 +311,7 @@ function e2() {
   const snr = ex / Math.sqrt(ex + sr * sr);
   $('e2fr').previousElementSibling.textContent = 'A recorded fringe pattern (32-pixel period) — SNR at the peaks ≈ ' + fmt(snr, 3) + (ex > FW ? ' — peaks clipped at the full well' : '');
   plot($('e2fr'), [{ x: linspace(0, Npx - 1, Npx), y: row, color: C.teal, width: 1.2, label: 'recorded (electrons)' }, { x: linspace(0, Npx - 1, Npx), y: ideal, color: C.navy, width: 1, dash: [5, 4], label: 'noise-free' }],
-    { xmin: 0, xmax: Npx - 1, ymin: Math.min(0, ...row), ymax: Math.max(...row, ...ideal) * 1.1 + 1, xlabel: 'Pixel', ylabel: 'Signal  [e⁻]', legend: true });
+    { xmin: 0, xmax: Npx - 1, ymin: Math.min(0, ...row), ymax: Math.max(...row, ...ideal) * 1.4 + 1, xlabel: 'Pixel', ylabel: 'Signal  [e⁻]', legend: true });
 }
 
 // ================= Experiment 3 =================

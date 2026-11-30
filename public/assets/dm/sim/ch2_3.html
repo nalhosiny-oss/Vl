@@ -107,9 +107,9 @@ function run(){const a=+$('a').value,c=+$('c').value,m=+$('mm').value,x0=+$('x0'
  // plane detector
  const h=$('pl').getContext('2d');h.clearRect(0,0,800,260);const bins=new Array(160).fill(0);let nt=0;
  for(let i=0;i+2<Math.min(N,30000);i+=3){const w=9*R[i]-6*R[i+1]+R[i+2];const b=Math.floor((w+6)/16*160);if(b>=0&&b<160){bins[b]++;nt++}}
- const bm=Math.max(...bins);h.fillStyle='#2E6F8E';for(let b=0;b<160;b++){const hh=bins[b]/bm*200;h.fillRect(40+b*4.6,225-hh,3.6,hh)}
+ const bm=Math.max(...bins);h.fillStyle='#2E6F8E';for(let b=0;b<160;b++){const hh=bins[b]/bm*160;h.fillRect(40+b*4.6,225-hh,3.6,hh)}
  h.strokeStyle='#5A5650';h.beginPath();h.moveTo(40,225);h.lineTo(780,225);h.stroke();h.fillStyle='#5A5650';h.font=Math.round(14*800/Math.max(300,$('pl').clientWidth||800))+'px Calibri';/* readable at the displayed size */
- for(let t=-6;t<=10;t+=2)h.fillText(t,40+(t+6)/16*736-5,245);h.fillText('9u(k) − 6u(k+1) + u(k+2)',300,18);
- const spikes=bins.filter(b=>b>0).length;h.fillText(spikes<=20?'only '+spikes+' occupied bins → planes':'spread out → no plane structure',560,18)}
+ for(let t=-6;t<=10;t+=2)h.fillText(t,40+(t+6)/16*736-5,245);h.textAlign='left';h.fillText('9u(k) − 6u(k+1) + u(k+2)',40,20);
+ const spikes=bins.filter(b=>b>0).length;h.textAlign='right';h.fillText(spikes<=20?'only '+spikes+' occupied bins → planes':'spread out → no plane structure',780,46);h.textAlign='left'}
 $('go').onclick=run;$('n').addEventListener('change',run);$('n').oninput();run();
 </script><script>(function(){document.documentElement.classList.add("vl-solo");function s(){try{parent.postMessage({__vlh:Math.ceil(document.body.getBoundingClientRect().height+24),id:"f4"},"*")}catch(e){}}addEventListener("load",s);addEventListener("click",function(){setTimeout(s,50);setTimeout(s,400)},true);if(window.ResizeObserver)new ResizeObserver(s).observe(document.body||document.documentElement);setInterval(s,1200);s();})()</script></body></html>
