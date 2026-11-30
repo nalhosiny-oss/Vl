@@ -120,11 +120,14 @@ function lab1(){const g=ctx('c1'),L=sl('i1L','o1L',v=>v.toFixed(1))*1e-3,f=sl('i
  const X0=60,Y0=520,w=1080;axes(g,X0,Y0,X0+w,60);curve(g,q=>{const v=(q-X0)/w*2-1;return Y0-420*Math.exp(-((v/0.4)**2));},X0,X0+w,css('--b'),3);const span=bw*2.5,sp=df/span*w;if(sp>3){for(let k=-60;k<=60;k++){const px=X0+w/2+k*sp;if(px<X0||px>X0+w)continue;const v=(px-X0)/w*2-1,gv=Math.exp(-((v/0.4)**2));seg(g,px,Y0,px,Y0-420*gv,css('--o'),3);}}else text(g,'الأنماط متقاربة جداً بهذا المقياس',600,300,css('--muted'),'center',22,1);}
 $('p2a').onclick=()=>{$('i2a').value=-400;$('i2b').value=200;$('i2L').value=50;};$('p2b').onclick=()=>{$('i2a').value=150;$('i2b').value=-100;$('i2L').value=50;};$('p2c').onclick=()=>{$('i2a').value=1000;$('i2b').value=1000;};
 function lab2(){const Rf=(i,o)=>{let v=sl(i,o);if(Math.abs(v)>=1000){$(o).textContent='∞ (مستوية)';return Infinity;}if(v===0){$(i).value=5;v=5;$(o).textContent='5';}return v;};const g=ctx('c2'),R1=Rf('i2a','o2a'),R2=Rf('i2b','o2b'),L=sl('i2L','o2L'),g1=1-L/R1,g2=1-L/R2,p=g1*g2,ok=p>=0&&p<=1;
- $('r2a').textContent='g₁ = '+g1.toFixed(3)+',  g₂ = '+g2.toFixed(3)+',  g₁g₂ = '+p.toFixed(3);$('r2b').className='';$('r2b').textContent=ok?'المرنان مستقر':'المرنان غير مستقر';
+ $('r2a').textContent='g₁ = '+g1.toFixed(3)+',  g₂ = '+g2.toFixed(3)+',  g₁g₂ = '+p.toFixed(3);$('r2b').className='';$('r2b').textContent=ok?(Math.abs(p-1)<0.005||Math.abs(p)<0.005?'على حافة الاستقرار (g₁g₂ = '+(Math.abs(p)<0.005?'0':'1')+'): مستقر حدّيًا':'المرنان مستقر'):'المرنان غير مستقر';
  const cx=600,cy=300,s=90;for(let a=-3;a<=3;a+=0.04)for(let b=-3;b<=3;b+=0.04){const q=a*b;if(q>=0&&q<=1){g.fillStyle='rgba(31,91,214,.25)';g.fillRect(cx+a*s,cy-b*s,4,4);}}seg(g,cx-3*s,cy,cx+3*s,cy,css('--muted'),2);seg(g,cx,cy-3*s,cx,cy+3*s,css('--muted'),2);
  dot(g,cx+Math.max(-3.2,Math.min(3.2,g1))*s,cy-Math.max(-3.2,Math.min(3.2,g2))*s,10,ok?css('--o'):css('--r'));text(g,'g₁',cx+3*s+20,cy+8,css('--muted'));text(g,'g₂',cx,cy-3*s-10,css('--muted'),'center');}
 function lab3(){const g=ctx('c3'),f=sl('i3f','o3f',v=>v.toFixed(2))*1e14,df=sl('i3d','o3d',v=>v.toFixed(2))*1e6,Q=f/df,tau=1/(2*Math.PI*df);$('r3a').textContent='Q = f/Δf = '+sci(Q);$('r3b').textContent='τ = 1/(2πΔf) = '+sci(tau)+' s';
- const X0=60,Y0=300,w=1080;seg(g,X0,Y0,X0+w,Y0,css('--grid'),2);const k=Math.min(8,Math.max(0.3,Math.log10(Q)-4));curve(g,q=>{const s=(q-X0)/w;return Y0-200*Math.exp(-s*6/k)*Math.sin(s*160);},X0,X0+w,css('--o'),2.5);}
+ /* field E ∝ e^(−t/2τ) cos(2πft), energy ∝ e^(−t/τ); time axis in units of τ (carrier drawn with far fewer cycles than the real Q/2π per τ) */const X0=80,Y0=300,w=1060,A=220,tx=u=>X0+u/5*w;seg(g,X0,Y0,X0+w,Y0,css('--grid'),2);seg(g,X0,Y0-A-10,X0,Y0+A+10,css('--muted'),1.5);
+ curve(g,q=>{const u=(q-X0)/w*5;return Y0-A*Math.exp(-u/2)*Math.cos(2*Math.PI*u*6);},X0,X0+w,css('--o'),2);curve(g,q=>Y0-A*Math.exp(-(q-X0)/w*5/2),X0,X0+w,css('--b'),2);curve(g,q=>Y0+A*Math.exp(-(q-X0)/w*5/2),X0,X0+w,css('--b'),2);curve(g,q=>Y0-A*Math.exp(-(q-X0)/w*5),X0,X0+w,css('--r'),2,1);
+ for(let u=0;u<=5;u++){seg(g,tx(u),Y0+A+10,tx(u),Y0+A+18,css('--muted'),1.5);text(g,u+'τ',tx(u),Y0+A+40,css('--muted'),'center',18);}text(g,'t',X0+w,Y0+A+62,css('--muted'),'right',18);
+ text(g,'أزرق: غلاف المجال e^(−t/2τ) · أحمر: الطاقة e^(−t/τ)',X0+w,40,css('--muted'),'right',18,1);text(g,'التذبذب مرسوم بعدد دورات أقل؛ الحقيقي ≈ Q/2π = '+sci(Q/(2*Math.PI))+' دورة في كل τ',X0+w,64,css('--muted'),'right',16,1);}
 function lab4(){const g=ctx('c4'),m=sl('i4m','o4m'),n=sl('i4n','o4n');$('r4a').textContent='TEM'+m+''+n;const H=(k,u)=>k===0?1:k===1?2*u:k===2?4*u*u-2:8*u*u*u-12*u;let mx=0;const vals=[];
  for(let gy=-60;gy<=60;gy++)for(let gx=-60;gx<=60;gx++){const u=gx/22,v=gy/22,I=(H(m,u)*H(n,v))**2*Math.exp(-(u*u+v*v));vals.push([gx,gy,I]);if(I>mx)mx=I;}vals.forEach(([a,b,I])=>{if(I/mx>0.02){g.fillStyle='rgba(200,50,47,'+(I/mx).toFixed(2)+')';g.fillRect(600+a*4,300+b*4,4,4);}});}
 
@@ -220,18 +223,18 @@ function lab6(){const g=Ng('c6'),g0=Nv('i6g','o6g',v=>v.toFixed(3)),L=Nv('i6L','
   const xs=[],ys=[];for(let i=0;i<=60;i++){const xi=Math.pow(10,-3+5*i/60);const r=amp(g0,L,xi)[1];xs.push(xi);ys.push(r[r.length-1]/xi);}
   const H=Nfr(g,{x0:680,y0:520,w:480,h:430,xa:1e-3,xb:1e2,ya:1,yb:Math.max(G0*1.15,1.5),logx:1,logy:1,xt:[1e-3,1e-2,1e-1,1,10,100],xf:v=>String(v),yt:[1,G0].map(v=>+v.toPrecision(2)),yf:v=>Nsci(v,1),xl:'I_in/I_s',yl:'الكسب G',yr:1});
   Narr(g,H,xs,ys,Nc('--b'),3);Ndot(g,H.X(x),H.Y(Gs),9,Nc('--o'));Nln(g,H.X(1),H.Y(1),H.X(1),H.Y(G0),mu,1.5,[5,5]);Ntx(g,'I = I_s',H.X(1)+6,H.Y(G0)+22,mu,'left',16);}
- else{const gth=Math.log(1/R2)/(2*L),I=[1e-6],gg=[g0];let In=1e-6;for(let n=0;n<300;n++){In=In*R2*Math.exp(2*L*g0/(1+In));I.push(In);gg.push(g0/(1+In));}
+ else{const gth=Math.log(1/R2)/(2*L),I=[1e-6],gg=[g0];let In=1e-6;const nsl=Math.min(400,Math.max(1,Math.ceil(2*L*g0/0.2)));for(let n=0;n<300;n++){/* saturate gain slice by slice along the round trip (no overshoot at high gain) */let gs=0;for(let j=0;j<nsl;j++){const gj=g0/(1+In);In*=Math.exp(2*L*gj/nsl);gs+=gj/nsl;}In*=R2;I.push(In);gg.push(gs);}
   const Iss=g0/gth-1;Nro('r6a','كسب العتبة g_th = ln(1/R₁R₂)/(2L) = '+Nsci(gth)+' cm⁻¹');
   Nro('r6b',Iss>0?'الشدة المستقرة داخل المرنان: I/I_s = g₀/g_th − 1 = '+Nsci(Iss):'g₀ < g_th: تحت العتبة، لا تنشأ ذبذبة');
   Nro('r6c',Iss>0?'الخرج عبر المرآة: I_out/I_s = (1 − R₂)·I/I_s = '+Nsci((1-R2)*Iss)+' ؛ الكسب يستقر عند g_th':'زد g₀ أو L، أو ارفع R₂');
   const ns=I.map((_,i)=>i),top=Math.max(Iss*1.25,1e-3);
-  const F=Nfr(g,{x0:110,y0:520,w:430,h:430,xa:0,xb:300,ya:0,yb:top,xt:[0,100,200,300],yt:[0],xl:'عدد الدورات',xr:1,yl:'I/I_s'});Narr(g,F,ns,I,Nc('--o'),3);if(Iss>0)Nln(g,F.X(0),F.Y(Iss),F.X(300),F.Y(Iss),mu,1.5,[6,6]);
+  const F=Nfr(g,{x0:110,y0:520,w:430,h:430,xa:0,xb:300,ya:0,yb:top,xt:[0,100,200,300],yt:[0,+(top/2).toPrecision(2),+top.toPrecision(2)].filter(v=>v<=top),xl:'عدد الدورات',xr:1,yl:'I/I_s'});Narr(g,F,ns,I,Nc('--o'),3);if(Iss>0)Nln(g,F.X(0),F.Y(Iss),F.X(300),F.Y(Iss),mu,1.5,[6,6]);
   const H=Nfr(g,{x0:680,y0:520,w:480,h:430,xa:0,xb:300,ya:0,yb:g0*1.15,xt:[0,100,200,300],yt:[0,+g0.toFixed(3)],xl:'عدد الدورات',xr:1,yl:'الكسب g (cm⁻¹)',yr:1});Narr(g,H,ns,gg,Nc('--b'),3);Nln(g,H.X(0),H.Y(gth),H.X(300),H.Y(gth),Nc('--r'),2,[6,6]);Ntx(g,'g_th',H.X(300)-4,H.Y(gth)-8,Nc('--r'),'right',18);}}
 
 /* 7 طرق الضخ */
 const P7=[{n:'ضوئي: مصباح وميضي',d:'ضوء أبيض واسع الطيف، لا يمتص الوسط إلا جزءًا صغيرًا منه، والباقي حرارة.',ex:'الياقوت، Nd:YAG التقليدي',e:'نحو 1 – 3%',lp:550,ll:694.3,opt:1},
  {n:'ضوئي: ديود ليزر',d:'طول موجي ضيق يطابق نطاق امتصاص الوسط، فيُمتص معظمه.',ex:'Nd:YAG و Nd:YVO₄، ليزرات الألياف Yb',e:'نحو 10 – 30% (وأكثر لليزرات الألياف)',lp:808,ll:1064,opt:1},
- {n:'كهربائي: تفريغ غازي',d:'إلكترونات معجّلة تصطدم بالذرات أو الجزيئات فتثيرها، ثم تنتقل الطاقة بالتصادم.',ex:'He-Ne، Ar⁺، CO₂، الإكسايمر',e:'من 0.1% (He-Ne) إلى 10 – 20% (CO₂)',opt:0},
+ {n:'كهربائي: تفريغ غازي',d:'إلكترونات معجّلة تصطدم بالذرات أو الجزيئات فتثيرها، ثم تنتقل الطاقة بالتصادم.',ex:'He-Ne، Ar⁺، CO₂، الإكسايمر',e:'من 0.1% (He-Ne) إلى 10 – 30% (CO₂)',opt:0},
  {n:'كهربائي: حقن تيار',d:'تيار يحقن إلكترونات وفجوات في الوصلة pn فتتحد وتبعث فوتونات.',ex:'ليزرات أشباه الموصلات (الديود)',e:'نحو 30 – 60% وأكثر',opt:0},
  {n:'كيميائي',d:'تفاعل كيميائي ينتج جزيئات في حالة مثارة مباشرة، فالطاقة من التفاعل نفسه.',ex:'HF و DF، ليزر الأكسجين-اليود (COIL)',e:'قدرات عالية جدًا دون مصدر كهربائي كبير',opt:0},
  {n:'نووي',d:'شظايا الانشطار أو الإشعاع النووي تؤيّن الغاز وتثيره.',ex:'ليزرات بحثية تجريبية',e:'تجريبي',opt:0}];
@@ -239,7 +242,7 @@ let K7=1;Npick('[data-k7]',b=>{K7=+b.dataset.k7;const p=P7[K7];if(p.opt)Nset({i7
 function lab7(){const g=Ng('c7'),p=P7[K7],lp=Nv('i7p','o7p',v=>v.toFixed(0)),ll=Nv('i7l','o7l',v=>v.toFixed(0)),eq=lp/ll,ok=p.opt&&lp<ll;
  N$('i7p').disabled=!p.opt;N$('i7l').disabled=!p.opt;
  Nro('r7a',p.n+': '+p.d);Nro('r7b','أمثلة: '+p.ex+' ؛ الكفاءة الكلية النموذجية: '+p.e);
- Nro('r7c',p.opt?(ok?'العيب الكمي: η_q = λ_p/λ_L = '+(eq*100).toFixed(1)+'% ، ويتحول '+((1-eq)*100).toFixed(1)+'% من طاقة كل فوتون ضخ إلى حرارة':'يجب أن يكون λ_p أقصر من λ_L'):'الكفاءة الكمية تُحسب هنا من مستويات الوسط (انظر الفصل السابع)');
+ Nro('r7c',p.opt?(ok?'الكفاءة الكمية: η_q = λ_p/λ_L = '+(eq*100).toFixed(1)+'% ، والعيب الكمي 1 − λ_p/λ_L = '+((1-eq)*100).toFixed(1)+'% يتحول إلى حرارة':'يجب أن يكون λ_p أقصر من λ_L'):'الكفاءة الكمية تُحسب هنا من مستويات الوسط (انظر الفصل السابع)');
  const ink=Nc('--ink'),mu=Nc('--muted'),t=Nnow(),yT=140,yU=230,yL=470,yG=540;
  Nlev(g,yT,620,900,ink,3);Nlev(g,yU,620,900,ink,4);Nlev(g,yL,620,900,ink,4);Nlev(g,yG,620,900,ink,4);
  Ntx(g,'مستوى الضخ',910,yT+6,mu,'left',17,0);Ntx(g,'E₂',910,yU+6,ink,'left',20);Ntx(g,'E₁',910,yL+6,ink,'left',20);Ntx(g,'E₀',910,yG+6,ink,'left',20);

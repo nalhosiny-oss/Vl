@@ -117,13 +117,13 @@ function wl(l){if(l<380||l>750)return css('--r');const t=[[380,[130,0,200]],[440
 document.querySelectorAll('[data-eg]').forEach(b=>b.onclick=()=>{$('i1e').value=b.dataset.eg;});
 function lab1(){const g=ctx('c1'),Eg=sl('i1e','o1e',v=>v.toFixed(2)),l=1240/Eg;$('r1a').textContent='λ = hc/Eg = 1240/Eg = '+l.toFixed(0)+' nm';$('r1b').className='';$('r1b').textContent=l>750?'تحت الحمراء':l<380?'فوق البنفسجية':'مرئي';
  g.fillStyle='rgba(31,91,214,.25)';g.fillRect(200,60,800,150);g.fillStyle='rgba(200,50,47,.25)';g.fillRect(200,390,800,150);const gap=Math.min(170,Eg*55);seg(g,200,300-gap/2,1000,300-gap/2,css('--b'),3);seg(g,200,300+gap/2,1000,300+gap/2,css('--r'),3);arrow(g,1050,300+gap/2,1050,300-gap/2,css('--ink'),3);text(g,'Eg',1070,308,css('--ink'));seg(g,1000,300,1180,300,wl(l),8);}
-const LS=[['He-Ne','632.8 nm','غاز (ذرات متعادلة)','≈ 0.1%'],['Ar⁺','488 / 514.5 nm','غاز (أيونات)','≈ 0.1%'],['CO₂','10.6 / 9.6 μm','غاز (جزيئات)','≈ 30%'],['صبغة','قابل للتوليف 390–1500 nm','سائل','≈ 10–20%'],['الياقوت','694.3 nm','صلب (ثلاثي المستويات)','< 1%'],['Nd:YAG','1064 nm','صلب (رباعي المستويات)','≈ 2–5%'],['ديود','حسب Eg','شبه موصل','حتى 70%']];let ls=0;
+const LS=[['He-Ne','632.8 nm','غاز (ذرات متعادلة)','≈ 0.1%'],['Ar⁺','488 / 514.5 nm','غاز (أيونات)','≈ 0.1%'],['CO₂','10.6 / 9.6 μm','غاز (جزيئات)','≈ 10–30%'],['صبغة','قابل للتوليف 390–1500 nm','سائل','≈ 10–20%'],['الياقوت','694.3 nm','صلب (ثلاثي المستويات)','< 1%'],['Nd:YAG','1064 nm','صلب (رباعي المستويات)','≈ 2–5%'],['ديود','حسب Eg','شبه موصل','حتى 70%']];let ls=0;
 document.querySelectorAll('[data-ls]').forEach(b=>b.onclick=()=>{ls=+b.dataset.ls;});
 function lab2(){const g=ctx('c2'),[n,l,ty,ef]=LS[ls];$('r2a').className='';$('r2b').className='';$('r2c').className='';$('r2a').textContent=n+' — الطول الموجي: '+l;$('r2b').textContent='نوع الوسط: '+ty;$('r2c').textContent='الكفاءة التقريبية: '+ef;
- const effs=[0.1,0.1,30,15,0.5,3,70];effs.forEach((e,i)=>{const hh=Math.max(4,Math.log10(e*10)/Math.log10(700)*420);g.fillStyle=i===ls?css('--o'):css('--fill');g.fillRect(120+i*145,520-hh,100,hh);text(g,LS[i][0],170+i*145,555,css('--ink'),'center',20);});text(g,'الكفاءة (مقياس لوغاريتمي)',1150,40,css('--muted'),'right',18,1);}
+ const effs=[0.1,0.1,20,15,0.5,3,70],yh=v=>(Math.log10(v)+2)/4*420;[0.01,0.1,1,10,100].forEach(v=>{seg(g,95,520-yh(v),1150,520-yh(v),css('--grid'),1);text(g,v+'%',90,526-yh(v),css('--muted'),'right',16);});effs.forEach((e,i)=>{const hh=Math.max(4,yh(e));g.fillStyle=i===ls?css('--o'):css('--fill');g.fillRect(120+i*145,520-hh,100,hh);text(g,LS[i][0],170+i*145,555,css('--ink'),'center',20);});text(g,'الكفاءة (مقياس لوغاريتمي)',1150,40,css('--muted'),'right',18,1);}
 let dy=[500,700];document.querySelectorAll('[data-dy]').forEach(b=>b.onclick=()=>{dy=b.dataset.dy.split('-').map(Number);});
 function lab3(){const g=ctx('c3'),u=sl('i3t','o3t',v=>v.toFixed(2)),l=dy[0]+(dy[1]-dy[0])*u;$('r3a').textContent='λ = '+l.toFixed(0)+' nm  (المدى '+dy[0]+'–'+dy[1]+' nm)';
- for(let q=380;q<=750;q+=2){g.fillStyle=wl(q);g.globalAlpha=(q>=dy[0]&&q<=dy[1])?1:0.15;g.fillRect(100+(q-380)/370*1000,200,6,120);}g.globalAlpha=1;seg(g,100+(Math.min(750,l)-380)/370*1000,180,100+(Math.min(750,l)-380)/370*1000,340,css('--ink'),4);g.fillStyle=wl(l);g.beginPath();g.arc(600,460,50,0,7);g.fill();}
+ for(let q=380;q<=750;q+=2){g.fillStyle=wl(q);g.globalAlpha=(q>=dy[0]&&q<=dy[1])?1:0.15;g.fillRect(100+(q-380)/370*1000,200,6,120);}g.globalAlpha=1;for(let q=400;q<=700;q+=50){seg(g,100+(q-380)/370*1000,320,100+(q-380)/370*1000,330,css('--muted'),2);text(g,q+' nm',100+(q-380)/370*1000,354,css('--muted'),'center',16);}seg(g,100+(Math.min(750,l)-380)/370*1000,180,100+(Math.min(750,l)-380)/370*1000,340,css('--ink'),4);g.fillStyle=wl(l);g.beginPath();g.arc(600,460,50,0,7);g.fill();}
 
 /* ===== إضافات نوفمبر 2026: أدوات رسم مشتركة ===== */
 const N$=id=>document.getElementById(id);
@@ -183,7 +183,7 @@ const G4=[{n:'He-Ne (ذري)',lam:632.8,Ep:20.61,act:'0.1%',top:22,
   L:[],R:[{x:560,E:0,t:'Ar: الأرضي'},{x:560,E:15.76,t:'Ar⁺: الأرضي'},{x:560,E:35.44,t:'Ar⁺: 4p'},{x:560,E:32.9,t:'Ar⁺: 4s'}],
   pump:[560,0,35.44],xfer:null,las:[35.44,32.9],dec:[[32.9,15.76]],
   note:'تصادمات إلكترونية متتالية: تأيين الذرة أولًا ثم إثارة الأيون، فيلزم تيار تفريغ كبير جدًا.'},
- {n:'CO₂ (جزيئي)',lam:10600,Ep:0.291,act:'10 – 20%',top:0.34,
+ {n:'CO₂ (جزيئي)',lam:10600,Ep:0.291,act:'10–30%',top:0.34,
   L:[{x:200,E:0,t:'N₂: v = 0'},{x:200,E:0.289,t:'N₂: v = 1'}],
   R:[{x:560,E:0,t:'CO₂: 00⁰0'},{x:560,E:0.291,t:'CO₂: 00⁰1'},{x:560,E:0.172,t:'CO₂: 10⁰0'},{x:560,E:0.159,t:'CO₂: 02⁰0'},{x:560,E:0.083,t:'CO₂: 01¹0'}],
   pump:[200,0,0.289],xfer:[0.289,0.291],las:[0.291,0.172],las2:[0.291,0.159],dec:[[0.172,0.083],[0.159,0.083],[0.083,0]],
@@ -191,7 +191,7 @@ const G4=[{n:'He-Ne (ذري)',lam:632.8,Ep:20.61,act:'0.1%',top:22,
 let K4=0;Npick('[data-g4]',b=>{K4=+b.dataset.g4;});
 function lab4(){const g=Ng('c4'),d=G4[K4],Eph=1239.84/d.lam,eq=Eph/d.Ep,ink=Nc('--ink'),mu=Nc('--muted'),ph=Nnow()*8,Y=E=>540-E/d.top*470;
  Nro('r4a',d.n+': λ = '+Nlam(d.lam)+(d.las2?' و 9.4 μm':'')+' ، طاقة الفوتون = '+Nsci(Eph,3)+' eV');
- Nro('r4b','الحد الأعلى للكفاءة الكمية = E_photon/E_excitation = '+Nsci(Eph,3)+' / '+Nsci(d.Ep,3)+' = '+(eq*100).toFixed(1)+'% ؛ الكفاءة الفعلية النموذجية '+d.act);
+ Nro('r4b','الحد الأعلى للكفاءة الكمية = E_ph/E_exc = '+Nsci(Eph,3)+' / '+Nsci(d.Ep,3)+' = '+(eq*100).toFixed(1)+'% ؛ الكفاءة الفعلية النموذجية '+d.act);
  Nro('r4c',d.note);
  d.L.forEach(l=>{Nlev(g,Y(l.E),l.x,l.x+200,ink,3);Ntx(g,l.t,l.x-10,Y(l.E)+6+(l.dy||0),mu,'right',16);});d.R.forEach(l=>{Nlev(g,Y(l.E),l.x,l.x+220,ink,3);Ntx(g,l.t,l.x+230,Y(l.E)+6+(l.dy||0),mu,'left',16);});
  Nar(g,d.pump[0]+40,Y(d.pump[1]),d.pump[0]+40,Y(d.pump[2])+3,Nc('--b'),4);Ntx(g,'تصادم إلكتروني',d.pump[0]+50,(Y(d.pump[1])+Y(d.pump[2]))/2,Nc('--b'),'left',17,1);
@@ -213,7 +213,7 @@ function lab5(){const g=Ng('c5'),d=S5[K5],T=Nv('i5T','o5T',v=>v.toFixed(0)),ink=
  const occ=d.lowE===0?1:Math.exp(-d.lowE*1.4388/T),eq=d.lp/d.lam;
  Nro('r5a',d.n+' — '+d.type+' ؛ λ = '+d.lam+' nm'+(d.tune?' ، '+d.tune:'')+' ؛ عمر المستوى العلوي τ = '+Ntime(d.tau));
  Nro('r5b','الكسر الحراري في المستوى الأدنى لليزر عند '+T.toFixed(0)+' K ≈ '+(d.lowE===0?'1 (هو المستوى الأرضي نفسه)':Nsci(occ)));
- Nro('r5c',(d.lowE===0?'للانقلاب السكاني يجب ضخ أكثر من نصف الأيونات':'يكفي ضخ جزء ضئيل من الأيونات للانقلاب السكاني')+' ؛ العيب الكمي λ_p/λ_L = '+(eq*100).toFixed(0)+'%');
+ Nro('r5c',(d.lowE===0?'للانقلاب السكاني يجب ضخ أكثر من نصف الأيونات':'يكفي ضخ جزء ضئيل من الأيونات للانقلاب السكاني')+' ؛ الكفاءة الكمية λ_p/λ_L = '+(eq*100).toFixed(0)+'% (العيب الكمي '+((1-eq)*100).toFixed(0)+'%)');
  d.bands.forEach(b=>{g.fillStyle=Nfill();g.fillRect(160,Y(b[1]),330,Y(b[0])-Y(b[1]));g.strokeStyle=ink;g.lineWidth=1.5;g.strokeRect(160,Y(b[1]),330,Y(b[0])-Y(b[1]));Ntx(g,b[2],500,(Y(b[0])+Y(b[1]))/2+6,mu,'left',16);});
  d.lv.forEach(l=>{Nlev(g,Y(l.E),160,490,ink,4);Ntx(g,l.t,500,Y(l.E)+6,mu,'left',16);});
  const pt=d.bands[d.bands.length-1],pe=1239.84/d.lp;Nar(g,200,Y(0),200,Y(pe)+3,Nc('--b'),5);Ntx(g,'ضخ '+d.lp+' nm',190,(Y(0)+Y(pe))/2,Nc('--b'),'right',17,1);
@@ -228,7 +228,7 @@ function lab6(){const g=Ng('c6'),E=Math.pow(10,+N$('i6E').value),lu=Nv('i6u','o6
  const gam=1+E/0.511,lam=lu/(2*gam*gam)*(1+K*K/2),nm=lam*1e9,Eph=1239.84/nm,band=nm<10?'أشعة سينية':nm<400?'فوق بنفسجية':nm<=700?'مرئي':nm<1e6?'تحت الحمراء':'موجات ميكروية';
  Nro('r6a','γ = 1 + E/(m_e c²) = '+Nsci(gam,3)+' ؛ λ = (λ_u/2γ²)(1 + K²/2) = '+Nlam(nm)+'  ('+band+')');
  Nro('r6b','طاقة الفوتون = '+Nsci(Eph,3)+' eV');
- Nro('r6c','مقارنة بليزر مرئي 600 nm: معدل الانبعاث التلقائي A ∝ ν³ أكبر بـ '+Nsci(Math.pow(600/nm,3))+' مرة، فيصعب الانقلاب السكاني');
+ Nro('r6c',(nm<600?'مقارنة بليزر مرئي 600 nm: معدل الانبعاث التلقائي A ∝ ν³ أكبر بـ '+Nsci(Math.pow(600/nm,3))+' مرة، فيصعب الانقلاب السكاني':'مقارنة بليزر مرئي 600 nm: معدل الانبعاث التلقائي A ∝ ν³ أصغر بـ '+Nsci(Math.pow(nm/600,3))+' مرة، فلا يمثل عائقًا هنا'));
  const ink=Nc('--ink'),mu=Nc('--muted'),t=Nnow(),n=12,x0=120,w=960,per=w/n;
  for(let i=0;i<n;i++){const N_=i%2===0;g.fillStyle=N_?Nc('--r'):Nc('--b');g.fillRect(x0+i*per+4,150,per-8,50);g.fillStyle=N_?Nc('--b'):Nc('--r');g.fillRect(x0+i*per+4,400,per-8,50);Ntx(g,N_?'N':'S',x0+i*per+per/2,182,'#fff','center',20);Ntx(g,N_?'S':'N',x0+i*per+per/2,432,'#fff','center',20);}
  const amp=Math.min(80,18*K),yp=x=>300+amp*Math.sin(2*Math.PI*(x-x0)/(2*per));g.beginPath();for(let x=40;x<=x0+w;x+=4)g.lineTo(x,x<x0?300:yp(x));g.strokeStyle=mu;g.lineWidth=1.5;g.setLineDash([4,4]);g.stroke();g.setLineDash([]);

@@ -170,10 +170,10 @@ function lab1(){const g=$('c1').getContext('2d');g.clearRect(0,0,1200,600);const
  const L=60,Rx=560,y0=180;g.fillStyle=css('--o');g.globalAlpha=.12+.25*Math.min(1,P/3);g.fillRect(L+20,y0-70,Rx-L-40,140);g.globalAlpha=1;g.strokeStyle=css('--ink');g.lineWidth=2;g.strokeRect(L+20,y0-70,Rx-L-40,140);
  seg(g,L,y0-110,L,y0+110,css('--ink'),10);seg(g,Rx,y0-110,Rx,y0+110,css('--muted'),3+5*R);const n=P>Pth?Math.min(10,2+out*3):1;
  for(let i=0;i<n;i++){const s=((T*0.5+i/n)%1)*2,xp=s<1?L+20+s*(Rx-L-40):Rx-20-(s-1)*(Rx-L-40),yy=y0-50+i*10;seg(g,xp-30,yy,xp,yy,css('--o'),2);}
- if(out>0)seg(g,Rx+6,y0,Rx+6+Math.min(500,80+out*100),y0,css('--o'),2+Math.min(14,out*4));
+ if(out>0)seg(g,Rx+6,y0,Rx+6+Math.min(90,40+out*30),y0,css('--o'),2+Math.min(14,out*4));
  const X0=680,Y0=540,gx=460,gy=380;seg(g,X0,Y0,X0+gx,Y0,css('--muted'),2);seg(g,X0,Y0,X0,Y0-gy,css('--muted'),2);curve(g,q=>{const p=(q-X0)/gx*3;return Y0-Math.min(gy,Math.max(0,p-Pth)*(1-R)/loss*3*40);},X0,X0+gx,css('--o'),3);
  seg(g,X0+Pth/3*gx,Y0,X0+Pth/3*gx,Y0-gy,css('--ink'),1.5,[5,5]);g.fillStyle=css('--b');g.beginPath();g.arc(X0+P/3*gx,Y0-Math.min(gy,out*40),8,0,7);g.fill();
- text(g,'الضخ',X0+gx,Y0+30,css('--muted'),'center',20,1);text(g,'القدرة الخارجة',X0,Y0-gy-12,css('--muted'),'center',20,1);text(g,'العتبة',X0+Pth/3*gx,Y0+30,css('--ink'),'center',20,1);}
+ for(let k=0;k<=3;k++){seg(g,X0+k/3*gx,Y0,X0+k/3*gx,Y0+8,css('--muted'),2);}for(let k=1;k<=4;k++)seg(g,X0-8,Y0-k*gy/4,X0,Y0-k*gy/4,css('--muted'),2);text(g,'(وحدات اختيارية)',X0+gx,Y0-gy-12,css('--muted'),'right',16,1);text(g,'الضخ',X0+gx,Y0+30,css('--muted'),'center',20,1);text(g,'القدرة الخارجة',X0,Y0-gy-12,css('--muted'),'center',20,1);text(g,'العتبة',X0+Pth/3*gx,Y0+30,css('--ink'),'center',20,1);}
 
 /* 2 monochromaticity and coherence */
 document.querySelectorAll('[data-df]').forEach(b=>b.onclick=()=>{$('i2f').value=b.dataset.df;});
@@ -195,7 +195,7 @@ function lab3(){const g=$('c3').getContext('2d');g.clearRect(0,0,1200,600);const
 $('p4').onclick=()=>{$('i4d').value=2;$('i4f').value=20;$('i4l').value=450;};
 function lab4(){const g=$('c4').getContext('2d');g.clearRect(0,0,1200,600);const F=+$('i4f').value*1e-2,D=+$('i4d').value*1e-2,l=+$('i4l').value*1e-9,P=+$('i4p').value,d=F/D*l,I=P/(Math.PI*(d/2)**2);
  $('o4f').textContent=(F*100).toFixed(1);$('o4d').textContent=(D*100).toFixed(1);$('o4l').textContent=Math.round(l*1e9);$('o4p').textContent=P.toFixed(2);
- $('r4a').textContent='d ≈ (F/D) λ = '+sci(d)+' m,   d_Airy = 2.44 Fλ/D = '+sci(2.44*d)+' m';$('r4b').textContent='I ≈ P/(πd²/4) = '+sci(I)+' W/m²';
+ $('r4a').textContent='d ≈ (F/D) λ = '+sci(d)+' m,   d_Airy = 2.44 Fλ/D = '+sci(2.44*d)+' m';$('r4b').textContent=(F/D<0.5?'⚠ F/D < 0.5: عدسة غير واقعية (رقم بؤري أقل من 0.5) والتقريب لا ينطبق؛ ':'')+'I ≈ P/(πd²/4) = '+sci(I)+' W/m²';
  const lx=420,y0=300,Dp=Math.min(240,D*1000),fx=lx+Math.min(600,F*1200+40),dp=Math.max(2,Math.min(60,d*1e6*4));g.fillStyle=wl(l*1e9);g.globalAlpha=.5;g.fillRect(40,y0-Dp/2,lx-40,Dp);
  g.beginPath();g.moveTo(lx,y0-Dp/2);g.lineTo(fx,y0-dp/2);g.lineTo(fx,y0+dp/2);g.lineTo(lx,y0+Dp/2);g.closePath();g.fill();g.globalAlpha=1;g.strokeStyle=css('--ink');g.lineWidth=3;g.beginPath();g.ellipse(lx,y0,18,Math.max(Dp/2+20,40),0,0,7);g.stroke();
  seg(g,lx,y0+Dp/2+50,fx,y0+Dp/2+50,css('--muted'),2);text(g,'F',(lx+fx)/2,y0+Dp/2+80,css('--muted'),'center',22);

@@ -172,7 +172,7 @@ function lab1(){const g=$('c1').getContext('2d');g.clearRect(0,0,1200,600);const
  $('o1l').textContent=sci(l,2);$('r1a').textContent='f = c/λ = '+sci(f)+' Hz';$('r1b').textContent='E = hf = '+sci(E)+' J = '+sci(E/e)+' eV';$('r1c').textContent='p = h/λ = '+sci(p)+' kg·m/s';$('r1d').textContent='الحزمة: '+band(L)+(L>Math.log10(7.5e-7)&&L<Math.log10(3e-6)?' (القريبة)':'');
  const X0=60,X1=1140,mx=v=>X1-(v+13)/16*(X1-X0);
  BANDS.forEach(([a,b,n,col])=>{const xa=mx(b),xb=mx(a);if(col){g.fillStyle=col;g.globalAlpha=.28;g.fillRect(xa,330,xb-xa,90);g.globalAlpha=1;}else{const gr=g.createLinearGradient(xa,0,xb,0);gr.addColorStop(0,'rgb(255,40,0)');gr.addColorStop(.35,'rgb(240,220,0)');gr.addColorStop(.6,'rgb(0,210,60)');gr.addColorStop(.8,'rgb(30,30,255)');gr.addColorStop(1,'rgb(130,0,200)');g.fillStyle=gr;g.fillRect(xa,330,xb-xa,90);}
-  text(g,n,(xa+xb)/2,n==='مرئي'?310:455,css('--ink'),'center',18,1);});
+  text(g,n,(xa+xb)/2,n==='مرئي'?276:455,css('--ink'),'center',18,1);});
  g.strokeStyle=css('--line');g.lineWidth=1;g.strokeRect(X0,330,X1-X0,90);
  for(let k=-12;k<=3;k+=3){seg(g,mx(k),420,mx(k),432,css('--muted'),2);text(g,'10^'+k+' m',mx(k),500,css('--muted'),'center',16);}
  {const ah=(x0,x1,y)=>{seg(g,x0,y,x1,y,css('--muted'),2);const d=Math.sign(x1-x0);g.fillStyle=css('--muted');g.beginPath();g.moveTo(x1,y);g.lineTo(x1-10*d,y-6);g.lineTo(x1-10*d,y+6);g.fill();};
@@ -198,7 +198,7 @@ function lab2(){const g=$('c2').getContext('2d');g.clearRect(0,0,1200,600);const
  g.fillStyle=css('--o');g.beginPath();g.arc(mx(lx),360,8,0,7);g.fill();text(g,'Δx',mx(lx),470,css('--o'),'center',22);
  if(ll<lo||lx<lo)text(g,'قيمة أصغر من حدود المحور',X0,500,css('--muted'),'left',16,1);
  text(g,'مقياس لوغاريتمي للأطوال (m)',1120,560,css('--muted'),'right',18,1);
- const ok=lam>1e-15;text(g,ok?'λ تقارب أبعاد الذرات أو النوى: يمكن ملاحظة الحيود عمليًا':'λ أصغر بكثير من أي فتحة أو عائق: لا يُلاحظ الحيود',600,110,ok?css('--b'):css('--r'),'center',26,1);
+ const ok=lam>1e-15,msg=lam<=1e-15?'λ أصغر بكثير من أي فتحة أو عائق: لا يُلاحظ الحيود':lam<1e-9?'λ تقارب أبعاد الذرات أو النوى: يُلاحظ الحيود بالبلورات':lam<1e-3?'λ تقارب أبعاد شقوق ومحززات مجهرية: يُلاحظ الحيود بسهولة':'λ كبيرة تقارب أبعاد الأجسام المألوفة: سلوك موجي واضح';text(g,msg,600,110,ok?css('--b'):css('--r'),'center',26,1);
  const pw=Math.max(14,Math.min(140,(ll+40)/42*140));curve(g,q=>210-40*Math.sin(2*Math.PI*(q-600)/pw-T*3)*Math.exp(-(((q-600)/260)**2)),200,1000,css('--b'),2.5,1);}
 
 /* 3 refraction and Brewster */
