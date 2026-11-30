@@ -102,9 +102,9 @@ const K={h:6.62607015e-34,c:299792458,kB:1.380649e-23,u:1.66053907e-27,e:1.60217
 
 const P1=Plot('p1',{xlab:'ν / Δν (gain FWHM = 1)',ylab:'normalised',title:'Gain line (grey) and ASE spectrum (green): gain narrowing'}),P2=Plot('p2',{xlab:'G₀ = g₀L',ylab:'I₊(L) / I_sat',title:'ASE output: with saturation (green) and small-signal ε(exp G₀ − 1) (orange)',ylog:true});
 function ase(G0,eps){const n=300,h=1/n;let Ip=new Array(n+1).fill(0),Im=new Array(n+1).fill(0);
- for(let it=0;it<200;it++){const g=Ip.map((v,i)=>G0/(1+v+Im[i]));const np=[0];for(let i=0;i<n;i++){const gi=(g[i]+g[i+1])/2;np.push(np[i]*Math.exp(gi*h)+eps*(Math.exp(gi*h)-1))}
+ let rl=0.5,dp=Infinity;for(let it=0;it<3000;it++){const g=Ip.map((v,i)=>G0/(1+v+Im[i]));const np=[0];for(let i=0;i<n;i++){const gi=(g[i]+g[i+1])/2;np.push(np[i]*Math.exp(gi*h)+eps*(Math.exp(gi*h)-1))}
   const nm=new Array(n+1).fill(0);for(let i=n;i>0;i--){const gi=(g[i]+g[i-1])/2;nm[i-1]=nm[i]*Math.exp(gi*h)+eps*(Math.exp(gi*h)-1)}
-  let d=0;for(let i=0;i<=n;i++){d=Math.max(d,Math.abs(np[i]-Ip[i])/(np[i]+1e-30));Ip[i]=0.5*Ip[i]+0.5*np[i];Im[i]=0.5*Im[i]+0.5*nm[i]}if(d<1e-7)break}return Ip[n]}
+  let d=0;for(let i=0;i<=n;i++){d=Math.max(d,Math.abs(np[i]-Ip[i])/(np[i]+1e-30),Math.abs(nm[i]-Im[i])/(nm[i]+1e-30))}if(d>0.98*dp)rl=Math.max(0.03,rl*0.7);dp=d;for(let i=0;i<=n;i++){Ip[i]=(1-rl)*Ip[i]+rl*np[i];Im[i]=(1-rl)*Im[i]+rl*nm[i]}if(d<1e-7)break}return Ip[n]}/* adaptive under-relaxation: the plain 0.5 mix falls into a period-2 cycle at large G₀ */
 function draw(){const G0=+$('G').value,eps=Math.pow(10,+$('e').value);setv('v1',G0.toFixed(1));setv('v2',eps.toExponential(0));
  const xs=lin(-1.5,1.5,3001),g=xs.map(x=>Math.exp(-4*Math.log(2)*x*x)),I=g.map(v=>Math.expm1(G0*v)),Im=Math.max(...I);const fn=fwhm(xs,I),h=(G0+Math.log1p(Math.exp(-G0))-Math.log(2))/G0;
  setv('s1',fn.toFixed(4));setv('s2',Math.sqrt(-Math.log(h)/Math.log(2)).toFixed(4));setv('s3',G0>Math.log(2)?Math.sqrt(-Math.log(1-Math.log(2)/G0)/Math.log(2)).toFixed(4):'—');

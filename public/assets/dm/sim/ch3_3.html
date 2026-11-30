@@ -70,7 +70,7 @@ html.vl-solo #vlFS,html.vl-solo #vlLaunch{display:none!important}
 const $=id=>document.getElementById(id);let runs=[],long=[];
 function lind(n,rho){const W=new Float64Array(n);for(let i=1;i<n;i++){W[i]=Math.max(0,W[i-1]-Math.log(1-Math.random())+Math.log(1-Math.random())/rho)}return W}
 function gen(){const rho=+$('rho').value;runs=[];for(let r=0;r<10;r++)runs.push(lind(4000,rho));long=lind(120000,rho);draw()}
-function tq(df){const z=1.96;return z+(z**3+z)/(4*df)+(5*z**5+16*z**3+3*z)/(96*df*df)}
+const TQ95=[12.7062,4.3027,3.1824,2.7764,2.5706,2.4469,2.3646,2.306,2.2622,2.2281,2.201,2.1788,2.1604,2.1448,2.1314,2.1199,2.1098,2.1009,2.093,2.086,2.0796,2.0739,2.0687,2.0639,2.0595,2.0555,2.0518,2.0484,2.0452,2.0423];/* exact t(0.975, ν) for ν ≤ 30 */function tq(df){if(df>=1&&df<=30)return TQ95[Math.round(df)-1];const z=1.96;return z+(z**3+z)/(4*df)+(5*z**5+16*z**3+3*z)/(96*df*df)}
 function draw(){const rho=+$('rho').value,w=+$('w').value,d=+$('d').value,k=+$('k').value,th=rho/(1-rho);
  $('rv').textContent=rho.toFixed(2);$('wv').textContent=w;$('dv').textContent=d;$('kv').textContent=k;$('th').textContent=th.toFixed(2);
  const n=4000,avg=new Float64Array(n);runs.forEach(r=>{for(let j=0;j<n;j++)avg[j]+=r[j]/10});const sm=new Float64Array(n);

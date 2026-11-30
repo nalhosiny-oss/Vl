@@ -154,12 +154,12 @@ function modes(n1,w,s,lam){const n2=1.45,M=slab(n1,n2,w,lam),{k0,lo,hi,h,p}=M;
  const fs=(b,ev)=>{const H=h(b),P=p(b);let A,B;if(ev){A=Math.cosh(P*s/2);B=P/H*Math.sinh(P*s/2)}else{A=Math.sinh(P*s/2);B=P/H*Math.cosh(P*s/2)}return(-H*A*Math.sin(H*w)+H*B*Math.cos(H*w))+P*(A*Math.cos(H*w)+B*Math.sin(H*w))};
  const be=Math.max(...roots(b=>fs(b,true),lo,hi)),bo=Math.max(...roots(b=>fs(b,false),lo,hi));
  const H=h(b0),P=p(b0);const kc=2*H*H*P*Math.exp(-P*s)/(b0*(w+2/P)*(H*H+P*P));
- return{b0,be,bo,ksm:(be-bo)/2,kcmt:kc,H,P,k0,h,p}}
+ return{b0,be,bo,ksm:isFinite(bo)&&isFinite(be)?(be-bo)/2:NaN,kcmt:kc,H,P,k0,h,p}}
 function field(x,b,s,w,ev,h,p){const H=h(b),P=p(b);let A,B;if(ev){A=Math.cosh(P*s/2);B=P/H*Math.sinh(P*s/2)}else{A=Math.sinh(P*s/2);B=P/H*Math.cosh(P*s/2)}
  const xa=Math.abs(x);let E;if(xa<s/2)E=ev?Math.cosh(P*xa):Math.sinh(P*xa);else if(xa<=s/2+w)E=A*Math.cos(H*(xa-s/2))+B*Math.sin(H*(xa-s/2));else E=(A*Math.cos(H*w)+B*Math.sin(H*w))*Math.exp(-P*(xa-s/2-w));return ev?E:E*Math.sign(x)}
 function e1(){const n1=val('e1n'),w=val('e1w'),s=val('e1s'),lam=val('e1l');show('e1n',n1.toFixed(3));show('e1w',w.toFixed(2)+' µm');show('e1s',s.toFixed(2)+' µm');show('e1l',lam.toFixed(2)+' µm');
  const m=modes(n1,w,s,lam),V=m.k0*w*Math.sqrt(n1*n1-1.45*1.45);
- cards('e1cards',[['n_eff (one guide)',(m.b0/m.k0).toFixed(5)],['V-number',V.toFixed(3)+(V<Math.PI?' (single-mode)':' (multimode)')],['κ exact supermodes',fmt(m.ksm,4)+' µm⁻¹','ok'],['κ CMT',fmt(m.kcmt,4)+' µm⁻¹','th'],['CMT error',(100*(m.kcmt-m.ksm)/m.ksm).toFixed(1)+' %'],['L_c = π/2κ',fmt(Math.PI/(2*m.ksm),4)+' µm']]);
+ cards('e1cards',[['n_eff (one guide)',(m.b0/m.k0).toFixed(5)],['V-number',V.toFixed(3)+(V<Math.PI?' (single-mode)':' (multimode)')],['κ exact supermodes',isFinite(m.ksm)?fmt(m.ksm,4)+' µm⁻¹':'odd supermode cut off','ok'],['κ CMT',fmt(m.kcmt,4)+' µm⁻¹','th'],['CMT error',isFinite(m.ksm)?(100*(m.kcmt-m.ksm)/m.ksm).toFixed(1)+' %':'— (CMT not applicable)'],['L_c = π/2κ',isFinite(m.ksm)?fmt(Math.PI/(2*m.ksm),4)+' µm':'—']]);
  const G=linspace(0.3,3,28),ks=[],kc=[];for(const g of G){const q=modes(n1,w,g,lam);ks.push(q.ksm);kc.push(q.kcmt)}
  const all0=ks.concat(kc).filter(v=>v>0&&isFinite(v)),amax=Math.max(...all0),all=all0.filter(v=>v>=amax*1e-8);
  plot($('e1k'),[{x:G,y:ks,color:C.mag,width:2.2,label:'exact supermodes'},{x:G,y:kc,color:C.teal,points:true,r:3,label:'CMT formula'},{x:[s],y:[m.ksm],color:C.mid,points:true,r:6}],

@@ -106,13 +106,14 @@ const K={h:6.62607015e-34,c:299792458,kB:1.380649e-23,u:1.66053907e-27,e:1.60217
 const lam=632.8e-9;const P1=Plot('p1',{xlab:'z from mirror 1 (m)',ylab:'± w (mm)',title:'TEM₀₀ eigenmode inside the cavity (λ = 632.8 nm)'}),P2=Plot('p2',{xlab:'frequency offset (GHz)',ylab:'relative gain',title:'Mode frequencies (TEM₀₀ green, higher orders orange) under the gain curve'});
 const mul=(a,b)=>[[a[0][0]*b[0][0]+a[0][1]*b[1][0],a[0][0]*b[0][1]+a[0][1]*b[1][1]],[a[1][0]*b[0][0]+a[1][1]*b[1][0],a[1][0]*b[0][1]+a[1][1]*b[1][1]]];
 function draw(){const R1=+$('R1').value,R2=+$('R2').value,L=+$('L').value,gw=+$('gw').value;setv('v1',R1.toFixed(2));setv('v2',R2.toFixed(2));setv('v3',L.toFixed(2));setv('v4',gw.toFixed(2));
- const g1=1-L/R1,g2=1-L/R2,G=g1*g2;setv('s1',G.toFixed(3)+(G>0&&G<1?'':'  (unstable)'));const FSR=K.c/2/L;setv('s5',(FSR/1e6).toFixed(1)+' MHz');
- if(!(G>0&&G<1)){['s2','s3','s4','s6'].forEach(i=>setv(i,'—'));P1.axes(0,L,-1,1);P2.axes(-2,2,0,1.1);return}
- const M=mul([[1,0],[-2/R1,1]],mul([[1,L],[0,1]],mul([[1,0],[-2/R2,1]],[[1,L],[0,1]])));const[[A,B],[Cc,D]]=M,m=(A+D)/2,im=-Math.sqrt(1-m*m)/B,w1=Math.sqrt(-lam/(Math.PI*im)),re=(D-A)/(2*B);
- const w1f=Math.sqrt(lam*L/Math.PI*Math.sqrt(g2/(g1*(1-G)))),w2f=Math.sqrt(lam*L/Math.PI*Math.sqrt(g1/(g2*(1-G))));
- const zR=Math.sqrt(L*L*G*(1-G)/(g1+g2-2*G)**2),z1=L*g2*(1-g1)/(g1+g2-2*G),w0=Math.sqrt(lam*zR/Math.PI);
- setv('s2',(w1*1e3).toFixed(4)+' / '+(w1f*1e3).toFixed(4)+' mm');setv('s3',(w2f*1e3).toFixed(4)+' mm');setv('s4',(w0*1e3).toFixed(3)+' mm at '+z1.toFixed(3)+' m');
- const dT=Math.acos(Math.sign(g1)*Math.sqrt(G))/Math.PI*FSR;setv('s6',(dT/1e6).toFixed(1)+' MHz');
+ const g1=1-L/R1,g2=1-L/R2,G=g1*g2,conf=Math.abs(g1)<1e-6&&Math.abs(g2)<1e-6;setv('s1',G.toFixed(3)+(conf?'  (symmetric confocal: marginally stable)':G>0&&G<1?'':(G>=-1e-9&&G<=1+1e-9?'  (marginally stable: no finite Gaussian mode)':'  (unstable)')));const FSR=K.c/2/L;setv('s5',(FSR/1e6).toFixed(1)+' MHz');
+ if(!conf&&!(G>0&&G<1)){['s2','s3','s4','s6'].forEach(i=>setv(i,'—'));P1.axes(0,L,-1,1);P2.axes(-2,2,0,1.1);return}
+ let w1,w1f,w2f,zR,z1,w0,dT;if(conf){/* round trip = −I: every q is self-consistent; take the limit g → 0 */w1=w1f=w2f=Math.sqrt(lam*L/Math.PI);zR=L/2;z1=L/2;w0=Math.sqrt(lam*zR/Math.PI);dT=FSR/2;}else{
+ const M=mul([[1,0],[-2/R1,1]],mul([[1,L],[0,1]],mul([[1,0],[-2/R2,1]],[[1,L],[0,1]])));const[[A,B],[Cc,D]]=M,m=(A+D)/2,im=-Math.sqrt(1-m*m)/B;w1=Math.sqrt(-lam/(Math.PI*im));
+ w1f=Math.sqrt(lam*L/Math.PI*Math.sqrt(g2/(g1*(1-G))));w2f=Math.sqrt(lam*L/Math.PI*Math.sqrt(g1/(g2*(1-G))));
+ zR=Math.sqrt(L*L*G*(1-G)/(g1+g2-2*G)**2);z1=L*g2*(1-g1)/(g1+g2-2*G);w0=Math.sqrt(lam*zR/Math.PI);dT=Math.acos(Math.sign(g1)*Math.sqrt(G))/Math.PI*FSR;}
+ setv('s2',(w1*1e3).toFixed(4)+' / '+(w1f*1e3).toFixed(4)+' mm'+(conf?' (confocal limit)':''));setv('s3',(w2f*1e3).toFixed(4)+' mm');setv('s4',(w0*1e3).toFixed(3)+' mm at '+z1.toFixed(3)+' m');
+ setv('s6',(dT/1e6).toFixed(1)+' MHz'+(conf?' = FSR/2 (degenerate with half-axial modes)':''));
  const zs=lin(0,L,200),w=z=>w0*Math.sqrt(1+((z-z1)/zR)**2),ym=Math.max(...zs.map(w))*1.3e3;P1.axes(0,L,-ym,ym).hline(0,C.grey,[]).line(zs,zs.map(z=>w(z)*1e3),C.green).line(zs,zs.map(z=>-w(z)*1e3),C.green).vline(z1,C.orange);
  const span=2*gw*1e9,gain=f=>Math.exp(-4*Math.log(2)*(f/(gw*1e9))**2);P2.axes(-span/1e9,span/1e9,0,1.1);const fs=lin(-span,span,400);P2.line(fs.map(f=>f/1e9),fs.map(gain),C.ink,1.5);
  for(let q=-60;q<=60;q++)for(let o=0;o<=3;o++){const f=q*FSR+o*dT-0;if(Math.abs(f)>span)continue;const h=gain(f)*(o==0?1:0.75/o);P2.line([f/1e9,f/1e9],[0,h],o==0?C.green:C.orange,o==0?3:1.6)}

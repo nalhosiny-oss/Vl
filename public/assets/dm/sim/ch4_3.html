@@ -69,7 +69,7 @@ html.vl-solo #vlFS,html.vl-solo #vlLaunch{display:none!important}
 <script>
 const $=id=>document.getElementById(id);const Z=2.0,rho=0.8;let Ys=[];
 const Phi=z=>{const t=1/(1+0.2316419*Math.abs(z)),d=0.3989423*Math.exp(-z*z/2),p=d*t*(0.3193815+t*(-0.3565638+t*(1.781478+t*(-1.821256+t*1.330274))));return z>0?1-p:p};
-function tq(df){const z=1.96,g1=(z**3+z)/4,g2=(5*z**5+16*z**3+3*z)/96,g3=(3*z**7+19*z**5+17*z**3-15*z)/384;return z+g1/df+g2/df**2+g3/df**3}
+const TQ95=[12.7062,4.3027,3.1824,2.7764,2.5706,2.4469,2.3646,2.306,2.2622,2.2281,2.201,2.1788,2.1604,2.1448,2.1314,2.1199,2.1098,2.1009,2.093,2.086,2.0796,2.0739,2.0687,2.0639,2.0595,2.0555,2.0518,2.0484,2.0452,2.0423];/* exact t(0.975, ν) for ν ≤ 30 */function tq(df){if(df>=1&&df<=30)return TQ95[Math.round(df)-1];const z=1.96,g1=(z**3+z)/4,g2=(5*z**5+16*z**3+3*z)/96,g3=(3*z**7+19*z**5+17*z**3-15*z)/384;return z+g1/df+g2/df**2+g3/df**3}
 function rep(cv2){const k=cv2>0?Math.round(1/cv2):0,N=20000,d=2000;let w=0,s=0,sv=svc();function svc(){if(!k)return 1;let x=0;for(let j=0;j<k;j++)x+=-Math.log(1-Math.random())/k;return x}
  for(let i=1;i<N+d;i++){const a=-Math.log(1-Math.random())/rho;w=Math.max(0,w+sv-a);sv=svc();if(i>=d)s+=w}return s/N}
 function stats(){const n=Ys.length,m=Ys.reduce((a,b)=>a+b,0)/n,S=Math.sqrt(Ys.reduce((a,b)=>a+(b-m)**2,0)/(n-1));return{n,m,S}}

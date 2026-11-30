@@ -110,7 +110,8 @@ function draw(){
  const k=Math.round(1/h);const nt=(Math.abs(k*h-1)<1e-9)?e.N[k].toFixed(4):'—';
  document.getElementById('nt').textContent=nt+' · '+(1-Math.exp(-1)).toFixed(4);
  const beh=document.getElementById('beh'),ar=document.getElementById('ar');
- if(h<1){beh.textContent='stable, monotonic';beh.className='badge ok';ar.textContent='الخطوة أصغر من τ: الحل العددي يقترب من الحل الدقيق دون تذبذب، والخطأ يتناقص بنسبة تقارب Δt.';}
+ if(Math.abs(h-1)<1e-9){beh.textContent='exact in one step: g = 0';beh.className='badge ok';ar.textContent='عند Δt = τ بالضبط يكون معامل التضخيم g = 1 − Δt/τ صفرًا: يصل الحل العددي إلى القيمة المستقرة في خطوة واحدة ثم يبقى عندها دون تذبذب.';}
+ else if(h<1){beh.textContent='stable, monotonic';beh.className='badge ok';ar.textContent='الخطوة أصغر من τ: الحل العددي يقترب من الحل الدقيق دون تذبذب، والخطأ يتناقص بنسبة تقارب Δt.';}
  else if(h<2-1e-9){beh.textContent='stable, oscillating';beh.className='badge osc';ar.textContent='بين τ و 2τ يصبح معامل التضخيم سالباً: الحل يتذبذب حول القيمة المستقرة لكنه يتقارب في النهاية.';}
  else if(Math.abs(h-2)<1e-9){beh.textContent='neutral: |g| = 1';beh.className='badge osc';ar.textContent='عند Δt = 2τ بالضبط لا يكبر الخطأ ولا يصغر: الحل يقفز بين قيمتين إلى الأبد.';}
  else{beh.textContent='UNSTABLE';beh.className='badge bad';ar.textContent='تجاوزت الخطوة 2τ: الخطأ يتضاعف ويغيّر إشارته في كل خطوة فينفجر الحل، مع أن الفيزياء نفسها مستقرة تماماً. فعّل الطريقة الضمنية لترى أنها تبقى مستقرة.';}

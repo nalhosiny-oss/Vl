@@ -55,7 +55,7 @@ html.vl-solo #vlFS,html.vl-solo #vlLaunch{display:none!important}
 <header><small>ADVANCED LASER PHYSICS 203670-3 · CHAPTER 7 · SIMULATOR 2</small><h1>Experiment 2 — Laser amplifiers: gain saturation (CW) and pulse amplification</h1></header>
 <div class="wrap"><div class="grid"><div class="card">
  <div class="eq">CW homogeneous: ln G + (I<sub>out</sub> − I<sub>in</sub>)/I<sub>sat</sub> = g<sub>0</sub>L ;  inhomogeneous: dI/dz = g<sub>0</sub>I/(1 + I/I<sub>sat</sub>)<sup>1/2</sup><br>short pulse (Frantz–Nodvik): F<sub>out</sub> = F<sub>sat</sub> ln{1 + G<sub>0</sub>[e<sup>F<sub>in</sub>/F<sub>sat</sub></sup> − 1]} ,  stored fluence = g<sub>0</sub>L F<sub>sat</sub></div>
- <label>Small-signal gain G<sub>0</sub> = e<sup>g₀L</sup>: <span class="val" id="v1"></span></label><input type="range" id="g" min="0.5" max="40" step="0.5" value="10">
+ <label>Small-signal gain G<sub>0</sub> = e<sup>g₀L</sup>: <span class="val" id="v1"></span></label><input type="range" id="g" min="1.5" max="40" step="0.5" value="10">
  <label>CW input I<sub>in</sub>/I<sub>sat</sub>: <span class="val" id="v2"></span></label><input type="range" id="I" min="-3" max="2" step="0.02" value="-0.5">
  <label>Pulse input F<sub>in</sub>/F<sub>sat</sub>: <span class="val" id="v3"></span></label><input type="range" id="F" min="-3" max="1" step="0.02" value="-0.82">
  <div class="stats"><div class="s"><span>CW gain: homogeneous / inhomogeneous</span><b id="s1">—</b></div><div class="s"><span>RK4 check (homogeneous)</span><b id="s2">—</b></div>

@@ -67,7 +67,7 @@ html.vl-solo #vlFS,html.vl-solo #vlLaunch{display:none!important}
 </div></div>
 <script>
 const $=id=>document.getElementById(id);const LV=[0.90,0.95,0.99],ZV=[1.645,1.96,2.576];
-function tq(p,df){const z=[1.645,1.96,2.576][LV.indexOf(p)];const g1=(z**3+z)/4,g2=(5*z**5+16*z**3+3*z)/96,g3=(3*z**7+19*z**5+17*z**3-15*z)/384;return z+g1/df+g2/df**2+g3/df**3}
+const TQ={0.9:[6.3138,2.92,2.3534,2.1318,2.015,1.9432,1.8946,1.8595,1.8331,1.8125,1.7959,1.7823,1.7709,1.7613,1.7531,1.7459,1.7396,1.7341,1.7291,1.7247,1.7207,1.7171,1.7139,1.7109,1.7081,1.7056,1.7033,1.7011,1.6991,1.6973],0.95:[12.7062,4.3027,3.1824,2.7764,2.5706,2.4469,2.3646,2.306,2.2622,2.2281,2.201,2.1788,2.1604,2.1448,2.1314,2.1199,2.1098,2.1009,2.093,2.086,2.0796,2.0739,2.0687,2.0639,2.0595,2.0555,2.0518,2.0484,2.0452,2.0423],0.99:[63.6567,9.9248,5.8409,4.6041,4.0321,3.7074,3.4995,3.3554,3.2498,3.1693,3.1058,3.0545,3.0123,2.9768,2.9467,2.9208,2.8982,2.8784,2.8609,2.8453,2.8314,2.8188,2.8073,2.7969,2.7874,2.7787,2.7707,2.7633,2.7564,2.75]};/* exact two-sided t quantiles for ν ≤ 30 */function tq(p,df){if(df>=1&&df<=30&&TQ[p])return TQ[p][Math.round(df)-1];const z=[1.645,1.96,2.576][LV.indexOf(p)];const g1=(z**3+z)/4,g2=(5*z**5+16*z**3+3*z)/96,g3=(3*z**7+19*z**5+17*z**3-15*z)/384;return z+g1/df+g2/df**2+g3/df**3}
 const rep=()=>{let s=0;for(let i=0;i<50;i++)s+=-Math.log(1-Math.random());return s/50};
 function run(){const R=+$('R').value,L=LV[+$('cl').value],q=$('z').checked?ZV[+$('cl').value]:tq(L,R-1);let cov=0,hw=0;const iv=[];
  for(let k=0;k<100;k++){const y=[];for(let r=0;r<R;r++)y.push(rep());const m=y.reduce((a,b)=>a+b,0)/R,s=Math.sqrt(y.reduce((a,b)=>a+(b-m)**2,0)/(R-1)),h=q*s/Math.sqrt(R);iv.push([m-h,m+h]);hw+=h;if(m-h<=1&&1<=m+h)cov++}

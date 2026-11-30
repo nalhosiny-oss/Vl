@@ -456,7 +456,7 @@ function e3() {
       const af = r => a0 * (1 - r * r) ** 2;
       for (let y = 0; y < n; y++) for (let x = 0; x < n; x++) { const r = Math.hypot(x - n / 2, y - n / 2) / R0; img[y * n + x] = r > 1 ? 0.03 : sp[y * n + x] * J0(4 * Math.PI * af(r) / lam) ** 2; }
       prof = rr.map(r => J0(4 * Math.PI * af(r) / lam) ** 2);
-      const zeros = [2.405, 5.520, 8.654, 11.79, 14.93].filter(z0 => z0 < 4 * Math.PI * a0 / lam).length;
+      const zeros = [2.405, 5.520, 8.654, 11.792, 14.931, 18.071, 21.212, 24.352, 27.494].filter(z0 => z0 < 4 * Math.PI * a0 / lam).length;
       cards('e3cards', [['4πa₀/λ at the centre', fmt(4 * Math.PI * a0 / lam, 3)], ['Dark rings (zeros of J₀)', String(zeros), 'ok'], ['a for the first dark ring', lenStr(2.405 * lam / (4 * Math.PI)), 'th']]);
       $('e3t1').textContent = 'Time-average hologram of the vibrating plate (speckled)'; $('e3t2').textContent = 'Fringe function J₀²(4πa/λ) along a radius';
     }

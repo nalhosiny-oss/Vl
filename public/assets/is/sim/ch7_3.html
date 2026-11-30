@@ -396,7 +396,7 @@ function e3() {
     for (let y = 0; y < n; y++) for (let x = 0; x < n; x++) { const X = (x - n / 2) * dx, Y = (y - n / 2) * dx, p = Math.PI * (X * X + Y * Y) / (lam * d) + 2 * Math.PI * X * xi / (lam * d), k = y * n + x; H[k] = (O.re[k] + Ar * Math.cos(p)) ** 2 + (O.im[k] + Ar * Math.sin(p)) ** 2; }
     const F = fftc({ re: Float64Array.from(H), im: new Float64Array(n * n) }, n, true), A = absArr(F);
     // suppress the very bright DC pixel for display
-    const sep = xr >= 0.5 * 0.36 + 0.18 ? 'image, twin and DC term separated' : xr > 0.18 ? 'image clear of twin, touches DC term' : 'overlap';
+    const sep = xr > 0.41 ? 'image and twin wrap around the field edge' : xr >= 0.27 ? 'image, twin and DC term separated' : xr > 0.09 ? 'image clear of twin, touches DC term' : 'overlap'; /* object width w = 0.18 of the field: w/2, 1.5w and 0.5 − w/2 */
     panels($('e3img'), [{ data: H, n, min: 0, max: clipMax(H, 0.99), title: 'lensless Fourier hologram' }, { data: A, n, min: 0, max: clipMax(A, 0.98), title: '|FFT of H| (one FFT, no distance)' }]);
     $('e3t1').textContent = 'Hologram with a point reference in the object plane · reconstruction by a single FFT';
     cards('e3cards', [['Reference offset', lenStr(xi)], ['Object width', lenStr(0.18 * n * dxi)], ['Result', sep, 'ok']]);

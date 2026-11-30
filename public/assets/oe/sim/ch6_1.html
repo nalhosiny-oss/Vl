@@ -178,8 +178,11 @@ function e3(){const P0=val('e3P'),L=val('e3L')*1e3,CR=val('e3c')*1e-3;show('e3P'
  const N=1600,dz=L/N;let s=Ps0,p=P0;const zc=[0],sc=[s],sk=[Ps0],su=[Ps0];let k=Ps0;
  const f=(s,p)=>[CR*p*s-as*s,-rnu*CR*p*s-ap*p];
  for(let i=0;i<N;i++){const z=i*dz;const a=f(s,p),b=f(s+dz/2*a[0],p+dz/2*a[1]),c=f(s+dz/2*b[0],p+dz/2*b[1]),d=f(s+dz*c[0],p+dz*c[1]);s+=dz/6*(a[0]+2*b[0]+2*c[0]+d[0]);p+=dz/6*(a[1]+2*b[1]+2*c[1]+d[1]);
-  const g=zz=>CR*P0*Math.exp(-ap*(L-zz))-as;const k1=g(z)*k,k2=g(z+dz/2)*(k+dz/2*k1),k3=g(z+dz/2)*(k+dz/2*k2),k4=g(z+dz)*(k+dz*k3);k+=dz/6*(k1+2*k2+2*k3+k4);
-  zc.push(z+dz);sc.push(s);sk.push(k);su.push(Ps0*Math.exp(-as*(z+dz)))}
+  zc.push(z+dz);sc.push(s);su.push(Ps0*Math.exp(-as*(z+dz)))}
+ /* counter-pumped: pump enters at z = L travelling backwards, with the same depletion term; shooting on the residual pump at z = 0 so that P_p(L) = P₀ */
+ const fc=(s,p)=>[CR*p*s-as*s,rnu*CR*p*s+ap*p],shoot=(p0,keep)=>{let s=Ps0,p=p0;const out=keep?[Ps0]:null;for(let i=0;i<N;i++){const a=fc(s,p),b=fc(s+dz/2*a[0],p+dz/2*a[1]),c=fc(s+dz/2*b[0],p+dz/2*b[1]),d=fc(s+dz*c[0],p+dz*c[1]);s+=dz/6*(a[0]+2*b[0]+2*c[0]+d[0]);p+=dz/6*(a[1]+2*b[1]+2*c[1]+d[1]);if(!isFinite(p)||p>10*P0)return keep?{s,p:Infinity,out}:{s,p:Infinity};if(keep)out.push(s);}return{s,p,out};};
+ if(P0<=0){k=Ps0*Math.exp(-as*L);zc.slice(1).forEach(z=>sk.push(Ps0*Math.exp(-as*z)));}else{let lo=Math.log(P0*Math.exp(-ap*L)*1e-9),hi=Math.log(P0*Math.exp(-ap*L));for(let it=0;it<70;it++){const mid=(lo+hi)/2;if(shoot(Math.exp(mid),false).p>P0)hi=mid;else lo=mid;}
+ const CS=shoot(Math.exp(lo),true);k=CS.s;CS.out.forEach(v=>sk.push(v));sk.shift();sk.unshift(Ps0);}
  const dB=v=>10*Math.log10(v/1e-3);
  cards('e3cards',[['L_eff',(Leff/1e3).toFixed(2)+' km'],['On-off gain (analytic)',(10*Math.log10(Gon)).toFixed(2)+' dB','th'],['Net gain analytic',(10*Math.log10(Gon)-0.2*L/1e3).toFixed(2)+' dB'],['Net gain co / counter (ODE)',(10*Math.log10(s/Ps0)).toFixed(2)+' / '+(10*Math.log10(k/Ps0)).toFixed(2)+' dB','ok'],['Min. signal co / counter',Math.min(...sc.map(dB)).toFixed(1)+' / '+Math.min(...sk.map(dB)).toFixed(1)+' dBm'],['P₀ for transparency',(0.2*L/1e3/4.343/(CR*Leff)).toFixed(3)+' W']]);
  const Z=zc.map(z=>z/1e3);plot($('e3z'),[{x:Z,y:sc.map(dB),color:C.mag,width:2.2,label:'co-pumped'},{x:Z,y:sk.map(dB),color:C.teal,width:2.2,dash:[6,4],label:'counter-pumped'},{x:Z,y:su.map(dB),color:C.grey,width:1.4,dash:[3,3],label:'pump off'}],{xmin:0,xmax:L/1e3,ymin:Math.min(-50,dB(Ps0*Math.exp(-as*L))-2),ymax:Math.max(-20,Math.max(...sc.map(dB),...sk.map(dB))+2),xlabel:'Distance [km]',ylabel:'Signal power [dBm]',legend:true,legendW:150,legendBottom:true,legendLeft:true});

@@ -156,10 +156,10 @@ function e1(){const nH=val('e1H'),nL=val('e1L'),N=val('e1N'),def=val('e1d')===1,
  const rhs=w=>{const k=2*Math.PI*w/Lam;return Math.cos(k*nH*dH)*Math.cos(k*nL*dL)-0.5*(nH/nL+nL/nH)*Math.sin(k*nH*dH)*Math.sin(k*nL*dL)};
  const W=linspace(1e-4,3*w0,6000);const Kx=W.map(w=>Math.abs(rhs(w))>1?NaN:Math.acos(rhs(w))/Math.PI);
  const lo=bisect(w=>rhs(w)+1,0.5*w0,w0,80),hi=bisect(w=>rhs(w)+1,w0,1.5*w0,80);const gf=4/Math.PI*Math.asin((nH-nL)/(nH+nL));
- let L=[];for(let i=0;i<N;i++)L.push([nH,dH],[nL,dL]);if(def){const M=[];for(let i=0;i<N;i++)M.push([nL,dL],[nH,dH]);L=L.concat([[nL,dL],[nL,dL]]).concat(M)}
+ let L=[];for(let i=0;i<N;i++)L.push([nH,dH],[nL,dL]);if(def){const M=[];for(let i=0;i<N;i++)M.push([nL,dL],[nH,dH]);L=L.concat(M)}/* (HL)^N (LH)^N: the two adjacent L layers form the half-wave (λ/2n_L) defect */
  const Y=ns*Math.pow(nH/nL,2*N),Rf=((n0-Y)/(n0+Y))**2;const at=tmm(L,l0,n0,ns);
  const lams=linspace(1000,2500,1500);const sp=lams.map(l=>tmm(L,l*1e-9,n0,ns));let maxdev=0;sp.forEach(s=>maxdev=Math.max(maxdev,Math.abs(s.R+s.T-1)));
- let Qs='—';if(def){const f=l=>tmm(L,l,n0,ns).T;let a=l0,b=l0;const st=0.001e-9;while(f(a)>0.5*at.T&&l0-a<50e-9)a-=st;while(f(b)>0.5*at.T&&b-l0<50e-9)b+=st;Qs=fmt(l0/(b-a),3)}
+ let Qs='—';if(def){const f=l=>tmm(L,l,n0,ns).T;const hm=0.5*at.T,edge=sg=>{let d=1e-16;while(f(l0+sg*d)>hm&&d<50e-9)d*=2;let lo=d/2,hi=d;for(let k=0;k<60;k++){const mid=(lo+hi)/2;if(f(l0+sg*mid)>hm)lo=mid;else hi=mid;}return(lo+hi)/2;};const wd=edge(-1)+edge(1);Qs=fmt(l0/wd,3)}
  cards('e1cards',[['d_H / d_L',(dH*1e9).toFixed(1)+' / '+(dL*1e9).toFixed(1)+' nm'],['Gap (Bloch) / formula',(100*(hi-lo)/w0).toFixed(2)+' / '+(100*gf).toFixed(2)+' %','ok'],['Gap in wavelength',(l0*1e9*w0/hi).toFixed(0)+'–'+(l0*1e9*w0/lo).toFixed(0)+' nm'],def?['T at λ₀ (defect mode)',at.T.toFixed(4),'th']:['R(λ₀) TMM / formula',at.R.toFixed(5)+' / '+Rf.toFixed(5),'th'],['max |R + T − 1|',fmt(maxdev,2),'ok'],['Defect-mode Q',Qs]]);
  plot($('e1b'),[{x:Kx,y:W.map(w=>w),color:C.mag,width:2.2},{x:Kx.map(k=>-k),y:W.map(w=>w),color:C.mag,width:2.2}],{xmin:-1,xmax:1,ymin:0,ymax:3*w0,xlabel:'Bloch wavenumber KΛ/π',ylabel:'ωΛ/2πc',bands:[{y:[lo,hi]}]});
  plot($('e1r'),[{x:lams,y:sp.map(s=>s.R),color:C.mag,width:2,label:'R'},{x:lams,y:sp.map(s=>s.T),color:C.teal,width:1.4,dash:[5,4],label:'T'}],{xmin:1000,xmax:2500,ymin:0,ymax:1.05,xlabel:'Wavelength [nm]',ylabel:'Reflectance / transmission',legend:true,legendW:60,bands:[{x:[l0*1e9*w0/hi,l0*1e9*w0/lo]}]});}

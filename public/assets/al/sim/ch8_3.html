@@ -108,8 +108,7 @@ function draw(){const N=+$('N').value,L=+$('L').value,rand=$('ph').value=='1',en
  const dnu=K.c/2/L,Trt=1/dnu;_s=sd;const q=[],A=[],ph=[];for(let k=0;k<N;k++){const d=k-(N-1)/2;q.push(d);A.push(env=='g'?Math.exp(-2*Math.log(2)*(d/Math.max(N/2,0.5))**2):1);ph.push(rand?2*Math.PI*rnd():0)}
  const avg=A.reduce((s,a)=>s+a*a,0),ts=lin(0,3*Trt,6000),I=ts.map(t=>{let re=0,im=0;for(let k=0;k<N;k++){const p=2*Math.PI*q[k]*dnu*t+ph[k];re+=A[k]*Math.cos(p);im+=A[k]*Math.sin(p)}return(re*re+im*im)/avg});
  setv('s1',(dnu/1e6).toFixed(1)+' MHz');setv('s4',avg.toFixed(2)+' (arb.)');const pk=Math.max(...I);setv('s3',pk.toFixed(1));
- const one=ts.filter(t=>t<Trt*0.999),I1=I.slice(0,one.length);// center pulse for fwhm
- const sh=Math.floor(one.length/2),Ic=I1.slice(sh).concat(I1.slice(0,sh));setv('s2',rand?'— (noise)':((fwhm(one,Ic))*1e12).toFixed(1)+' / '+(0.886*Trt/N*1e12).toFixed(1)+' ps');
+ /* FWHM measured on the pulse centred at t = T_rt, sampled finely over one contiguous period */const tw=Math.min(Trt/2,6*Trt/N),one=lin(Trt-tw,Trt+tw,8001),Ic=one.map(t=>{let re=0,im=0;for(let k=0;k<N;k++){const p=2*Math.PI*q[k]*dnu*t+ph[k];re+=A[k]*Math.cos(p);im+=A[k]*Math.sin(p)}return re*re+im*im});setv('s2',rand?'— (noise)':((fwhm(one,Ic))*1e12).toFixed(1)+' / '+(0.886*Trt/N*1e12).toFixed(1)+' ps');
  P1.axes(0,3*Trt*1e9,0,pk*1.05).line(ts.map(t=>t*1e9),I,C.green,1.4).hline(1,C.orange);
  P2.axes(-(N+1)/2,(N+1)/2,-1.1,1.1).bars(q,A.map(a=>a),0.6,'rgba(30,142,78,.35)').dots(q,ph.map(p=>(p>Math.PI?p-2*Math.PI:p)/Math.PI),C.orange,3.5);
  window.CHECK={peak_over_avg:pk,N:N}}

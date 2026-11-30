@@ -112,8 +112,12 @@ function draw(){const d=+$('d').value,s=+$('s').value;setv('v1',d.toFixed(2));se
  const vm=3*G/k,vs=lin(-vm,vm,400);P1.axes(-vm,vm,-K.hb*k*G/2*s/(1+s)*1.2e21,K.hb*k*G/2*s/(1+s)*1.2e21).hline(0,C.grey,[]).line(vs,vs.map(v=>K.hb*k*(Rp(v,d,s)-Rm(v,d,s))*1e21),C.green).line(vs,vs.map(v=>-a*v*1e21),C.orange,1.6,[6,4]);
  const ds=lin(-3,-0.1,200),Tt=ds.map(x=>Tth(x,s)*1e6);P2.axes(-3,0,0,Math.min(Math.max(...Tt),2000)).line(ds,Tt,C.green).hline(K.hb*G/(2*K.kB)*1e6,C.grey).vline(d,C.ink);if(mc)P2.dots([mc.d],[mc.T*1e6],(mc.s==s&&mc.Na==+$('Na').value)?C.orange:C.grey,6)}
 function run(){const d=+$('d').value,s=+$('s').value,Na=+$('Na').value,a=alpha(d,s),vr=K.hb*k/m;_s=4242;
- const v=new Float64Array(Na).fill(0.3),Rmax=G/2*s/(1+s),dt=0.05/(2*Rmax),tEnd=8*m/(2*a);let t=0;
- while(t<tEnd){for(let i=0;i<Na;i++){const p=Rp(v[i],d,s)*dt,q=Rm(v[i],d,s)*dt;if(rnd()<p){v[i]+=vr;v[i]+=rnd()<0.5?vr:-vr}if(rnd()<q){v[i]-=vr;v[i]+=rnd()<0.5?vr:-vr}}t+=dt}
+ /* Poisson-counted kicks per step (step ≪ damping time m/2α), mulberry32 RNG: a few thousand steps at every setting */
+ let sd=4242;const ur=()=>{sd=(sd+0x6D2B79F5)|0;let z=sd;z=Math.imul(z^(z>>>15),z|1);z^=z+Math.imul(z^(z>>>7),z|61);return((z^(z>>>14))>>>0)/4294967296;},gn=()=>Math.sqrt(-2*Math.log(1-ur()))*Math.cos(2*Math.PI*ur()),
+  pois=mu=>{if(mu>30)return Math.max(0,Math.round(mu+Math.sqrt(mu)*gn()));const L=Math.exp(-mu);let k=0,p=ur();while(p>L){k++;p*=ur();}return k;},
+  spont=n=>{if(n>30)return Math.round(Math.sqrt(n)*gn());let x=0;for(let j=0;j<n;j++)x+=ur()<0.5?1:-1;return x;};
+ const v=new Float64Array(Na).fill(0.3),Rmax=G/2*s/(1+s),tau=m/(2*a),tEnd=8*tau,dt=Math.min(tau/300,Math.max(0.05/(2*Rmax),tau/3000));let t=0;
+ while(t<tEnd){for(let i=0;i<Na;i++){const np=pois(Rp(v[i],d,s)*dt),nm=pois(Rm(v[i],d,s)*dt);v[i]+=vr*(np-nm+spont(np+nm));}t+=dt}
  let s2=0;for(let i=0;i<Na;i++)s2+=v[i]*v[i];mc={d,s,Na,T:m*s2/Na/K.kB};draw();window.CHECK={T_mc:mc.T*1e6,T_th:Tth(d,s)*1e6,steps:Math.round(tEnd/dt)}}
 $('run').onclick=run;bind(['d','s','Na'],draw);
 </script><script>(function(){document.documentElement.classList.add("vl-solo");function s(){try{parent.postMessage({__vlh:Math.ceil(document.body.getBoundingClientRect().height+24),id:"f2"},"*")}catch(e){}}addEventListener("load",s);addEventListener("click",function(){setTimeout(s,50);setTimeout(s,400)},true);if(window.ResizeObserver)new ResizeObserver(s).observe(document.body||document.documentElement);setInterval(s,1200);s();})()</script></body></html>

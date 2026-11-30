@@ -339,7 +339,7 @@ function e3() {
   mx.sort((p, q) => sp[q] - sp[p]);
   let resolved = false;
   if (mx.length >= 2) { const [pa, pb] = [Math.min(mx[0], mx[1]), Math.max(mx[0], mx[1])]; let dip = 1; for (let k = pa; k <= pb; k++) dip = Math.min(dip, sp[k]); resolved = dip < 0.8 * Math.min(sp[pa], sp[pb]) && Math.abs(sg[pb] - sg[pa]) > 0.5 * ds; }
-  cards('e3cards', [['Line separation Δσ', fmt(ds / 100, 3) + ' cm⁻¹'], ['Resolution 1/x_max', fmt(1 / xmax / 100, 3) + ' cm⁻¹', 'th'], ['Needed x_max = 1/Δσ', lenStr(1 / ds)], ['Resolving power σx_max', fmt(sm * xmax, 0)], ['Lines resolved?', resolved ? 'yes' : 'no', 'ok']]);
+  cards('e3cards', [['Line separation Δσ', fmt(ds / 100, 3) + ' cm⁻¹'], ['Resolution 1/x_max', fmt(1 / xmax / 100, 3) + ' cm⁻¹', 'th'], ['Needed x_max = 1/Δσ', ds > 0 ? lenStr(1 / ds) : '— (single line)'], ['Resolving power σx_max', fmt(sm * xmax, 0)], ['Lines resolved?', ds > 0 ? (resolved ? 'yes' : 'no') : '— (one line)', 'ok']]);
   const step = Math.max(1, Math.floor(Nx / 3000)), xi = [], yi = [];
   for (let i = 0; i < Nx; i += step) { xi.push(xs[i] * 1e3); yi.push((1 + ac[i]) / 2); }
   $('e3t1').textContent = 'Interferogram I(x), AC part normalised' + (Nx / step < Nx ? ' (every ' + step + 'th sample drawn; fringes alias at this scale — the envelope shows the beats)' : '');

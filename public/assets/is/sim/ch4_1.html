@@ -325,7 +325,7 @@ function e3() {
   const sinc = u => u === 0 ? 1 : Math.sin(Math.PI * u) / (Math.PI * u);
   // amplitude of the sampled cosine via DFT at the apparent frequency
   const f = 1 / p, fa = Math.abs(f - Math.round(f)); let re = 0, im = 0; for (let j = 0; j < pl.length; j++) { re += (pl[j] - 1) * Math.cos(2 * Math.PI * fa * j); im += (pl[j] - 1) * Math.sin(2 * Math.PI * fa * j); }
-  const Mm = fa === 0 ? Math.abs(pl.reduce((a, b) => a + b) / pl.length - 1) : 2 * Math.hypot(re, im) / pl.length;
+  let Mm = fa === 0 ? Math.abs(pl.reduce((a, b) => a + b) / pl.length - 1) : 2 * Math.hypot(re, im) / pl.length; if (Math.abs(fa - 0.5) < 1e-9) { /* exactly at Nyquist the sampled amplitude depends on the fringe phase: use the sine-phase fringe too and keep the larger */ let sc = 0, ss = 0; for (let j = 0; j < 4000; j++) { let a = 0, b = 0; for (let k = 0; k < 16; k++) { const x = j + (k + 0.5) / 16 * ff + (1 - ff) / 2; a += Math.cos(2 * Math.PI * x / p); b += Math.sin(2 * Math.PI * x / p); } const sg = j % 2 ? -1 : 1; sc += sg * a / 16; ss += sg * b / 16; } Mm = Math.max(Math.abs(sc), Math.abs(ss)) / 4000; }
   const Mt = Math.abs(sinc(ff / p));
   const fN = 1 / (2 * D * 1e-3);
   cards('e3cards', [['Fringe frequency', fmt(1 / (p * D * 1e-3), 4) + ' lines/mm'], ['Nyquist 1/(2Δ)', fmt(fN, 4) + ' lines/mm'], ['M measured', Mm.toFixed(3), 'ok'], ['|sinc(ff·Δ/p)|', Mt.toFixed(3), 'th'], ['Apparent period', fa > 0 ? fmt(1 / fa, 3) + ' Δ' : '∞ (DC)', p < 2 ? 'th' : ''], ['Charge left after 4096 transfers', fmt(Math.pow(cte, 4096) * 100, 4) + ' %']]);

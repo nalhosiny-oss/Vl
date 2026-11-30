@@ -81,7 +81,7 @@ function newSample(){const n=+$('n').value,t=$('tr').value;S=[];for(let i=0;i<n;
 function data(){return ds==='W'?DW:ds==='G'?DG:S}
 function fit(x){const n=x.length,m=x.reduce((a,b)=>a+b,0)/n,s=Math.sqrt(x.reduce((a,b)=>a+(b-m)**2,0)/(n-1));
  if(fam==='N')return{cdf:v=>Phi((v-m)/s),pdf:v=>Math.exp(-Math.pow((v-m)/s,2)/2)/(s*Math.sqrt(2*Math.PI)),q:p=>m+s*invPhi(p),txt:'μ='+m.toFixed(2)+', σ='+s.toFixed(2),ok:true,crit:0.895/(Math.sqrt(n)-0.01+0.85/Math.sqrt(n))};
- if(fam==='E'){if(x.some(v=>v<=0))return{ok:false};return{cdf:v=>v<0?0:1-Math.exp(-v/m),pdf:v=>v<0?0:Math.exp(-v/m)/m,q:p=>-m*Math.log(1-p),txt:'mean='+m.toFixed(3),ok:true,crit:(1.094+0.2/n)/(Math.sqrt(n)+0.26+0.5/Math.sqrt(n))}}
+ if(fam==='E'){if(x.some(v=>v<=0))return{ok:false};return{cdf:v=>v<0?0:1-Math.exp(-v/m),pdf:v=>v<0?0:Math.exp(-v/m)/m,q:p=>-m*Math.log(1-p),txt:'mean='+m.toFixed(3),ok:true,crit:1.094/(Math.sqrt(n)+0.26+0.5/Math.sqrt(n))+0.2/n}}
  if(x.some(v=>v<=0))return{ok:false};const lx=x.map(Math.log),ml=lx.reduce((a,b)=>a+b,0)/n,sl=Math.sqrt(lx.reduce((a,b)=>a+(b-ml)**2,0)/(n-1));
  return{cdf:v=>v<=0?0:Phi((Math.log(v)-ml)/sl),pdf:v=>v<=0?0:Math.exp(-Math.pow((Math.log(v)-ml)/sl,2)/2)/(v*sl*Math.sqrt(2*Math.PI)),q:p=>Math.exp(ml+sl*invPhi(p)),txt:'μ_ln='+ml.toFixed(3)+', σ_ln='+sl.toFixed(3),ok:true,crit:0.895/(Math.sqrt(n)-0.01+0.85/Math.sqrt(n))}}
 function draw(){$('nv').textContent=$('n').value;$('hv').textContent=(+$('hk').value).toFixed(1);
