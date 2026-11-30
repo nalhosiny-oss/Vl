@@ -172,7 +172,7 @@ const Te=15769.01,we1=125.69,wx1=0.7642,we0=214.50,wx0=0.614;const G1=v=>we1*(v+
 function lab2(){const g=$('c2').getContext('2d');g.clearRect(0,0,1200,620);const T=+$('i2t').value,bs=$('k2b').checked;$('o2t').textContent=T;
  const lo=480,hi=650,X=60,W=1080,sy=bs?260:470,sh=bs?190:380,xs=l=>X+W*(l-lo)/(hi-lo);
  g.fillStyle='#FFF8E8';g.fillRect(X,sy-sh,W,sh);
- const pops=[0,1,2,3].map(v=>Math.exp(-(G0(v)-G0(0))/(kBc*T)));const Z=pops.reduce((a,b)=>a+b,0);
+ const pops=[0,1,2,3].map(v=>Math.exp(-(G0(v)-G0(0))/(kBc*T)));const Z=pops.reduce((a,b)=>a+b,0);/* full partition function over all bound X-state levels (for the readout) */let Zall=0;for(let v=0;v<=Math.floor(we0/(2*wx0)-0.5);v++)Zall+=Math.exp(-(G0(v)-G0(0))/(kBc*T));
  const vmax=Math.floor(we1/(2*wx1)-0.5);let mx=0;const lines=[];
  for(let vv=0;vv<=3;vv++)for(let v=0;v<=vmax;v++){const nu=Te+G1(v)-G0(vv);const env=Math.exp(-Math.pow((v-(28-6*vv))/(8+vv),2)/2);const I=pops[vv]/Z*env;if(I>1e-4){lines.push([1e7/nu,I,vv]);mx=Math.max(mx,I);}}
  lines.forEach(([l,I,vv])=>{if(l<lo||l>hi)return;seg(g,xs(l),sy,xs(l),sy-sh*0.95*I/mx,vv===0?css('--ink'):(vv===1?'#3D4E8C':'#B23A2E'),1.4);});
@@ -184,7 +184,7 @@ function lab2(){const g=$('c2').getContext('2d');g.clearRect(0,0,1200,620);const
   g.fillStyle='rgba(184,134,43,.15)';g.beginPath();g.moveTo(xb(0),by);pts.forEach(p=>g.lineTo(p[0],p[1]));g.lineTo(xb(vmax+1),by);g.closePath();g.fill();
   txt(g,"ΔG(v′+½)",BX+6,by-bh-6,css('--muted'),'left',15);txt(g,"v′",BX+BW,by+22,css('--muted'),'right',15);txt(g,'المساحة تحت الخط = D₀ للحالة المثارة',BX+BW,by-bh+10,css('--golddk'),'right',16,1);}
  const D0e=we1*we1/(4*wx1)-G1(0);
- $('r2').innerHTML='<span class="eq">ν = T<sub>e</sub> + G′(v′) − G″(v″)</span><span class="eq">ΔG′ = ω′<sub>e</sub> − 2ω′<sub>e</sub>x′<sub>e</sub>(v′+1)</span><span class="eq">D₀′ ≈ Σ ΔG′ = '+H(D0e,4)+' cm<sup>−1</sup> ≈ '+H(D0e/8065.54,3)+' eV</span><div class="note">حد التقارب المتوقع ≈ '+H(llim,4)+' nm (المقيس نحو 499.5 nm؛ الاستكمال الخطي يبالغ قليلًا).<br>نسبة الجزيئات في v″ = 1 عند '+T+' K: '+H(100*pops[1]/Z,3)+'%، ومنها «الخطوط الساخنة».</div>';}
+ $('r2').innerHTML='<span class="eq">ν = T<sub>e</sub> + G′(v′) − G″(v″)</span><span class="eq">ΔG′ = ω′<sub>e</sub> − 2ω′<sub>e</sub>x′<sub>e</sub>(v′+1)</span><span class="eq">D₀′ ≈ Σ ΔG′ = '+H(D0e,4)+' cm<sup>−1</sup> ≈ '+H(D0e/8065.54,3)+' eV</span><div class="note">حد التقارب المتوقع ≈ '+H(llim,4)+' nm (المقيس نحو 499.5 nm؛ الاستكمال الخطي يبالغ قليلًا).<br>نسبة الجزيئات في v″ = 1 عند '+T+' K: '+H(100*pops[1]/Zall,3)+'%، ومنها «الخطوط الساخنة».</div>';}
 /* 3. normal modes */
 let mode3=0;document.querySelectorAll('#m3 .btn').forEach(b=>b.onclick=()=>{mode3=+b.dataset.m;document.querySelectorAll('#m3 .btn').forEach(x=>x.classList.toggle('sel',x===b));dirty=true;});
 const MODES={CO2:[{n:'تمدد متماثل',w:1388,ir:0,ra:1},{n:'انحناء (مزدوج الانحلال)',w:667,ir:1,ra:0},{n:'تمدد غير متماثل',w:2349,ir:1,ra:0}],H2O:[{n:'تمدد متماثل',w:3657,ir:1,ra:1},{n:'انحناء',w:1595,ir:1,ra:1},{n:'تمدد غير متماثل',w:3756,ir:1,ra:1}]};

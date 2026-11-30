@@ -90,7 +90,7 @@ footer{margin-top:20px;color:var(--muted);font-size:.85rem}
   <div class="ctrl">
     <label>طاقة الفوتون الساقط E (eV) <b id="o4e"></b></label><input id="i4e" type="range" min="0.5" max="20" step="0.01" value="10.2">
     <label for="s4n">حالة الذرة قبل الامتصاص</label><select id="s4n"><option value="1">المستوى الأرضي n = 1</option><option value="2">المستوى المثار n = 2</option></select>
-    <div class="row"><button class="btn" type="button" data-e="10.2">10.2 eV</button><button class="btn" type="button" data-e="11.0">11.0 eV</button><button class="btn" type="button" data-e="12.09">12.09 eV</button><button class="btn" type="button" data-e="13.6">13.6 eV</button><button class="btn" type="button" data-e="16">16 eV</button></div>
+    <div class="row"><button class="btn" type="button" data-e="10.2">10.2 eV</button><button class="btn" type="button" data-e="11.0">11.0 eV</button><button class="btn" type="button" data-e="12.09">12.09 eV</button><button class="btn" type="button" data-e="13.61">13.6 eV</button><button class="btn" type="button" data-e="16">16 eV</button></div>
     <div class="readout" id="r4"></div>
     <div class="task"><h3>سؤال</h3>لماذا لا تمتص ذرة الهيدروجين في حالتها الأرضية فوتونًا طاقته 11.0 eV، بينما تمتص أي فوتون طاقته أكبر من 13.6 eV؟</div>
   </div>
@@ -162,9 +162,10 @@ document.querySelectorAll('#m1 .btn').forEach(b=>b.onclick=()=>{mode1=b.dataset.
 $('b1r').onclick=()=>{hist.fill(0);shots=0;dirty=true;};
 $('i1k').addEventListener('input',()=>{hist.fill(0);shots=0;});$('s1z').addEventListener('change',()=>{hist.fill(0);shots=0;});
 function dist1(){return 1.44*2*(+$('s1z').value)/(+$('i1k').value);} /* fm, distance of closest approach head-on */
-const R_T=1e5; /* Thomson atom radius in fm (0.1 nm) */
+const R_T=1e5;
+const BMAX=8*1.44*2*79/5; /* fixed beam area (fm): 8 d for Au at 5 MeV, so the back-scattered fraction ∝ (Z/K)² */ /* Thomson atom radius in fm (0.1 nm) */
 function theta1(b,d){if(mode1==='R')return 2*Math.atan(d/(2*b));const x=Math.min(1,b/R_T);return 2*(d/R_T)*x*Math.sqrt(Math.max(0,1-x*x))*2;}
-$('b1a').onclick=()=>{const d=dist1(),bmax=mode1==='R'?8*d:R_T;for(let i=0;i<500;i++){const b=bmax*Math.sqrt(Math.random()),th=theta1(b,d)*180/Math.PI;hist[Math.min(17,Math.floor(th/10))]++;}shots+=500;dirty=true;};
+$('b1a').onclick=()=>{const d=dist1(),bmax=mode1==='R'?BMAX:R_T;for(let i=0;i<500;i++){const b=bmax*Math.sqrt(Math.random()),th=theta1(b,d)*180/Math.PI;hist[Math.min(17,Math.floor(th/10))]++;}shots+=500;dirty=true;};
 function lab1(){const g=$('c1').getContext('2d');g.clearRect(0,0,1200,620);const d=dist1(),K=+$('i1k').value;$('o1k').textContent=K.toFixed(1);
  const dref=d*K/5,cx=420,cy=330,sc=mode1==='R'?42/dref:0.0026;
  if(mode1==='R'){g.fillStyle='#B23A2E';g.beginPath();g.arc(cx,cy,6,0,7);g.fill();txt(g,'النواة',cx,cy+30,css('--ink'),'center',18,1);}
@@ -173,8 +174,8 @@ function lab1(){const g=$('c1').getContext('2d');g.clearRect(0,0,1200,620);const
  bs.forEach(bb=>{[1,-1].forEach(sg=>{const b=bb*(mode1==='R'?dref:d),th=theta1(b,d),pts=[];
   if(mode1==='R'){const phmax=Math.PI-th;for(let k=1;k<=900;k++){const ph=phmax*k/901;const inv=Math.sin(ph)/b+d*(Math.cos(ph)-1)/(2*b*b);if(inv<=0)continue;const r=1/inv;const X=cx-r*Math.cos(ph)*sc,Y=cy-sg*r*Math.sin(ph)*sc;if(Math.abs(X-cx)<420&&Math.abs(Y-cy)<300)pts.push([X,Y]);else if(pts.length)pts.push(null);}}
   else{const y0=cy-sg*b*sc;pts.push([cx-420,y0]);pts.push([cx,y0]);pts.push([cx+420,y0-sg*Math.tan(th)*420]);}
-  g.strokeStyle=css('--gold');g.lineWidth=2;g.beginPath();let pen=false,last=null;pts.forEach(q=>{if(!q){pen=false;return;}if(pen&&last&&Math.hypot(q[0]-last[0],q[1]-last[1])<40)g.lineTo(q[0],q[1]);else g.moveTo(q[0],q[1]);pen=true;last=q;});g.stroke();});});
- g.fillStyle=css('--ink');txt(g,'α',cx-400,cy-180,css('--golddk'),'center',26);if(mode1==='R'){g.strokeStyle='rgba(178,58,46,.5)';g.setLineDash([4,4]);g.beginPath();g.arc(cx,cy,d/2*sc,0,7);g.stroke();g.setLineDash([]);txt(g,'d/2 (أقرب اقتراب، يصغر مع K)',cx,cy-d/2*sc-10,'#B23A2E','center',15,1);}
+  g.strokeStyle=css('--gold');g.lineWidth=2;g.beginPath();let pen=false,last=null;pts.forEach(q=>{if(!q){pen=false;return;}if(pen&&last&&(mode1!=='R'||Math.hypot(q[0]-last[0],q[1]-last[1])<40))g.lineTo(q[0],q[1]);else g.moveTo(q[0],q[1]);pen=true;last=q;});g.stroke();});});
+ g.fillStyle=css('--ink');txt(g,'α',cx-400,cy-180,css('--golddk'),'center',26);if(mode1==='R'){g.strokeStyle='rgba(178,58,46,.5)';g.setLineDash([4,4]);g.beginPath();g.arc(cx,cy,d*sc,0,7);g.stroke();g.setLineDash([]);txt(g,'الدائرة المتقطعة: d = أقرب اقتراب (تصادم مباشر)، يصغر مع K',cx,600,'#B23A2E','center',16,1);}
  /* histogram */
  const X=860,W=300,Y0=560,Hh=440;seg(g,X,Y0,X+W,Y0,css('--muted'),1.5);const mx=Math.max(1,...hist),lg=v=>v>0?Math.log10(v+1)/Math.log10(mx+1):0;
  hist.forEach((v,i)=>{const bw=W/18;g.fillStyle=i>=9?'#B23A2E':css('--gold');const hh=Hh*lg(v);g.fillRect(X+i*bw+1,Y0-hh,bw-2,hh);});
@@ -182,7 +183,7 @@ function lab1(){const g=$('c1').getContext('2d');g.clearRect(0,0,1200,620);const
  txt(g,'عدد الجسيمات (مقياس لوغاريتمي)',X+W,Y0-Hh-14,css('--muted'),'right',17,1);txt(g,'زاوية التشتت θ',X+W/2,Y0+52,css('--muted'),'center',17,1);
  const back=hist.slice(9).reduce((a,b)=>a+b,0);
  $('r1').innerHTML=(mode1==='R'?'<span class="eq">d = 2kZe²/K = '+H(d,3)+' fm</span><span class="eq">tan(θ/2) = d/(2b)</span>':'<span class="eq">θ<sub>max</sub> ≈ '+H(theta1(R_T/Math.SQRT2,d)*180/Math.PI,2)+'°</span>')+
-  '<div class="note">الجسيمات المطلقة: '+shots+'، المرتدة بزاوية أكبر من 90°: <b>'+back+'</b>'+(mode1==='R'?'<br>نسبتها المتوقعة هنا ≈ (d/2)²/b²<sub>max</sub> = 1/256 لأن معظم الجسيمات تمر بعيدًا عن النواة.':'<br>لا يمكن لشحنة موزعة على حجم الذرة كله أن تعكس جسيم ألفا.')+'</div>';}
+  '<div class="note">الجسيمات المطلقة: '+shots+'، المرتدة بزاوية أكبر من 90°: <b>'+back+'</b>'+(mode1==='R'?'<br>نسبتها المتوقعة هنا ≈ (d/2)²/b²<sub>max</sub> = '+H(Math.min(1,Math.pow(d/2/BMAX,2))*100,2)+' % (b<sub>max</sub> = '+H(BMAX,3)+' fm ثابت)، وتتناسب مع (Z/K)²: معظم الجسيمات تمر بعيدًا عن النواة.':'<br>لا يمكن لشحنة موزعة على حجم الذرة كله أن تعكس جسيم ألفا.')+'</div>';}
 /* 2. Bohr */
 function lab2(t){const g=$('c2').getContext('2d');g.clearRect(0,0,1200,620);const Z=+$('s2z').value,n=+$('i2n').value;$('o2n').textContent=n;
  const r=0.0529177*n*n/Z,v=2.18769e6*Z/n,En=-EH*Z*Z/(n*n),lam=2*Math.PI*r/n;
@@ -221,7 +222,7 @@ function lab3(){const g=$('c3').getContext('2d');g.clearRect(0,0,1200,620);const
 /* 4. absorption & ionisation */
 document.querySelectorAll('[data-e]').forEach(b=>b.onclick=()=>{$('i4e').value=b.dataset.e;dirty=true;});
 function lab4(){const g=$('c4').getContext('2d');g.clearRect(0,0,1200,620);const Ep=+$('i4e').value,n0=+$('s4n').value;$('o4e').textContent=Ep.toFixed(2);
- const E0=-EH/(n0*n0),Ion=-E0;let res=null;for(let k=n0+1;k<=30;k++){const dE=EH*(1/(n0*n0)-1/(k*k));if(Math.abs(dE-Ep)<0.025){res=k;break;}}
+ const E0=-EH/(n0*n0),Ion=-E0;let res=null;for(let k=n0+1;k<=30;k++){const dE=EH*(1/(n0*n0)-1/(k*k));if(Math.abs(dE-Ep)<Math.min(0.025,0.4*EH*(1/(k*k)-1/((k+1)*(k+1))))){res=k;break;}}
  const X=520,W=600,top=60,bot=560,ey=E=>top+(bot-top)*(E/(-EH));seg(g,X,top,X+W,top,css('--muted'),1.5,[6,5]);txt(g,'E = 0',X+W,top-10,css('--muted'),'right',16);
  for(let k=1;k<=7;k++){const y=ey(-EH/(k*k));seg(g,X,y,X+W,y,css('--ink'),1.5);if(k<=4)txt(g,'n='+k+'  ('+U(-EH/(k*k),3)+' eV)',X+W,y-6,css('--muted'),'right',15);}
  g.fillStyle='rgba(184,134,43,.12)';g.fillRect(X,top-40,W,40);txt(g,'متصل: إلكترون حر',X+10,top-14,css('--golddk'),'left',16,1);

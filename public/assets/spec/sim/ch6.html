@@ -144,14 +144,14 @@ const hc=1.98644586e-23,kBc=0.69503476; /* J cm, cm^-1/K */
 const MOL={H2:{De:4.75,re:0.741,a:1.94,t:'تساهمية'},HCl:{De:4.62,re:1.275,a:1.87,t:'تساهمية قطبية'},N2:{De:9.91,re:1.098,a:2.69,t:'تساهمية ثلاثية'},Ar2:{De:0.0123,re:3.816,lj:3.40,t:'فان دير فالس'}};
 function Vpot(m,r){if(m.lj){const x=m.lj/r;return 4*m.De*(Math.pow(x,12)-Math.pow(x,6));}const e=Math.exp(-m.a*(r-m.re));return m.De*(1-e)*(1-e)-m.De;}
 function lab1(t){const g=$('c1').getContext('2d');g.clearRect(0,0,1200,620);const key=$('s1m').value,m=MOL[key],f=+$('i1e').value;$('o1e').textContent=(f*100).toFixed(0)+'%';
- const r0=m.re*0.6,r1=m.re*(m.lj?2.6:3.6),X=80,W=760,top=60,bot=560,yv=v=>top+(bot-top)*(0.18-v/m.De*0.82*-1)/1;
+ /* turning points by bisection on each side of rₑ (V is monotonic there), then widen the plot to include them */const Ev=-m.De*(1-f),bis=(lo,hi,inner)=>{for(let i=0;i<60;i++){const md=(lo+hi)/2;if((Vpot(m,md)>Ev)===inner)lo=md;else hi=md;}return (lo+hi)/2;};const ra=bis(m.re*0.05,m.re,true),rOut=m.re*30,rb=Vpot(m,rOut)<=Ev?rOut:bis(m.re,rOut,false);
+ const r0=Math.min(m.re*0.6,ra-0.05*m.re),r1=Math.max(m.re*(m.lj?2.6:3.6),Math.min(rb+0.3*m.re,m.re*8)),X=80,W=760,top=60,bot=560,yv=v=>top+(bot-top)*(0.18-v/m.De*0.82*-1)/1;
  const ys=v=>{const y=top+(v/m.De+1)/1.25*(bot-top);return bot-(y-top);};
  const yy=v=>bot-(v+m.De)/(1.25*m.De)*(bot-top);
  seg(g,X,yy(0),X+W,yy(0),css('--muted'),1.5,[6,5]);txt(g,'E = 0 (ذرتان منفصلتان)',X+W,yy(0)-8,css('--muted'),'right',16,1);
  const pts=[];for(let i=0;i<=600;i++){const r=r0+(r1-r0)*i/600,v=Vpot(m,r);if(v<0.25*m.De)pts.push([X+W*i/600,yy(v)]);}poly(g,pts,css('--ink'),3);
  const xr=r=>X+W*(r-r0)/(r1-r0);seg(g,xr(m.re),yy(-m.De),xr(m.re),bot+10,css('--muted'),1,[4,4]);txt(g,'rₑ',xr(m.re),bot+30,css('--muted'),'center',18);
- const Ev=-m.De*(1-f);let ra=m.re,rb=m.re;for(let r=m.re;r>r0;r-=0.0005)if(Vpot(m,r)>Ev){ra=r;break;}for(let r=m.re;r<r1;r+=0.0005)if(Vpot(m,r)>Ev){rb=r;break;}
- seg(g,xr(ra),yy(Ev),xr(rb),yy(Ev),css('--gold'),3);const ph=(Math.sin(t*2.2)+1)/2,rp=ra+(rb-ra)*ph;g.fillStyle='#3D4E8C';g.beginPath();g.arc(xr(rp),yy(Ev),9,0,7);g.fill();
+  seg(g,xr(ra),yy(Ev),xr(rb),yy(Ev),css('--gold'),3);const ph=(Math.sin(t*2.2)+1)/2,rp=ra+(rb-ra)*ph;g.fillStyle='#3D4E8C';g.beginPath();g.arc(xr(rp),yy(Ev),9,0,7);g.fill();
  seg(g,X+W+30,yy(-m.De),X+W+30,yy(0),'#B23A2E',2);txt(g,'Dₑ',X+W+40,(yy(-m.De)+yy(0))/2,'#B23A2E','left',20);
  txt(g,'r (Å)',X+W,bot+30,css('--muted'),'right',16);for(let r=Math.ceil(r0*2)/2;r<=r1;r+=0.5){seg(g,xr(r),bot,xr(r),bot+6,css('--muted'),1.5);}
  /* atoms picture */
