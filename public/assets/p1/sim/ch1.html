@@ -39,6 +39,8 @@ input[type=range]{width:100%;accent-color:var(--b)}
 footer{margin-top:22px;color:var(--muted);font-size:.85rem}
 
 /* shared readout fixes (Nov 2026) */.readout>span{display:block}.eq.ar bdi{display:inline-block}
+
+/* mixed Arabic/formula readouts */.readout span.ar{direction:rtl;text-align:right;font-family:'IBM Plex Sans Arabic',Tahoma,Arial,sans-serif;font-size:1rem;line-height:1.75}.readout span.ar .ltr{display:inline-block;direction:ltr;font-family:'STIX Two Text',serif;font-size:1.08rem}
 </style>
 <style id="vlMobCss">
 #vlFS{position:fixed;top:8px;right:8px;z-index:9999;background:#14284b;color:#fff;border:1px solid #fff6;
@@ -119,6 +121,9 @@ html.vl-solo #vlFS,html.vl-solo #vlLaunch{display:none!important}
 <section class="lab on" id="t1" role="tabpanel"><canvas id="c6" width="1200" height="600" aria-label="Unit conversion and prefixes"></canvas><div class="ctrl"><div class="row"><button class="btn sel" type="button" data-q6="len" aria-pressed="true">Length</button><button class="btn sel" type="button" data-q6="mass" aria-pressed="false">Mass</button><button class="btn sel" type="button" data-q6="speed" aria-pressed="false">Speed</button><button class="btn sel" type="button" data-q6="vol" aria-pressed="false">Volume</button><button class="btn sel" type="button" data-q6="time" aria-pressed="false">Time</button></div><label><span>Value</span> <b id="o6v"></b></label><input id="i6v" type="range" min="-3" max="6" step="0.001" value="0"><label><span>From</span></label><select id="f6"></select><label><span>To</span></label><select id="u6"></select><div class="row"><button class="btn" type="button" id="p6">Example: 75 mi/h to m/s</button></div><div class="readout"><span class="eq" id="r6a"></span><span class="eq" id="r6b"></span><span class="eq" id="r6c"></span></div><div class="task"><h3>Question</h3>Convert 75 mi/h to m/s using two conversion factors. Why can any quantity be multiplied by a factor such as (1609 m / 1 mi) without changing it? How many cubic metres are in one litre?</div></div></section>
 <footer>Built with AI under the supervision of Prof. Najm Al-Hosiny – Physics 1 (Engineering &amp; Computing), Chapter 1. Works on any phone or computer; nothing to install.</footer>
 </div>
+<script>/* render Arabic + formula readouts with correct direction (shared fix) */(function(){const D=Object.getOwnPropertyDescriptor(Node.prototype,'textContent'),esc=x=>x.replace(/&/g,'&amp;').replace(/</g,'&lt;');
+document.querySelectorAll('.readout span[id]').forEach(e=>{Object.defineProperty(e,'textContent',{configurable:true,get(){return D.get.call(this);},set(s){s=String(s);if(!/[\u0621-\u064A]/.test(s)){this.classList.remove('ar');this.dir='ltr';D.set.call(this,s);return;}
+this.classList.add('ar');this.dir='rtl';this.innerHTML=s.split(/(?<=[^\u0600-\u06FF\s])\s*[؛،]\s+/).map(ln=>ln.split(/([\u0600-\u06FF](?:[\u0600-\u06FF\s⚠]|\([\u0600-\u06FF\s]*\))*)/).map((p,i)=>{if(i%2)return esc(p);const t=p.trim();if(!t)return p;return (/^\s/.test(p)?' ':'')+'<span class="ltr">'+esc(t)+'</span>'+(/\s$/.test(p)?' ':'');}).join('')).join('<br>');}});});})();</script>
 <script>
 (function(){
 const $=id=>document.getElementById(id),css=n=>getComputedStyle(document.documentElement).getPropertyValue(n).trim();

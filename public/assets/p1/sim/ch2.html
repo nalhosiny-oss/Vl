@@ -39,6 +39,8 @@ input[type=range]{width:100%;accent-color:var(--b)}
 footer{margin-top:22px;color:var(--muted);font-size:.85rem}
 
 /* shared readout fixes (Nov 2026) */.readout>span{display:block}.eq.ar bdi{display:inline-block}
+
+/* mixed Arabic/formula readouts */.readout span.ar{direction:rtl;text-align:right;font-family:'IBM Plex Sans Arabic',Tahoma,Arial,sans-serif;font-size:1rem;line-height:1.75}.readout span.ar .ltr{display:inline-block;direction:ltr;font-family:'STIX Two Text',serif;font-size:1.08rem}
 </style>
 <style id="vlMobCss">
 #vlFS{position:fixed;top:8px;right:8px;z-index:9999;background:#14284b;color:#fff;border:1px solid #fff6;
@@ -114,6 +116,9 @@ html.vl-solo #vlFS,html.vl-solo #vlLaunch{display:none!important}
 <div class="task"><h3>Question</h3>What is the stone's velocity when it passes the roof level on the way down? Compare it with the launch velocity.</div></div></section>
 <footer>Built with AI under the supervision of Prof. Najm Al-Hosiny – Physics 1 (Engineering &amp; Computing), Chapter 2. Works on any phone or computer; nothing to install.</footer>
 </div>
+<script>/* render Arabic + formula readouts with correct direction (shared fix) */(function(){const D=Object.getOwnPropertyDescriptor(Node.prototype,'textContent'),esc=x=>x.replace(/&/g,'&amp;').replace(/</g,'&lt;');
+document.querySelectorAll('.readout span[id]').forEach(e=>{Object.defineProperty(e,'textContent',{configurable:true,get(){return D.get.call(this);},set(s){s=String(s);if(!/[\u0621-\u064A]/.test(s)){this.classList.remove('ar');this.dir='ltr';D.set.call(this,s);return;}
+this.classList.add('ar');this.dir='rtl';this.innerHTML=s.split(/(?<=[^\u0600-\u06FF\s])\s*[؛،]\s+/).map(ln=>ln.split(/([\u0600-\u06FF](?:[\u0600-\u06FF\s⚠]|\([\u0600-\u06FF\s]*\))*)/).map((p,i)=>{if(i%2)return esc(p);const t=p.trim();if(!t)return p;return (/^\s/.test(p)?' ':'')+'<span class="ltr">'+esc(t)+'</span>'+(/\s$/.test(p)?' ':'');}).join('')).join('<br>');}});});})();</script>
 <script>
 (function(){
 const $=id=>document.getElementById(id),css=n=>getComputedStyle(document.documentElement).getPropertyValue(n).trim();
