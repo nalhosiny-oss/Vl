@@ -114,4 +114,5 @@ function draw(){const x=+$('x').value,r=Math.pow(10,+$('r').value),b=Math.pow(10
  const xs=lin(0.05,6,200);P2.axes(0,6,1e-9,10).line(xs,xs.map(v=>steady(v,b)[1]),C.green).line(xs.filter(v=>v>1.001),xs.filter(v=>v>1.001).map(v=>v-1),C.grey,1.5,[5,4]).dots([x],[m],C.orange,6);
  window.CHECK={n_final:n,m_final:m,m_theory:st[1]}}
 bind(['x','r','b','T'],draw);
-</script><script>(function(){document.documentElement.classList.add("vl-solo");function s(){try{parent.postMessage({__vlh:Math.ceil(document.body.getBoundingClientRect().height+24),id:"f2"},"*")}catch(e){}}addEventListener("load",s);addEventListener("click",function(){setTimeout(s,50);setTimeout(s,400)},true);if(window.ResizeObserver)new ResizeObserver(s).observe(document.body||document.documentElement);setInterval(s,1200);s();})()</script></body></html>
+</script><script>(function(){document.documentElement.classList.add("vl-solo");function s(){try{parent.postMessage({__vlh:Math.ceil(document.body.getBoundingClientRect().height+24),id:"f2"},"*")}catch(e){}}addEventListener("load",s);addEventListener("click",function(){setTimeout(s,50);setTimeout(s,400)},true);if(window.ResizeObserver)new ResizeObserver(s).observe(document.body||document.documentElement);setInterval(s,1200);s();})()</script><script src="/assets/report.js" defer></script>
+</body></html>
