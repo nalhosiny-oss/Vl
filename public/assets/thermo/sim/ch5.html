@@ -95,7 +95,9 @@ function arrow(g,x0,y0,x1,y1,col,w){if(Math.hypot(x1-x0,y1-y0)<4)return;seg(g,x0
 function poly(g,pts,col,w,d){if(pts.length<2)return;g.setLineDash(d||[]);g.beginPath();g.moveTo(pts[0][0],pts[0][1]);for(const p of pts)g.lineTo(p[0],p[1]);g.strokeStyle=col;g.lineWidth=w||2;g.stroke();g.setLineDash([]);}
 function box(g,x0,y0,w,h,fc){g.fillStyle=fc||css('--fill');g.fillRect(x0,y0,w,h);g.strokeStyle=css('--ink');g.lineWidth=2.5;g.strokeRect(x0,y0,w,h);}
 function floor(g,y,x0,x1){seg(g,x0,y,x1,y,css('--muted'),3);for(let q=x0+20;q<=x1;q+=30)seg(g,q,y,q-16,y+18,css('--muted'),1.5);}
-function axes(g,x0,y0,w,h,xl,yl){g.fillStyle=css('--plot');seg(g,x0,y0,x0+w,y0,css('--muted'),2);seg(g,x0,y0,x0,y0-h,css('--muted'),2);for(let i=1;i<=4;i++){seg(g,x0+i*w/4,y0,x0+i*w/4,y0-h,css('--grid'),1);seg(g,x0,y0-i*h/4,x0+w,y0-i*h/4,css('--grid'),1);}text(g,xl,x0+w,y0+30,css('--muted'),'right',20);text(g,yl,x0+6,y0-h-10,css('--muted'),'left',20);}
+function axes(g,x0,y0,w,h,xl,yl){g.fillStyle=css('--plot');seg(g,x0,y0,x0+w,y0,css('--muted'),2);seg(g,x0,y0,x0,y0-h,css('--muted'),2);for(let i=1;i<=4;i++){seg(g,x0+i*w/4,y0,x0+i*w/4,y0-h,css('--grid'),1);seg(g,x0,y0-i*h/4,x0+w,y0-i*h/4,css('--grid'),1);}text(g,xl,x0+w,y0+46,css('--muted'),'right',20);text(g,yl,x0+6,y0-h-10,css('--muted'),'left',20);}
+/* numeric ticks for plots drawn with axes(): x from xa to xb over W px, y from ya to yb over H px */
+function tks(g,X0,Y0,W,H,xa,xb,ya,yb,fx,fy){const st=(a,b,n)=>{const r=(b-a)/n,p=Math.pow(10,Math.floor(Math.log10(r))),m=r/p;return (m<1.5?1:m<3.5?2:m<7.5?5:10)*p;};if(xb>xa){const sx=st(xa,xb,Math.max(3,Math.round(W/110)));for(let x=Math.ceil(xa/sx-1e-9)*sx;x<=xb+1e-9;x+=sx){const px=X0+(x-xa)/(xb-xa)*W;if(px>X0+W-34)continue;seg(g,px,Y0,px,Y0+6,css('--muted'),1.5);text(g,fx?fx(x):String(+x.toFixed(6)),px,Y0+20,css('--muted'),'center',13);}}if(yb>ya){const sy=st(ya,yb,5);for(let y=Math.ceil(ya/sy-1e-9)*sy;y<=yb+1e-9;y+=sy){const py=Y0-(y-ya)/(yb-ya)*H;if(py<Y0-H+14&&y!==ya)continue;seg(g,X0-6,py,X0,py,css('--muted'),1.5);text(g,fy?fy(y):String(+y.toFixed(6)),X0-9,py+5,css('--muted'),'right',13);}}}
 const ctx=id=>{const g=$(id).getContext('2d');g.clearRect(0,0,1200,600);return g;};
 const sl=(id,out,fmt)=>{const v=+$(id).value;if(out)$(out).textContent=fmt?fmt(v):v;return v;};
 const set=(o)=>{for(const k in o)$(k).value=o[k];};
@@ -110,12 +112,12 @@ function lab1(){const g=ctx('c1'),N=sl('i1n','o1n'),r=sl('i1r','o1r',v=>v.toFixe
  const Vs=[V1];for(let k=1;k<=N;k++)Vs.push(V1*Math.pow(1/r,k/N));let Wirr=0;const path=[];for(let k=1;k<=N;k++){const Pext=Rg*T5/(Vs[k]/1000);Wirr+=Pext*(Vs[k-1]-Vs[k])/1000;path.push([Vs[k-1],Pext],[Vs[k],Pext]);}
  const Wrev=Rg*T5*Math.log(r),dS=(Wirr-Wrev)/T5;
  R('r1a','الشغل العكوس W = nRT ln(V₁/V₂) = '+Wrev.toFixed(0)+' J');R('r1b','الشغل على '+N+' مراحل = '+Wirr.toFixed(0)+' J');R('r1c','الزيادة عن العكوس = '+((Wirr/Wrev-1)*100).toFixed(1)+' %');R('r1d','إنتروبي متولدة في الكون = '+dS.toFixed(2)+' J/K');
- const X0=110,Y0=520,W=1020,H=440,pm=Rg*T5/(V2/1000)*1.1,xs=v=>X0+v/26*W,ys=p=>Y0-p/pm*H;axes(g,X0,Y0,W,H,'V (L)','P');
+ const X0=110,Y0=520,W=1020,H=440,pm=Rg*T5/(V2/1000)*1.1,xs=v=>X0+v/26*W,ys=p=>Y0-p/pm*H;axes(g,X0,Y0,W,H,'V (L)','P (kPa)');tks(g,X0,Y0,W,H,0,26,0,pm/1000);
  const iso=[];for(let v=V2;v<=V1;v+=0.1)iso.push([xs(v),ys(Rg*T5/(v/1000))]);g.fillStyle='rgba(194,54,47,.15)';g.beginPath();g.moveTo(xs(V1),Y0);path.forEach(p=>g.lineTo(xs(p[0]),ys(p[1])));g.lineTo(xs(V2),Y0);g.closePath();g.fill();
  poly(g,iso,css('--b'),3);poly(g,path.map(p=>[xs(p[0]),ys(p[1])]),css('--r'),3);dot(g,xs(V1),ys(P1),8,css('--ink'));text(g,'أزرق: المسار العكوس (متساوي الحرارة)',X0+W,Y0-H+10,css('--b'),'right',18,true);text(g,'أحمر: الضغط على مراحل',X0+W,Y0-H+36,css('--r'),'right',18,true);}
 function lab2(){const g=ctx('c2'),a=sl('i2a','o2a'),b=sl('i2b','o2b'),c=sl('i2c','o2c'),t=sl('i2t','o2t');const P=p0=>p0*(t+273.15)/273.15;
  R('r2a','P = P₀(1 + t/273.15)  ⇒  P = 0 عند t = −273.15 °C');R('r2b','عند t = '+t+' °C:  P_A = '+P(a).toFixed(1)+',  P_B = '+P(b).toFixed(1)+',  P_C = '+P(c).toFixed(1)+' kPa');R('r2c','T = t + 273.15 = '+(t+273.15).toFixed(2)+' K');
- const X0=110,Y0=500,W=1020,H=420,xs=v=>X0+(v+300)/600*W,ys=p=>Y0-p/260*H;axes(g,X0,Y0,W,H,'t (°C)','P (kPa)');seg(g,xs(-273.15),Y0+10,xs(-273.15),Y0-H,css('--muted'),1.5,[5,6]);text(g,'−273.15 °C',xs(-273.15),Y0+38,css('--r'),'center',18);
+ const X0=110,Y0=500,W=1020,H=420,xs=v=>X0+(v+300)/600*W,ys=p=>Y0-p/330*H;axes(g,X0,Y0,W,H,'t (°C)','P (kPa)');tks(g,X0,Y0,W,H,-300,300,0,330);seg(g,xs(-273.15),Y0+10,xs(-273.15),Y0-H,css('--muted'),1.5,[5,6]);text(g,'−273.15 °C',xs(-273.15),Y0+44,css('--r'),'center',18);
  [[a,css('--r')],[b,css('--o')],[c,css('--b')]].forEach(([p0,col])=>{seg(g,xs(-273.15),ys(0),xs(-200),ys(p0*73.15/273.15),col,2,[6,6]);seg(g,xs(-200),ys(p0*73.15/273.15),xs(300),ys(p0*573.15/273.15),col,3);dot(g,xs(t),ys(P(p0)),8,col);});seg(g,xs(t),Y0,xs(t),Y0-H,css('--ink'),1,[3,5]);}
 
 const LABS={t1:lab1,t2:lab2};
