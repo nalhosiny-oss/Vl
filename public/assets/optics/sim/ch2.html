@@ -176,7 +176,9 @@ function lab2(){const g=$('c2').getContext('2d');g.clearRect(0,0,1200,600);const
  const sx=1100/8,y0=300,A=150,X=q=>(q-50)/sx;seg(g,50,y0,1150,y0,css('--grid'),2);curve(g,q=>y0-A*Math.sin(k*X(q)-w*tt()),50,1150,css('--ink'),4);
  const xp=600;seg(g,xp,y0-A-30,xp,y0+A+30,css('--muted'),1.5,[6,6]);dot(g,xp,y0-A*Math.sin(k*X(xp)-w*tt()),12,css('--r'));
  const c0=((v*tt()+l/4)%l);for(let s=c0;s<8;s+=l){dot(g,50+s*sx,y0-A,10,css('--b'));}
- seg(g,50,y0+A+60,50+l*sx,y0+A+60,css('--o'),3);text(g,'λ',50+l*sx/2,y0+A+95,css('--o'),'center');for(let m=0;m<=8;m++)text(g,m+' m',50+m*sx,590,css('--muted'),'center',18);}
+ seg(g,50,y0+A+60,50+l*sx,y0+A+60,css('--o'),3);text(g,'λ',50+l*sx/2,y0+A+95,css('--o'),'center');for(let m=0;m<=8;m++)text(g,m+' m',50+m*sx,590,css('--muted'),'center',18);
+ const hue=Math.max(0,Math.min(270,(700-ln)/(700-400)*270));g.fillStyle='hsl('+hue+',85%,50%)';g.fillRect(50,30,60,40);g.strokeStyle=css('--line');g.strokeRect(50,30,60,40);curve(g,q=>50-14*Math.sin(2*Math.PI*(q-120)/(ln/10)),120,420,'hsl('+hue+',85%,45%)',2);text(g,'λ = '+ln+' nm',430,58,css('--muted'),'left',17);
+ const vm=Math.sqrt(eta/rho),lv=Math.log10(vm),bx=720,bw=420,mxv=v=>bx+(v-1)/4*bw;seg(g,bx,60,bx+bw,60,css('--muted'),2);for(let e=1;e<=5;e++){seg(g,mxv(e),52,mxv(e),68,css('--muted'),2);text(g,'10^'+e,mxv(e),90,css('--muted'),'center',14);}dot(g,mxv(Math.max(1,Math.min(5,lv))),60,9,css('--b'));text(g,'v = √(η/ρ) (m/s)',bx+bw,36,css('--muted'),'right',16);}
 
 /* 3 phase difference */
 document.querySelectorAll('[data-dx]').forEach(b=>b.onclick=()=>{$('i3x').value=b.dataset.dx;});
@@ -199,10 +201,11 @@ function lab4(){const g=$('c4').getContext('2d');g.clearRect(0,0,1200,600);const
 $('p5').onclick=()=>{$('i5i').value=10;$('i5b').value=0.4;$('i5x').value=2;};
 function lab5(){const g=$('c5').getContext('2d');g.clearRect(0,0,1200,600);const I0=+$('i5i').value,b=+$('i5b').value,xx=+$('i5x').value,I=I0*Math.exp(-b*xx);
  $('o5i').textContent=I0;$('o5b').textContent=b.toFixed(2);$('o5x').textContent=xx.toFixed(1);$('r5a').textContent='I = I₀ e^(−βx) = '+I.toFixed(2)+' W/m²';$('r5b').textContent='x½ = ln2/β = '+(Math.LN2/b).toFixed(2)+' m';
- const X0=120,X1=1120,sc=(X1-X0)/5;g.fillStyle=css('--fill');g.fillRect(X0,40,X1-X0,140);for(let q=X0;q<X1;q+=4){g.fillStyle=css('--o');g.globalAlpha=0.9*Math.exp(-b*(q-X0)/sc);g.fillRect(q,85,4,50);}g.globalAlpha=1;g.fillStyle=css('--o');g.fillRect(20,85,X0-20,50);
- const Y0=540,gy=300;seg(g,X0,Y0,X1,Y0,css('--muted'),2);seg(g,X0,Y0,X0,Y0-gy-20,css('--muted'),2);curve(g,q=>Y0-gy*Math.exp(-b*(q-X0)/sc),X0,X1,css('--o'),4);
- const px=X0+xx*sc,py=Y0-gy*I/I0;seg(g,px,Y0,px,py,css('--muted'),1.5,[6,6]);dot(g,px,py,9,css('--b'));seg(g,X0+Math.LN2/b*sc,Y0,X0+Math.LN2/b*sc,Y0-gy/2,css('--ink'),1.5,[4,6]);
- for(let m=0;m<=5;m++)text(g,m+' m',X0+m*sc,Y0+28,css('--muted'),'center',18);text(g,'I/I₀',X0,Y0-gy-30,css('--muted'),'center',20);}
+ const X0=120,X1=1120,sc=(X1-X0)/5;g.fillStyle=css('--fill');g.fillRect(X0,40,X1-X0,140);for(let q=X0;q<X1;q+=4){g.fillStyle=css('--o');g.globalAlpha=0.9*I0/20*Math.exp(-b*(q-X0)/sc);g.fillRect(q,85,4,50);}g.globalAlpha=0.9*I0/20;g.fillStyle=css('--o');g.fillRect(20,85,X0-20,50);g.globalAlpha=1;
+ const Y0=540,gy=300;seg(g,X0,Y0,X1,Y0,css('--muted'),2);seg(g,X0,Y0,X0,Y0-gy-20,css('--muted'),2);const Im=20;curve(g,q=>Y0-gy*I0/Im*Math.exp(-b*(q-X0)/sc),X0,X1,css('--o'),4);
+ [0,5,10,15,20].forEach(v=>{seg(g,X0-8,Y0-gy*v/Im,X0,Y0-gy*v/Im,css('--muted'),2);text(g,String(v),X0-12,Y0-gy*v/Im+6,css('--muted'),'right',15);});
+ const px=X0+xx*sc,py=Y0-gy*I/Im;seg(g,px,Y0,px,py,css('--muted'),1.5,[6,6]);dot(g,px,py,9,css('--b'));seg(g,X0+Math.LN2/b*sc,Y0,X0+Math.LN2/b*sc,Y0-gy*I0/Im/2,css('--ink'),1.5,[4,6]);
+ for(let m=0;m<=5;m++)text(g,m+' m',X0+m*sc,Y0+28,css('--muted'),'center',18);text(g,'I (W/m²)',X0,Y0-gy-30,css('--muted'),'center',20);}
 
 function loop(t){T=t/1000;({t1:lab1,t2:lab2,t3:lab3,t4:lab4,t5:lab5})[active]();requestAnimationFrame(loop);}requestAnimationFrame(loop);
 })();

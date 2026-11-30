@@ -138,8 +138,14 @@ function lab3(){const g=ctx('c3'),R=sl('i3r','o3r',v=>v.toFixed(2)),l=sl('i3l','
 $('p4a').onclick=()=>{$('i4d').value=0.15;$('i4n').value=500;};$('p4b').onclick=()=>{$('i4j').value=50;$('i4L').value=3;$('i4l').value=600;};
 function lab4(){const g=ctx('c4'),d=sl('i4d','o4d',v=>v.toFixed(3))*1e-3,N=sl('i4n','o4n'),Nj=sl('i4j','o4j'),L=sl('i4L','o4L',v=>v.toFixed(1))*1e-2,l=sl('i4l','o4l')*1e-9;
  $('r4a').textContent='مايكلسون: λ = 2d/N = '+(2*d/N*1e9).toFixed(1)+' nm';$('r4b').textContent='جامين: μ = 1 + Nλ/L = '+(1+Nj*l/L).toFixed(5);$('r4a').className='';$('r4b').className='';
- strip(g,60,80,1080,140,q=>Math.cos(Math.PI*(q/45-2*d/(2*d/N||1)))**2,wl(l*1e9));text(g,'أهداب مايكلسون',1140,60,css('--muted'),'right',20,1);
- strip(g,60,330,1080,140,q=>Math.cos(Math.PI*(q/45-Nj))**2,wl(l*1e9));text(g,'أهداب جامين',1140,310,css('--muted'),'right',20,1);}
+ const lm=N>0?2*d/N:0,Wm=3e-6,ok=lm>=1.2e-7&&lm<=3e-5;
+ if(ok)strip(g,60,80,1080,120,q=>Math.cos(2*Math.PI*(q/1080*Wm)/lm)**2,wl(lm*1e9));else{strip(g,60,80,1080,120,q=>0.5,css('--muted'));text(g,'λ = 2d/N خارج المدى المعروض',600,150,css('--r'),'center',18,1);}
+ text(g,'أهداب مايكلسون عند المركز أثناء تحريك المرآة (الهدب يمر كل λ/2)',1140,60,css('--muted'),'right',18,1);for(let k=0;k<=3;k++){seg(g,60+k*360,200,60+k*360,210,css('--muted'),2);text(g,k+' μm',60+k*360,232,css('--muted'),'center',16);}
+ text(g,'λ = 2d/N = '+(lm*1e9).toFixed(0)+' nm',60,60,ok?wl(lm*1e9):css('--r'),'left',18);
+ strip(g,60,320,1080,110,q=>Math.cos(Math.PI*Nj*q/1080)**2,wl(l*1e9));text(g,'أهداب جامين أثناء ملء الأنبوب بالغاز: تمر N = '+Nj+' هدبة',1140,300,css('--muted'),'right',18,1,1);
+ text(g,'فارغ',60,452,css('--muted'),'left',16,1);text(g,'ممتلئ',1140,452,css('--muted'),'right',16,1);
+ const tl=60+L*1e4;g.fillStyle=css('--fill');g.fillRect(60,490,tl-60,34);g.strokeStyle=css('--ink');g.lineWidth=2;g.strokeRect(60,490,tl-60,34);text(g,'L = '+(L*100).toFixed(1)+' cm',tl+12,514,css('--ink'),'left',17);
+ const dm=Nj*l/L,bw=Math.min(1,dm/0.015)*560;g.fillStyle=css('--b');g.fillRect(580,545,bw,22);g.strokeStyle=css('--line');g.strokeRect(580,545,560,22);text(g,'μ − 1 = Nλ/L = '+dm.toExponential(2),575,563,css('--b'),'right',16);}
 
 let m5='L';const M5={L:'q5L',M:'q5M',B:'q5B'};
 Object.entries(M5).forEach(([k,id])=>$(id).onclick=()=>{m5=k;Object.values(M5).forEach(j=>$(j).setAttribute('aria-pressed',j===id));document.querySelectorAll('.g5').forEach(e=>e.style.display=e.dataset.m===k?'':'none');});
