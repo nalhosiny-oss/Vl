@@ -122,10 +122,10 @@ function lab4(){const g=ctx('c4'),m=sl('i4m','o4m',v=>v.toFixed(2)),Q=sl('i4q','
  const X0=80,Y0=540,gx=1060,gy=460,mxq=cum[5],P=(q,t)=>[X0+q/mxq*gx,Y0-(t+40)/170*gy];g.strokeStyle=css('--muted');g.lineWidth=2;g.beginPath();g.moveTo(X0,Y0);g.lineTo(X0+gx,Y0);g.moveTo(X0,Y0);g.lineTo(X0,Y0-gy);g.stroke();
  const pts=[[0,-30],[cum[1],0],[cum[2],0],[cum[3],100],[cum[4],100],[cum[5],120]];g.beginPath();pts.forEach(([q,t],i)=>{const [a,b]=P(q,t);i?g.lineTo(a,b):g.moveTo(a,b);});g.strokeStyle=css('--o');g.lineWidth=3;g.stroke();const [a,b]=P(Math.min(Q,mxq),T);dot(g,a,b,8,css('--b'));}
 $('p5').onclick=()=>{$('i5q').value=500;$('i5p').value=1.2;$('i5v').value=2;};
-function lab5(){const g=ctx('c5'),Q=sl('i5q','o5q'),P=sl('i5p','o5p',v=>v.toFixed(2))*1e5,dV=sl('i5v','o5v',v=>v.toFixed(1))*1e-3,W=P*dV,dE=Q-W;$('r5a').textContent='W = PΔV = '+W.toFixed(1)+' J';$('r5b').textContent='ΔEint = Q − W = '+dE.toFixed(1)+' J';
+function lab5(){const g=ctx('c5'),Q=sl('i5q','o5q'),P=sl('i5p','o5p',v=>v.toFixed(2))*1e5,dV=sl('i5v','o5v',v=>v.toFixed(1))*1e-3,W=-P*dV,dE=Q+W;$('r5a').textContent='W = −PΔV = '+W.toFixed(1)+' J (الشغل المبذول على الغاز)';$('r5b').textContent='ΔEint = Q + W = '+dE.toFixed(1)+' J';
  const X0=120,Y0=520,gx=500,gy=420,V0=3e-3,mxv=v=>X0+v/1e-2*gx,my=p=>Y0-p/5e5*gy;g.strokeStyle=css('--muted');g.lineWidth=2;g.beginPath();g.moveTo(X0,Y0);g.lineTo(X0+gx,Y0);g.moveTo(X0,Y0);g.lineTo(X0,Y0-gy);g.stroke();
  g.fillStyle=css('--b');g.globalAlpha=.3;g.fillRect(Math.min(mxv(V0),mxv(V0+dV)),my(P),Math.abs(mxv(V0+dV)-mxv(V0)),Y0-my(P));g.globalAlpha=1;arrow(g,mxv(V0),my(P),mxv(V0+dV),my(P),css('--o'),3);text(g,'V',X0+gx,Y0+25,css('--muted'),'center',20);text(g,'P',X0-15,Y0-gy,css('--muted'),'right',20);
- const bars=[[Q,'Q',css('--r')],[W,'W',css('--b')],[dE,'ΔE',css('--o')]];bars.forEach(([v,l,c],i)=>{const h=v*0.18,xx=800+i*120;g.fillStyle=c;g.fillRect(xx,h>0?320-h:320,80,Math.abs(h));text(g,l,xx+40,360,css('--ink'),'center');});seg(g,780,320,1160,320,css('--muted'),2);}
+ const bars=[[Q,'Q',css('--r')],[W,'W',css('--b')],[dE,'ΔE',css('--o')]];bars.forEach(([v,l,c],i)=>{const h=v*0.18,xx=800+i*120;g.fillStyle=c;g.fillRect(xx,h>0?320-h:320,80,Math.abs(h));text(g,l,xx+40,h>0?350:320+Math.abs(h)+28,css('--ink'),'center');});seg(g,780,320,1160,320,css('--muted'),2);}
 
 /* ===== إضافات نوفمبر 2026: أدوات رسم مشتركة ===== */
 const N$=id=>document.getElementById(id);
