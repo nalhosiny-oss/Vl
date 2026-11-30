@@ -61,7 +61,7 @@ html.vl-solo #vlFS,html.vl-solo #vlLaunch{display:none!important}
  <label>Mode spacing c/2L (MHz): <span class="val" id="v3"></span></label><input type="range" id="fsr" min="100" max="1000" step="10" value="500">
  <div class="stats"><div class="s"><span>coherence time τ<sub>c</sub></span><b id="s1">—</b></div><div class="s"><span>coherence length l<sub>c</sub></span><b id="s2">—</b></div>
  <div class="s"><span>ΔL where V = 1/e (numerical)</span><b id="s3">—</b></div><div class="s"><span>revival period 2L (multimode)</span><b id="s4">—</b></div></div>
- <div class="ar">كلما ضاق الخط الطيفي طال زمن التماسك؛ فالليزر أحادي التردد يبقى متماسكاً عبر مئات الأمتار، بينما يفقد مصباح الصوديوم تماسكه خلال ملليمترات. في الليزر متعدد الأنماط تعود الرؤية للظهور كلما ساوى فرق المسار طول المرنان المزدوج 2L.</div>
+ <div class="ar">كلما ضاق الخط الطيفي طال زمن التماسك؛ فالليزر أحادي التردد يبقى متماسكاً عبر مئات الأمتار، بينما يفقد مصباح الصوديوم تماسكه خلال ملليمترات. في الليزر متعدد الأنماط تعود الرؤية للظهور كلما ساوى فرق المسار طول المرنان المزدوج <bdi dir="ltr">2L</bdi>.</div>
  <div class="task"><b>Try:</b> (1) Check that V = 1/e at ΔL = l<sub>c</sub>/π for the Lorentzian. (2) Switch to 3 modes: why does the visibility revive at ΔL = 2L?</div>
 </div>
 <div class="card"><canvas id="p1" width="800" height="330"></canvas><canvas id="p2" width="800" height="250"></canvas></div></div></div>
@@ -113,7 +113,7 @@ function draw(){$('N').disabled=$('shape').value!='M';$('fsr').disabled=$('shape
  const L=v=>v>=1?v.toPrecision(3)+' m':v>=1e-3?(v*1e3).toPrecision(3)+' mm':(v*1e6).toPrecision(3)+' µm',Tt=v=>v>=1e-6?(v*1e6).toPrecision(3)+' µs':v>=1e-9?(v*1e9).toPrecision(3)+' ns':(v*1e12).toPrecision(3)+' ps';
  setv('s1',Tt(1/dn));setv('s2',L(lc));setv('s3',isFinite(x1)?L(x1):'> range');setv('s4',sh=='M'?L(K.c/F):'—');
  P1.axes(0,xmax,0,1.05).line(xs,ys,C.green).hline(Math.exp(-1),C.grey);if(sh=='M'){for(let m=1;m*K.c/F<xmax;m++)P1.vline(m*K.c/F,C.orange)}
- const span=(sh=='M'?Math.max(N*F,8*dn):8*dn)/1e6,fs=lin(-span,span,1500),S=fs.map(f=>{let s=0;for(let k=0;k<N;k++){const d=(f*1e6-(k-(N-1)/2)*F)/(dn/2);s+=w[k]*(sh=='G'?Math.exp(-Math.log(2)*d*d):1/(1+d*d))}return s});const m=Math.max(...S);
+ const span=(sh=='M'?Math.max(N*F,8*dn):8*dn)/1e6,fs=(sh=='M'?(()=>{/* coarse grid + fine local grids at every mode so narrow lines keep their true heights */const a=lin(-span,span,1500);for(let k=0;k<N;k++){const c=(k-(N-1)/2)*F/1e6,h=Math.max(dn/1e6,2*span/1500)*3;for(const x of lin(c-h,c+h,61))if(Math.abs(x)<=span)a.push(x);}return a.sort((p,q)=>p-q);})():lin(-span,span,1500)),S=fs.map(f=>{let s=0;for(let k=0;k<N;k++){const d=(f*1e6-(k-(N-1)/2)*F)/(dn/2);s+=w[k]*(sh=='G'?Math.exp(-Math.log(2)*d*d):1/(1+d*d))}return s});const m=Math.max(...S);
  P2.axes(-span,span,0,1.05).line(fs,S.map(v=>v/m),C.ink);
  window.CHECK={lorentz_V_at_lc_over_pi:Vs(1/(Math.PI*1e6),1e6,'L'),expected:Math.exp(-1)}}
 bind(['shape','dnu','N','fsr'],draw);

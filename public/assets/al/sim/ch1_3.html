@@ -110,7 +110,7 @@ function draw(){const T=+$('T').value,P=Math.pow(10,+$('P').value),dn=Math.pow(1
  const x=2*K.h*nu**3/(K.c**2*Lnu),Tb=K.h*nu/(K.kB*Math.log1p(x));
  let I=0;const vs=logsp(1e10,1e17,4000);for(let i=1;i<vs.length;i++)I+=0.5*(B(vs[i])+B(vs[i-1]))*(vs[i]-vs[i-1]);
  setv('s1',L.toExponential(2));setv('s2',(sig*T**4/Math.PI).toExponential(2));setv('s3',Tb.toExponential(2)+' K');setv('s4',(1/x).toExponential(2));setv('s5',(Math.PI*I/(sig*T**4)).toFixed(4));setv('s6',(Lnu/B(nu)).toExponential(2));
- const xs=logsp(1e12,1e16,400);P1.axes(1e12,1e16,1e-14,1e6).line(xs,xs.map(B),C.green).dots([nu],[Lnu],C.orange,6).vline(nu,C.orange);
+ const xs=logsp(1e12,1e16,400);P1.axes(1e12,1e16,1e-14,Math.max(1e6,Math.pow(10,Math.ceil(Math.log10(Lnu*10))))).line(xs,xs.map(B),C.green).dots([nu],[Lnu],C.orange,6).vline(nu,C.orange);
  window.CHECK={stefan_ratio:Math.PI*I/(sig*T**4)}}
 bind(['T','P','dn','lam'],draw);
 </script><script>(function(){document.documentElement.classList.add("vl-solo");function s(){try{parent.postMessage({__vlh:Math.ceil(document.body.getBoundingClientRect().height+24),id:"f4"},"*")}catch(e){}}addEventListener("load",s);addEventListener("click",function(){setTimeout(s,50);setTimeout(s,400)},true);if(window.ResizeObserver)new ResizeObserver(s).observe(document.body||document.documentElement);setInterval(s,1200);s();})()</script></body></html>

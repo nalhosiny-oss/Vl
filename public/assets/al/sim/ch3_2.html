@@ -107,7 +107,7 @@ function draw(){const f=+$('f').value,d=+$('d').value,s0=$('s0').value*1e-3,N=+$
  const m=1-d/(2*f);setv('s1',m.toFixed(4));setv('s2',(d/f).toFixed(3));let r=0,s=s0;const ms=[0],rs=[0];
  for(let k=1;k<=N;k++){r=r+s*d*10;s=s-r/(f*10);ms.push(k);rs.push(r)} // mm
  const stable=Math.abs(m)<=1;setv('s3',stable?(2*Math.PI/Math.acos(m)).toFixed(3):'unstable');
- let z=[];for(let k=1;k<rs.length;k++)if(rs[k-1]*rs[k]<0||rs[k]==0)z.push(k-1+rs[k-1]/(rs[k-1]-rs[k]));setv('s4',stable&&z.length>2?(2*(z[z.length-1]-z[0])/(z.length-1)).toFixed(3):'—');
+ let z=[];for(let k=1;k<rs.length;k++)if(rs[k-1]*rs[k]<0||rs[k]==0)z.push(k-1+rs[k-1]/(rs[k-1]-rs[k]));setv('s4',stable&&s0!==0&&z.length>2&&isFinite(z[z.length-1]-z[0])?(2*(z[z.length-1]-z[0])/(z.length-1)).toFixed(3):'—');
  const ym=Math.max(...rs.map(Math.abs),1e-6)*1.15;P1.axes(0,N,-ym,ym).hline(0,C.grey,[]).line(ms,rs,stable?C.green:C.orange,1.5).dots(ms,rs,stable?C.green:C.orange,3);
  window.CHECK={half_trace:m}}
 bind(['f','d','s0','N'],draw);

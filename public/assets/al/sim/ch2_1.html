@@ -60,8 +60,8 @@ html.vl-solo #vlFS,html.vl-solo #vlLaunch{display:none!important}
  <label>Medium <select id="inv"><option value="1">absorbing (normal populations)</option><option value="-1">inverted (gain medium)</option></select></label>
  <div class="stats"><div class="s"><span>peak κ</span><b id="s1">—</b></div><div class="s"><span>absorption FWHM / γ</span><b id="s2">—</b></div>
  <div class="s"><span>max |χ′<sub>KK</sub> − χ′| (validation)</span><b id="s3">—</b></div><div class="s"><span>sign of κ at ω<sub>0</sub></span><b id="s4">—</b></div></div>
- <div class="ar">قرب الرنين يتغير معامل الانكسار بسرعة (تشتت شاذ) بينما يبلغ الامتصاص قمته. علاقة كرامرز–كرونيغ تربط الجزأين: إذا عرفت طيف الامتصاص عرفت معامل الانكسار. وفي الوسط المعكوس الإسكان يصبح κ سالباً، أي كسباً بدل امتصاص.</div>
- <div class="task"><b>Try:</b> (1) Show that the absorption FWHM equals γ for small ω<sub>p</sub>. (2) Invert the medium: what happens to the slope of n near ω<sub>0</sub>?</div>
+ <div class="ar">قرب الرنين يتغير معامل الانكسار بسرعة (تشتت شاذ) بينما يبلغ الامتصاص قمته. علاقة كرامرز–كرونيغ تربط الجزأين: إذا عرفت طيف الامتصاص عرفت معامل الانكسار. وفي الوسط المعكوس الإسكان يصبح <bdi dir="ltr">κ</bdi> سالباً، أي كسباً بدل امتصاص.</div>
+ <div class="task"><b>Try:</b> (1) Show that the FWHM of χ″ equals γ for any ω<sub>p</sub>; then raise ω<sub>p</sub> and see that the κ curve broadens and becomes asymmetric. (2) Invert the medium: what happens to the slope of n near ω<sub>0</sub>?</div>
 </div>
 <div class="card"><canvas id="p1" width="800" height="330"></canvas><canvas id="p2" width="800" height="250"></canvas></div></div></div>
 <footer>Built with AI under the supervision of Prof. Najm Al-Hosiny · companion of MATLAB Lab 2.1</footer>
@@ -106,13 +106,13 @@ function csqrt(a,b){const r=Math.hypot(a,b),x=Math.sqrt((r+a)/2),y=Math.sign(b||
 function chi(w,wp,g,s){const d=(1-w*w)**2+(g*w)**2;return[s*wp*wp*(1-w*w)/d,s*wp*wp*g*w/d]}
 function draw(){const wp=+$('wp').value,g=+$('g').value,s=+$('inv').value;setv('v1',wp.toFixed(2));setv('v2',g.toFixed(2));
  const ws=lin(0.01,2,800),nk=ws.map(w=>{const c=chi(w,wp,g,s);return csqrt(1+c[0],c[1])}),n=nk.map(v=>v[0]-1),k=nk.map(v=>v[1]);
- const kmax=Math.max(...k.map(Math.abs));setv('s1',kmax.toFixed(4));const ci=ws.map(w=>chi(w,wp,g,s)[1]*s);setv('s2',(fwhm(ws,ci)/g).toFixed(3));
+ const kmax=Math.max(...k.map(Math.abs));setv('s1',kmax.toFixed(4));const wf=lin(Math.max(0.01,1-6*g),1+6*g,4000),ci=wf.map(w=>chi(w,wp,g,s)[1]*s);setv('s2',(fwhm(wf,ci)/g).toFixed(3));/* fine local grid around ω₀ */
  setv('s4',k[ws.findIndex(w=>w>=1)]>0?'+ (absorption)':'− (gain)');
  const dw=0.002,G=Array.from({length:20000},(_,i)=>(i+0.5)*dw),cg=G.map(w=>chi(w,wp,g,s)[1]);const wk=lin(0.1,1.9,61);let err=0;
  const kk=wk.map(w=>{let sum=0;for(let i=0;i<G.length;i++)sum+=G[i]*cg[i]/(G[i]*G[i]-w*w);const v=2/Math.PI*sum*dw;err=Math.max(err,Math.abs(v-chi(w,wp,g,s)[0]));return v});
  const cmax=Math.max(...ws.map(w=>Math.abs(chi(w,wp,g,s)[0])));setv('s3',(err/cmax*100).toFixed(2)+' % of max');
  const m=Math.max(...n.map(Math.abs),kmax)*1.1;P1.axes(0,2,-m,m).hline(0,C.grey,[]).line(ws,n,C.green).line(ws,k,C.orange).legend([['n − 1',C.green],['κ',C.orange]]);
  P2.axes(0,2,-cmax*1.1,cmax*1.1).hline(0,C.grey,[]).line(ws,ws.map(w=>chi(w,wp,g,s)[0]),C.ink).dots(wk,kk,C.orange,3.5);
- window.CHECK={kk_rel_err:err/cmax,fwhm_over_gamma:fwhm(ws,ci)/g}}
+ window.CHECK={kk_rel_err:err/cmax,fwhm_over_gamma:fwhm(wf,ci)/g}}
 bind(['wp','g','inv'],draw);
 </script><script>(function(){document.documentElement.classList.add("vl-solo");function s(){try{parent.postMessage({__vlh:Math.ceil(document.body.getBoundingClientRect().height+24),id:"f2"},"*")}catch(e){}}addEventListener("load",s);addEventListener("click",function(){setTimeout(s,50);setTimeout(s,400)},true);if(window.ResizeObserver)new ResizeObserver(s).observe(document.body||document.documentElement);setInterval(s,1200);s();})()</script></body></html>

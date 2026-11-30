@@ -61,7 +61,7 @@ html.vl-solo #vlFS,html.vl-solo #vlLaunch{display:none!important}
  <label>Kick: relative jump of the photon density: <span class="val" id="v4"></span></label><input type="range" id="k" min="-5" max="-0.5" step="0.1" value="-3">
  <div class="stats"><div class="s"><span>f<sub>R</sub>: from peaks / linear theory</span><b id="s1">—</b></div><div class="s"><span>damping time: from peaks / 2τ/x</span><b id="s2">—</b></div>
  <div class="s"><span>τ/τ<sub>c</sub></span><b id="s3">—</b></div><div class="s"><span>number of oscillations before 1/e</span><b id="s4">—</b></div></div>
- <div class="ar">في ليزرات الحالة الصلبة يكون عمر المستوى العلوي أطول كثيراً من عمر الفوتون، فيتأخر الإسكان في ملاحقة الفوتونات ويتجاوز موضع الاتزان ثم يرتد: تذبذبات استرخاء مخمَّدة ترددها بين عشرات ومئات الكيلوهيرتز. في ليزر He-Ne يتقارب العمران فلا تظهر هذه التذبذبات.</div>
+ <div class="ar">في ليزرات الحالة الصلبة يكون عمر المستوى العلوي أطول كثيراً من عمر الفوتون، فيتأخر الإسكان في ملاحقة الفوتونات ويتجاوز موضع الاتزان ثم يرتد: تذبذبات استرخاء مخمَّدة ترددها بين عشرات ومئات الكيلوهيرتز. في ليزر <bdi dir="ltr">He-Ne</bdi> يتقارب العمران فلا تظهر هذه التذبذبات.</div>
  <div class="task"><b>Try:</b> (1) Compare f<sub>R</sub> at x = 2 with the final-exam value (τ = 230 µs, τ<sub>c</sub> = 10 ns). (2) Increase the kick: when does the linear theory start to fail?</div>
 </div>
 <div class="card"><canvas id="p1" width="800" height="290"></canvas><canvas id="p2" width="800" height="250"></canvas></div></div></div>
@@ -113,5 +113,5 @@ function draw(){const x=+$('x').value,tau=$('tau').value*1e-6,tc=$('tc').value*1
  const tu=ts.map(t=>t*tau*1e6),A=Math.max(...ys.map(Math.abs));P1.axes(0,tu[tu.length-1],-A*1.1,A*1.1).hline(0,C.grey,[]).line(tu,ys,C.green,1.6).line(tu,tu.map(t=>A*Math.exp(-t*1e-6*x/(2*tau))),C.orange,1.4,[5,4]).line(tu,tu.map(t=>-A*Math.exp(-t*1e-6*x/(2*tau))),C.orange,1.4,[5,4]);
  const xs=lin(1.02,6,200),fx=xs.map(v=>Math.sqrt(Math.max(0,r*(v-1)-(v/2)**2))/tau/2/Math.PI/1e3);P2.axes(1,6,0,Math.max(...fx)*1.1).line(xs,fx,C.green).dots([x],[fnum/1e3],C.orange,6);
  window.CHECK={f_num:fnum,f_th:fth,damp_num:dnum,damp_th:2*tau/x}}
-bind(['x','tau','tc','k'],draw);
+/* heavy redraw: debounce while dragging so the page stays responsive */{let tmr=null;['x','tau','tc','k'].forEach(id=>{const e=$(id);if(!e)return;e.addEventListener('input',()=>{clearTimeout(tmr);tmr=setTimeout(draw,150);});e.addEventListener('change',()=>{clearTimeout(tmr);draw();});});};
 </script><script>(function(){document.documentElement.classList.add("vl-solo");function s(){try{parent.postMessage({__vlh:Math.ceil(document.body.getBoundingClientRect().height+24),id:"f2"},"*")}catch(e){}}addEventListener("load",s);addEventListener("click",function(){setTimeout(s,50);setTimeout(s,400)},true);if(window.ResizeObserver)new ResizeObserver(s).observe(document.body||document.documentElement);setInterval(s,1200);s();})()</script></body></html>

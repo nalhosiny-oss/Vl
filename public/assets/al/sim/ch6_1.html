@@ -56,12 +56,12 @@ html.vl-solo #vlFS,html.vl-solo #vlLaunch{display:none!important}
 <div class="wrap"><div class="grid"><div class="card">
  <div class="eq">N(ν) = 8πν<sup>3</sup>V/(3c<sup>3</sup>) ,  ρ(ν,T) = (8πhν<sup>3</sup>/c<sup>3</sup>) / [e<sup>hν/kT</sup> − 1]<br>stimulated/spontaneous = n̄ = 1/[e<sup>hν/kT</sup> − 1] ,  peak: hν<sub>max</sub> = 2.821 kT</div>
  <label>Temperature T (K): <span class="val" id="v1"></span></label><input type="range" id="T" min="300" max="10000" step="10" value="5800">
- <label>Transition wavelength λ (nm): <span class="val" id="v2"></span></label><input type="range" id="lam" min="200" max="20000" step="10" value="632.8">
+ <label>Transition wavelength λ (nm): <span class="val" id="v2"></span></label><input type="range" id="lam" min="200" max="20000" step="0.1" value="632.8">
  <label>Box size for mode counting, R = 2Lν/c: <span class="val" id="v3"></span></label><input type="range" id="R" min="5" max="60" step="1" value="30">
  <div class="stats"><div class="s"><span>modes counted / πR³/3 / πR³/3 − 3πR²/4 (surface)</span><b id="s1">—</b></div><div class="s"><span>Wien peak ν<sub>max</sub>: numerical / 2.821kT/h</span><b id="s2">—</b></div>
  <div class="s"><span>n̄ = photons per mode at λ</span><b id="s3">—</b></div><div class="s"><span>A/B = 8πhν³/c³ (J s m⁻³)</span><b id="s4">—</b></div></div>
  <div class="ar">في الإشعاع الحراري يكون عدد الفوتونات في النمط الواحد عند الضوء المرئي أصغر بكثير من واحد حتى عند حرارة سطح الشمس، أي أن الانبعاث التلقائي يطغى على المحفَّز. لذلك لا يمكن أن يعمل الليزر في حالة اتزان حراري؛ لا بد من انقلاب الإسكان.</div>
- <div class="task"><b>Try:</b> (1) At what temperature does n̄ reach 1 at 632.8 nm? (2) Why is it easy to have n̄ > 1 for microwaves (the maser)?</div>
+ <div class="task"><b>Try:</b> (1) Calculate (pen and paper) the temperature at which n̄ reaches 1 at 632.8 nm — it is far above the slider range. (2) Why is it easy to have n̄ > 1 for microwaves (the maser)?</div>
 </div>
 <div class="card"><canvas id="p1" width="800" height="250"></canvas><canvas id="p2" width="800" height="240"></canvas><canvas id="p3" width="800" height="200"></canvas></div></div></div>
 <footer>Built with AI under the supervision of Prof. Najm Al-Hosiny · companion of MATLAB Lab 6.1</footer>

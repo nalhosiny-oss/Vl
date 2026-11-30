@@ -55,12 +55,12 @@ html.vl-solo #vlFS,html.vl-solo #vlLaunch{display:none!important}
 <header><small>ADVANCED LASER PHYSICS 203670-3 · CHAPTER 4 · SIMULATOR 3</small><h1>Experiment 3 — Higher-order modes: Hermite–Gauss, Laguerre–Gauss and M²</h1></header>
 <div class="wrap"><div class="grid"><div class="card">
  <div class="eq">HG<sub>mn</sub> ∝ H<sub>m</sub>(√2x/w)H<sub>n</sub>(√2y/w)e<sup>−(x²+y²)/w²</sup> ,  LG<sub>pl</sub> ∝ (√2r/w)<sup>|l|</sup>L<sub>p</sub><sup>|l|</sup>(2r²/w²)e<sup>−r²/w²</sup>e<sup>ilφ</sup><br>σ<sub>x</sub><sup>2</sup> = (2m + 1)w<sup>2</sup>/4 ⇒ M<sub>x</sub><sup>2</sup> = 2m + 1 ;  LG: M<sup>2</sup> = 2p + |l| + 1</div>
- <label>Family <select id="fam"><option value="HG">Hermite–Gauss HG<sub>mn</sub> (rectangular)</option><option value="LG">Laguerre–Gauss LG<sub>pl</sub> (cylindrical)</option></select></label>
+ <label>Family <select id="fam"><option value="HG">Hermite–Gauss HGₘₙ (rectangular)</option><option value="LG">Laguerre–Gauss LGₚₗ (cylindrical)</option></select></label>
  <label>Index m (HG) or p (LG): <span class="val" id="v1"></span></label><input type="range" id="a" min="0" max="6" step="1" value="2">
  <label>Index n (HG) or l (LG): <span class="val" id="v2"></span></label><input type="range" id="b" min="0" max="6" step="1" value="1">
  <div class="stats"><div class="s"><span>M<sub>x</sub>² theory</span><b id="s1">—</b></div><div class="s"><span>M<sub>x</sub>² from second moment (numerical)</span><b id="s2">—</b></div>
  <div class="s"><span>M<sub>y</sub>² theory / numerical</span><b id="s3">—</b></div><div class="s"><span>bright lobes (HG) or rings (LG)</span><b id="s4">—</b></div></div>
- <div class="ar">الأنماط العليا تملأ مساحة أوسع من النمط الأساسي TEM₀₀ ولذلك تتباعد أسرع. معامل جودة الحزمة M² يقيس ذلك: يساوي 1 للنمط الأساسي ويزداد مع رتبة النمط، وهو ما نقيسه عملياً من عرض الحزمة عبر البؤرة.</div>
+ <div class="ar">الأنماط العليا تملأ مساحة أوسع من النمط الأساسي <bdi dir="ltr">TEM₀₀</bdi> ولذلك تتباعد أسرع. معامل جودة الحزمة <bdi dir="ltr">M²</bdi> يقيس ذلك: يساوي <bdi dir="ltr">1</bdi> للنمط الأساسي ويزداد مع رتبة النمط، وهو ما نقيسه عملياً من عرض الحزمة عبر البؤرة.</div>
  <div class="task"><b>Try:</b> (1) Count the nodal lines of HG<sub>31</sub>. (2) Show that LG<sub>01</sub> (the "doughnut") has M² = 2.</div>
 </div>
 <div class="card"><canvas id="img" width="420" height="420" style="max-width:420px;margin:auto;border-radius:8px"></canvas><canvas id="p1" width="800" height="220"></canvas></div></div></div>
