@@ -126,7 +126,7 @@ function lab1(){const g=ctx('c1'),C=sl('i1c','o1c',v=>v.toFixed(0))*1e-6,Rl=sl('
  plot(g,M,fn(M,t=>Vp*Math.sin(2*Math.PI*f*t),800),css('--muted'),2,[5,5]);const rect=t=>{const v=Vp*Math.sin(2*Math.PI*f*t);const r=RT?Math.abs(v):Math.max(0,v);return Math.max(0,r-Vd);};
  plot(g,M,fn(M,rect,800),css('--o'),2);const dt=0.06/3000;let v=0;const out=[];for(let i=0;i<=3000;i++){const t=i*dt,s=rect(t);if(C>0){if(s>v)v=s;else v-=v/(Rl*C)*dt;}else v=s;out.push([t,v]);}plot(g,M,out,css('--b'),3.5);
  const last=out.slice(2000),mx=Math.max(...last.map(p=>p[1])),mn=Math.min(...last.map(p=>p[1]));const fr=RT?2*f:f;
- R('r1a',(RT?'موجة كاملة: تردد التموج 100 Hz':'نصف موجة: تردد التموج 50 Hz')+'،  V_p(out) = '+(Vp-Vd).toFixed(1)+' V');R('r1b','التموج المقيس V_r = '+(mx-mn).toFixed(2)+' V');R('r1c',C>0?'التقريب V_r ≈ V_p/(f_r R C) = '+((Vp-Vd)/(fr*Rl*C)).toFixed(2)+' V':'دون مكثف: خرج نابض');R('r1d','متوسط الجهد المستمر ≈ '+(last.reduce((s,p)=>s+p[1],0)/last.length).toFixed(2)+' V');}
+ R('r1a',(RT?'موجة كاملة: تردد التموج 100 Hz':'نصف موجة: تردد التموج 50 Hz')+'،  V_p(out) = '+(Vp-Vd).toFixed(1)+' V');R('r1b','التموج المقيس V_r = '+(mx-mn).toFixed(2)+' V');R('r1c',C>0?(fr*Rl*C>5?'التقريب V_r ≈ V_p/(f_r R C) = '+((Vp-Vd)/(fr*Rl*C)).toFixed(2)+' V':'التقريب V_r ≈ V_p/(f_r R C) لا ينطبق هنا لأن f_r R C = '+(fr*Rl*C).toFixed(2)+' ليس ≫ 1'):'دون مكثف: خرج نابض');R('r1d','متوسط الجهد المستمر ≈ '+(last.reduce((s,p)=>s+p[1],0)/last.length).toFixed(2)+' V');}
 
 const LABS={t1:lab1};
 function loop(t){T=reduce?0:t/1000;try{LABS[active]();}catch(e){console.error(e);}requestAnimationFrame(loop);}

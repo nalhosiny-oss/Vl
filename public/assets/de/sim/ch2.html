@@ -148,8 +148,9 @@ function lab3(){const g=ctx('c3'),n=sl('i3n','o3n',v=>v.toFixed(1)),y0=sl('i3y',
  if(Math.abs(n-1)<1e-9){R('r3a','n = 1: y′ = 0  ⇒  y ثابت (معادلة قابلة للفصل مباشرة)');R('r3b','');R('r3c','');R('r3d','');return;}
  const m=1-n,v0=Math.pow(y0,m),v=x=>1+(v0-1)*Math.exp(-m*x);plot(g,B,fn(B,v),css('--o'),4);mark(g,B,0,v0,css('--r'),8);
  const ex=x=>{const vv=v(x);return vv>0?Math.pow(vv,1/m):NaN;};plot(g,A,fn(A,ex).filter(p=>isFinite(p[1])),css('--o'),2,[6,6]);
- R('r3a','y′ + y = y^'+n.toFixed(1)+'  (n = '+n.toFixed(1)+')');R('r3b','التعويض v = y^(1−n) = y^('+m.toFixed(1)+')');R('r3c','v′ + '+m.toFixed(1)+'v = '+m.toFixed(1)+'  (خطية)  ⇒  v = 1 + ('+(v0-1).toFixed(2)+')e^('+(-m).toFixed(1)+'x)');
+ R('r3a','y′ + y = y^'+n.toFixed(1)+'  (n = '+n.toFixed(1)+')');R('r3b','التعويض v = y^(1−n) = y^('+m.toFixed(1)+')');R('r3c','v′'+pm(m)+'v = '+m.toFixed(1).replace('-','−')+'  (خطية)  ⇒  v = 1 + ('+(v0-1).toFixed(2)+')e^('+(-m).toFixed(1)+'x)');
  R('r3d',n===0?'n = 0: المعادلة خطية أصلًا':n===2?'n = 2: y′ = y² − y، شكل لوجستي، حل توازني y = 1':'الحل الدقيق (برتقالي متقطع) ينطبق على العددي (أزرق)');}
+const pm=(v,d)=>(v<0?' − '+(-v).toFixed(d||1):' + '+v.toFixed(d||1));/* signed term */
 let CL=0;$('kf1').onclick=()=>CL=0;$('kf2').onclick=()=>CL=1;
 function lab4(){const g=ctx('c4'),c=sl('i4c','o4c',v=>v.toFixed(1));const M=CL===0?frame(g,70,555,1080,510,-6,6,-9,3,'x','y'):frame(g,70,555,1080,510,-3,3,-1,2,'x','y');
  const ff=CL===0?p=>p*p:p=>Math.sqrt(1+p*p);for(let cc=-3;cc<=3.01;cc+=0.3)plot(g,M,fn(M,x=>cc*x+ff(cc),2),'#B9C6D6',1.5);

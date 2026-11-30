@@ -124,11 +124,12 @@ function field(g,M,f,nx,col){const ny=Math.round(nx*M.H/M.W),L=M.W/nx*0.36,kx=M.
 function mark(g,M,x,y,col,r){if(x>=M.xa&&x<=M.xb&&y>=M.ya&&y<=M.yb)dot(g,M.X(x),M.Y(y),r||8,col);}
 const cbrt=Math.cbrt,ex=Math.exp,sq=Math.sqrt;
 
-function lab1(){const g=ctx('c1'),a=sl('i1a','o1a',v=>v.toFixed(1)),b=sl('i1b','o1b',v=>v.toFixed(1)),D=a*a-4*b;const P=frame(g,70,555,380,380,-4,2,-3,3,'Re m','Im m'),M=frame(g,520,555,640,510,0,10,-2,2,'x','y');
+function lab1(){const g=ctx('c1'),a=sl('i1a','o1a',v=>v.toFixed(1)),b=sl('i1b','o1b',v=>v.toFixed(1)),D=a*a-4*b;const P=frame(g,70,555,380,380,-5,2.5,-3.75,3.75,'Re m','Im m'),M=frame(g,520,555,640,510,0,10,-2,2,'x','y');
  let r1,r2,i1=0,form,cs;if(D>1e-9){r1=(-a+Math.sqrt(D))/2;r2=(-a-Math.sqrt(D))/2;form='y = c₁e^('+r1.toFixed(2)+'x) + c₂e^('+r2.toFixed(2)+'x)';cs='جذران حقيقيان مختلفان';}
  else if(D<-1e-9){r1=r2=-a/2;i1=Math.sqrt(-D)/2;form='y = e^('+r1.toFixed(2)+'x)(c₁cos '+i1.toFixed(2)+'x + c₂sin '+i1.toFixed(2)+'x)';cs='جذران مركبان مترافقان';}else{r1=r2=-a/2;form='y = (c₁ + c₂x)e^('+r1.toFixed(2)+'x)';cs='جذر مكرر';}
  mark(g,P,r1,i1,css('--r'),10);mark(g,P,r2,-i1,css('--r'),10);if(r1>=0||r2>=0){}const s=sol2((t,Y)=>[Y[1],-a*Y[1]-b*Y[0]],0,[1,0],10,1000);plot(g,M,s.map(p=>[p[0],p[1]]),css('--b'),4);const k=Math.floor((el('t2')*80)%s.length);mark(g,M,s[k][0],s[k][1],css('--r'),8);
- R('r1a','y″ + '+a.toFixed(1)+'y′ + '+b.toFixed(1)+'y = 0  ⇒  m² + '+a.toFixed(1)+'m + '+b.toFixed(1)+' = 0');R('r1b','المميز a² − 4b = '+D.toFixed(2)+':  '+cs);R('r1c','m = '+(i1?r1.toFixed(2)+' ± '+i1.toFixed(2)+'i':r1.toFixed(2)+(D>1e-9?' ، '+r2.toFixed(2):'')));R('r1d',form);}
+ R('r1a','y″'+pm(a)+'y′'+pm(b)+'y = 0  ⇒  m²'+pm(a)+'m'+pm(b)+' = 0');R('r1b','المميز a² − 4b = '+D.toFixed(2)+':  '+cs);R('r1c','m = '+(i1?r1.toFixed(2)+' ± '+i1.toFixed(2)+'i':r1.toFixed(2)+(D>1e-9?' ، '+r2.toFixed(2):'')));R('r1d',form);}
+const pm=(v,d)=>(v<0?' − '+(-v).toFixed(d||1):' + '+v.toFixed(d||1));/* signed term */
 let WP=0;['kj1','kj2','kj3','kj4'].forEach((id,i)=>$(id).onclick=()=>WP=i);
 const WF=[[x=>Math.exp(x),x=>Math.exp(2*x),x=>Math.exp(x),x=>2*Math.exp(2*x),'e³ˣ'],[x=>Math.cos(x),x=>Math.sin(x),x=>-Math.sin(x),x=>Math.cos(x),'1'],[x=>x,x=>2*x,x=>1,x=>2,'0'],[x=>Math.exp(x),x=>x*Math.exp(x),x=>Math.exp(x),x=>(1+x)*Math.exp(x),'e²ˣ']];
 function lab2(){const g=ctx('c2'),x=sl('i2x','o2x',v=>v.toFixed(1)),[y1,y2,d1,d2,wf]=WF[WP],W=t=>y1(t)*d2(t)-y2(t)*d1(t);const M=frame(g,70,555,1080,510,-2,2,-4,8,'x','');
@@ -145,7 +146,7 @@ function lab4(){const g=ctx('c4'),a=sl('i4a','o4a',v=>v.toFixed(1)),b=sl('i4b','
  const F=(t,Y)=>[Y[1],(-a*t*Y[1]-b*Y[0])/(t*t)];const fw=sol2(F,1,[1,0],10,2000),bw=sol2(F,1,[1,0],0.1,2000);plot(g,M,bw.map(q=>[q[0],q[1]]),css('--b'),4);plot(g,M,fw.map(q=>[q[0],q[1]]),css('--b'),4);mark(g,M,1,1,css('--r'),9);
  let txt,form;if(D>1e-9){const m1=(-p+Math.sqrt(D))/2,m2=(-p-Math.sqrt(D))/2;txt='m = '+m1.toFixed(2)+' ، '+m2.toFixed(2);form='y = c₁x^('+m1.toFixed(2)+') + c₂x^('+m2.toFixed(2)+')';}
  else if(D<-1e-9){const al=-p/2,be=Math.sqrt(-D)/2;txt='m = '+al.toFixed(2)+' ± '+be.toFixed(2)+'i';form='y = x^('+al.toFixed(2)+')[c₁cos('+be.toFixed(2)+' ln x) + c₂sin('+be.toFixed(2)+' ln x)]';}else{const m=-p/2;txt='m = '+m.toFixed(2)+' (مكرر)';form='y = x^('+m.toFixed(2)+')(c₁ + c₂ ln x)';}
- R('r4a','x²y″ + '+a.toFixed(1)+'xy′ + '+b.toFixed(1)+'y = 0،  y = xᵐ');R('r4b','m² + ('+p.toFixed(1)+')m + '+b.toFixed(1)+' = 0  ⇒  '+txt);R('r4c',form);R('r4d','التعويض x = eᵗ يحولها إلى معادلة بمعاملات ثابتة، والشرطان y(1) = 1، y′(1) = 0');}
+ R('r4a','x²y″'+pm(a)+'xy′'+pm(b)+'y = 0،  y = xᵐ');R('r4b','m²'+pm(p)+'m'+pm(b)+' = 0  ⇒  '+txt);R('r4c',form);R('r4d','التعويض x = eᵗ يحولها إلى معادلة بمعاملات ثابتة، والشرطان y(1) = 1، y′(1) = 0');}
 
 const LABS={t2:lab1,t1:lab2,t3:lab3,t4:lab4};
 function loop(t){T=reduce?0:t/1000;try{LABS[active]();}catch(e){console.error(e);}requestAnimationFrame(loop);}

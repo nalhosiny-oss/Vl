@@ -125,7 +125,7 @@ const cbrt=Math.cbrt,ex=Math.exp,sq=Math.sqrt;
 
 let OS={th:0,last:0};
 function lab1(){const g=ctx('c1'),m1=sl('i1a','o1a',v=>v.toFixed(1)),m2=sl('i1b','o1b',v=>v.toFixed(1)),e=sl('i1e','o1e',v=>v.toFixed(2)),M=m1+m2,mu=m1*m2/M,p=1;
- const dt=reduce?0:0.016;const r=p/(1+e*Math.cos(OS.th));OS.th+=dt*1.2/(r*r)*p*0.5;const cx=600,cy=300,s=170;
+ const dt=reduce?0:0.016;const r=p/(1+e*Math.cos(OS.th));OS.th+=dt*1.2/(r*r)*p*0.5;const cx=600,cy=300,s=Math.min(170,270/(Math.max(m1,m2)/M*p/(1-e)));/* apocentre of the lighter body fits */
  const rel=th=>{const rr=p/(1+e*Math.cos(th));return [rr*Math.cos(th),rr*Math.sin(th)];};
  const o1=[],o2=[];for(let a=0;a<=6.3;a+=0.03){const [x,y]=rel(a);o1.push([cx-m2/M*x*s,cy-(-m2/M*y)*s]);o2.push([cx+m1/M*x*s,cy-m1/M*y*s]);}poly(g,o1,css('--b'),2,[5,5]);poly(g,o2,css('--o'),2,[5,5]);
  const [x,y]=rel(OS.th),P1=[cx-m2/M*x*s,cy+m2/M*y*s],P2=[cx+m1/M*x*s,cy-m1/M*y*s];seg(g,...P1,...P2,css('--line'),1.5);dot(g,...P1,8+m1*1.6,css('--b'));dot(g,...P2,8+m2*1.6,css('--o'));
@@ -138,13 +138,13 @@ function lab2(){const g=ctx('c2'),q=sl('i2r','o2r',v=>v.toFixed(1)),chi=sl('i2x'
  let ox=300,oy=320;ring(g,ox,oy,u1*s,css('--line'),1.5,[4,4]);arrow(g,ox-u1*s,oy,ox,oy,css('--b'),3);arrow(g,ox+Math.abs(u2)*s,oy,ox,oy,css('--o'),3);arrow(g,ox,oy,ox+u1f[0]*s,oy-u1f[1]*s,css('--b'),5);arrow(g,ox,oy,ox+u2p[0]*s,oy-u2p[1]*s,css('--o'),5);dot(g,ox,oy,6,css('--r'));
  ox=720;oy=320;arrow(g,ox-30,oy,ox+v1*s*0.9-30,oy,css('--muted'),2);ring(g,ox+V*s,oy,u1*s,css('--line'),1.5,[4,4]);arrow(g,ox,oy,ox+V*s,oy,css('--r'),3);arrow(g,ox,oy,ox+L1[0]*s,oy-L1[1]*s,css('--b'),5);arrow(g,ox,oy,ox+L2[0]*s,oy-L2[1]*s,css('--o'),5);arrow(g,ox+V*s,oy,ox+L1[0]*s,oy-L1[1]*s,css('--b'),1.5);
  text(g,'أزرق: m₁ · برتقالي: m₂ · أحمر: V_cm',600,580,css('--muted'),'center',17,true);
- R('r2a','V_cm = m₁v₁/(m₁ + m₂) = '+V.toFixed(3)+' v₁');R('r2b','في إطار مركز الكتلة: |u₁| = '+u1.toFixed(3)+' قبل وبعد، والاتجاه يدور بزاوية χ');R('r2c','tan θ₁ = sinχ/(cosχ + m₁/m₂)  ⇒  θ₁ = '+(th1/deg).toFixed(1)+'°،  θ₂ = '+(-th2/deg).toFixed(1)+'°');
+ R('r2a','V_cm = m₁v₁/(m₁ + m₂) = '+V.toFixed(3)+' v₁');R('r2b','في إطار مركز الكتلة: |u₁| = '+u1.toFixed(3)+' قبل وبعد، والاتجاه يدور بزاوية χ');R('r2c','tan θ₁ = sinχ/(cosχ + m₁/m₂)  ⇒  θ₁ = '+(th1/deg).toFixed(1)+'°،  θ₂ = '+(Math.abs(Math.sin(chi/2))<1e-9?'— (m₂ لا يتحرك)':(-th2/deg).toFixed(1)+'°'));
  R('r2d',q>1?'m₁ > m₂: أقصى θ₁ = arcsin(m₂/m₁) = '+(Math.asin(1/q)/deg).toFixed(1)+'°':Math.abs(q-1)<0.05?'كتلتان متساويتان: θ₁ + θ₂ = 90°':'m₁ < m₂: يمكن أن يرتد m₁ إلى الخلف');}
 const PT=[[1,0.3,0.2,1.2,0.5,2],[2,-0.6,0.5,-0.4,-0.8,1.5],[1.5,0.1,-0.7,0.9,-0.2,1]];
-function lab3(){const g=ctx('c3'),V=sl('i3v','o3v',v=>v.toFixed(1)),S=sl('i3s','o3s',v=>v.toFixed(1)),t=el('t2')%8;const ms=PT.map(p=>p[0]),M=ms.reduce((a,b)=>a+b);
+function lab3(){const g=ctx('c3'),V=sl('i3v','o3v',v=>v.toFixed(1)),S=sl('i3s','o3s',v=>v.toFixed(1)),t=el('t2')%(V>0?Math.min(8,1000/(60*V)):8);/* loop before leaving the canvas */const ms=PT.map(p=>p[0]),M=ms.reduce((a,b)=>a+b);
  let px=0,py=0;PT.forEach(p=>{px+=p[0]*p[3];py+=p[0]*p[4];});const vc=[px/M,py/M];const vi=PT.map(p=>[S*(p[3]-vc[0]),S*(p[4]-vc[1])]);
  let Tint=0,T=0;PT.forEach((p,i)=>{Tint+=0.5*p[0]*(vi[i][0]**2+vi[i][1]**2);T+=0.5*p[0]*((vi[i][0]+V)**2+vi[i][1]**2);});
- const cx=150+t*V*60,cy=300;const pos=PT.map((p,i)=>[cx+(p[1]*60+vi[i][0]*30*Math.sin(t*1.3+i))*1,cy-(p[2]*60+vi[i][1]*30*Math.sin(t*1.3+i))]);
+ const cx=150+t*V*60,cy=300;const pos=PT.map((p,i)=>[cx+(p[1]*60+vi[i][0]*30*Math.sin(t*1.3))*1,cy-(p[2]*60+vi[i][1]*30*Math.sin(t*1.3))]);/* common phase: Σmᵢuᵢ = 0 keeps the CM uniform */
  let X=0,Y=0;pos.forEach((q,i)=>{X+=ms[i]*q[0];Y+=ms[i]*q[1];});X/=M;Y/=M;pos.forEach((q,i)=>{seg(g,X,Y,q[0],q[1],css('--line'),1.5);dot(g,q[0],q[1],8+ms[i]*5,[css('--b'),css('--o'),'#2BB5A0'][i]);});seg(g,X-10,Y,X+10,Y,css('--r'),3);seg(g,X,Y-10,X,Y+10,css('--r'),3);arrow(g,X,Y+60,X+V*60,Y+60,css('--r'),4);
  R('r3a','M = '+M.toFixed(1)+'،  P = MV = '+(M*V).toFixed(2));R('r3b','T = ½MV² + T′ = '+(0.5*M*V*V).toFixed(2)+' + '+Tint.toFixed(2)+' = '+T.toFixed(2));R('r3c','في إطار مركز الكتلة: Σ mᵢuᵢ = 0');R('r3d','L = R × MV + Σ rᵢ′ × mᵢuᵢ  (الزخم الزاوي ينفصل بالطريقة نفسها)');}
 
