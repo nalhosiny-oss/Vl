@@ -101,7 +101,7 @@ const set=(o)=>{for(const k in o)$(k).value=o[k];};
 const deg=Math.PI/180,G=9.8;
 const R=(id,s)=>{const e=$(id);if(!/[؀-ۿ]/.test(s)){e.dir='ltr';e.textContent=s;return;}e.dir='rtl';const esc=x=>x.replace(/&/g,'&amp;').replace(/</g,'&lt;');
  e.innerHTML=s.split(/([؀-ۿ][؀-ۿ\s()⚠]*)/).map((p,i)=>{if(i%2)return esc(p);const t=p.trim();if(!t)return p;return (/^\s/.test(p)?' ':'')+'<span class="ltr">'+esc(t)+'</span>'+(/\s$/.test(p)?' ':'');}).join('');};
-const f2=(v,d)=>{if(!isFinite(v))return '∞';const a=Math.abs(v);if(a!==0&&(a>=1e5||a<1e-3))return v.toExponential(d===undefined?2:d).replace('e','×10^').replace('+','');return v.toFixed(d===undefined?2:d);};
+const f2=(v,d)=>{if(!isFinite(v))return '∞';const a=Math.abs(v);if(a!==0&&(a>=1e5||a<1e-3))return v.toExponential(d===undefined||d<2?2:d).replace('e','×10^').replace('+','');return v.toFixed(d===undefined?2:d);};
 
 
 const mu0=4*Math.PI*1e-7;
@@ -116,7 +116,7 @@ function lab1(){const g=ctx('c1'),N=sl('i1n','o1n'),A=sl('i1a','o1a')/1e4,B0=sl(
  for(let i=0;i<=300;i++){const tt=t-4+4*i/300,pp=((tt%4)+4)%4,xx=pp<2?-1+pp:3-pp,d=(B0*(-1.5)*Math.pow(1+9*xx*xx,-2.5)*18*xx)*(pp<2?1:-1)*sp;p.push([X0+i/300*W,Y0-H/2+N*A*d/em*H/2*0.9]);}poly(g,p,css('--b'),3);dot(g,X0+W,Y0-H/2-emf/em*H/2*0.9,8,css('--o'));}
 function lab2(){const g=ctx('c2'),N=sl('i2n','o2n'),A=sl('i2a','o2a')/1e4,B=sl('i2b','o2b',v=>v.toFixed(2)),f=sl('i2f','o2f');const w=2*Math.PI*f,em=N*A*B*w,t=el('t3')*0.02,th=w*t;
  R('r2a','ε = NABω sin ωt،  ω = 2πf = '+w.toFixed(1)+' rad/s');R('r2b','القوة الدافعة العظمى ε_max = NABω = '+em.toFixed(1)+' V');R('r2c','القيمة الفعالة ε_rms = ε_max/√2 = '+(em/Math.SQRT2).toFixed(1)+' V');
- const cx=320,cy=300,Es=NICE(em*1.05);for(let y=110;y<500;y+=60)arrow(g,80,y,560,y,css('--line'),1+4*B);text(g,'B',560,100,css('--muted'),'right',22);const L=150,ex=L*Math.cos(th),ey=L*0.35*Math.sin(th);g.strokeStyle=css('--o');g.lineWidth=6;g.beginPath();g.moveTo(cx-ex,cy-150+ey);g.lineTo(cx+ex,cy-150-ey);g.lineTo(cx+ex,cy+150-ey);g.lineTo(cx-ex,cy+150+ey);g.closePath();g.stroke();seg(g,cx,cy-190,cx,cy+190,css('--muted'),1.5,[5,6]);
+ const cx=320,cy=300,Es=NICE(em*1.05);for(let y=110;y<500;y+=60)arrow(g,80,y,560,y,css('--line'),1+4*B);text(g,'B',560,100,css('--muted'),'right',22);const L=150,ex=L*Math.sin(th),ey=L*0.35*Math.cos(th);/* edge-on at th=0: Φ max, ε = ε_max sin(th) = 0 */g.strokeStyle=css('--o');g.lineWidth=6;g.beginPath();g.moveTo(cx-ex,cy-150+ey);g.lineTo(cx+ex,cy-150-ey);g.lineTo(cx+ex,cy+150-ey);g.lineTo(cx-ex,cy+150+ey);g.closePath();g.stroke();seg(g,cx,cy-190,cx,cy+190,css('--muted'),1.5,[5,6]);
  const X0=640,Y0=300,W=500,H=200;seg(g,X0,Y0,X0+W,Y0,css('--muted'),2);seg(g,X0,Y0-H,X0,Y0+H,css('--muted'),2);const p=[];for(let i=0;i<=250;i++){const a=th-4*Math.PI+4*Math.PI*i/250;p.push([X0+i*2,Y0-em*Math.sin(a)/Es*H]);}poly(g,p,css('--b'),3);dot(g,X0+W,Y0-em*Math.sin(th)/Es*H,8,css('--o'));ytk(g,X0,Y0,H,Es,'V',true);text(g,'ε(t)',X0+6,Y0-H-8,css('--muted'),'left',20);text(g,'الدوران معروض ببطء',X0+W,Y0+H+40,css('--muted'),'right',18,true);}
 $('p3').onclick=()=>rs('t2');
 function lab3(){const g=ctx('c3'),N=sl('i3n','o3n'),l=sl('i3l','o3l')/100,A=sl('i3a','o3a',v=>v.toFixed(1))/1e4,Rr=sl('i3R','o3R'),e=sl('i3e','o3e',v=>v.toFixed(1));const L=mu0*N*N*A/l,tau=L/Rr,If=e/Rr,t=Math.min(el('t2')*tau/1.2,6*tau),I=If*(1-Math.exp(-t/tau)),U=0.5*L*I*I;

@@ -101,7 +101,7 @@ const set=(o)=>{for(const k in o)$(k).value=o[k];};
 const deg=Math.PI/180,G=9.8;
 const R=(id,s)=>{const e=$(id);if(!/[؀-ۿ]/.test(s)){e.dir='ltr';e.textContent=s;return;}e.dir='rtl';const esc=x=>x.replace(/&/g,'&amp;').replace(/</g,'&lt;');
  e.innerHTML=s.split(/([؀-ۿ][؀-ۿ\s()⚠]*)/).map((p,i)=>{if(i%2)return esc(p);const t=p.trim();if(!t)return p;return (/^\s/.test(p)?' ':'')+'<span class="ltr">'+esc(t)+'</span>'+(/\s$/.test(p)?' ':'');}).join('');};
-const f2=(v,d)=>{if(!isFinite(v))return '∞';const a=Math.abs(v);if(a!==0&&(a>=1e5||a<1e-3))return v.toExponential(d===undefined?2:d).replace('e','×10^').replace('+','');return v.toFixed(d===undefined?2:d);};
+const f2=(v,d)=>{if(!isFinite(v))return '∞';const a=Math.abs(v);if(a!==0&&(a>=1e5||a<1e-3))return v.toExponential(d===undefined||d<2?2:d).replace('e','×10^').replace('+','');return v.toFixed(d===undefined?2:d);};
 
 
 const k=8.99e9,e0=8.85e-12;$('p1').onclick=()=>set({i1a:5,i1b:-5});$('q1').onclick=()=>set({i1a:5,i1b:5});
@@ -119,7 +119,7 @@ function lab2(){const g=ctx('c2'),Q=sl('i2q','o2q')*1e-9,a=sl('i2a','o2a',v=>v.t
  const cx=170,cy=300,sp=8;g.strokeStyle=css('--r');g.lineWidth=5;g.beginPath();g.ellipse(cx,cy,a*100*0.8*sp/4*2,a*100*sp*1.2,0,0,7);g.stroke();seg(g,cx,cy,520,cy,css('--muted'),1.5,[5,6]);const px=cx+x*100*7;dot(g,Math.min(px,520),cy,8,css('--ink'));const Es=NICE(Ef(xm)*1.05);arrow(g,Math.min(px,520),cy,Math.min(px,520)+Math.min(E/Es*120,120),cy,css('--b'),4);
  const X0=600,Y0=520,W=540,H=440;axes(g,X0,Y0,W,H,'x (cm)','E');const pts=[];for(let i=0;i<=200;i++){const xx=0.5*i/200;pts.push([X0+i/200*W,Y0-Ef(xx)/Es*H]);}poly(g,pts,css('--b'),3);dot(g,X0+x/0.5*W,Y0-E/Es*H,8,css('--o'));seg(g,X0+xm/0.5*W,Y0,X0+xm/0.5*W,Y0-Ef(xm)/Es*H,css('--muted'),1,[4,5]);ytk(g,X0,Y0,H,Es,'N/C');}
 function lab3(){const g=ctx('c3'),Q=sl('i3q','o3q')*1e-9,R_=sl('i3R','o3R',v=>v.toFixed(1))/100,r=sl('i3r','o3r',v=>v.toFixed(1))/100;const Qin=r>=R_?Q:Q*Math.pow(r/R_,3),flux=Qin/e0,E=Qin/(4*Math.PI*e0*r*r);
- R('r3a','الشحنة المحصورة q_in = '+(Qin*1e9).toFixed(2)+' nC');R('r3b','التدفق Φ = q_in/ε₀ = '+f2(flux,0)+' N·m²/C');R('r3c','E = Φ/(4πr²) = '+f2(E,0)+' N/C');R('r3d',r>=R_?'خارج الكرة: E = kQ/r² كأن الشحنة كلها في المركز':'داخل الكرة: E = kQr/R³ يزداد خطيًا مع r');
+ R('r3a','الشحنة المحصورة q_in = '+(Qin*1e9).toFixed(2)+' nC');R('r3b','التدفق Φ = q_in/ε₀ = '+f2(flux,2)+' N·m²/C');R('r3c','E = Φ/(4πr²) = '+f2(E,0)+' N/C');R('r3d',r>=R_?'خارج الكرة: E = kQ/r² كأن الشحنة كلها في المركز':'داخل الكرة: E = kQr/R³ يزداد خطيًا مع r');
  const cx=260,cy=300,s=7;g.fillStyle='rgba(194,54,47,.25)';g.beginPath();g.arc(cx,cy,R_*100*s*1.6,0,7);g.fill();ring(g,cx,cy,r*100*s*1.6,css('--b'),3,[10,8]);for(let a=0;a<12;a++){const th=a*Math.PI/6,rr=r*100*s*1.6;arrow(g,cx+rr*Math.cos(th),cy+rr*Math.sin(th),cx+(rr+Math.min(E/2e3,1)*45+10)*Math.cos(th),cy+(rr+Math.min(E/2e3,1)*45+10)*Math.sin(th),css('--o'),2.5);}
  const X0=600,Y0=520,W=540,H=440;axes(g,X0,Y0,W,H,'r (cm)','E');const Em=Q/(4*Math.PI*e0*R_*R_),Ef=rr=>rr<R_?Em*rr/R_:Q/(4*Math.PI*e0*rr*rr),pts=[];for(let i=1;i<=300;i++){const rr=0.3*i/300;pts.push([X0+i/300*W,Y0-Ef(rr)/Em*H*0.9]);}poly(g,pts,css('--b'),3);dot(g,X0+r/0.3*W,Y0-E/Em*H*0.9,8,css('--o'));seg(g,X0+R_/0.3*W,Y0,X0+R_/0.3*W,Y0-H,css('--muted'),1,[4,5]);text(g,'R',X0+R_/0.3*W,Y0+30,css('--muted'),'center',20);}
 

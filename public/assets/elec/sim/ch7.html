@@ -124,7 +124,7 @@ const cbrt=Math.cbrt,ex=Math.exp,sq=Math.sqrt;
 function lab1(){const g=ctx('c1'),vin=sl('i1v','o1v',v=>v.toFixed(0)),Rc=sl('i1r','o1r',v=>v.toFixed(1)),IE=sl('i1e','o1e',v=>v.toFixed(2)),re=25/IE,Av=Rc*1000/re,Vcc=12;const VC=Vcc-IE*Rc;
  const out=t=>{let v=VC-Av*vin/1000*Math.sin(2*Math.PI*t);return Math.max(1.2,Math.min(Vcc,v));};const A=frame(g,90,280,1060,240,0,3,-70,70,'','v_in (mV)'),Bm=frame(g,90,555,1060,240,0,3,0,12.5,'t (دورة)','v_C (V)');
  plot(g,A,fn(A,t=>vin*Math.sin(2*Math.PI*t),600),css('--b'),3);plot(g,Bm,fn(Bm,out,600),css('--o'),3);plot(g,Bm,[[0,VC],[3,VC]],css('--muted'),1.5,[5,5]);
- const clip=VC-Av*vin/1000<1.2||VC+Av*vin/1000>Vcc;R('r1a','r′_e = 25 mV/I_E = '+re.toFixed(1)+' Ω');R('r1b','A_v = −R_C/r′_e = −'+Av.toFixed(0)+'  (الإشارة معكوسة 180°)');R('r1c','V_C (مستمر) = V_CC − I_C R_C = '+VC.toFixed(2)+' V');R('r1d',VC<1.2?'نقطة التشغيل في التشبع: عدّل الانحياز':clip?'قص في الخرج: الدخل كبير أو Q غير متمركزة':'الخرج غير مشوه، سعته '+(Av*vin/1000).toFixed(2)+' V');}
+ const clip=VC-Av*vin/1000<1.2||VC+Av*vin/1000>Vcc;R('r1a','r′_e = 25 mV/I_E = '+re.toFixed(1)+' Ω');const sat=VC<1.2;R('r1b',sat?'الترانزستور في التشبع: لا يوجد كسب خطي (A_v = −R_C/r′_e لا ينطبق)':'A_v = −R_C/r′_e = −'+Av.toFixed(0)+'  (الإشارة معكوسة 180°)');R('r1c',sat?'V_C لا ينزل تحت V_CE(sat) + V_E ≈ 1.2 V (V_CC − I_C R_C = '+VC.toFixed(2)+' V غير ممكن)':'V_C (مستمر) = V_CC − I_C R_C = '+VC.toFixed(2)+' V');R('r1d',VC<1.2?'نقطة التشغيل في التشبع: عدّل الانحياز':clip?'قص في الخرج: الدخل كبير أو Q غير متمركزة':'الخرج غير مشوه، سعته '+(Av*vin/1000).toFixed(2)+' V');}
 
 const NRED=matchMedia("(prefers-reduced-motion: reduce)").matches;
 /* ===== إضافات نوفمبر 2026: أدوات رسم مشتركة ===== */

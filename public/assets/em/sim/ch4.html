@@ -101,7 +101,7 @@ const set=(o)=>{for(const k in o)$(k).value=o[k];};
 const deg=Math.PI/180,G=9.8;
 const R=(id,s)=>{const e=$(id);if(!/[؀-ۿ]/.test(s)){e.dir='ltr';e.textContent=s;return;}e.dir='rtl';const esc=x=>x.replace(/&/g,'&amp;').replace(/</g,'&lt;');
  e.innerHTML=s.split(/([؀-ۿ][؀-ۿ\s()⚠]*)/).map((p,i)=>{if(i%2)return esc(p);const t=p.trim();if(!t)return p;return (/^\s/.test(p)?' ':'')+'<span class="ltr">'+esc(t)+'</span>'+(/\s$/.test(p)?' ':'');}).join('');};
-const f2=(v,d)=>{if(!isFinite(v))return '∞';const a=Math.abs(v);if(a!==0&&(a>=1e5||a<1e-3))return v.toExponential(d===undefined?2:d).replace('e','×10^').replace('+','');return v.toFixed(d===undefined?2:d);};
+const f2=(v,d)=>{if(!isFinite(v))return '∞';const a=Math.abs(v);if(a!==0&&(a>=1e5||a<1e-3))return v.toExponential(d===undefined||d<2?2:d).replace('e','×10^').replace('+','');return v.toFixed(d===undefined?2:d);};
 
 
 const qe=1.602e-19,mp=1.673e-27,me=9.109e-31;let PT={n:'البروتون',q:qe,m:mp};$('a1').onclick=()=>PT={n:'البروتون',q:qe,m:mp};$('a2').onclick=()=>PT={n:'الإلكترون',q:-qe,m:me};$('a3').onclick=()=>PT={n:'جسيم ألفا',q:2*qe,m:6.645e-27};
@@ -120,7 +120,7 @@ function lab2(){const g=ctx('c2'),E=sl('i2E','o2E',v=>v.toFixed(1))*1e3,B=sl('i2
  g.fillStyle='rgba(194,54,47,.15)';g.fillRect(60,250,260,100);text(g,'+ + + + + + + +',190,244,css('--r'),'center',22);text(g,'− − − − − − − −',190,374,css('--b'),'center',22);text(g,'منتقي السرعات',190,410,css('--muted'),'center',18,true);seg(g,320,250,320,290,css('--ink'),5);seg(g,320,310,320,350,css('--ink'),5);
  seg(g,320,300,1180,300,css('--ink'),3);const mx=Math.max(...rs_),sc=Math.min(260/mx,4000);const cols=[css('--r'),css('--o'),css('--b')];
  rs_.forEach((r,i)=>{const R_=r*sc*(1+i*0.0);g.strokeStyle=cols[i];g.lineWidth=3;g.beginPath();g.arc(320+R_,300,R_,Math.PI,0,false);g.stroke();dot(g,320+2*R_,300,7,cols[i]);text(g,ISO.l[i],320+2*R_,330+i*24,cols[i],'center',18);});
- dot(g,90+((el('t2')*120)%230),300,6,css('--ink'));text(g,'B₀ خارج الصفحة ⊙',1180,40,css('--muted'),'right',18,true);text(g,'الكاشف',900,290,css('--muted'),'center',18,true);}
+ dot(g,90+((el('t2')*120)%230),300,6,css('--ink'));text(g,'B₀ داخل الصفحة ⊗',1180,40,css('--muted'),'right',18,true);text(g,'الكاشف',900,290,css('--muted'),'center',18,true);}
 let th3=Math.PI/2,w3=0,run=false;$('p3').onclick=()=>{th3=Math.PI*0.9;w3=0;run=true;};
 function lab3(){const g=ctx('c3'),N=sl('i3n','o3n'),I=sl('i3i','o3i',v=>v.toFixed(1)),A=sl('i3a','o3a')/1e4,B=sl('i3b','o3b',v=>v.toFixed(2));const mu=N*I*A;if(run){const a=-mu*B*Math.sin(th3)*4-w3*0.9;w3+=a*0.016;th3+=w3*0.016;}const tq=mu*B*Math.sin(th3),U=-mu*B*Math.cos(th3);
  R('r3a','العزم المغناطيسي μ = NIA = '+mu.toFixed(3)+' A·m²');R('r3b','τ = μB sinθ = '+tq.toFixed(3)+' N·m عند θ = '+(((th3/deg)%360+360)%360).toFixed(0)+'°');R('r3c','طاقة الوضع U = −μB cosθ = '+U.toFixed(3)+' J');R('r3d','أقصى عزم عند θ = 90°:  '+(mu*B).toFixed(3)+' N·m');
