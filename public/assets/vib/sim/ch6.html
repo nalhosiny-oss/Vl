@@ -127,10 +127,14 @@ function spring(g,x0,y,x1,n,amp,col,w){const L=x1-x0,lead=Math.min(18,Math.abs(L
 /* vertical spring from (x,y0) down to (x,y1) */
 function vspring(g,x,y0,y1,n,amp,col,w){const L=y1-y0,lead=Math.min(18,Math.abs(L)*0.12);g.strokeStyle=col;g.lineWidth=w||3;g.lineJoin='round';g.beginPath();g.moveTo(x,y0);g.lineTo(x,y0+lead);const body=L-2*lead;for(let i=0;i<=2*n;i++){const yy=y0+lead+body*(i+0.5)/(2*n+1);g.lineTo(x+(i%2?amp:-amp),yy);}g.lineTo(x,y1-lead);g.lineTo(x,y1);g.stroke();}
 /* plot frame: returns mapping functions */
+function NICE(v){v=Math.abs(v);if(!(v>0)||!isFinite(v))return 1;const e=Math.pow(10,Math.floor(Math.log10(v))),m=v/e;return (m<=1?1:m<=2?2:m<=5?5:10)*e;}
+function tbar(g,x,y,w,lab,v,mx,col){seg(g,x,y,x+w,y,css('--muted'),2);for(let k=0;k<=4;k++){seg(g,x+k*w/4,y-5,x+k*w/4,y+5,css('--muted'),1.5);txt(g,(+(mx*k/4).toPrecision(3)).toString(),x+k*w/4,y+20,css('--muted'),'center',13);}dot(g,x+Math.min(1,v/mx)*w,y,8,col);txt(g,lab+' = '+(+v.toPrecision(3)),x,y-12,col,'left',16);}
+function lgauge(g,x,y,w,lab,v,lo,hi,col){const p=t=>x+(Math.max(lo,Math.min(hi,t))-lo)/(hi-lo)*w;seg(g,x,y,x+w,y,css('--muted'),2);for(let e=Math.ceil(lo);e<=hi;e++){seg(g,p(e),y-5,p(e),y+5,css('--muted'),1.5);txt(g,'10^'+e,p(e),y+20,css('--muted'),'center',12);}dot(g,p(Math.log10(v)),y,8,col);txt(g,lab+' = '+v.toExponential(2),x,y-12,col,'left',16);}
 function frame(g,x,y,w,h,t0,t1,v0,v1,xl,yl,ticks){g.fillStyle='#fff';g.fillRect(x,y,w,h);g.strokeStyle=css('--grid');g.lineWidth=1;g.strokeRect(x,y,w,h);
  const X=t=>x+(t-t0)/(t1-t0)*w,Y=v=>y+h-(v-v0)/(v1-v0)*h;
  if(v0<0&&v1>0)seg(g,x,Y(0),x+w,Y(0),css('--muted'),1.2);
  if(xl)txt(g,xl,x+w,y+h+24,css('--muted'),'right',17);if(yl)txt(g,yl,x+6,y+20,css('--muted'),'left',17);
+ if(ticks!==false){const fv=v=>{if(Math.abs(v)<1e-12)return '0';const a=Math.abs(v);return a>=1e4||a<1e-2?v.toExponential(1):(+v.toPrecision(3)).toString();};for(let k=1;k<4;k++){const tv=t0+(t1-t0)*k/4;txt(g,fv(tv),X(tv),y+h+16,css('--muted'),'center',12);}[v0,(v0+v1)/2,v1].forEach(vv=>txt(g,fv(vv),x-4,Y(vv)+4,css('--muted'),'right',12));}
  return [X,Y];}
 function curve(g,f,a,b,X,Y,col,w,n,dash){g.setLineDash(dash||[]);g.strokeStyle=col;g.lineWidth=w||2.5;g.beginPath();n=n||400;for(let i=0;i<=n;i++){const t=a+(b-a)*i/n,v=f(t);i?g.lineTo(X(t),Y(v)):g.moveTo(X(t),Y(v));}g.stroke();g.setLineDash([]);}
 function dot(g,x,y,r,col){g.fillStyle=col;g.beginPath();g.arc(x,y,r,0,TAU);g.fill();}
@@ -180,7 +184,7 @@ function lab3(t){now=t;const g=$('c3').getContext('2d');g.clearRect(0,0,1200,620
 const T4=pauser('b4p');
 function lab4(t){now=t;const g=$('c4').getContext('2d');g.clearRect(0,0,1200,620);const fx=+$('i4x').value,e=+$('i4e').value,tt=T4();$('o4x').textContent=fx.toFixed(1);$('o4e').textContent=e.toFixed(2);
  const cx=330,cy=310,R=240;screen(g,cx,cy,R,true);const d=TAU*e*tt;liss(g,cx,cy,R,1,1,1,1,d,0,TAU,'#F2B48C',2.6,300);
- const s=TAU*fx*tt;dot(g,cx+R*Math.cos(s),cy-R*Math.cos(s+d),8,'#fff');
+ for(let j=1;j<=24;j++){const tj=tt-j*0.01,sj=TAU*fx*tj,dj=TAU*e*tj;g.globalAlpha=1-j/25;dot(g,cx+R*Math.cos(sj),cy-R*Math.cos(sj+dj),4,'#fff');}g.globalAlpha=1;const s=TAU*fx*tt;dot(g,cx+R*Math.cos(s),cy-R*Math.cos(s+d),8,'#fff');txt(g,'الذيل = مسار آخر 0.24 s (يطول مع fx)',cx,cy+R+40,MU(),'center',15,1);
  const [X,Y]=frame(g,660,60,500,440,0,e>0?1/e:10,0,360,'t (s)','δ(t) (°)');if(e>0){curve(g,s=>(360*e*s)%360,0,1/e,X,Y,CU(),2.6,400);dot(g,X(tt%(1/e)),Y((360*e*tt)%360),7,CUD());}
  $('r4').innerHTML=EQ('y = cos(2π(f<sub>x</sub> + ε)t) = cos(2πf<sub>x</sub>t + δ(t))')+EQ('δ(t) = 2πεt')+EQ('T<sub>cycle</sub> = 1/ε = '+(e>0?(1/e).toFixed(1)+' s':'∞'))+EQ('δ = '+((360*e*tt)%360).toFixed(0)+'°');}
 

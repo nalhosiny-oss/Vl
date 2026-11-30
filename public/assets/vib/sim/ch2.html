@@ -153,10 +153,14 @@ function spring(g,x0,y,x1,n,amp,col,w){const L=x1-x0,lead=Math.min(18,Math.abs(L
 /* vertical spring from (x,y0) down to (x,y1) */
 function vspring(g,x,y0,y1,n,amp,col,w){const L=y1-y0,lead=Math.min(18,Math.abs(L)*0.12);g.strokeStyle=col;g.lineWidth=w||3;g.lineJoin='round';g.beginPath();g.moveTo(x,y0);g.lineTo(x,y0+lead);const body=L-2*lead;for(let i=0;i<=2*n;i++){const yy=y0+lead+body*(i+0.5)/(2*n+1);g.lineTo(x+(i%2?amp:-amp),yy);}g.lineTo(x,y1-lead);g.lineTo(x,y1);g.stroke();}
 /* plot frame: returns mapping functions */
+function NICE(v){v=Math.abs(v);if(!(v>0)||!isFinite(v))return 1;const e=Math.pow(10,Math.floor(Math.log10(v))),m=v/e;return (m<=1?1:m<=2?2:m<=5?5:10)*e;}
+function tbar(g,x,y,w,lab,v,mx,col){seg(g,x,y,x+w,y,css('--muted'),2);for(let k=0;k<=4;k++){seg(g,x+k*w/4,y-5,x+k*w/4,y+5,css('--muted'),1.5);txt(g,(+(mx*k/4).toPrecision(3)).toString(),x+k*w/4,y+20,css('--muted'),'center',13);}dot(g,x+Math.min(1,v/mx)*w,y,8,col);txt(g,lab+' = '+(+v.toPrecision(3)),x,y-12,col,'left',16);}
+function lgauge(g,x,y,w,lab,v,lo,hi,col){const p=t=>x+(Math.max(lo,Math.min(hi,t))-lo)/(hi-lo)*w;seg(g,x,y,x+w,y,css('--muted'),2);for(let e=Math.ceil(lo);e<=hi;e++){seg(g,p(e),y-5,p(e),y+5,css('--muted'),1.5);txt(g,'10^'+e,p(e),y+20,css('--muted'),'center',12);}dot(g,p(Math.log10(v)),y,8,col);txt(g,lab+' = '+v.toExponential(2),x,y-12,col,'left',16);}
 function frame(g,x,y,w,h,t0,t1,v0,v1,xl,yl,ticks){g.fillStyle='#fff';g.fillRect(x,y,w,h);g.strokeStyle=css('--grid');g.lineWidth=1;g.strokeRect(x,y,w,h);
  const X=t=>x+(t-t0)/(t1-t0)*w,Y=v=>y+h-(v-v0)/(v1-v0)*h;
  if(v0<0&&v1>0)seg(g,x,Y(0),x+w,Y(0),css('--muted'),1.2);
  if(xl)txt(g,xl,x+w,y+h+24,css('--muted'),'right',17);if(yl)txt(g,yl,x+6,y+20,css('--muted'),'left',17);
+ if(ticks!==false){const fv=v=>{if(Math.abs(v)<1e-12)return '0';const a=Math.abs(v);return a>=1e4||a<1e-2?v.toExponential(1):(+v.toPrecision(3)).toString();};for(let k=1;k<4;k++){const tv=t0+(t1-t0)*k/4;txt(g,fv(tv),X(tv),y+h+16,css('--muted'),'center',12);}[v0,(v0+v1)/2,v1].forEach(vv=>txt(g,fv(vv),x-4,Y(vv)+4,css('--muted'),'right',12));}
  return [X,Y];}
 function curve(g,f,a,b,X,Y,col,w,n,dash){g.setLineDash(dash||[]);g.strokeStyle=col;g.lineWidth=w||2.5;g.beginPath();n=n||400;for(let i=0;i<=n;i++){const t=a+(b-a)*i/n,v=f(t);i?g.lineTo(X(t),Y(v)):g.moveTo(X(t),Y(v));}g.stroke();g.setLineDash([]);}
 function dot(g,x,y,r,col){g.fillStyle=col;g.beginPath();g.arc(x,y,r,0,TAU);g.fill();}
@@ -213,7 +217,7 @@ function lab3(t){now=t;const g=$('c3').getContext('2d');g.clearRect(0,0,1200,620
   const Tof=dd=>TAU*Math.sqrt((l*l/12+dd*dd)/(G*dd)),T=Tof(d),th=0.25*Math.cos(TAU/T*tt);
   const px=260,py=80,sc=300/l;const ux=Math.sin(th),uy=Math.cos(th);const x1=px-ux*(l/2-d)*sc,y1=py-uy*(l/2-d)*sc,x2=px+ux*(l/2+d)*sc,y2=py+uy*(l/2+d)*sc;
   g.lineCap='round';seg(g,x1,y1,x2,y2,CU(),18);g.lineCap='butt';dot(g,px,py,7,INK());dot(g,px+ux*d*sc,py+uy*d*sc,7,BL());txt(g,'المحور',px-16,py-14,INK(),'right',16,1);txt(g,'مركز الكتلة',px+ux*d*sc+16,py+uy*d*sc+6,BL(),'left',16,1);
-  const [X,Y]=frame(g,560,60,600,440,0,0.75,0,6,'d (m)','T (s)');clip(g,560,60,600,440);curve(g,Tof,0.01,l/2,X,Y,CU(),2.6);g.restore();
+  const [X,Y]=frame(g,560,60,600,440,0,0.75,0,6,'d (m)','T (s)',false);clip(g,560,60,600,440);curve(g,Tof,0.01,l/2,X,Y,CU(),2.6);g.restore();
   const dm=l/Math.sqrt(12);seg(g,X(dm),60,X(dm),500,MU(),1,[4,4]);txt(g,'d = ℓ/√12',X(dm)+6,80,MU(),'left',16);dot(g,X(d),Y(T),7,CUD());
   for(let k=0.1;k<0.76;k+=0.1){txt(g,k.toFixed(1),X(k),522,MU(),'center',15);}for(let k=1;k<=6;k++)txt(g,String(k),552,Y(k)+5,MU(),'right',15);
   $('r3').innerHTML=EQ('I = mℓ²/12 + md²')+EQ('T = 2π√(I/(mgd)) = '+T.toFixed(3)+' s')+EQ('L<sub>eq</sub> = I/(md) = '+((l*l/12+d*d)/d).toFixed(3)+' m')+NOTE('أصغر زمن دوري عند '+EQi('d = ℓ/√12 = '+dm.toFixed(3)+' m'));}
@@ -221,7 +225,7 @@ function lab3(t){now=t;const g=$('c3').getContext('2d');g.clearRect(0,0,1200,620
   const I=0.5*M*R*R,T=TAU*Math.sqrt(I/kap),th=1.2*Math.cos(TAU/T*tt);const cx=400,cy=360,rr=60+R*900;
   seg(g,cx-80,60,cx+80,60,INK(),6);seg(g,cx,60,cx,cy,INK(),3);g.fillStyle=css('--chip');g.beginPath();g.ellipse(cx,cy,rr,rr*0.32,0,0,TAU);g.fill();g.strokeStyle=CU();g.lineWidth=3;g.stroke();
   const mx=cx+rr*Math.cos(th),my=cy+rr*0.32*Math.sin(th);seg(g,cx,cy,mx,my,CUD(),4);dot(g,mx,my,8,CUD());txt(g,'السلك',cx+10,200,MU(),'left',16,1);
-  $('r3').innerHTML=EQ('τ = −κθ')+EQ('I = ½MR² = '+U(I,3)+' kg·m²')+EQ('T = 2π√(I/κ) = '+T.toFixed(2)+' s')+NOTE('لا تظهر g في القانون: القوة المعيدة من مرونة السلك.');}}
+  tbar(g,700,200,440,'T (s)',T,16,CUD());$('r3').innerHTML=EQ('τ = −κθ')+EQ('I = ½MR² = '+U(I,3)+' kg·m²')+EQ('T = 2π√(I/κ) = '+T.toFixed(2)+' s')+NOTE('لا تظهر g في القانون: القوة المعيدة من مرونة السلك.');}}
 /* 4 */
 const T4=pauser('b4p');
 function lab4(t){now=t;const g=$('c4').getContext('2d');g.clearRect(0,0,1200,620);const L=+$('i4l').value,x0=+$('i4x').value/100,rho=+$('s4f').value,tt=T4();$('o4l').textContent=L.toFixed(2);$('o4x').textContent=(x0*100).toFixed(1);
@@ -246,8 +250,8 @@ function lab5(t){now=t;const g=$('c5').getContext('2d');g.clearRect(0,0,1200,620
  g.fillStyle=css('--plot');g.fillRect(x1-20,y0+50,40,140);g.strokeStyle=CU();g.lineWidth=3;for(let i=0;i<6;i++){g.beginPath();g.arc(x1,y0+62+i*22,11,-Math.PI/2,Math.PI/2);g.stroke();}txt(g,'L',x1-30,y0+126,INK(),'right',20);
  const If=I/(Q0*w);const ph=(tt*2)%1;if(Math.abs(If)>0.05)for(let i=0;i<6;i++){const s=((i/6+(If>0?ph:-ph))%1+1)%1,px=x0+40+s*(x1-x0-80);g.globalAlpha=Math.abs(If);arrow(g,px,y0,px+(If>0?14:-14),y0,BL(),2.5);g.globalAlpha=1;}
  txt(g,'اتجاه التيار',(x0+x1)/2,y0-14,BL(),'center',16,1);
- bars(g,620,330,240,[['كهربية',UE,RD],['مغناطيسية',UB,BL()],['الكلية',E,INK()]],E,80,30);
- const Tend=2*TAU/w;const [X,Y]=frame(g,60,400,1100,180,0,Tend,-1.2,1.2,'t','');curve(g,s=>Math.cos(w*s),0,Tend,X,Y,RD,2.5);curve(g,s=>-Math.sin(w*s),0,Tend,X,Y,BL(),2.5);seg(g,X(tt%Tend),400,X(tt%Tend),580,MU(),1,[4,4]);
+ const Es=NICE(E*1.05);bars(g,620,330,240,[['كهربية',UE,RD],['مغناطيسية',UB,BL()],['الكلية',E,INK()]],Es,80,30);txt(g,'مقياس الأعمدة: '+(+(Es*1e3).toPrecision(3))+' mJ',1180,80,MU(),'right',15,1);
+ const Tend=NICE(2*TAU/w);const [X,Y]=frame(g,60,400,1100,180,0,Tend,-1.2,1.2,'t','');curve(g,s=>Math.cos(w*s),0,Tend,X,Y,RD,2.5);curve(g,s=>-Math.sin(w*s),0,Tend,X,Y,BL(),2.5);seg(g,X(tt%Tend),400,X(tt%Tend),580,MU(),1,[4,4]);
  txt(g,'q/Q₀',70,422,RD,'left',16);txt(g,'I/I₀',140,422,BL(),'left',16);
  $('r5').innerHTML=EQ('L d²q/dt² + q/C = 0')+EQ('ω = 1/√(LC) = '+w.toFixed(2)+' rad/s')+EQ('f = '+(w/TAU).toFixed(3)+' Hz ,  T = '+(TAU/w).toFixed(3)+' s')+EQ('I<sub>max</sub> = Q₀ω = '+(Q0*w*1e3).toFixed(2)+' mA')+NOTE('المحاثة '+EQi('L')+' تقابل الكتلة، والمقدار '+EQi('1/C')+' يقابل ثابت النابض.');}
 
@@ -325,7 +329,7 @@ function lab6(t){const g=Ng('c6'),k=Nv('i6k','o6k',v=>v.toFixed(0)),m1=Nv('i6a',
   for(let i=0;i<6;i++)for(let j=0;j<4;j++)Ndot(g,270+i*60+d,150+j*60,7,Nc('--b'));
   if(Math.abs(d)>4){Nar(g,420,395,420-d*1.5,395,Nc('--o'),3);Ntx(g,'قوة الإرجاع −eE',420,430,Nc('--o'),'center',16);}
   Ntx(g,'الأيونات (ثابتة) والإلكترونات (متحركة)',420,100,mu_,'center',16);}
- const F=Nfr(g,{x0:740,y0:420,w:420,h:240,xa:0,xb:3,ya:-1.15,yb:1.15,xt:[0,1,2,3],xf:v=>v===0?'0':v+'T',yt:[-1,0,1],xl:'t',yl:'x(t)/A'});
+ lgauge(g,80,560,560,'f (Hz)',w/(2*Math.PI),3,16,Nc('--o'));const F=Nfr(g,{x0:740,y0:420,w:420,h:240,xa:0,xb:3,ya:-1.15,yb:1.15,xt:[0,1,2,3],xf:v=>v===0?'0':v+'T',yt:[-1,0,1],xl:'t',yl:'x(t)/A'});
  Npl(g,F,s=>Math.cos(2*Math.PI*s),0,3,300,Nc('--o'),3);Ntx(g,'حركة توافقية بسيطة: القوة المعيدة ∝ الإزاحة',950,500,mu_,'center',16);}
 
 const LABS={t1:lab1,t2:lab2,t3:lab3,t4:lab4,t5:lab5,t6:lab6};const ANIM=new Set(["t1", "t2", "t3", "t4", "t5","t6"]);let T0=performance.now();

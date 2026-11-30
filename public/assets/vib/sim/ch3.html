@@ -126,10 +126,14 @@ function spring(g,x0,y,x1,n,amp,col,w){const L=x1-x0,lead=Math.min(18,Math.abs(L
 /* vertical spring from (x,y0) down to (x,y1) */
 function vspring(g,x,y0,y1,n,amp,col,w){const L=y1-y0,lead=Math.min(18,Math.abs(L)*0.12);g.strokeStyle=col;g.lineWidth=w||3;g.lineJoin='round';g.beginPath();g.moveTo(x,y0);g.lineTo(x,y0+lead);const body=L-2*lead;for(let i=0;i<=2*n;i++){const yy=y0+lead+body*(i+0.5)/(2*n+1);g.lineTo(x+(i%2?amp:-amp),yy);}g.lineTo(x,y1-lead);g.lineTo(x,y1);g.stroke();}
 /* plot frame: returns mapping functions */
+function NICE(v){v=Math.abs(v);if(!(v>0)||!isFinite(v))return 1;const e=Math.pow(10,Math.floor(Math.log10(v))),m=v/e;return (m<=1?1:m<=2?2:m<=5?5:10)*e;}
+function tbar(g,x,y,w,lab,v,mx,col){seg(g,x,y,x+w,y,css('--muted'),2);for(let k=0;k<=4;k++){seg(g,x+k*w/4,y-5,x+k*w/4,y+5,css('--muted'),1.5);txt(g,(+(mx*k/4).toPrecision(3)).toString(),x+k*w/4,y+20,css('--muted'),'center',13);}dot(g,x+Math.min(1,v/mx)*w,y,8,col);txt(g,lab+' = '+(+v.toPrecision(3)),x,y-12,col,'left',16);}
+function lgauge(g,x,y,w,lab,v,lo,hi,col){const p=t=>x+(Math.max(lo,Math.min(hi,t))-lo)/(hi-lo)*w;seg(g,x,y,x+w,y,css('--muted'),2);for(let e=Math.ceil(lo);e<=hi;e++){seg(g,p(e),y-5,p(e),y+5,css('--muted'),1.5);txt(g,'10^'+e,p(e),y+20,css('--muted'),'center',12);}dot(g,p(Math.log10(v)),y,8,col);txt(g,lab+' = '+v.toExponential(2),x,y-12,col,'left',16);}
 function frame(g,x,y,w,h,t0,t1,v0,v1,xl,yl,ticks){g.fillStyle='#fff';g.fillRect(x,y,w,h);g.strokeStyle=css('--grid');g.lineWidth=1;g.strokeRect(x,y,w,h);
  const X=t=>x+(t-t0)/(t1-t0)*w,Y=v=>y+h-(v-v0)/(v1-v0)*h;
  if(v0<0&&v1>0)seg(g,x,Y(0),x+w,Y(0),css('--muted'),1.2);
  if(xl)txt(g,xl,x+w,y+h+24,css('--muted'),'right',17);if(yl)txt(g,yl,x+6,y+20,css('--muted'),'left',17);
+ if(ticks!==false){const fv=v=>{if(Math.abs(v)<1e-12)return '0';const a=Math.abs(v);return a>=1e4||a<1e-2?v.toExponential(1):(+v.toPrecision(3)).toString();};for(let k=1;k<4;k++){const tv=t0+(t1-t0)*k/4;txt(g,fv(tv),X(tv),y+h+16,css('--muted'),'center',12);}[v0,(v0+v1)/2,v1].forEach(vv=>txt(g,fv(vv),x-4,Y(vv)+4,css('--muted'),'right',12));}
  return [X,Y];}
 function curve(g,f,a,b,X,Y,col,w,n,dash){g.setLineDash(dash||[]);g.strokeStyle=col;g.lineWidth=w||2.5;g.beginPath();n=n||400;for(let i=0;i<=n;i++){const t=a+(b-a)*i/n,v=f(t);i?g.lineTo(X(t),Y(v)):g.moveTo(X(t),Y(v));}g.stroke();g.setLineDash([]);}
 function dot(g,x,y,r,col){g.fillStyle=col;g.beginPath();g.arc(x,y,r,0,TAU);g.fill();}
@@ -161,12 +165,12 @@ function lab1(t){now=t;const g=$('c1').getContext('2d');g.clearRect(0,0,1200,620
  txt(g,'مخمّد',345,y0+58,MU(),'center',15,1);block(g,xb,y0,72,'m');
  const [X,Y]=frame(g,60,200,1100,380,0,Tend,-x0*1.15,x0*1.15,'t (s)','x');clip(g,60,200,1100,380);
  if(gam/2<w0&&gam>0){curve(g,s=>x0*Math.exp(-gam/2*s),0,Tend,X,Y,MU(),1.5,200,[6,5]);curve(g,s=>-x0*Math.exp(-gam/2*s),0,Tend,X,Y,MU(),1.5,200,[6,5]);}
- curve(g,f,0,tt,X,Y,CU(),2.8,600);g.restore();dot(g,X(tt),Y(x),7,CUD());
+ curve(g,f,0,Tend,X,Y,css('--grid'),1.6,600);curve(g,f,0,tt,X,Y,CU(),2.8,600);g.restore();dot(g,X(tt),Y(x),7,CUD());
  const a=gam/2,wd=a<w0?Math.sqrt(w0*w0-a*a):0;
  $('r1').innerHTML=EQ('ẍ + γẋ + ω₀²x = 0')+(a<w0?EQ('ω = √(ω₀² − γ²/4) = '+wd.toFixed(3)+' rad/s')+EQ('x = A₀e<sup>−γt/2</sup> cos(ωt + φ)'):EQ('γ ≥ 2ω₀ = '+(2*w0).toFixed(1)+' s⁻¹'))+NOTE('النوع: '+regime(w0,gam));}
 /* 2 */
 function lab2(){const g=$('c2').getContext('2d');g.clearRect(0,0,1200,620);const w0=+$('i2w').value,z=+$('i2z').value;$('o2w').textContent=w0.toFixed(1);$('o2z').textContent=z.toFixed(2);
- const Tend=22/w0;const [X,Y]=frame(g,60,40,1100,500,0,Tend,-0.8,1.1,'t (s)','x/x₀');
+ const Tend=11;const [X,Y]=frame(g,60,40,1100,500,0,Tend,-0.8,1.1,'t (s)','x/x₀');
  const set=[['خفيف (γ/2ω₀ = 0.2)',0.2,BL()],['حرج (γ/2ω₀ = 1)',1,GR],['ثقيل (γ/2ω₀ = 2.5)',2.5,RD],['منحناك',z,CU()]];
  const settle=[];set.forEach((s,i)=>{const f=damped(w0,2*s[1]*w0,1);curve(g,f,0,Tend,X,Y,s[2],i==3?3.6:2.2,600,i==3?[]:[1,0]);
   let ts=Tend;for(let k=600;k>=0;k--){const tk=Tend*k/600;if(Math.abs(f(tk))>0.02){ts=Tend*(k+1)/600;break;}}settle.push(ts);txt(g,s[0],1150,70+i*28,s[2],'right',17,1);});

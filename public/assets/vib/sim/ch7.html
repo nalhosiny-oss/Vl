@@ -139,10 +139,14 @@ function spring(g,x0,y,x1,n,amp,col,w){const L=x1-x0,lead=Math.min(18,Math.abs(L
 /* vertical spring from (x,y0) down to (x,y1) */
 function vspring(g,x,y0,y1,n,amp,col,w){const L=y1-y0,lead=Math.min(18,Math.abs(L)*0.12);g.strokeStyle=col;g.lineWidth=w||3;g.lineJoin='round';g.beginPath();g.moveTo(x,y0);g.lineTo(x,y0+lead);const body=L-2*lead;for(let i=0;i<=2*n;i++){const yy=y0+lead+body*(i+0.5)/(2*n+1);g.lineTo(x+(i%2?amp:-amp),yy);}g.lineTo(x,y1-lead);g.lineTo(x,y1);g.stroke();}
 /* plot frame: returns mapping functions */
+function NICE(v){v=Math.abs(v);if(!(v>0)||!isFinite(v))return 1;const e=Math.pow(10,Math.floor(Math.log10(v))),m=v/e;return (m<=1?1:m<=2?2:m<=5?5:10)*e;}
+function tbar(g,x,y,w,lab,v,mx,col){seg(g,x,y,x+w,y,css('--muted'),2);for(let k=0;k<=4;k++){seg(g,x+k*w/4,y-5,x+k*w/4,y+5,css('--muted'),1.5);txt(g,(+(mx*k/4).toPrecision(3)).toString(),x+k*w/4,y+20,css('--muted'),'center',13);}dot(g,x+Math.min(1,v/mx)*w,y,8,col);txt(g,lab+' = '+(+v.toPrecision(3)),x,y-12,col,'left',16);}
+function lgauge(g,x,y,w,lab,v,lo,hi,col){const p=t=>x+(Math.max(lo,Math.min(hi,t))-lo)/(hi-lo)*w;seg(g,x,y,x+w,y,css('--muted'),2);for(let e=Math.ceil(lo);e<=hi;e++){seg(g,p(e),y-5,p(e),y+5,css('--muted'),1.5);txt(g,'10^'+e,p(e),y+20,css('--muted'),'center',12);}dot(g,p(Math.log10(v)),y,8,col);txt(g,lab+' = '+v.toExponential(2),x,y-12,col,'left',16);}
 function frame(g,x,y,w,h,t0,t1,v0,v1,xl,yl,ticks){g.fillStyle='#fff';g.fillRect(x,y,w,h);g.strokeStyle=css('--grid');g.lineWidth=1;g.strokeRect(x,y,w,h);
  const X=t=>x+(t-t0)/(t1-t0)*w,Y=v=>y+h-(v-v0)/(v1-v0)*h;
  if(v0<0&&v1>0)seg(g,x,Y(0),x+w,Y(0),css('--muted'),1.2);
  if(xl)txt(g,xl,x+w,y+h+24,css('--muted'),'right',17);if(yl)txt(g,yl,x+6,y+20,css('--muted'),'left',17);
+ if(ticks!==false){const fv=v=>{if(Math.abs(v)<1e-12)return '0';const a=Math.abs(v);return a>=1e4||a<1e-2?v.toExponential(1):(+v.toPrecision(3)).toString();};for(let k=1;k<4;k++){const tv=t0+(t1-t0)*k/4;txt(g,fv(tv),X(tv),y+h+16,css('--muted'),'center',12);}[v0,(v0+v1)/2,v1].forEach(vv=>txt(g,fv(vv),x-4,Y(vv)+4,css('--muted'),'right',12));}
  return [X,Y];}
 function curve(g,f,a,b,X,Y,col,w,n,dash){g.setLineDash(dash||[]);g.strokeStyle=col;g.lineWidth=w||2.5;g.beginPath();n=n||400;for(let i=0;i<=n;i++){const t=a+(b-a)*i/n,v=f(t);i?g.lineTo(X(t),Y(v)):g.moveTo(X(t),Y(v));}g.stroke();g.setLineDash([]);}
 function dot(g,x,y,r,col){g.fillStyle=col;g.beginPath();g.arc(x,y,r,0,TAU);g.fill();}
@@ -163,13 +167,13 @@ function sgn(v,d){return v.toFixed(d).replace('-','−');}
 const T1=pauser('b1p');let dir1=1;
 document.querySelectorAll('#m1 .btn').forEach(b=>b.onclick=()=>{dir1=+b.dataset.d;document.querySelectorAll('#m1 .btn').forEach(x=>x.classList.toggle('sel',x===b));dirty=true;});
 function lab1(t){now=t;const g=$('c1').getContext('2d');g.clearRect(0,0,1200,620);const A=+$('i1a').value,l=+$('i1l').value,f=+$('i1f').value,tt=T1();$('o1a').textContent=A.toFixed(2);$('o1l').textContent=l.toFixed(1);$('o1f').textContent=f.toFixed(2);
- const k=TAU/l,w=TAU*f,v=f*l,y=(x,s)=>A*Math.sin(k*x-dir1*w*s);const L=8;const [X,Y]=frame(g,60,60,1100,360,0,L,-4.6,4.6,'x (m)','y (cm)');
+ const k=TAU/l,w=TAU*f,v=f*l,y=(x,s)=>A*Math.sin(k*x-dir1*w*s);const L=8;const [X,Y]=frame(g,60,60,1100,360,0,L,-4.6,4.6,'x (m)','y (cm)',false);
  curve(g,x=>y(x,tt),0,L,X,Y,CU(),3,800);for(let i=0;i<=40;i++){const x=i*L/40;dot(g,X(x),Y(y(x,tt)),i==13?10:4,i==13?BL():INK());}
  seg(g,X(13*L/40),60,X(13*L/40),420,BL(),1,[4,4]);
  /* crest marker */
  let xc=((Math.PI/2+dir1*w*tt)/k)%l;if(xc<0)xc+=l;dot(g,X(xc),Y(A),7,GR);arrow(g,X(xc),Y(A)-26,X(xc)+dir1*60,Y(A)-26,GR,2.5);txt(g,'قمة',X(xc),Y(A)-40,GR,'center',16,1);
  for(let i=0;i<=8;i++)txt(g,String(i),X(i),442,MU(),'center',15);
- const [X2,Y2]=frame(g,60,480,1100,100,0,3/f,-4.6,4.6,'t (s)','y');curve(g,s=>y(13*L/40,s),0,3/f,X2,Y2,BL(),2.2,400);seg(g,X2(tt%(3/f)),480,X2(tt%(3/f)),580,MU(),1,[4,4]);
+ const [X2,Y2]=frame(g,60,480,1100,100,0,30,-4.6,4.6,'t (s)','y');curve(g,s=>y(13*L/40,s),0,30,X2,Y2,BL(),2.2,1200);seg(g,X2(tt%30),480,X2(tt%30),580,MU(),1,[4,4]);
  $('r1').innerHTML=EQ('y(x,t) = A sin(kx '+(dir1>0?'−':'+')+' ωt)')+EQ('k = 2π/λ = '+k.toFixed(2)+' rad/m ,  ω = 2πf = '+w.toFixed(2)+' rad/s')+EQ('v = fλ = ω/k = '+v.toFixed(2)+' m/s')+EQ('u<sub>max</sub> = Aω = '+(A*w).toFixed(2)+' cm/s')+NOTE('الجسيم يهتز رأسيًا فقط؛ الذي ينتقل هو الطور والطاقة.');}
 /* 2 */
 let t2s=-99;$('b2g').onclick=()=>{t2s=now;dirty=true;};
