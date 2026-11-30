@@ -89,7 +89,8 @@ const reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;let active='
 const el=k=>T-(T0[k]||0),rs=k=>{T0[k]=T;};
 document.querySelectorAll('.tabs button').forEach(b=>b.addEventListener('click',()=>{document.querySelectorAll('.tabs button').forEach(x=>x.setAttribute('aria-selected',x===b));
  document.querySelectorAll('.lab').forEach(s=>s.classList.toggle('on',s.id===b.dataset.t));active=b.dataset.t;rs(active);}));
-function text(g,s,x,y,col,al,sz,rtl){g.font=(sz||24)+'px Tahoma, Arial, sans-serif';g.fillStyle=col;g.textAlign=al||'left';g.direction=rtl?'rtl':'ltr';g.textBaseline='alphabetic';g.fillText(s,x,y);}
+/* RTL canvas text: isolate each LTR run (formula, number, unit) so bidi keeps its order */const iso=s=>s.replace(/[A-Za-z0-9Ͱ-Ͽ½√±−∞⁰-₟][^؀-ۿ]*/g,m=>{let t=m.replace(/[\s:،؛·(]+$/,'');let o=(t.match(/\(/g)||[]).length,c=(t.match(/\)/g)||[]).length;while(c>o&&t.endsWith(')')){t=t.slice(0,-1).replace(/\s+$/,'');c--;}return '⁦'+t+'⁩'+m.slice(t.length);});
+function text(g,s,x,y,col,al,sz,rtl){g.font=(sz||24)+'px Tahoma, Arial, sans-serif';g.fillStyle=col;g.textAlign=al||'left';g.direction=rtl?'rtl':'ltr';g.textBaseline='alphabetic';g.fillText(rtl?iso(String(s)):s,x,y);}
 function dot(g,x,y,r,col){g.fillStyle=col;g.beginPath();g.arc(x,y,r,0,7);g.fill();}
 function ring(g,x,y,r,col,w,d){g.setLineDash(d||[]);g.strokeStyle=col;g.lineWidth=w||2;g.beginPath();g.arc(x,y,r,0,7);g.stroke();g.setLineDash([]);}
 function seg(g,x0,y0,x1,y1,col,w,d){g.setLineDash(d||[]);g.strokeStyle=col;g.lineWidth=w;g.beginPath();g.moveTo(x0,y0);g.lineTo(x1,y1);g.stroke();g.setLineDash([]);}
@@ -103,7 +104,7 @@ const sl=(id,out,fmt)=>{const v=+$(id).value;if(out)$(out).textContent=fmt?fmt(v
 const set=(o)=>{for(const k in o)$(k).value=o[k];};
 const deg=Math.PI/180,G=9.8;
 const R=(id,s)=>{const e=$(id);if(!/[؀-ۿ]/.test(s)){e.dir='ltr';e.textContent=s;return;}e.dir='rtl';const esc=x=>x.replace(/&/g,'&amp;').replace(/</g,'&lt;');
- e.innerHTML=s.split(/(?<=[^\u0600-\u06FF\s])\s*[؛،]\s+/).map(ln=>ln.split(/(\(?[؀-ۿ](?:[؀-ۿ\s⚠]|\([؀-ۿ\s]*\))*\)?)/).map((p,i)=>{if(i%2)return esc(p);let t=p.trim();if(!t)return p;let lead='';while(/^[:،؛]/.test(t)){lead+=t[0];t=t.slice(1).trimStart();}if(!t)return p;return lead+(lead||/^\s/.test(p)?' ':'')+'<span class="ltr">'+esc(t)+'</span>'+(/\s$/.test(p)?' ':'');}).join('')).join('<br>');};
+ e.innerHTML=s.split(/(?<=[^\u0600-\u06FF\s])\s*[؛،]\s+/).map(ln=>ln.split(/(\(?[؀-ۿ](?:[؀-ۿ\s⚠]|\([؀-ۿ\s]*\))*\)?)/).map((p,i)=>{if(i%2)return esc(p);let t=p.trim();if(!t)return p;let lead='';while(/^[:،؛=≈]/.test(t)){lead+=t[0];t=t.slice(1).trimStart();}if(!t)return p;return lead+(lead||/^\s/.test(p)?' ':'')+'<span class="ltr">'+esc(t)+'</span>'+(/\s$/.test(p)?' ':'');}).join('')).join('<br>');};
 const f2=(v,d)=>{if(!isFinite(v))return '∞';const a=Math.abs(v);if(a!==0&&(a>=1e5||a<1e-3))return v.toExponential(d===undefined?2:d).replace('e','×10^').replace('+','');return v.toFixed(d===undefined?2:d);};
 
 
@@ -120,16 +121,16 @@ function lab2(){const g=ctx('c2'),L=sl('i2l','o2l',v=>v.toFixed(1)),v=sl('i2v','
  const cx=330,cy=300,a=rot*deg;g.save();g.translate(cx,cy);g.rotate(-a);seg(g,-220,0,0,0,css('--o'),3);seg(g,0,0,200,0,css('--r'),3);seg(g,0,0,0,-200,css('--r'),3);box(g,195,-25,10,50,css('--ink'));box(g,-25,-205,50,10,css('--ink'));g.rotate(Math.PI/4);g.fillStyle='rgba(120,120,160,.6)';g.fillRect(-30,-3,60,6);g.restore();
  arrow(g,640,90,560,90,css('--muted'),3);text(g,'«رياح الأثير» المفترضة',600,70,css('--muted'),'center',18,true);
  const X0=660,Y0=380,W=480;for(let i=0;i<=W;i+=2){const ph=Math.cos(2*Math.PI*(i/60+sh*0));const ph2=Math.cos(2*Math.PI*(i/60+sh));g.fillStyle=`rgba(94,154,30,${(0.5+0.5*ph2).toFixed(2)})`;g.fillRect(X0+i,Y0-60,2,60);g.fillStyle=`rgba(60,31,107,${(0.5+0.5*ph).toFixed(2)})`;g.fillRect(X0+i,Y0+10,2,60);}
- text(g,'المتوقع مع الأثير',X0+W,Y0-70,css('--muted'),'right',18,true);text(g,'المرصود (لا إزاحة)',X0+W,Y0+96,css('--muted'),'right',18,true);hbar(g,X0,Y0+150,W,'ΔN المتوقع عند 90° = '+dN.toFixed(3)+' هدب',dN,1,css('--o'),0.01,'المرصود < 0.01');}
+ text(g,'المتوقع مع الأثير',X0+W,Y0-70,css('--muted'),'right',18,true);text(g,'المرصود (لا إزاحة)',X0+W,Y0+96,css('--muted'),'right',18,true);hbar(g,X0,Y0+150,W,'ΔN المتوقع عند 90° = '+dN.toFixed(3)+' هدب',dN,dN<=1?1:dN<=2.5?2.5:5,css('--o'),0.01,'المرصود < 0.01');}
 function lab3(){const g=ctx('c3'),b=sl('i3v','o3v',v=>v.toFixed(2)),d=sl('i3d','o3d',v=>v.toFixed(1));const gm=1/Math.sqrt(1-b*b),Te=2*d/b,Tt=Te/gm;
  R('r3a','عمر التوأم الأرضي يزداد بـ '+Te.toFixed(2)+' سنة');R('r3b','عمر التوأم المسافر يزداد بـ '+Tt.toFixed(2)+' سنة (γ = '+gm.toFixed(3)+')');R('r3c','الفرق = '+(Te-Tt).toFixed(2)+' سنة: المسافر أصغر عمرًا');
- const X0=200,Y0=540,sx=600/20,sy=480/Math.max(Te,10);seg(g,X0,Y0,X0+640,Y0,css('--muted'),2);seg(g,X0,Y0,X0,Y0-500,css('--muted'),2);text(g,'x (سنة ضوئية)',X0+640,Y0+30,css('--muted'),'right',18,true);text(g,'ct (سنة)',X0-10,Y0-500,css('--muted'),'right',18,true);
- seg(g,X0,Y0,X0,Y0-Te*sy,css('--b'),5);poly(g,[[X0,Y0],[X0+d*sx,Y0-Te/2*sy],[X0,Y0-Te*sy]],css('--r'),5);seg(g,X0,Y0,X0+Math.min(500,Te*sy/2*sx/sy*1),Y0-Math.min(500,Te*sy/2),css('--line'),1.5,[5,6]);
- const tt=(el('t3')*0.25)%1,ye=tt*Te;dot(g,X0,Y0-ye*sy,9,css('--b'));const xt=ye<Te/2?b*ye:b*(Te-ye);dot(g,X0+xt*sx,Y0-ye*sy,9,css('--r'));text(g,'الأرضي',X0-12,Y0-Te*sy,css('--b'),'right',20,true);text(g,'المسافر',X0+d*sx+12,Y0-Te/2*sy,css('--r'),'left',20,true);text(g,'خط متقطع: مسار الضوء (45°)',1100,560,css('--muted'),'right',18,true);}
+ const X0=200,Y0=540,sx=Math.min(600/d,480/Te),sy=sx;/* one scale for x and ct: light lines at 45° */seg(g,X0,Y0,X0+640,Y0,css('--muted'),2);seg(g,X0,Y0,X0,Y0-500,css('--muted'),2);text(g,'x (سنة ضوئية)',X0+640,Y0+30,css('--muted'),'right',18,true);text(g,'ct (سنة)',X0-10,Y0-500,css('--muted'),'right',18,true);
+ seg(g,X0,Y0,X0,Y0-Te*sy,css('--b'),5);poly(g,[[X0,Y0],[X0+d*sx,Y0-Te/2*sy],[X0,Y0-Te*sy]],css('--r'),5);{const Lc=Math.min(Te/2,640/sx,500/sy);seg(g,X0,Y0,X0+Lc*sx,Y0-Lc*sy,css('--line'),1.5,[5,6]);}
+ const tt=(el('t3')*0.25)%1,ye=tt*Te;dot(g,X0,Y0-ye*sy,9,css('--b'));const xt=ye<Te/2?b*ye:b*(Te-ye);dot(g,X0+xt*sx,Y0-ye*sy,9,css('--r'));text(g,'الأرضي',X0-12,Y0-Te*sy/2,css('--b'),'right',20,true);text(g,'المسافر',X0+d*sx+12,Y0-Te/2*sy,css('--r'),'left',20,true);text(g,'خط متقطع: مسار الضوء (45°)',1100,560,css('--muted'),'right',18,true);}
 let PM={n:'الإلكترون',E0:0.511};$('m1').onclick=()=>PM={n:'الإلكترون',E0:0.511};$('m2').onclick=()=>PM={n:'البروتون',E0:938.3};
 function lab4(){const g=ctx('c4'),b=sl('i4v','o4v',v=>v.toFixed(3));const gm=1/Math.sqrt(1-b*b),E=gm*PM.E0,K=E-PM.E0,Kc=0.5*PM.E0*b*b,p=gm*PM.E0*b;
  R('r4a',PM.n+':  E₀ = mc² = '+PM.E0+' MeV');R('r4b','E = γmc² = '+E.toFixed(3)+' MeV،  p = γmv = '+p.toFixed(3)+' MeV/c');R('r4c','K نسبية = (γ−1)mc² = '+K.toFixed(4)+' MeV،  K كلاسيكية = '+Kc.toFixed(4)+' MeV');R('r4d','E² = (pc)² + (mc²)² ✓');
- const X0=110,Y0=520,W=1020,H=440;axes(g,X0,Y0,W,H,'v/c','K/mc²');const pr=[],pc=[];for(let i=0;i<=300;i++){const bb=0.995*i/300;pr.push([X0+bb*W,Y0-Math.min(4,1/Math.sqrt(1-bb*bb)-1)/4*H]);pc.push([X0+bb*W,Y0-0.5*bb*bb/4*H]);}poly(g,pr,css('--r'),3);poly(g,pc,css('--b'),3,[8,6]);seg(g,X0+W,Y0,X0+W,Y0-H,css('--muted'),1.5,[4,5]);text(g,'v = c',X0+W,Y0+40,css('--muted'),'right',18);
+ const X0=110,Y0=520,W=1020,H=440;axes(g,X0,Y0,W,H,'v/c','K/mc²');const pr=[],pc=[];for(let i=0;i<=300;i++){const bb=0.995*i/300;pr.push([X0+bb*W,Y0-Math.min(4,1/Math.sqrt(1-bb*bb)-1)/4*H]);pc.push([X0+bb*W,Y0-0.5*bb*bb/4*H]);}poly(g,pr,css('--r'),3);poly(g,pc,css('--b'),3,[8,6]);seg(g,X0+W,Y0,X0+W,Y0-H,css('--muted'),1.5,[4,5]);text(g,'v = c',X0+W-6,Y0-H+20,css('--muted'),'right',18);
  dot(g,X0+b/1*W,Y0-Math.min(4,gm-1)/4*H,8,css('--o'));text(g,'أحمر: نسبي · أزرق متقطع: كلاسيكي ½mv²',X0+20,Y0-H+20,css('--muted'),'left',18,true);}
 
 const LABS={t2:lab1,t1:lab2,t3:lab3,t4:lab4};

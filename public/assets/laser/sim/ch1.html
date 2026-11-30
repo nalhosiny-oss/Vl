@@ -149,7 +149,7 @@ html.vl-solo #vlFS,html.vl-solo #vlLaunch{display:none!important}
 
 <script>/* render Arabic + formula readouts with correct direction (shared fix) */(function(){const D=Object.getOwnPropertyDescriptor(Node.prototype,'textContent'),esc=x=>x.replace(/&/g,'&amp;').replace(/</g,'&lt;');
 document.querySelectorAll('.readout span[id]').forEach(e=>{Object.defineProperty(e,'textContent',{configurable:true,get(){return D.get.call(this);},set(s){s=String(s);if(!/[\u0621-\u064A]/.test(s)){this.classList.remove('ar');this.dir='ltr';D.set.call(this,s);return;}
-this.classList.add('ar');this.dir='rtl';this.innerHTML=s.split(/(?<=[^\u0600-\u06FF\s])\s*[؛،]\s+/).map(ln=>ln.split(/(\(?[\u0600-\u06FF](?:[\u0600-\u06FF\s⚠]|\([\u0600-\u06FF\s]*\))*\)?)/).map((p,i)=>{if(i%2)return esc(p);let t=p.trim();if(!t)return p;let lead='';while(/^[:،؛]/.test(t)){lead+=t[0];t=t.slice(1).trimStart();}if(!t)return p;return lead+(lead||/^\s/.test(p)?' ':'')+'<span class="ltr">'+esc(t)+'</span>'+(/\s$/.test(p)?' ':'');}).join('')).join('<br>');}});});})();</script>
+this.classList.add('ar');this.dir='rtl';this.innerHTML=s.split(/(?<=[^\u0600-\u06FF\s])\s*[؛،]\s+/).map(ln=>ln.split(/(\(?[\u0600-\u06FF](?:[\u0600-\u06FF\s⚠]|\([\u0600-\u06FF\s]*\))*\)?)/).map((p,i)=>{if(i%2)return esc(p);let t=p.trim();if(!t)return p;let lead='';while(/^[:،؛=≈]/.test(t)){lead+=t[0];t=t.slice(1).trimStart();}if(!t)return p;return lead+(lead||/^\s/.test(p)?' ':'')+'<span class="ltr">'+esc(t)+'</span>'+(/\s$/.test(p)?' ':'');}).join('')).join('<br>');}});});})();</script>
 <script>
 (function(){
 const c=3e8,h=6.626e-34,e=1.602e-19;const $=id=>document.getElementById(id),css=n=>getComputedStyle(document.documentElement).getPropertyValue(n).trim();
