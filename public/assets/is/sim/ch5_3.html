@@ -321,7 +321,7 @@ $('e2hp').onclick = () => { hp = !hp; $('e2hp').textContent = 'Background remova
 function conv2(src, n, ker, kr) { const out = new Float64Array(n * n); for (let y = 0; y < n; y++) for (let x = 0; x < n; x++) { let s = 0, ws = 0; for (let j = -kr; j <= kr; j++) for (let i = -kr; i <= kr; i++) { const xx = x + i, yy = y + j; if (xx < 0 || yy < 0 || xx >= n || yy >= n) continue; const k = ker(i, j); s += k * src[yy * n + xx]; ws += k; } out[y * n + x] = s / ws; } return out; }
 function e2() {
   const n = 160, sn = +$('e2n').value, pi = +$('e2p').value, sz = +$('e2s').value;
-  $('e2nv').textContent = sn.toFixed(3); $('e2pv').textContent = (pi * 100).toFixed(1) + ' %'; $('e2sv').textContent = sz.toFixed(1);
+  $('e2nv').textContent = sn.toFixed(3); $('e2pv').textContent = (pi * 100).toFixed(1) + ' %'; $('e2sv').textContent = sz.toFixed(1); $('e2s').disabled = fmode === 'n';
   seed = 11; const clean = new Float64Array(n * n), bg = new Float64Array(n * n), raw = new Float64Array(n * n);
   for (let y = 0; y < n; y++) for (let x = 0; x < n; x++) { const u = (x - n / 2) / (n / 2), v = (y - n / 2) / (n / 2), r2 = u * u + v * v;
     const b0 = 0.35 + 0.15 * u, fr = 0.5 + 0.5 * Math.cos(2 * Math.PI * 6 * r2); bg[y * n + x] = b0;

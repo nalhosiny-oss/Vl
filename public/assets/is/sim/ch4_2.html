@@ -329,9 +329,9 @@ function e3() {
   const Mt = Math.abs(sinc(ff / p));
   const fN = 1 / (2 * D * 1e-3);
   cards('e3cards', [['Fringe frequency', fmt(1 / (p * D * 1e-3), 4) + ' lines/mm'], ['Nyquist 1/(2Δ)', fmt(fN, 4) + ' lines/mm'], ['M measured', Mm.toFixed(3), 'ok'], ['|sinc(ff·Δ/p)|', Mt.toFixed(3), 'th'], ['Apparent period', fa > 0 ? fmt(1 / fa, 3) + ' Δ' : '∞ (DC)', p < 2 ? 'th' : ''], ['Charge left after 4096 transfers', fmt(Math.pow(cte, 4096) * 100, 4) + ' %']]);
-  const stx = [], sty = []; pix.forEach((v, j) => { stx.push(j, j + 1); sty.push(v, v); });
-  plot($('e3sig'), [{ x: xs, y: xs.map(x => 1 + Math.cos(2 * Math.PI * x / p)), color: C.grey, width: 1 }, { x: stx, y: sty, color: C.teal, width: 2.2 }, { x: pix.map((_, j) => j + 0.5), y: pix, color: C.coral, points: true, r: 3.5 }],
-    { xmin: 0, xmax: Np, ymin: 0, ymax: 2.1, xlabel: 'Position  [pixels]', ylabel: 'Irradiance' });
+  const pr = pix.map((v, j) => v * Math.pow(cte, 4096 * (j + 1) / Np)); const stx = [], sty = []; pr.forEach((v, j) => { stx.push(j * D, (j + 1) * D); sty.push(v, v); });
+  plot($('e3sig'), [{ x: xs.map(x => x * D), y: xs.map(x => 1 + Math.cos(2 * Math.PI * x / p)), color: C.grey, width: 1 }, { x: stx, y: sty, color: C.teal, width: 2.2 }, { x: pr.map((_, j) => (j + 0.5) * D), y: pr, color: C.coral, points: true, r: 3.5 }],
+    { xmin: 0, xmax: Np * D, ymin: 0, ymax: 2.1, xlabel: 'Position  [µm]  (pixel pitch Δ = ' + D.toFixed(2) + ' µm; read-out after up to 4096 transfers at the CTE set)', ylabel: 'Irradiance' });
   const P = linspace(1.05, 12, 400);
   plot($('e3mtf'), [{ x: P, y: P.map(q => Math.abs(sinc(1 / q))), color: C.navy, width: 2, label: 'ff = 1' }, { x: P, y: P.map(q => Math.abs(sinc(0.5 / q))), color: C.gold, width: 2, dash: [6, 4], label: 'ff = 0.5' }, { x: P, y: P.map(q => Math.abs(sinc(ff / q))), color: C.teal, width: 1.2, label: 'current ff' }, { x: [2, 2], y: [0, 1.05], color: C.coral, width: 1, dash: [3, 3], label: 'Nyquist p = 2Δ' }, { x: [p], y: [Mm], color: C.coral, points: true, r: 5 }],
     { xmin: 1, xmax: 12, ymin: 0, ymax: 1.05, xlabel: 'Fringe period p  [pixel pitches]', ylabel: 'Modulation M', legend: true, legendBottom: true });
