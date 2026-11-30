@@ -278,7 +278,8 @@ function obsConv(O,Dr,l,fw){let v=0;const si=fw/2.3548;
  if(O.cont)v+=fw>0.0005?convolve(x=>O.cont(x)*Dr(x),l,fw):O.cont(l)*Dr(l);
  if(O.lines.length){const st=Math.sqrt(O.w*O.w+si*si);for(const [l0,a] of O.lines){const d=(l-l0)/st;if(Math.abs(d)<7)v+=a*Dr(l0)*(O.w/st)*Math.exp(-d*d/2);}}
  return v;}
-function detResp(k){const R={eye:[380,750],ccd:[200,1050],pmt:[185,850]}[k];return l=>{const a=Math.min(1,(l-R[0])/15),b=Math.min(1,(R[1]-l)/40);return Math.max(0,Math.min(a,b));};}
+/* relative spectral response (peak = 1): eye = CIE photopic V(λ) (Gaussian fit, peak 555 nm); ccd = front-illuminated silicon CCD (weak UV, peak ≈ 650 nm, cut-off at the Si band gap ≈ 1100 nm); pmt = multialkali (S-20) photocathode with UV window (185–850 nm, peak ≈ 420 nm) */
+function detResp(k){if(k==='eye')return l=>(l<380||l>780)?0:Math.exp(-285.4*Math.pow(l/1000-0.5559,2));if(k==='ccd')return l=>{if(l<200||l>=1100)return 0;const q=l<=650?0.1+0.9*Math.pow((l-200)/450,1.4):1-Math.pow((l-650)/450,2.2);return Math.max(0,q);};return l=>{if(l<185||l>=850)return 0;const q=l<=420?Math.pow((l-185)/235,0.6):Math.exp(-(l-420)/150);return q*Math.min(1,(850-l)/40);};}
 function convolve(fn,l,fw){if(fw<=0.0005)return fn(l);const s=fw/2.3548;let acc=0,wt=0;const n=40;for(let i=-n;i<=n;i++){const x=i/n*4*s,w=Math.exp(-x*x/(2*s*s));acc+=w*fn(l+x);wt+=w;}return acc/wt;}
 $('s4d').onchange=()=>{const p=$('s4d').value==='p';$('g4g').classList.toggle('hide',p);$('g4p').classList.toggle('hide',!p);dirty=true;};
 $('p4a').onclick=()=>{$('s4s').value='Na';$('s4d').value='g';$('s4d').onchange();$('i4n').value=600;$('i4w').value=2;$('i4m').value=1;$('i4s').value=20;$('s4k').value='ccd';$('i4c').value=589.3;$('i4z').value=0.6;dirty=true;};
@@ -297,6 +298,7 @@ function lab4(){const g=$('c4').getContext('2d');g.clearRect(0,0,1200,620);
  /* overview strip 200-1000 */
  const X=60,W=1080;let ov=0;for(let l=200;l<=1000;l+=0.5)ov=Math.max(ov,obsConv(O,Dr,l,ofw));
  strip(g,X,40,W,60,200,1000,l=>obsConv(O,Dr,l,ofw)/(ov||1));axisNm(g,X,100,W,200,1000,100);
+ g.beginPath();for(let i=0;i<=W;i+=2){const l=200+800*i/W,y=100-56*Dr(l);i?g.lineTo(X+i,y):g.moveTo(X+i,y);}g.setLineDash([6,4]);g.strokeStyle=css('--gold');g.lineWidth=2;g.stroke();g.setLineDash([]);txt(g,'المتقطع الذهبي: استجابة الكاشف النسبية',X+W/2,172,css('--muted'),'center',15,1);
  txt(g,'فوق البنفسجية',X+(300-200)/800*W,30,css('--muted'),'center',16,1);txt(g,'تحت الحمراء',X+(880-200)/800*W,30,css('--muted'),'center',16,1);
  const a=X+(lc-span/2-200)/800*W,bb=X+(lc+span/2-200)/800*W;g.strokeStyle=css('--gold');g.lineWidth=3;g.strokeRect(Math.min(a,bb-4),36,Math.max(4,bb-a),68);
  /* zoom plot */
@@ -312,7 +314,7 @@ function lab4(){const g=$('c4').getContext('2d');g.clearRect(0,0,1200,620);
  const sig=Math.min(1,s/300e-6);g.fillStyle=css('--chip');g.fillRect(X,gy-gh-40,240,14);g.fillStyle=css('--gold');g.fillRect(X,gy-gh-40,240*sig,14);txt(g,'شدة الإشارة',X+250,gy-gh-28,css('--muted'),'left',16,1);
  const sep=0.597,res=ok&&fw<sep;
  $('r4').innerHTML=info+(ok?'<span class="eq">Δλ (الحيود) = λ/R = '+H(dlD,3)+' nm</span><span class="eq">Δλ (الشق) = '+H(dlS*1e9,3)+' nm</span><span class="eq">Δλ (الفعلي) ≈ '+H(fw,3)+' nm</span>':'')+
-  '<div class="note">'+(ok?(res?'<span class="good">✔ يفصل خطّي D</span> (المسافة بينهما 0.597 nm).':'<span class="badx">✘ لا يفصل خطّي D</span>: الفاصل الفعلي أكبر من 0.597 nm.'):'<span class="badx">غيّر الرتبة أو عدد الخطوط.</span>')+'<br>القدرة التحليلية المطلوبة ≈ 589.3/0.597 ≈ 990.</div>';}
+  '<div class="note">'+(ok?(res?'<span class="good">✔ يفصل خطّي D</span> (المسافة بينهما 0.597 nm).':'<span class="badx">✘ لا يفصل خطّي D</span>: الفاصل الفعلي أكبر من 0.597 nm.'):'<span class="badx">غيّر الرتبة أو عدد الخطوط.</span>')+'<br>القدرة التحليلية المطلوبة ≈ 589.3/0.597 ≈ 990.</div><span class="eq">استجابة '+({eye:'العين',ccd:'CCD',pmt:'PMT'}[det])+' عند λ<sub>c</sub> = '+Math.round(100*Dr(lc))+'% من قمتها</span>';}
 
 /* ---------- 5. Beer-Lambert ---------- */
 const gs=(l,m,s)=>Math.exp(-0.5*Math.pow((l-m)/s,2));
