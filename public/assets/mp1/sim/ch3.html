@@ -123,7 +123,7 @@ const cbrt=Math.cbrt,ex=Math.exp,sq=Math.sqrt;
 
 const GAM=x=>{const c=[0.99999999999980993,676.5203681218851,-1259.1392167224028,771.32342877765313,-176.61502916214059,12.507343278686905,-0.13857109526572012,9.9843695780195716e-6,1.5056327351493116e-7];if(x<0.5)return Math.PI/(Math.sin(Math.PI*x)*GAM(1-x));x-=1;let a=c[0];const t=x+7.5;for(let i=1;i<9;i++)a+=c[i]/(x+i);return Math.sqrt(2*Math.PI)*Math.pow(t,x+0.5)*Math.exp(-t)*a;};
 const ERF=x=>{const s=Math.sign(x);x=Math.abs(x);const t=1/(1+0.3275911*x);const y=1-(((((1.061405429*t-1.453152027)*t)+1.421413741)*t-0.284496736)*t+0.254829592)*t*Math.exp(-x*x);return s*y;};
-const simp=(f,a,b,n)=>{n=n||400;if(n%2)n++;const h=(b-a)/n;let s=f(a)+f(b);for(let i=1;i<n;i++)s+=(i%2?4:2)*f(a+i*h);return s*h/3;};
+/* accurate erfc for large x: continued fraction (1 − erf loses all digits there) */const ERFC=x=>{if(x<1.5)return 1-ERF(x);let K=x;for(let n=80;n>0;n--)K=x+(n/2)/K;return Math.exp(-x*x)/(Math.sqrt(Math.PI)*K);};const simp=(f,a,b,n)=>{n=n||400;if(n%2)n++;const h=(b-a)/n;let s=f(a)+f(b);for(let i=1;i<n;i++)s+=(i%2?4:2)*f(a+i*h);return s*h/3;};
 const LEG=(l,x)=>{if(l===0)return 1;let p0=1,p1=x;for(let k=1;k<l;k++){const p2=((2*k+1)*x*p1-k*p0)/(k+1);p0=p1;p1=p2;}return p1;};
 const ALEG=(l,m,x)=>{let pmm=1;if(m>0){const s=Math.sqrt(Math.max(0,1-x*x));let f=1;for(let i=1;i<=m;i++){pmm*=-f*s;f+=2;}}if(l===m)return pmm;let pm1=x*(2*m+1)*pmm;if(l===m+1)return pm1;let pl=0;for(let ll=m+2;ll<=l;ll++){pl=((2*ll-1)*x*pm1-(ll+m-1)*pmm)/(ll-m);pmm=pm1;pm1=pl;}return pl;};
 const FACT=n=>{let f=1;for(let i=2;i<=n;i++)f*=i;return f;};
@@ -135,10 +135,10 @@ const LAG=(n,a,x)=>{if(n===0)return 1;let l0=1,l1=1+a-x;for(let k=1;k<n;k++){con
 
 function lab1(){const g=ctx('c1'),x=sl('i1x','o1x',v=>v.toFixed(2));const M=frame(g,90,555,1060,510,-3,3,-1.1,1.3,'x','');const gs=t=>2/Math.sqrt(Math.PI)*Math.exp(-t*t);
  const a=Math.min(0,x),b=Math.max(0,x);g.fillStyle='rgba(217,164,65,.35)';g.beginPath();g.moveTo(M.X(a),M.Y(0));for(let t=a;t<=b;t+=0.01)g.lineTo(M.X(t),M.Y(gs(t)));g.lineTo(M.X(b),M.Y(0));g.closePath();g.fill();
- plot(g,M,fn(M,gs),css('--muted'),2,[5,5]);plot(g,M,fn(M,ERF),css('--b'),3.5);plot(g,M,fn(M,t=>1-ERF(t)),css('--o'),3);mark(g,M,x,ERF(x),css('--r'),9);
+ plot(g,M,fn(M,gs),css('--muted'),2,[5,5]);plot(g,M,fn(M,ERF),css('--b'),3.5);plot(g,M,fn(M,t=>ERFC(t)),css('--o'),3);mark(g,M,x,ERF(x),css('--r'),9);
  text(g,'أزرق: erf(x) · برتقالي: erfc(x) · متقطع: (2/√π)e^(−t²)',620,40,css('--muted'),'center',17,true);
- R('r1a','erf(x) = (2/√π) ∫₀ˣ e^(−t²) dt = '+ERF(x).toFixed(5));R('r1b','erfc(x) = 1 − erf(x) = '+(1-ERF(x)).toFixed(5));R('r1c','erf(−x) = −erf(x)،  erf(∞) = 1');R('r1d','احتمال |x − μ| < σ = erf(1/√2) = '+ERF(1/Math.SQRT2).toFixed(4));}
-function lab2(){const g=ctx('c2'),x=sl('i2x','o2x',v=>v.toFixed(1)),N=Math.round(sl('i2n','o2n'));const ex=1-ERF(x);const ap=k=>{let s=0,t=1;for(let j=0;j<k;j++){s+=t;t*=-(2*j+1)/(2*x*x);}return Math.exp(-x*x)/(x*Math.sqrt(Math.PI))*s;};
+ R('r1a','erf(x) = (2/√π) ∫₀ˣ e^(−t²) dt = '+ERF(x).toFixed(5));R('r1b','erfc(x) = 1 − erf(x) = '+(ERFC(x)).toFixed(5));R('r1c','erf(−x) = −erf(x)،  erf(∞) = 1');R('r1d','احتمال |x − μ| < σ = erf(1/√2) = '+ERF(1/Math.SQRT2).toFixed(4));}
+function lab2(){const g=ctx('c2'),x=sl('i2x','o2x',v=>v.toFixed(1)),N=Math.round(sl('i2n','o2n'));const ex=ERFC(x);const ap=k=>{let s=0,t=1;for(let j=0;j<k;j++){s+=t;t*=-(2*j+1)/(2*x*x);}return Math.exp(-x*x)/(x*Math.sqrt(Math.PI))*s;};
  const errs=[];for(let k=1;k<=12;k++)errs.push([k,Math.log10(Math.abs(ap(k)-ex)/ex+1e-16)]);const M=frame(g,90,555,1060,510,0.5,12.5,-8,2,'عدد الحدود N','log₁₀(الخطأ النسبي)');
  plot(g,M,errs,css('--b'),3);errs.forEach(p=>mark(g,M,p[0],p[1],p[0]===N?css('--r'):css('--o'),p[0]===N?10:6));let best=errs.reduce((a,b)=>b[1]<a[1]?b:a);
  R('r2a','erfc(x) ~ e^(−x²)/(x√π) [1 − 1/(2x²) + 1·3/(2x²)² − …]');R('r2b','الدقيق: '+ex.toExponential(5)+'،  بـ '+N+' حدود: '+ap(N).toExponential(5));R('r2c','أفضل عدد حدود عند x = '+x.toFixed(1)+': N = '+best[0]);R('r2d','بعدها تتزايد الحدود فتتباعد المتسلسلة: تقاربية لا متقاربة');}

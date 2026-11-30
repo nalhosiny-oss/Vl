@@ -138,7 +138,7 @@ function lab1(){const g=ctx('c1'),x=sl('i1x','o1x',v=>v.toFixed(2));const M=fram
  R('r1a','Γ(x) = ∫₀^∞ t^(x−1) e^(−t) dt   (x > 0)');R('r1b',near?'x = '+Math.round(x)+': قطب، Γ غير معرّفة':'Γ('+x.toFixed(2)+') = '+v.toFixed(4));R('r1c',near?'':'Γ(x + 1) = xΓ(x):  '+GAM(x+1).toFixed(4)+' = '+(x*v).toFixed(4));R('r1d','للأعداد السالبة: Γ(x) = Γ(x + 1)/x  ·  البرتقالي: Γ(n) = (n − 1)!');}
 function lab2(){const g=ctx('c2'),x=sl('i2x','o2x',v=>v.toFixed(2));const f=t=>t<=0?(x<1?NaN:(x===1?1:0)):Math.pow(t,x-1)*Math.exp(-t);let ym=0;for(let t=0.05;t<15;t+=0.05)ym=Math.max(ym,f(t)||0);ym=Math.min(Math.max(ym*1.2,0.5),6);
  const M=frame(g,90,555,1060,510,0,15,0,ym,'t','t^(x−1) e^(−t)');const pts=fn(M,t=>Math.min(f(Math.max(t,1e-4)),ym*2),800);g.fillStyle='rgba(217,164,65,.3)';g.beginPath();g.moveTo(M.X(0),M.Y(0));pts.forEach(p=>g.lineTo(M.X(p[0]),M.Y(Math.min(p[1],ym))));g.lineTo(M.X(15),M.Y(0));g.closePath();g.fill();plot(g,M,pts,css('--b'),3.5);
- const I=x<1?simp(u=>{const t=u*u;return 2*u*Math.pow(t,x-1)*Math.exp(-t);},1e-6,6,2000):simp(f,0,40,2000);if(x>1)plot(g,M,[[x-1,0],[x-1,f(x-1)]],css('--r'),2,[4,4]);
+ /* x<1: substitute t = u^(1/x) ⇒ Γ(x) = (1/x)∫₀^∞ exp(−u^(1/x)) du (smooth integrand) */const I=x<1?simp(u=>Math.exp(-Math.pow(u,1/x)),0,Math.pow(40,x),2000)/x:simp(f,0,40,2000);if(x>1)plot(g,M,[[x-1,0],[x-1,f(x-1)]],css('--r'),2,[4,4]);
  R('r2a','المساحة المظللة (عدديًا) = '+I.toFixed(4));R('r2b','Γ('+x.toFixed(2)+') = '+GAM(x).toFixed(4));R('r2c',x>1?'القمة عند t = x − 1 = '+(x-1).toFixed(2):'x ≤ 1: الدالة تتباعد عند t → 0 لكن التكامل منتهٍ');R('r2d','Γ(½) = √π = '+Math.sqrt(Math.PI).toFixed(4));}
 
 const LABS={t1:lab1,t2:lab2};
