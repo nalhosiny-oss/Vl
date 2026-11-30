@@ -132,7 +132,7 @@ let SP=null,SPk='';
 function lab2(){const g=ctx('c2'),k=sl('i2k','o2k',v=>v.toFixed(0)),a0=sl('i2a','o2a',v=>v+'°')*deg,s0=sl('i2s','o2s',v=>v.toFixed(2)),l0=1,key=[k,a0,s0].join();
  if(SPk!==key){SPk=key;SP={Y:[l0+G/k+s0,a0,0,0],tr:[]};}const F=(t,Y)=>{const [r,th,rd,thd]=Y;return [rd,thd,r*thd*thd-k*(r-l0)+G*Math.cos(th),(-2*rd*thd-G*Math.sin(th))/r];};
  const h=reduce?0:0.004;for(let i=0;i<4;i++){const Y=SP.Y,ad=(A,B,s)=>A.map((v,j)=>v+s*B[j]),k1=F(0,Y),k2=F(0,ad(Y,k1,h/2)),k3=F(0,ad(Y,k2,h/2)),k4=F(0,ad(Y,k3,h));SP.Y=Y.map((v,j)=>v+h*(k1[j]+2*k2[j]+2*k3[j]+k4[j])/6);}
- const [r,th]=SP.Y,cx=600,cy=70,s=230,X=cx+r*s*Math.sin(th),Yp=cy+r*s*Math.cos(th);SP.tr.push([X,Yp]);if(SP.tr.length>900)SP.tr.shift();poly(g,SP.tr,css('--line'),1.5);seg(g,cx-60,cy,cx+60,cy,css('--ink'),4);
+ const [r,th]=SP.Y,cx=600,cy=70,s=Math.min(230,470/(l0+G/k+0.35)),X=cx+r*s*Math.sin(th),Yp=cy+r*s*Math.cos(th);SP.tr.push([X,Yp]);if(SP.tr.length>900)SP.tr.shift();poly(g,SP.tr,css('--line'),1.5);seg(g,cx-60,cy,cx+60,cy,css('--ink'),4);
  const n=16,pts=[[cx,cy]];for(let i=1;i<n;i++){const f=i/n,px=cx+(X-cx)*f,py=cy+(Yp-cy)*f,ox=Math.cos(th)*14*(i%2?1:-1),oy=-Math.sin(th)*14*(i%2?1:-1);pts.push([px+ox,py+oy]);}pts.push([X,Yp]);poly(g,pts,css('--muted'),2.5);dot(g,X,Yp,15,css('--r'));
  R('r2a','L = ½m(ṙ² + r²θ̇²) − ½k(r − l₀)² + mgr cosθ');R('r2b','r̈ = rθ̇² − (k/m)(r − l₀) + g cosθ');R('r2c','θ̈ = −(2ṙθ̇ + g sinθ)/r');R('r2d','r = '+r.toFixed(3)+' m،  θ = '+(th/deg).toFixed(1)+'°');}
 let DP=null,DPk='';$('kd1').onclick=()=>DPk='';

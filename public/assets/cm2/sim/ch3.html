@@ -130,9 +130,9 @@ function lab1(){const g=ctx('c1'),E=sl('i1e','o1e',v=>v.toFixed(2));const M=fram
  R('r1a','H = p²/(2mL²) − mgL cosθ = E');R('r1b','θ̇ = ∂H/∂p = p/(mL²)،  ṗ = −∂H/∂θ = −mgL sinθ');R('r1c',E<1?'E < mgL: تذبذب (منحنى مغلق)، أقصى زاوية '+(Math.acos(-E)/deg).toFixed(0)+'°':'E > mgL: دوران كامل (منحنى مفتوح)');R('r1d','الفاصل عند E = mgL (البرتقالي المتقطع)');}
 let CO={r:0,ph:0,pr:0,k:'',tr:[]};
 function lab2(){const g=ctx('c2'),L=sl('i2l','o2l',v=>v.toFixed(2)),E=sl('i2e','o2e',v=>v.toFixed(2)),key=L+','+E;const U=r=>-1/r+L*L/(2*r*r);
- const rs=[];let prev=U(0.05)-E;for(let r=0.05;r<40;r+=0.002){const v=U(r)-E;if(v*prev<0)rs.push(r);prev=v;}
+ /* turning points: E r² + r − p_φ²/2 = 0 (E < 0 here) */const D=1+2*E*L*L,rs=D<0?[]:[(-1+Math.sqrt(D))/(2*E),(-1-Math.sqrt(D))/(2*E)];
  if(CO.k!==key){CO.k=key;CO.r=rs[0]||L*L;CO.pr=0;CO.ph=0;CO.tr=[];}
- const dt=reduce?0:0.004;for(let i=0;i<10;i++){const a=-1/(CO.r*CO.r)+L*L/CO.r**3;CO.pr+=a*dt;CO.r+=CO.pr*dt;CO.ph+=L/(CO.r*CO.r)*dt;}
+ /* RK4 with step ∝ r^1.5 so H stays on its curve near periapsis */const Fd=(r,pr)=>[pr,-1/(r*r)+L*L/(r*r*r),L/(r*r)];let left=reduce?0:0.04;while(left>1e-12){const h=Math.min(left,0.004,0.01*Math.pow(CO.r,1.5)),r=CO.r,p=CO.pr,a1=Fd(r,p),a2=Fd(r+h/2*a1[0],p+h/2*a1[1]),a3=Fd(r+h/2*a2[0],p+h/2*a2[1]),a4=Fd(r+h*a3[0],p+h*a3[1]);CO.r+=h/6*(a1[0]+2*a2[0]+2*a3[0]+a4[0]);CO.pr+=h/6*(a1[1]+2*a2[1]+2*a3[1]+a4[1]);CO.ph+=h/6*(a1[2]+2*a2[2]+2*a3[2]+a4[2]);left-=h;}
  const cx=300,cy=300,s=rs[1]?230/rs[1]:60;const X=cx+CO.r*s*Math.cos(CO.ph),Y=cy-CO.r*s*Math.sin(CO.ph);CO.tr.push([X,Y]);if(CO.tr.length>1500)CO.tr.shift();poly(g,CO.tr,css('--b'),2);dot(g,cx,cy,12,css('--o'));dot(g,X,Y,9,css('--r'));
  const M=frame(g,640,555,520,500,0,(rs[1]||3)*1.15,-1.2,1.2,'r','p_r');const cur=[],cd=[];for(let i=0;i<=500;i++){const r=0.05+i*((rs[1]||3)*1.15)/500,q=2*(E-U(r));if(q>=0){cur.push([r,Math.sqrt(q)]);cd.push([r,-Math.sqrt(q)]);}}plot(g,M,cur,css('--o'),3);plot(g,M,cd,css('--o'),3);mark(g,M,CO.r,CO.pr,css('--r'),8);
  R('r2a','H = p_r²/2m + p_φ²/(2mr²) − k/r  (φ لا يظهر في H)');R('r2b','ṗ_φ = −∂H/∂φ = 0  ⇒  p_φ = mr²φ̇ = '+L.toFixed(2)+' ثابت');R('r2c','p_r يتغير: ṗ_r = p_φ²/(mr³) − k/r²');R('r2d',rs.length>=2?'مدار مقيد بين r = '+rs[0].toFixed(2)+' و '+rs[1].toFixed(2):'E أقل من أدنى طاقة ممكنة');}
