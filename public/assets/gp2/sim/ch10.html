@@ -104,16 +104,20 @@ const f2=(v,d)=>{if(!isFinite(v))return '∞';const a=Math.abs(v);if(a!==0&&(a>=
 
 
 let CL=true;$('k1').onclick=()=>CL=true;$('k2').onclick=()=>CL=false;
+function NICE(v){v=Math.abs(v);if(!(v>0)||!isFinite(v))return 1;const e=Math.pow(10,Math.floor(Math.log10(v))),m=v/e;return (m<=1?1:m<=2?2:m<=5?5:10)*e;}
+function fmtv(v){if(v===0)return '0';const a=Math.abs(v);return a>=1e4||a<1e-2?v.toExponential(2):(+v.toPrecision(3)).toString();}
+function gauge(g,x,y,w,lab,v,lo,hi,col){const p=t=>x+(Math.max(lo,Math.min(hi,t))-lo)/(hi-lo)*w;seg(g,x,y,x+w,y,css('--muted'),2);for(let e=Math.ceil(lo);e<=hi;e++){seg(g,p(e),y-5,p(e),y+5,css('--muted'),1.5);text(g,'10^'+e,p(e),y+22,css('--muted'),'center',13);}dot(g,p(v>0?Math.log10(v):lo),y,8,col||css('--o'));text(g,lab+' = '+fmtv(v),x,y-12,col||css('--o'),'left',16);}
 function lab1(){const g=ctx('c1'),L=sl('i1L','o1L',v=>v.toFixed(2)),n=sl('i1n','o1n'),T=sl('i1T','o1T');const v=331+0.6*T,m=CL?2*n-1:n,f=CL?m*v/(4*L):m*v/(2*L),lam=v/f;
  R('r1a','v = 331 + 0.6T = '+v.toFixed(1)+' m/s');R('r1b',CL?'مغلق: fₙ = (2n−1)v/4L':'مفتوح: fₙ = nv/2L');R('r1c','f = '+f.toFixed(1)+' Hz (التوافقية رقم '+m+')');R('r1d','λ = '+lam.toFixed(3)+' m');
- const X0=150,W=900,Y0=300,Hh=110,c=Math.cos(el('t1')*5);seg(g,X0,Y0-Hh,X0+W,Y0-Hh,css('--ink'),4);seg(g,X0,Y0+Hh,X0+W,Y0+Hh,css('--ink'),4);if(CL)seg(g,X0+W,Y0-Hh,X0+W,Y0+Hh,css('--ink'),8);
- const k=CL?(2*n-1)*Math.PI/(2*W):n*Math.PI/W,sh=x=>Math.cos(k*x);const pa=[],pb=[],pc=[];for(let i=0;i<=450;i++){const x=i*2;pa.push([X0+x,Y0-Hh*0.85*sh(x)]);pb.push([X0+x,Y0+Hh*0.85*sh(x)]);pc.push([X0+x,Y0-Hh*0.85*sh(x)*c]);}
+ const X0=150,W=900*L/1.5,Y0=300,Hh=110,c=Math.cos(el('t1')*5);text(g,'L = '+L.toFixed(2)+' m (بمقياس الرسم)',X0,Y0-Hh-20,css('--ink'),'left',18,true);gauge(g,150,560,600,'f (Hz)',f,1,4,css('--o'));seg(g,X0,Y0-Hh,X0+W,Y0-Hh,css('--ink'),4);seg(g,X0,Y0+Hh,X0+W,Y0+Hh,css('--ink'),4);if(CL)seg(g,X0+W,Y0-Hh,X0+W,Y0+Hh,css('--ink'),8);
+ const k=CL?(2*n-1)*Math.PI/(2*W):n*Math.PI/W,sh=x=>Math.cos(k*x);const pa=[],pb=[],pc=[];for(let i=0;i<=450;i++){const x=i*2*W/900;pa.push([X0+x,Y0-Hh*0.85*sh(x)]);pb.push([X0+x,Y0+Hh*0.85*sh(x)]);pc.push([X0+x,Y0-Hh*0.85*sh(x)*c]);}
  poly(g,pa,css('--line'),2,[6,6]);poly(g,pb,css('--line'),2,[6,6]);poly(g,pc,css('--b'),4);text(g,'منحنى سعة إزاحة جزيئات الهواء: بطن عند الطرف المفتوح، وعقدة عند الطرف المغلق',600,520,css('--muted'),'center',18,true);}
 function lab2(){const g=ctx('c2'),f0=sl('i2f','o2f'),vs=sl('i2s','o2s'),vo=sl('i2o','o2o'),v=343;const sup=vs>=v,ff=sup?NaN:f0*(v+vo)/(v-vs),fb=f0*v/(v+vs);
  R('r2a',sup?'⚠ vs ≥ v: يتكون مخروط ماخ (دوي اختراق حاجز الصوت)، والعلاقة لا تنطبق أمام المصدر':'المراقب الأمامي: f′ = f₀(v + vo)/(v − vs) = '+ff.toFixed(0)+' Hz');R('r2b','المراقب الخلفي: f′ = f₀ v/(v + vs) = '+fb.toFixed(0)+' Hz');R('r2c','عدد ماخ vs/v = '+(vs/v).toFixed(2));R('r2d','v = 343 m/s');
- const t=el('t2'),sc=0.9,cy=300,P=0.25,per=6,tt=t%per;const sx=200+vs*tt*sc;for(let k=0;k*P<=tt;k++){const te=k*P,ex=200+vs*te*sc,rr=v*(tt-te)*sc;if(rr<900)ring(g,ex,cy,rr,css('--b'),2);}
- dot(g,Math.min(sx,1150),cy,13,css('--r'));arrow(g,Math.min(sx,1150),cy,Math.min(sx,1150)+40,cy,css('--r'),3);dot(g,1120,cy,10,css('--ink'));text(g,'أمامي',1120,cy+40,css('--ink'),'center',18,true);dot(g,60,cy,10,css('--ink'));text(g,'خلفي',60,cy+40,css('--ink'),'center',18,true);
- text(g,'1 بكسل ≈ 1.1 m،  وجبهة كل 0.25 s',600,585,css('--muted'),'center',18,true);}
+ const t=el('t2'),sc=0.9,cy=300,P=125/f0,per=6,tt=t%per;const sx=200+vs*tt*sc;for(let k=0;k*P<=tt;k++){const te=k*P,ex=200+vs*te*sc,rr=v*(tt-te)*sc;if(rr<900)ring(g,ex,cy,rr,css('--b'),2);}
+ dot(g,Math.min(sx,1150),cy,13,css('--r'));arrow(g,Math.min(sx,1150),cy,Math.min(sx,1150)+40,cy,css('--r'),3);dot(g,1120,cy,10,css('--ink'));text(g,'أمامي',1120,cy+40,css('--ink'),'center',18,true);if(vo>0)arrow(g,1120,cy-30,1120-vo*2,cy-30,css('--ink'),3);
+ const bw=v=>Math.min(500,v/2000*500);g.fillStyle=css('--muted');g.fillRect(150,470,bw(f0),16);g.fillStyle=css('--o');if(!sup)g.fillRect(150,494,bw(ff),16);g.fillStyle=css('--b');g.fillRect(150,518,bw(fb),16);text(g,'f₀',140,484,css('--muted'),'right',15);text(g,'أمامي',140,508,css('--o'),'right',15,true);text(g,'خلفي',140,532,css('--b'),'right',15,true);text(g,'0–2000 Hz',650,532,css('--muted'),'left',14);dot(g,60,cy,10,css('--ink'));text(g,'خلفي',60,cy+40,css('--ink'),'center',18,true);
+ text(g,'1 بكسل ≈ 1.1 m،  وجبهة كل '+P.toFixed(3)+' s (تتناسب مع 1/f₀)',600,585,css('--muted'),'center',18,true);}
 
 const LABS={t1:lab1,t2:lab2};
 function loop(t){T=reduce?0:t/1000;try{LABS[active]();}catch(e){console.error(e);}requestAnimationFrame(loop);}

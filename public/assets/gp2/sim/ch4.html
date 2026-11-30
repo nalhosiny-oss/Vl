@@ -104,13 +104,18 @@ const f2=(v,d)=>{if(!isFinite(v))return '∞';const a=Math.abs(v);if(a!==0&&(a>=
 
 
 $('p1').onclick=()=>{set({i1e:1});rs('t1');};$('q1').onclick=()=>{set({i1e:0});rs('t1');};$('w1').onclick=()=>rs('t1');
+function NICE(v){v=Math.abs(v);if(!(v>0)||!isFinite(v))return 1;const e=Math.pow(10,Math.floor(Math.log10(v))),m=v/e;return (m<=1?1:m<=2?2:m<=5?5:10)*e;}
+function fmtv(v){if(v===0)return '0';const a=Math.abs(v);return a>=1e4||a<1e-2?v.toExponential(2):(+v.toPrecision(3)).toString();}
+function gauge(g,x,y,w,lab,v,lo,hi,col){const p=t=>x+(Math.max(lo,Math.min(hi,t))-lo)/(hi-lo)*w;seg(g,x,y,x+w,y,css('--muted'),2);for(let e=Math.ceil(lo);e<=hi;e++){seg(g,p(e),y-5,p(e),y+5,css('--muted'),1.5);text(g,'10^'+e,p(e),y+22,css('--muted'),'center',13);}dot(g,p(v>0?Math.log10(v):lo),y,8,col||css('--o'));text(g,lab+' = '+fmtv(v),x,y-12,col||css('--o'),'left',16);}
 function lab1(){const g=ctx('c1'),m1=sl('i1a','o1a',v=>v.toFixed(1)),v1=sl('i1b','o1b',v=>v.toFixed(1)),m2=sl('i1c','o1c',v=>v.toFixed(1)),v2=sl('i1d','o1d',v=>v.toFixed(1)),e=sl('i1e','o1e',v=>v.toFixed(2));
  const M=m1+m2,P=m1*v1+m2*v2,u1=(P-m2*e*(v1-v2))/M,u2=(P+m1*e*(v1-v2))/M,K0=0.5*m1*v1*v1+0.5*m2*v2*v2,K1=0.5*m1*u1*u1+0.5*m2*u2*u2,hit=v1>v2;
  R('r1a',hit?'بعد التصادم: v₁′ = '+u1.toFixed(2)+' m/s,  v₂′ = '+u2.toFixed(2)+' m/s':'لن تتصادما: يجب أن تكون v₁ > v₂');R('r1b','p = '+P.toFixed(2)+' kg·m/s  (قبل = بعد)');
  R('r1c','KE قبل = '+K0.toFixed(2)+' J,  بعد = '+(hit?K1:K0).toFixed(2)+' J');R('r1d',hit?'نسبة الطاقة الحركية الضائعة = '+(K0>0?(1-K1/K0)*100:0).toFixed(1)+' %':'');
  const s=110,X=40,w=0.7,x1=2,x2=6,tc=hit?(x2-x1-w)/(v1-v2):1e9,t=el('t1')%8;let a,b;if(t<tc){a=x1+v1*t;b=x2+v2*t;}else{a=x1+v1*tc+u1*(t-tc);b=x2+v2*tc+u2*(t-tc);}
  floor(g,380,20,1180);const h1=60+m1*10,h2=60+m2*10;box(g,X+a*s,380-h1,w*s,h1,css('--o'));box(g,X+b*s,380-h2,w*s,h2,css('--b'));text(g,'m₁',X+(a+w/2)*s,370-h1,css('--ink'),'center',22);text(g,'m₂',X+(b+w/2)*s,370-h2,css('--ink'),'center',22);
- const X0=120,Y0=560,W=960,bar=(k,v,c,y)=>{g.fillStyle=c;g.fillRect(X0,y,Math.max(2,v*W/Math.max(K0,0.01)/1.05),24);text(g,k,X0-10,y+20,css('--ink'),'right',20,true);};
+ const cv1=t<tc?v1:u1,cv2=t<tc?v2:u2;[[a,cv1,h1,css('--o')],[b,cv2,h2,css('--b')]].forEach(([xx,vv,hh,cc])=>{if(Math.abs(vv)>0.01)arrow(g,X+(xx+w/2)*s,380-hh-40,X+(xx+w/2)*s+vv*40,380-hh-40,cc,4);});
+ if(hit){text(g,'بعد التصادم: v₁′ = '+u1.toFixed(2)+' ،  v₂′ = '+u2.toFixed(2)+' m/s',600,80,css('--ink'),'center',18,true);arrow(g,420,110,420+u1*40,110,css('--o'),4);arrow(g,780,110,780+u2*40,110,css('--b'),4);}
+ const Ks=NICE(K0*1.05),X0=120,Y0=560,W=960,bar=(k,v,c,y)=>{g.fillStyle=c;g.fillRect(X0,y,Math.max(2,v*W/Ks),24);text(g,k,X0-10,y+20,css('--ink'),'right',20,true);};text(g,'مقياس الطاقة: '+fmtv(Ks)+' J',X0+W,430,css('--muted'),'right',15,true);
  bar('KE قبل',K0,css('--muted'),440);bar('KE بعد',hit&&t>=tc?K1:K0,css('--o'),480);text(g,(t<tc||!hit)?'قبل التصادم':'بعد التصادم',600,40,css('--muted'),'center',24,true);}
 $('p2').onclick=()=>rs('t2');
 function lab2(){const g=ctx('c2'),m=sl('i2m','o2m')/1000,M=sl('i2M','o2M',v=>v.toFixed(1)),v=sl('i2v','o2v');const V=m*v/(m+M),h=V*V/(2*G),L=1.5,K0=0.5*m*v*v,K1=0.5*(m+M)*V*V;
@@ -118,7 +123,7 @@ function lab2(){const g=ctx('c2'),m=sl('i2m','o2m')/1000,M=sl('i2M','o2M',v=>v.t
  const px=700,py=60,Lp=330,t=el('t2')%5,ph=Math.min(1,Math.max(0,(t-1)/1.5));const thm=Math.acos(Math.max(-1,1-h/L)),ang=thm*Math.sin(ph*Math.PI/2);
  seg(g,560,py,840,py,css('--ink'),5);const bx=px+Lp*Math.sin(ang),by=py+Lp*Math.cos(ang);seg(g,px-40,py,bx-40,by,css('--muted'),2);seg(g,px+40,py,bx+40,by,css('--muted'),2);box(g,bx-60,by,120,80+M*8,css('--fill'));
  if(t<1){const xb=100+(px-60-100)*t;dot(g,xb,py+Lp+40,7,css('--r'));arrow(g,xb+12,py+Lp+40,xb+70,py+Lp+40,css('--r'),3);}else dot(g,bx-50,by+40,6,css('--r'));
- seg(g,400,py+Lp+80+M*8,1000,py+Lp+80+M*8,css('--muted'),1.5,[6,6]);if(ph>0.98)text(g,'h',bx+90,by+40,css('--o'),'left',26);}
+ seg(g,400,py+Lp+80+M*8,1000,py+Lp+80+M*8,css('--muted'),1.5,[6,6]);const hpx=Math.min(300,h*Lp/L*2);seg(g,400,py+Lp+80+M*8-hpx,1000,py+Lp+80+M*8-hpx,css('--o'),2,[3,5]);text(g,'h = '+(h*100).toFixed(1)+' cm (×2)',1000,py+Lp+74+M*8-hpx,css('--o'),'right',17);gauge(g,60,560,420,'V (m/s)',V,-1,1,css('--b'));if(ph>0.98)text(g,'h',bx+90,by+40,css('--o'),'left',26);}
 
 const LABS={t1:lab1,t2:lab2};
 function loop(t){T=reduce?0:t/1000;try{LABS[active]();}catch(e){console.error(e);}requestAnimationFrame(loop);}

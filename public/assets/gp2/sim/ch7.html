@@ -105,6 +105,9 @@ const f2=(v,d)=>{if(!isFinite(v))return '∞';const a=Math.abs(v);if(a!==0&&(a>=
 
 
 $('p1').onclick=()=>set({i1v:1,i1a:8,i1b:4});
+function NICE(v){v=Math.abs(v);if(!(v>0)||!isFinite(v))return 1;const e=Math.pow(10,Math.floor(Math.log10(v))),m=v/e;return (m<=1?1:m<=2?2:m<=5?5:10)*e;}
+function fmtv(v){if(v===0)return '0';const a=Math.abs(v);return a>=1e4||a<1e-2?v.toExponential(2):(+v.toPrecision(3)).toString();}
+function gauge(g,x,y,w,lab,v,lo,hi,col){const p=t=>x+(Math.max(lo,Math.min(hi,t))-lo)/(hi-lo)*w;seg(g,x,y,x+w,y,css('--muted'),2);for(let e=Math.ceil(lo);e<=hi;e++){seg(g,p(e),y-5,p(e),y+5,css('--muted'),1.5);text(g,'10^'+e,p(e),y+22,css('--muted'),'center',13);}dot(g,p(v>0?Math.log10(v):lo),y,8,col||css('--o'));text(g,lab+' = '+fmtv(v),x,y-12,col||css('--o'),'left',16);}
 function lab1(){const g=ctx('c1'),v1=sl('i1v','o1v',v=>v.toFixed(1)),d1=sl('i1a','o1a',v=>v.toFixed(1)),d2r=sl('i1b','o1b',v=>v.toFixed(1)),d2=Math.min(d2r,d1);const A1=Math.PI*Math.pow(d1/200,2),v2=v1*Math.pow(d1/d2,2),dP=0.5*1000*(v2*v2-v1*v1),Q=A1*v1*1000;
  R('r1a','Q = A₁v₁ = '+Q.toFixed(2)+' L/s (ثابت)');R('r1b','v₂ = v₁(d₁/d₂)² = '+v2.toFixed(2)+' m/s');R('r1c','P₁ − P₂ = ½ρ(v₂² − v₁²) = '+(dP/1000).toFixed(2)+' kPa');R('r1d','فرق ارتفاع العمودين Δh = '+(dP/(1000*G)*100).toFixed(1)+' cm');
  const cy=400,h1=d1*14,h2=d2*14,xs=[60,380,520,680,820,1140];const top=x=>x<xs[1]||x>xs[4]?cy-h1/2:x<xs[2]?cy-h1/2+(h1-h2)/2*(x-xs[1])/(xs[2]-xs[1]):x<xs[3]?cy-h2/2:cy-h2/2-(h1-h2)/2*(x-xs[3])/(xs[4]-xs[3]);
@@ -122,7 +125,7 @@ let ET={n:'الماء',e:0.001,r:1000};$('e1').onclick=()=>ET={n:'الماء',e:
 function lab3(){const g=ctx('c3'),Rr=sl('i3r','o3r',v=>v.toFixed(1))/1000,L=sl('i3l','o3l',v=>v.toFixed(2)),dP=sl('i3p','o3p',v=>v.toFixed(1))*1000;const Q=Math.PI*Math.pow(Rr,4)*dP/(8*ET.e*L),vm=dP*Rr*Rr/(4*ET.e*L);
  R('r3a',ET.n+':  η = '+ET.e+' Pa·s');R('r3b','Q = πR⁴ΔP/(8ηL) = '+f2(Q*1e6,3)+' mL/s');R('r3c','أقصى سرعة في المحور = '+f2(vm,3)+' m/s، ومتوسطها نصفها');R('r3d','المقاومة الانسيابية 8ηL/(πR⁴) = '+f2(8*ET.e*L/(Math.PI*Math.pow(Rr,4)),2)+' Pa·s/m³');{const Re=ET.r*(vm/2)*2*Rr/ET.e;R('r3e','رقم رينولدز: Re = ρv̄(2R)/η = '+f2(Re,0));R('r3f',Re>2000?'⚠ تنبيه: رقم رينولدز أكبر من 2000، فالجريان غالبًا غير صفحي، والقيم أعلاه امتداد رياضي لقانون بوازوي لا نتيجة فعلية':'الجريان صفحي، وقانون بوازوي صالح');}
  const cy=300,hr=40+Rr*1000*36,x0=120,x1=1080;g.fillStyle='rgba(190,150,60,.22)';g.fillRect(x0,cy-hr,x1-x0,2*hr);seg(g,x0,cy-hr,x1,cy-hr,css('--ink'),4);seg(g,x0,cy+hr,x1,cy+hr,css('--ink'),4);
- const xa=300;for(let k=-8;k<=8;k++){const yy=cy+k/8*hr*0.95,u=1-Math.pow(k/8*0.95,2);arrow(g,xa,yy,xa+u*220,yy,css('--b'),2.5);}const pr=[];for(let k=-40;k<=40;k++){const r=k/40;pr.push([xa+(1-r*r)*220,cy+r*hr]);}poly(g,pr,css('--o'),2,[6,6]);
+ const Vs=NICE(vm),ua=300*vm/Vs,xa=300;for(let k=-8;k<=8;k++){const yy=cy+k/8*hr*0.95,u=1-Math.pow(k/8*0.95,2);arrow(g,xa,yy,xa+u*ua,yy,css('--b'),2.5);}const pr=[];for(let k=-40;k<=40;k++){const r=k/40;pr.push([xa+(1-r*r)*ua,cy+r*hr]);}text(g,'مقياس السهم: 300 px = '+fmtv(Vs)+' m/s',xa,cy-hr-16,css('--b'),'left',16,true);gauge(g,120,40,500,'Q (mL/s)',Q*1e6,-4,4,css('--o'));text(g,'L = '+L.toFixed(2)+' m',1080,cy+hr+30,css('--ink'),'right',18);poly(g,pr,css('--o'),2,[6,6]);
  text(g,'P₁',x0-10,cy+8,css('--ink'),'right',26);text(g,'P₂',x1+10,cy+8,css('--ink'),'left',26);text(g,'التوزيع القطعي المكافئ للسرعة',800,cy+hr+50,css('--muted'),'center',20,true);}
 
 const LABS={t1:lab1,t2:lab2,t3:lab3};
