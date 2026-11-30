@@ -142,7 +142,7 @@ function lab1(){const g=ctx('c1'),N=Math.round(sl('i1n','o1n')),W=FW[FI];const S
 let PI2=0;['kp1','kp2','kp3'].forEach((id,i)=>$(id).onclick=()=>PI2=i);
 function lab2(){const g=ctx('c2'),N=Math.round(sl('i2n','o2n')),W=FW[PI2];const M=frame(g,90,555,1060,510,0,Math.min(N,50)+1,0,0.9,'n','(aₙ² + bₙ²)/2');let s=W.a0*W.a0;
  for(let n=1;n<=N;n++){const c=(W.a(n)**2+W.b(n)**2)/2;s+=c;g.fillStyle=css('--b');const w=Math.max(2,M.W/(N+1)*0.6);g.fillRect(M.X(n)-w/2,M.Y(Math.min(c,0.9)),w,M.Y(0)-M.Y(Math.min(c,0.9)));}
- R('r2a','بارسيفال: (1/2π)∫|f|² dx = a₀² + ½Σ(aₙ² + bₙ²)');R('r2b','متوسط مربع الدالة = '+W.ms.toFixed(4));R('r2c','مجموع أول '+N+' حدًا = '+s.toFixed(4)+'  ('+(s/W.ms*100).toFixed(2)+'%)');R('r2d',PI2===0?'⇒ Σ_(n فردي) 1/n² = π²/8 = 1.2337':PI2===1?'⇒ Σ 1/n² = π²/6 = 1.6449':'المعاملات ∝ 1/n²: تقارب أسرع');}
+ R('r2a','بارسيفال: (1/2π)∫|f|² dx = a₀² + ½Σ(aₙ² + bₙ²)');R('r2b','متوسط مربع الدالة = '+W.ms.toFixed(4));R('r2c','مجموع أول '+N+' حدًا = '+s.toFixed(4)+'  ('+(s/W.ms*100).toFixed(2)+'%)');R('r2d',PI2===0?'⇒ Σ_n (n فردي) 1/n² = π²/8 = 1.2337':PI2===1?'⇒ Σ 1/n² = π²/6 = 1.6449':'المعاملات ∝ 1/n²: تقارب أسرع');}
 
 const LABS={t1:lab1,t2:lab2};
 function loop(t){T=reduce?0:t/1000;try{LABS[active]();}catch(e){console.error(e);}requestAnimationFrame(loop);}

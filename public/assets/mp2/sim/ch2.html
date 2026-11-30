@@ -146,7 +146,7 @@ function lab2(){const g=ctx('c2'),p=sl('i2p','o2p',v=>v.toFixed(2)),N=Math.round
  const miss=[];for(let n=2;n<=12;n++)if(Math.abs(Math.sin(n*Math.PI*p))<0.03)miss.push(n);R('r2a','∂²y/∂t² = v² ∂²y/∂x²');R('r2b','y = Σ bₙ sin(nπx/L) cos(nπvt/L)');R('r2c','bₙ ∝ sin(nπp)/n²');R('r2d',miss.length?'توافقيات غائبة (عقدة عند نقطة السحب): '+miss.join('، '):'كل التوافقيات حاضرة');}
 function lab3(){const g=ctx('c3'),N=Math.round(sl('i3n','o3n')),ar=sl('i3a','o3a',v=>v.toFixed(2));const a=ar,b=1;const u=(x,y)=>{let s=0;for(let n=1;n<=N;n+=2)s+=4/(n*Math.PI)*Math.sin(n*Math.PI*x/a)*Math.sinh(n*Math.PI*y/a)/Math.sinh(n*Math.PI*b/a);return s;};
  const W=Math.min(600,460*a/b),H=W*b/a>500?500:W*b/a;const M=frame(g,600-W/2,555,W,H*1.0,0,a,0,b,'x','y');heat3(g,M,(x,y)=>u(x,y));
- R('r3a','∇²u = 0،  u(x, b) = T₀ والحواف الأخرى صفر');R('r3b','u = Σ_(n فردي) (4T₀/nπ) sin(nπx/a) sinh(nπy/a)/sinh(nπb/a)');R('r3c','u في المركز = '+u(a/2,b/2).toFixed(4)+' T₀'+(Math.abs(ar-1)<0.03?'  (= ¼ في المربع)':''));R('r3d','الخطوط البيضاء: تساوي الحرارة كل 0.1 T₀');}
+ R('r3a','∇²u = 0،  u(x, b) = T₀ والحواف الأخرى صفر');R('r3b','u = Σ_n (n فردي) (4T₀/nπ) sin(nπx/a) sinh(nπy/a)/sinh(nπb/a)');R('r3c','u في المركز = '+u(a/2,b/2).toFixed(4)+' T₀'+(Math.abs(ar-1)<0.03?'  (= ¼ في المربع)':''));R('r3d','الخطوط البيضاء: تساوي الحرارة كل 0.1 T₀');}
 
 const LABS={t1:lab1,t3:lab2,t2:lab3};
 function loop(t){T=reduce?0:t/1000;try{LABS[active]();}catch(e){console.error(e);}requestAnimationFrame(loop);}
