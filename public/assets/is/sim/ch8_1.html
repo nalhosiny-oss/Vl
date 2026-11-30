@@ -152,7 +152,7 @@ html.vl-solo #vlFS,html.vl-solo #vlLaunch{display:none!important}
     <li>W = 50 mm, 2048 pixels of 3.45 µm: read d_min for in-line and off-axis recording.</li>
     <li>What is the resolution at d_min in each case? What is the price of the off-axis geometry?</li>
     <li>Replace the camera by 4096 pixels of 2.2 µm. By how much do d_min and the resolution improve?</li>
-    <li>Place d below d_min (the dot in the red region): which part of the object will alias?</li>
+    <li>Place d below d_min (left of the dashed red d_min line): which part of the object will alias?</li>
   </ol></div>
   <div class="ar"><b>الحدس الفيزيائي:</b> الجسم الكبير القريب يرسل أشعة بزوايا واسعة لا تتحملها الكاميرا. لذلك نُبعده حتى تصغر الزوايا، لكن الصورة المعاد بناؤها تفقد من دقتها كلما ابتعد.</div>
 </section>
@@ -307,7 +307,7 @@ function e2() {
   g.strokeStyle = C.navy; g.lineWidth = 6; g.beginPath(); g.moveTo(X(d), Y(-A / 2)); g.lineTo(X(d), Y(A / 2)); g.stroke();
   g.strokeStyle = C.coral; g.lineWidth = 1.5; g.beginPath(); g.moveTo(X(0), Y(off + W / 2)); g.lineTo(X(d), Y(-A / 2)); g.stroke();
   if (m2 === 'o') { g.beginPath(); g.moveTo(X(0), Y(off - W / 2)); g.lineTo(X(d), Y(A / 2)); g.strokeStyle = 'rgba(232,96,76,0.4)'; g.stroke(); }
-  g.fillStyle = C.navy; g.font = '12.5px "Source Sans 3", Arial'; g.fillText('object W', X(0) + 6, Y(off + W / 2) - 4); g.fillText('camera NΔx', X(d) - 70, Y(A / 2) - 6);
+  g.fillStyle = C.navy; g.font = '12.5px "Source Sans 3", Arial'; g.fillText('object W', X(0) + 6, Y(off + W / 2) - 4); g.fillText('camera NΔx', Math.max(4, X(d) - 70), Y(A / 2) - 6);
   g.fillText('d = ' + d.toFixed(2) + ' m   (d_min = ' + lenStr(dmin) + ')', X(0) + 10, h - 8);
   if (dmin < Math.max(d, dmin * 1.05)) { g.strokeStyle = C.coral; g.setLineDash([5, 4]); g.beginPath(); g.moveTo(X(dmin), 6); g.lineTo(X(dmin), h - 20); g.stroke(); g.setLineDash([]); g.fillStyle = C.coral; g.fillText('d_min', X(dmin) + 3, 16); }
   const Z = linspace(0.05, 3, 300), fN = 1 / (2 * D);
@@ -324,7 +324,7 @@ function e3() {
   if (m3 === 'd') {
     const v = +$('e3v').value * 1e-6, te = +$('e3e').value * 1e-3, Dl = v * te; $('e3vv').textContent = (v * 1e6).toFixed(1) + ' µm/s'; $('e3ev').textContent = (te * 1e3).toFixed(1) + ' ms';
     phases = Array.from({ length: K }, (_, k) => 4 * Math.PI * Dl * (k + 0.5) / K / lam); Vth = Math.abs(sinc(2 * Dl / lam));
-    xs = linspace(0, 1.5, 300); ys = xs.map(q => Math.abs(sinc(2 * q))); cur = Dl / lam; label = 'Drift during the exposure Δ/λ  (theory |sinc(2Δ/λ)|)';
+    cur = Dl / lam; xs = linspace(0, Math.max(1.5, 1.1 * cur), 300); ys = xs.map(q => Math.abs(sinc(2 * q))); label = 'Drift during the exposure Δ/λ  (theory |sinc(2Δ/λ)|)';
     var extra = [['Drift Δ = v t_exp', lenStr(Dl)], ['Longest t_exp for V ≥ 0.9', v > 0 ? tStr(lam / (8 * v)) : '∞']];
   } else if (m3 === 'v') {
     const a = +$('e3a').value * 1e-9; $('e3av').textContent = (a * 1e9).toFixed(0) + ' nm';

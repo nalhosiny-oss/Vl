@@ -304,7 +304,7 @@ function e2() {
   cards('e2cards', [['K from slope', fmt(Kfit, 3) + ' DN/e⁻', 'ok'], ['K set', K.toFixed(3), 'th'], ['σ_r from dark pair (dark shot noise removed)', fmt(srfit, 3) + ' e⁻', 'ok'], ['σ_r set', sr.toFixed(1) + ' e⁻', 'th'], ['Dynamic range FW/σ_r', Math.round(FW / sr).toLocaleString('en-US') + ' (' + (20 * Math.log10(FW / sr)).toFixed(1) + ' dB)']]);
   const xmx = Math.max(...mD) * 1.05;
   plot($('e2pt'), [{ x: mD, y: vD, color: C.teal, points: true, r: 4, label: 'frame pairs' }, { x: [0, xmx], y: [icpt, icpt + slope * xmx], color: C.coral, width: 1.5, dash: [6, 4], label: 'linear fit (below 70 % FW)' }],
-    { xmin: 0, xmax: xmx, ymin: 0, ymax: Math.max(...vD) * 1.15, xlabel: 'Mean signal  [DN above offset]', ylabel: 'Variance  [DN²]', legend: true, legendBottom: false });
+    { xmin: 0, xmax: xmx, ymin: 0, ymax: Math.max(...vD) * 1.15, xlabel: 'Mean signal  [DN above offset]', ylabel: 'Variance  [DN²]', legend: true, legendBottom: true });
   // fringe pattern row: peak electrons ex
   const Npx = 256, row = [], ideal = [];
   for (let i = 0; i < Npx; i++) { const mu = ex * 0.5 * (1 + Math.cos(2 * Math.PI * i / 32)); let s = poisson(mu + dark) + sr * randn(); s = Math.min(Math.max(s, 0), FW); row.push(s); ideal.push(Math.min(mu + dark, FW)); }

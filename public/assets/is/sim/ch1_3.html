@@ -101,7 +101,7 @@ html.vl-solo #vlFS,html.vl-solo #vlLaunch{display:none!important}
   <div class="grid">
     <div class="panel">
       <div class="ctl"><label>Wavelength λ <span id="e1lamv"></span></label><input type="range" id="e1lam" min="400" max="700" step="1" value="633"></div>
-      <div class="ctl"><label>Angle between beams α <span id="e1alv"></span></label><input type="range" id="e1al" min="0.1" max="3" step="0.01" value="0.5"></div>
+      <div class="ctl"><label>Angle between beams α <span id="e1alv"></span></label><input type="range" id="e1al" min="0.1" max="5" step="0.01" value="0.5"></div>
       <div class="ctl"><label>Irradiance ratio I₂/I₁ <span id="e1rv"></span></label><input type="range" id="e1r" min="0" max="1" step="0.01" value="1"></div>
       <div class="ctl"><label>Angle between polarizations θ <span id="e1thv"></span></label><input type="range" id="e1th" min="0" max="90" step="1" value="0"></div>
       <div class="presets"><button data-p="1,0">Equal, parallel</button><button data-p="0.25,0">I₂/I₁ = 0.25</button><button data-p="0.04,0">I₂/I₁ = 0.04</button><button data-p="1,90">Crossed polarizers</button></div>
@@ -137,9 +137,9 @@ html.vl-solo #vlFS,html.vl-solo #vlLaunch{display:none!important}
   <p class="lead">A two-beam interferometer with equal beams is lit by a source with a Gaussian spectrum. Every wavelength makes its own fringes and they add in intensity; the fringes fade as the optical path difference D grows. The interferogram is computed by adding 401 spectral components and compared with the analytical visibility |γ(D)|.</p>
   <div class="grid">
     <div class="panel">
-      <div class="presets"><button data-s="633,0.002">He–Ne laser</button><button data-s="589,0.6">Na doublet width</button><button data-s="600,20">LED</button><button data-s="550,100">Broadband 100 nm</button></div>
+      <div class="presets"><button data-s="633,0.002">He–Ne laser</button><button data-s="589,0.6">Na-lamp-like line (0.6 nm)</button><button data-s="600,20">LED</button><button data-s="550,100">Broadband 100 nm</button></div>
       <div class="ctl"><label>Centre wavelength λ₀ <span id="e2lamv"></span></label><input type="range" id="e2lam" min="400" max="800" step="1" value="600"></div>
-      <div class="ctl"><label>Spectral width Δλ (FWHM) <span id="e2dlv"></span></label><input type="range" id="e2dl" min="-2.7" max="2" step="0.01" value="1.301"></div>
+      <div class="ctl"><label>Spectral width Δλ (FWHM) <span id="e2dlv"></span></label><input type="range" id="e2dl" min="-2.7" max="2" step="any" value="1.301"></div>
       <div class="ctl"><label>Path difference D₀ for the zoom <span id="e2Dv"></span></label><input type="range" id="e2D" min="0" max="3" step="0.01" value="0.5"></div>
       <div class="eq">l_c = λ₀² / Δλ<br>V(D) = |γ(D)| = exp[−(πΔσD)² / (4 ln 2)], Δσ = Δλ/λ₀²</div>
       <p class="note">The zoom slider is in units of l_c.</p>

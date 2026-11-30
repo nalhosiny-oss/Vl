@@ -104,7 +104,7 @@ html.vl-solo #vlFS,html.vl-solo #vlLaunch{display:none!important}
       <div class="ctl"><label>Wavelength λ <span id="e1lamv"></span></label><input type="range" id="e1lam" min="400" max="700" step="1" value="633"></div>
       <div id="e1cs">
         <div class="ctl"><label>Slit width a <span id="e1av"></span></label><input type="range" id="e1a" min="0.2" max="3" step="0.01" value="1"></div>
-        <div class="ctl"><label>Distance z (log scale) <span id="e1zv"></span></label><input type="range" id="e1z" min="-2.5" max="1.5" step="0.01" value="-0.8"></div>
+        <div class="ctl"><label>Distance z (log scale) <span id="e1zv"></span></label><input type="range" id="e1z" min="-3.5" max="2.5" step="0.01" value="-0.8"></div>
         <div class="presets"><button data-s="10">N_F = 10</button><button data-s="1">N_F = 1</button><button data-s="0.1">N_F = 0.1</button></div>
         <div class="eq">N_F = (a/2)²/(λz)<br>Fraunhofer: I ∝ sinc²(ax/λz)</div>
       </div>
@@ -342,8 +342,8 @@ function e1() {
     $('e1t1').textContent = 'Beam envelope ±w(z) (teal), Rayleigh range (dashed) and current position (dot)';
     plot($('e1plot'), [{ x: Z, y: Wz, color: C.teal, width: 2 }, { x: Z, y: Wz.map(v => -v), color: C.teal, width: 2 }, { x: [zR, zR], y: [-1e3, 1e3], color: C.coral, dash: [5, 4], width: 1 }, { x: [z, z], y: [wz * 1e3, -wz * 1e3], color: C.navy, points: true, r: 5 }],
       { xmin: 0, xmax: 10, ymin: -Math.max(...Wz) * 1.15, ymax: Math.max(...Wz) * 1.15, xlabel: 'z  [m]', ylabel: 'w  [mm]' });
-    $('e1t2').textContent = 'Transverse intensity at z (window ±3w₀ scaled to the waist)';
-    const xs = linspace(-3 * w0 * Math.max(1, wz / w0), 3 * w0 * Math.max(1, wz / w0), 500); strip($('e1img'), xs, xs.map(x => Math.exp(-2 * x * x / (wz * wz))), wl2rgb(lamnm));
+    const wmax = w0 * Math.sqrt(1 + (10 / zR) ** 2);/* fixed window ±3 w(10 m): the spot visibly grows with z */$('e1t2').textContent = 'Transverse intensity at z (fixed window ±' + (3 * wmax * 1e3).toPrecision(2) + ' mm = ±3w(10 m))';
+    const xs = linspace(-3 * wmax, 3 * wmax, 500); strip($('e1img'), xs, xs.map(x => Math.exp(-2 * x * x / (wz * wz))), wl2rgb(lamnm));
   }
 }
 

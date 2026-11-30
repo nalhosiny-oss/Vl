@@ -278,9 +278,9 @@ function e1() {
   plot($('e1sig'), [{ x: xs, y: xs.map(x => 1 + Math.cos(2 * Math.PI * f * x * D)), color: C.grey, width: 0.8 }, { x: stx, y: sty, color: C.teal, width: 2.2 }], { xmin: 0, xmax: Np, ymin: 0, ymax: 2.1, xlabel: 'Position  [pixels]', ylabel: 'Irradiance' });
   // spectrum of the recorded line (DFT magnitude over -fN..fN)
   const L = 512, line = []; for (let j = 0; j < L; j++) { let s = 0; for (let k = 0; k < 8; k++) { const x = (j + (1 - ff) / 2 + (k + 0.5) / 8 * ff) * D; s += Math.cos(2 * Math.PI * f * x); } line.push(s / 8 * (0.5 - 0.5 * Math.cos(2 * Math.PI * j / (L - 1)))); }
-  const F = linspace(-fN, fN, 400), Sp = F.map(q => { let r = 0, i = 0; for (let j = 0; j < L; j++) { r += line[j] * Math.cos(2 * Math.PI * q * j * D); i += line[j] * Math.sin(2 * Math.PI * q * j * D); } return Math.hypot(r, i) / L * 4; });
+  const F = linspace(-fN, fN, 400).concat([-fa, fa]).sort((p, q) => p - q), Sp = F.map(/* include ±fa so the peak value is sampled exactly */q => { let r = 0, i = 0; for (let j = 0; j < L; j++) { r += line[j] * Math.cos(2 * Math.PI * q * j * D); i += line[j] * Math.sin(2 * Math.PI * q * j * D); } return Math.hypot(r, i) / L * 4; });
   const sm = Math.max(...Sp, 0.01);
-  plot($('e1spec'), [{ x: F.map(v => v / 1000), y: Sp, color: C.navy, width: 1.6 }, { x: [-fa / 1000, fa / 1000], y: [M, M].map(v => Math.min(v, sm)), color: C.coral, points: true, r: 5 }, { x: [f / 1000, f / 1000], y: [0, sm * 1.05], color: C.gold, dash: [4, 4], width: 1.2 }],
+  plot($('e1spec'), [{ x: F.map(v => v / 1000), y: Sp, color: C.navy, width: 1.6 }, { x: [-fa / 1000, fa / 1000], y: [Sp[F.indexOf(-fa)], Sp[F.indexOf(fa)]], color: C.coral, points: true, r: 5 }, { x: [f / 1000, f / 1000], y: [0, sm * 1.05], color: C.gold, dash: [4, 4], width: 1.2 }],
     { xmin: -fN / 1000, xmax: fN / 1000, ymin: 0, ymax: sm * 1.1, xlabel: 'Spatial frequency  [lines/mm]  (gold dashed: true carrier, if inside the band)', ylabel: '|spectrum|' });
   const P = linspace(1, 10, 200);
   plot($('e1max'), [{ x: P, y: P.map(p => 2 * Math.asin(Math.min(1, lam / (4 * p * 1e-6))) * 180 / Math.PI), color: C.teal, width: 2 }, { x: [D * 1e6], y: [thmax * 180 / Math.PI], color: C.coral, points: true, r: 5 }], { xmin: 1, xmax: 10, ymin: 0, ymax: Math.min(40, 2 * Math.asin(Math.min(1, lam / 4e-6)) * 180 / Math.PI * 1.1), xlabel: 'Pixel pitch  [µm]', ylabel: 'θ_max  [deg]' });
@@ -324,7 +324,7 @@ function e3() {
   if (m3 === 'd') {
     const v = +$('e3v').value * 1e-6, te = +$('e3e').value * 1e-3, Dl = v * te; $('e3vv').textContent = (v * 1e6).toFixed(1) + ' µm/s'; $('e3ev').textContent = (te * 1e3).toFixed(1) + ' ms';
     phases = Array.from({ length: K }, (_, k) => 4 * Math.PI * Dl * (k + 0.5) / K / lam); Vth = Math.abs(sinc(2 * Dl / lam));
-    xs = linspace(0, 1.5, 300); ys = xs.map(q => Math.abs(sinc(2 * q))); cur = Dl / lam; label = 'Drift during the exposure Δ/λ  (theory |sinc(2Δ/λ)|)';
+    cur = Dl / lam; xs = linspace(0, Math.max(1.5, 1.1 * cur), 300); ys = xs.map(q => Math.abs(sinc(2 * q))); label = 'Drift during the exposure Δ/λ  (theory |sinc(2Δ/λ)|)';
     var extra = [['Drift Δ = v t_exp', lenStr(Dl)], ['Longest t_exp for V ≥ 0.9', v > 0 ? tStr(lam / (8 * v)) : '∞']];
   } else if (m3 === 'v') {
     const a = +$('e3a').value * 1e-9; $('e3av').textContent = (a * 1e9).toFixed(0) + ' nm';

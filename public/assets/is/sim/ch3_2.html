@@ -278,7 +278,7 @@ function e1() {
   const fw = fwhm(ds, Ia.map((v, i) => ds[i] > -Math.PI && ds[i] < Math.PI ? v : 0));
   const Fc = 4 * R / (1 - R) ** 2, NF = Math.PI * Math.sqrt(R) / (1 - R);
   const pk = part(0), pkA = airyT(R, A, 0);
-  cards('e1cards', [['Coefficient F', fmt(Fc, 3)], ['Finesse π√R/(1−R)', fmt(NF, 3), 'th'], ['Finesse measured 2π/FWHM', fmt(2 * Math.PI / fw, 3), 'ok'], ['Peak (N beams) / Airy peak', (pk / pkA).toFixed(3)], ['Airy peak [T/(1−R)]²', pkA.toFixed(3)]]);
+  cards('e1cards', [['Coefficient F', fmt(Fc, 3)], ['Finesse π√R/(1−R)', fmt(NF, 3), 'th'], ['Finesse measured 2π/FWHM', Math.min(...Ia.filter((v,i)=>ds[i]>-Math.PI&&ds[i]<Math.PI))>Math.max(...Ia)/2?'— (no half-maximum, F < 1)':fmt(2 * Math.PI / fw, 3), 'ok'], ['Peak (N beams) / Airy peak', (pk / pkA).toFixed(3)], ['Airy peak [T/(1−R)]²', pkA.toFixed(3)]]);
   // phasor diagram at d0
   const { g, w, h } = prep($('e1ph')); const Nn = full ? 120 : N;
   let x = 0, y = 0; const pts = [[0, 0]]; let a = 1, ph = 0;
