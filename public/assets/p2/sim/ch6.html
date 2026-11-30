@@ -139,8 +139,11 @@ const MU0=4*Math.PI*1e-7,EPS=8.85e-12,ke=8.99e9,PI=Math.PI,QE=1.602e-19,ME=9.11e
 function xsym(g,x,y,r,col,w){g.strokeStyle=col;g.lineWidth=w||2;g.beginPath();g.arc(x,y,r,0,7);g.stroke();const d=r*0.62;seg(g,x-d,y-d,x+d,y+d,col,w||2);seg(g,x-d,y+d,x+d,y-d,col,w||2);}
 function osym(g,x,y,r,col,w){g.strokeStyle=col;g.lineWidth=w||2;g.beginPath();g.arc(x,y,r,0,7);g.stroke();dot(g,x,y,Math.max(2.5,r*0.28),col);}
 function bgrid(g,into,x0,y0,x1,y1,step,col){for(let x=x0;x<=x1;x+=step)for(let y=y0;y<=y1;y+=step){into?xsym(g,x,y,7,col,1.3):osym(g,x,y,7,col,1.3);}}
+function NICE(v){v=Math.abs(v);if(!(v>0)||!isFinite(v))return 1;const e=Math.pow(10,Math.floor(Math.log10(v))),m=v/e;return (m<=1?1:m<=2?2:m<=5?5:10)*e;}
+function gauge(g,x,y,w,lab,v,lo,hi,col){const p=t=>x+(Math.max(lo,Math.min(hi,t))-lo)/(hi-lo)*w;seg(g,x,y,x+w,y,css('--muted'),2);for(let e=Math.ceil(lo);e<=hi;e++){seg(g,p(e),y-5,p(e),y+5,css('--muted'),1.5);text(g,'10'+String(e).replace('-','⁻').split('').map(c=>'⁰¹²³⁴⁵⁶⁷⁸⁹'['0123456789'.indexOf(c)]||c).join(''),p(e),y+22,css('--muted'),'center',13);}const lv=v>0?Math.log10(v):lo;dot(g,p(lv),y,8,col||css('--o'));text(g,lab+' = '+sci(v,3),x,y-12,col||css('--o'),'left',16);}
 function plotXY(g,X0,Y0,X1,Y1,fns,xmin,xmax,ymin,ymax,cols,lw){axes(g,X0,Y0,X1,Y1);if(ymin<0&&ymax>0){const yz=Y1-(0-ymin)/(ymax-ymin)*(Y1-Y0);seg(g,X0,yz,X1,yz,css('--muted'),1,[4,4]);}
  fns.forEach((f,k)=>{g.strokeStyle=cols[k];g.lineWidth=lw||3;g.beginPath();let st=false;for(let i=0;i<=400;i++){const x=xmin+(xmax-xmin)*i/400,v=f(x);if(!isFinite(v)||v>ymax*1.02||v<ymin-(ymax-ymin)*0.02){st=false;continue;}const px=X0+(x-xmin)/(xmax-xmin)*(X1-X0),py=Y1-(v-ymin)/(ymax-ymin)*(Y1-Y0);st?g.lineTo(px,py):g.moveTo(px,py);st=true;}g.stroke();});
+ for(let k=0;k<=4;k++){const v=ymin+(ymax-ymin)*k/4,yy=Y1-(v-ymin)/(ymax-ymin)*(Y1-Y0);seg(g,X0-6,yy,X0,yy,css('--muted'),1.5);text(g,Math.abs(v)<(ymax-ymin)*1e-6?'0':sci(v,1),X0-8,yy+5,css('--muted'),'right',13);}
  return {px:x=>X0+(x-xmin)/(xmax-xmin)*(X1-X0),py:v=>Y1-(v-ymin)/(ymax-ymin)*(Y1-Y0)};}
 function setPressed(sel,b){document.querySelectorAll(sel).forEach(x=>x.setAttribute('aria-pressed',x===b));}
 const ph0=now=>reduce?0.9:((now/1000)*0.6)%(2*PI);
@@ -158,9 +161,9 @@ function lab1(now){const g=ctx('c1');const V=sl('i1v','o1v',x=>x.toFixed(1)),f=s
  const t0=ph0(now),cx=220,cy=300;g.strokeStyle=css('--grid');g.lineWidth=1.5;g.beginPath();g.arc(cx,cy,170,0,7);g.stroke();
  phasor(g,cx,cy,170,t0,css('--b'),'V');phasor(g,cx,cy,120,t0+phi,css('--r'),'I');
  seg(g,cx+170*Math.cos(t0),cy-170*Math.sin(t0),480,cy-170*Math.sin(t0),css('--b'),1,[4,4]);text(g,'phasors rotate counterclockwise at ω',cx,cy+210,css('--muted'),'center',16);
- const G=plotXY(g,480,60,1170,540,[t=>Math.sin(t),t=>0.7*Math.sin(t+phi)],t0-4*PI,t0,-1.2,1.2,[css('--b'),css('--r')]);
- dot(g,1170,G.py(Math.sin(t0)),7,css('--b'));dot(g,1170,G.py(0.7*Math.sin(t0+phi)),7,css('--r'));
- text(g,'v(t)',490,52,css('--b'),'left',18,true);text(g,'i(t) (scaled)',550,52,css('--r'),'left',18,true);text(g,'now →',1170,575,css('--muted'),'right',16);}
+ const Vs=NICE(V*1.2),Is=NICE(Im*1.2),G=plotXY(g,520,60,1170,540,[t=>V*Math.sin(t),t=>Im/Is*Vs*Math.sin(t+phi)],t0-4*PI,t0,-Vs,Vs,[css('--b'),css('--r')]);
+ dot(g,1170,G.py(V*Math.sin(t0)),7,css('--b'));dot(g,1170,G.py(Im/Is*Vs*Math.sin(t0+phi)),7,css('--r'));text(g,'i full scale = '+sci(Is,2)+' A',1170,40,css('--r'),'right',15);
+ text(g,'v(t) (V)',530,52,css('--b'),'left',18,true);text(g,'i(t)',610,52,css('--r'),'left',18,true);text(g,'now →',1170,575,css('--muted'),'right',16);}
 
 /* ---------- 2. Series RLC ---------- */
 $('p2').onclick=()=>{$('i2r').value=425;$('i2l').value=1250;$('i2c').value=3.5;$('i2f').value=(377/(2*PI)).toFixed(1);$('i2v').value=150;};
@@ -170,21 +173,21 @@ function lab2(now){const g=ctx('c2');const R=sl('i2r','o2r'),L=sl('i2l','o2l')*1
  $('r2b').textContent='I_max = '+sci(Im,3)+' A;  φ = tan⁻¹((X_L−X_C)/R) = '+(phi*180/PI).toFixed(1)+'°';
  $('r2c').textContent='V_R = '+sci(Im*R,3)+',  V_L = '+sci(Im*XL,3)+',  V_C = '+sci(Im*XC,3)+' V (max);  P_avg = I_rms²R = '+sci(P,3)+' W';
  $('r2d').textContent=Math.abs(phi)<0.02?'At resonance: X_L = X_C, the circuit acts like R alone.':phi>0?'X_L > X_C: inductive, the current lags the voltage.':'X_C > X_L: capacitive, the current leads the voltage.';
- const cx=250,cy=300,sc=200/Math.max(Im*R,Im*XL,Im*XC,V);seg(g,40,cy,520,cy,css('--grid'),1.5);seg(g,cx,60,cx,540,css('--grid'),1.5);
+ const cx=250,cy=300,sc=200/NICE(Math.max(Im*R,Im*XL,Im*XC,V));text(g,'phasor scale: '+sci(NICE(Math.max(Im*R,Im*XL,Im*XC,V)),2)+' V = 200 px',40,40,css('--muted'),'left',15);seg(g,40,cy,520,cy,css('--grid'),1.5);seg(g,cx,60,cx,540,css('--grid'),1.5);
  const pR=phasor(g,cx,cy,Im*R*sc,0,css('--g'),'V_R');phasor(g,cx,cy,Im*XL*sc,PI/2,css('--o'),'V_L');phasor(g,cx,cy,Im*XC*sc,-PI/2,css('--b'),'V_C');
  seg(g,pR[0],pR[1],pR[0],cy-(XL-XC)*Im*sc,css('--muted'),1.5,[5,5]);phasor(g,cx,cy,V*sc,phi,css('--ink'),'V',5);phasor(g,cx,cy+14,70,0,css('--r'),'',3);text(g,'I',cx+40,cy+38,css('--r'),'center',20,true);
  if(Math.abs(phi)>0.02){g.strokeStyle=css('--r');g.lineWidth=2;g.beginPath();g.arc(cx,cy,50,phi>0?-phi:0,phi>0?0:-phi);g.stroke();text(g,'φ',cx+62*Math.cos(phi/2),cy-62*Math.sin(phi/2)+6,css('--r'),'left',20,true);}
- const t0=ph0(now);plotXY(g,580,60,1170,540,[t=>Math.sin(t+phi),t=>0.7*Math.sin(t)],t0-4*PI,t0,-1.2,1.2,[css('--ink'),css('--r')]);
- text(g,'v(t)',590,52,css('--ink'),'left',18,true);text(g,'i(t) (scaled)',650,52,css('--r'),'left',18,true);text(g,'Phasors drawn with I along the reference axis',cx,585,css('--muted'),'center',16);}
+ const t0=ph0(now),Vs=NICE(V*1.2),Is=NICE(Im*1.2);plotXY(g,610,60,1170,540,[t=>V*Math.sin(t+phi),t=>Im/Is*Vs*Math.sin(t)],t0-4*PI,t0,-Vs,Vs,[css('--ink'),css('--r')]);text(g,'i full scale = '+sci(Is,2)+' A',1170,40,css('--r'),'right',15);
+ text(g,'v(t) (V)',620,52,css('--ink'),'left',18,true);text(g,'i(t)',700,52,css('--r'),'left',18,true);text(g,'Phasors drawn with I along the reference axis',cx,585,css('--muted'),'center',16);}
 
 /* ---------- 3. Power ---------- */
 function lab3(now){const g=ctx('c3');const V=sl('i3v','o3v'),I=sl('i3i','o3i',x=>x.toFixed(1)),ph=sl('i3p','o3p',x=>x+'°')*PI/180;
  const P=0.5*V*I*Math.cos(ph);$('r3a').textContent='p(t) = v(t)·i(t);  P_avg = V_rms I_rms cos φ = '+sci(P,3)+' W';$('r3b').textContent='Power factor cos φ = '+Math.cos(ph).toFixed(3);
  $('r3c').textContent=Math.abs(Math.cos(ph))<0.01?'Energy flows in and out of the field of L or C: the average is zero.':'Shaded green: energy delivered to the circuit; red: energy returned to the source.';
- const X0=60,X1=1170,f=t=>V*I*Math.sin(t)*Math.sin(t-ph),pmax=V*I,G=plotXY(g,X0,320,X1,560,[f,t=>P],0,4*PI,-pmax*1.05,pmax*1.05,[css('--ink'),css('--o')],2.5);
+ const X0=60,X1=1170,f=t=>V*I*Math.sin(t)*Math.sin(t-ph),pmax=NICE(V*I*1.05),G=plotXY(g,X0+40,320,X1,560,[f,t=>P],0,4*PI,-pmax,pmax,[css('--ink'),css('--o')],2.5);
  for(let i=0;i<400;i++){const t=4*PI*i/400,v=f(t),x=G.px(t);g.fillStyle=v>=0?'rgba(30,138,76,0.35)':'rgba(200,50,47,0.35)';g.fillRect(x,Math.min(G.py(0),G.py(v)),(X1-X0)/400+0.5,Math.abs(G.py(v)-G.py(0)));}
  text(g,'p(t) = v i',X0+10,312,css('--ink'),'left',18,true);text(g,'P_avg',X1,G.py(P)-8,css('--o'),'right',18,true);
- plotXY(g,X0,40,X1,280,[t=>Math.sin(t),t=>0.7*Math.sin(t-ph)],0,4*PI,-1.2,1.2,[css('--b'),css('--r')]);text(g,'v(t)',X0+10,32,css('--b'),'left',18,true);text(g,'i(t) (scaled)',X0+70,32,css('--r'),'left',18,true);}
+ const Vs=NICE(V*1.2),Is=NICE(I*1.2);plotXY(g,X0+40,40,X1,280,[t=>V*Math.sin(t),t=>I/Is*Vs*Math.sin(t-ph)],0,4*PI,-Vs,Vs,[css('--b'),css('--r')]);text(g,'i full scale = '+sci(Is,2)+' A',X1,30,css('--r'),'right',15);text(g,'v(t)',X0+10,32,css('--b'),'left',18,true);text(g,'i(t) (scaled)',X0+70,32,css('--r'),'left',18,true);}
 
 /* ---------- 4. Resonance ---------- */
 $('p4').onclick=()=>{const L=+$('i4l').value*1e-3,C=+$('i4c').value*1e-6;$('i4f').value=(1/(2*PI*Math.sqrt(L*C))).toFixed(1);};
@@ -193,7 +196,7 @@ function lab4(){const g=ctx('c4');const R=sl('i4r','o4r'),L=sl('i4l','o4l')*1e-3
  $('r4a').textContent='f₀ = 1/(2π√LC) = '+sci(f0,3)+' Hz;  I_rms at f₀ = V_rms/R = '+sci(Vr/R,3)+' A';
  $('r4b').textContent='I_rms at f = '+sci(I,3)+' A;  P_avg = I_rms²R = '+sci(I*I*R,3)+' W;  Q = ω₀L/R = '+sci(Q,3);
  $('r4c').textContent='Curves: blue R, green 2R, grey R/2. Smaller R: taller, narrower peak.';
- const fmax=Math.max(3*f0,f*1.1),ymax=Vr/(R/2)*1.1,G=plotXY(g,80,50,1150,530,[ff=>Irms(ff,R/2),ff=>Irms(ff,2*R),ff=>Irms(ff,R)],1,fmax,0,ymax,[css('--muted'),css('--g'),css('--b')],2.8);
+ const fmax=Math.max(3*f0,f*1.1),ymax=NICE(Vr/(R/2)*1.1),G=plotXY(g,80,50,1150,530,[ff=>Irms(ff,R/2),ff=>Irms(ff,2*R),ff=>Irms(ff,R)],1,fmax,0,ymax,[css('--muted'),css('--g'),css('--b')],2.8);
  seg(g,G.px(f0),50,G.px(f0),530,css('--o'),1.5,[6,6]);text(g,'f₀',G.px(f0),552,css('--o'),'center',18,true);dot(g,G.px(f),G.py(I),9,css('--r'));
  text(g,'I_rms (A)',90,42,css('--ink'),'left',18);text(g,'f (Hz)',1150,575,css('--ink'),'right',18);}
 

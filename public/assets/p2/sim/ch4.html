@@ -158,8 +158,11 @@ const MU0=4*Math.PI*1e-7,EPS=8.85e-12,ke=8.99e9,PI=Math.PI,QE=1.602e-19,ME=9.11e
 function xsym(g,x,y,r,col,w){g.strokeStyle=col;g.lineWidth=w||2;g.beginPath();g.arc(x,y,r,0,7);g.stroke();const d=r*0.62;seg(g,x-d,y-d,x+d,y+d,col,w||2);seg(g,x-d,y+d,x+d,y-d,col,w||2);}
 function osym(g,x,y,r,col,w){g.strokeStyle=col;g.lineWidth=w||2;g.beginPath();g.arc(x,y,r,0,7);g.stroke();dot(g,x,y,Math.max(2.5,r*0.28),col);}
 function bgrid(g,into,x0,y0,x1,y1,step,col){for(let x=x0;x<=x1;x+=step)for(let y=y0;y<=y1;y+=step){into?xsym(g,x,y,7,col,1.3):osym(g,x,y,7,col,1.3);}}
+function NICE(v){v=Math.abs(v);if(!(v>0)||!isFinite(v))return 1;const e=Math.pow(10,Math.floor(Math.log10(v))),m=v/e;return (m<=1?1:m<=2?2:m<=5?5:10)*e;}
+function gauge(g,x,y,w,lab,v,lo,hi,col){const p=t=>x+(Math.max(lo,Math.min(hi,t))-lo)/(hi-lo)*w;seg(g,x,y,x+w,y,css('--muted'),2);for(let e=Math.ceil(lo);e<=hi;e++){seg(g,p(e),y-5,p(e),y+5,css('--muted'),1.5);text(g,'10'+String(e).replace('-','⁻').split('').map(c=>'⁰¹²³⁴⁵⁶⁷⁸⁹'['0123456789'.indexOf(c)]||c).join(''),p(e),y+22,css('--muted'),'center',13);}const lv=v>0?Math.log10(v):lo;dot(g,p(lv),y,8,col||css('--o'));text(g,lab+' = '+sci(v,3),x,y-12,col||css('--o'),'left',16);}
 function plotXY(g,X0,Y0,X1,Y1,fns,xmin,xmax,ymin,ymax,cols,lw){axes(g,X0,Y0,X1,Y1);if(ymin<0&&ymax>0){const yz=Y1-(0-ymin)/(ymax-ymin)*(Y1-Y0);seg(g,X0,yz,X1,yz,css('--muted'),1,[4,4]);}
  fns.forEach((f,k)=>{g.strokeStyle=cols[k];g.lineWidth=lw||3;g.beginPath();let st=false;for(let i=0;i<=400;i++){const x=xmin+(xmax-xmin)*i/400,v=f(x);if(!isFinite(v)||v>ymax*1.02||v<ymin-(ymax-ymin)*0.02){st=false;continue;}const px=X0+(x-xmin)/(xmax-xmin)*(X1-X0),py=Y1-(v-ymin)/(ymax-ymin)*(Y1-Y0);st?g.lineTo(px,py):g.moveTo(px,py);st=true;}g.stroke();});
+ for(let k=0;k<=4;k++){const v=ymin+(ymax-ymin)*k/4,yy=Y1-(v-ymin)/(ymax-ymin)*(Y1-Y0);seg(g,X0-6,yy,X0,yy,css('--muted'),1.5);text(g,Math.abs(v)<(ymax-ymin)*1e-6?'0':sci(v,1),X0-8,yy+5,css('--muted'),'right',13);}
  return {px:x=>X0+(x-xmin)/(xmax-xmin)*(X1-X0),py:v=>Y1-(v-ymin)/(ymax-ymin)*(Y1-Y0)};}
 function setPressed(sel,b){document.querySelectorAll(sel).forEach(x=>x.setAttribute('aria-pressed',x===b));}
 /* ---------- 1. Biot–Savart: straight wire ---------- */
@@ -175,7 +178,7 @@ function lab1(){const g=ctx('c1');const I=sl('i1i','o1i',x=>x.toFixed(1)),a=sl('
  for(let i=0;i<N;i++){const y0=cy+wy-(i+1)*2*wy/N,hgt=2*wy/N,hue=200+160*i/Math.max(1,N-1);g.fillStyle='hsl('+hue+',65%,'+(i===hi?'42%':'60%')+')';g.fillRect(cx-7,y0,14,hgt);g.strokeStyle=css('--panel');g.lineWidth=1;g.strokeRect(cx-7,y0,14,hgt);}
  arrow(g,cx-30,cy+60,cx-30,cy-60,css('--ink'),3);text(g,'I',cx-46,cy,css('--ink'),'right',24,true);
  const yh=cy+wy-(hi+.5)*2*wy/N;seg(g,cx,yh,px,cy,css('--o'),1.5,[5,4]);text(g,'r',(cx+px)/2,(yh+cy)/2-8,css('--o'),'center',20,true);
- dot(g,px,cy,6,css('--ink'));text(g,'P',px+12,cy-14,css('--ink'),'left',22,true);xsym(g,px+60,cy,16,css('--r'),3);text(g,'B',px+84,cy+8,css('--r'),'left',24,true);
+ dot(g,px,cy,6,css('--ink'));text(g,'P',px+12,cy-14,css('--ink'),'left',22,true);xsym(g,px+60,cy,6+22*Math.max(0,Math.min(1,(Math.log10(B)+7)/4)),css('--r'),3);gauge(g,640,560,500,'B (T)',B,-7,-3,css('--r'));text(g,'B',px+84,cy+8,css('--r'),'left',24,true);
  const tot=Bs||1,len=300;
  let x0=px+20;g.lineWidth=12;for(let i=0;i<N;i++){const l=parts[i]/tot*len,hue=200+160*i/Math.max(1,N-1);g.strokeStyle='hsl('+hue+',65%,'+(i===hi?'40%':'55%')+')';g.beginPath();g.moveTo(x0,cy+90);g.lineTo(x0+l,cy+90);g.stroke();x0+=l;}
  text(g,'share of each element in B',px+20,cy+125,css('--muted'),'left',17);text(g,'a',(cx+px)/2,cy+26,css('--muted'),'center',20,true);seg(g,cx,cy+10,px,cy+10,css('--muted'),1.2);}
@@ -188,7 +191,7 @@ function lab2(){const g=ctx('c2');const I=sl('i2i','o2i',x=>x.toFixed(1)),R=sl('
  const cx=200,cy=300,ry=150,rx=ry*0.36;g.strokeStyle=css('--o');g.lineWidth=7;g.beginPath();g.ellipse(cx,cy,rx,ry,0,0,7);g.stroke();
  seg(g,40,cy,600,cy,css('--muted'),1.5,[6,6]);arrow(g,cx+rx+2,cy-40,cx+rx-2,cy+40,css('--ink'),3);text(g,'I',cx+rx+16,cy+10,css('--ink'),'left',22,true);
  const pX=cx+Math.min(x/R*ry,360);dot(g,pX,cy,7,css('--ink'));text(g,'P',pX,cy+32,css('--ink'),'center',22,true);arrow(g,pX,cy,pX+40+60*B/B0,cy,css('--r'),4);text(g,'B',pX+50+60*B/B0,cy-10,css('--r'),'left',22,true);
- const xm=0.6,G=plotXY(g,680,60,1170,520,[f],0,xm,0,B0*1.15,[css('--b')]);dot(g,G.px(x),G.py(B),8,css('--o'));seg(g,G.px(R),60,G.px(R),520,css('--muted'),1.2,[5,5]);text(g,'x = R',G.px(R),540,css('--muted'),'center',16);
+ const xm=0.6,G=plotXY(g,680,60,1170,520,[f],0,xm,0,NICE(B0*1.15),[css('--b')]);dot(g,G.px(x),G.py(B),8,css('--o'));seg(g,G.px(R),60,G.px(R),520,css('--muted'),1.2,[5,5]);text(g,'x = R',G.px(R),540,css('--muted'),'center',16);
  text(g,'B (T)',690,46,css('--ink'),'left',18);text(g,'x (up to 60 cm)',1170,545,css('--ink'),'right',17);}
 
 /* ---------- 3. Parallel conductors ---------- */
@@ -218,7 +221,7 @@ function lab4(){const g=ctx('c4');const I=sl('i4i','o4i'),R=sl('i4R','o4R',x=>x.
  else{const b=R+0.1;g.fillStyle='rgba(194,94,0,0.18)';g.beginPath();g.arc(cx,cy,b*S,0,2*PI);g.moveTo(cx+R*S,cy);g.arc(cx,cy,R*S,0,2*PI);g.fill('evenodd');for(let k=0;k<16;k++){const t=2*PI*k/16;osym(g,cx+R*S*Math.cos(t),cy+R*S*Math.sin(t),6,css('--o'),1.5);xsym(g,cx+b*S*Math.cos(t),cy+b*S*Math.sin(t),6,css('--o'),1.5);}}
  g.strokeStyle=css('--g');g.lineWidth=3;g.setLineDash([10,7]);g.beginPath();g.arc(cx,cy,rp,0,7);g.stroke();g.setLineDash([]);
  if(B>0)for(let k=0;k<6;k++){const t=2*PI*k/6+0.4,x=cx+rp*Math.cos(t),y=cy+rp*Math.sin(t);arrow(g,x,y,x+34*Math.sin(t),y-34*Math.cos(t),css('--r'),2.5);}
- const G=plotXY(g,640,60,1170,520,[f],0.0005,0.3,0,Math.max(f(m4==='wire'?R:R+0.0001),1e-12)*1.2,[css('--b')]);dot(g,G.px(r),G.py(B),8,css('--o'));
+ const G=plotXY(g,640,60,1170,520,[f],0.0005,0.3,0,NICE(Math.max(f(m4==='wire'?R:R+0.0001),1e-12)*1.2),[css('--b')]);dot(g,G.px(r),G.py(B),8,css('--o'));
  text(g,'B (T)',650,46,css('--ink'),'left',18);text(g,'r (up to 30 cm)',1170,545,css('--ink'),'right',17);text(g,'Amperian loop (dashed green)',cx,585,css('--g'),'center',17);}
 
 /* ---------- 5. Solenoid ---------- */
@@ -229,7 +232,7 @@ function lab5(){const g=ctx('c5');const N=sl('i5n','o5n'),l=sl('i5l','o5l')/100,
  const W=480,sx=W/Math.max(l,4*R),Lp=l*sx,Rp=Math.min(R*sx,150),cx=290,cy=300,k=Math.min(28,Math.max(6,Math.round(N/20)));
  for(let i=0;i<k;i++){const x=cx-Lp/2+(i+.5)*Lp/k;osym(g,x,cy-Rp,Math.min(9,Lp/k/2.4),css('--o'),2);xsym(g,x,cy+Rp,Math.min(9,Lp/k/2.4),css('--o'),2);}
  for(let j=-2;j<=2;j++){const y=cy+j*Rp*0.35;arrow(g,cx-Lp/2-40,y,cx+Lp/2+40,y,css('--b'),2);}text(g,'B',cx+Lp/2+50,cy+6,css('--b'),'left',24,true);
- const xm=Math.max(l,4*R)*0.9,G=plotXY(g,640,60,1170,520,[f,x=>Bi],-xm,xm,0,Bi*1.2,[css('--b'),css('--g')],2.5);
+ const xm=Math.max(l,4*R)*0.9,G=plotXY(g,640,60,1170,520,[f,x=>Bi],-xm,xm,0,NICE(Bi*1.2),[css('--b'),css('--g')],2.5);
  seg(g,G.px(-l/2),60,G.px(-l/2),520,css('--muted'),1.2,[5,5]);seg(g,G.px(l/2),60,G.px(l/2),520,css('--muted'),1.2,[5,5]);
  text(g,'B along the axis',650,46,css('--ink'),'left',18);text(g,'μ₀nI',1170,G.py(Bi)-8,css('--g'),'right',17,true);text(g,'ends',G.px(l/2),540,css('--muted'),'center',16);}
 
@@ -239,15 +242,15 @@ let m6='u';document.querySelectorAll('[data-m6]').forEach(b=>b.onclick=()=>{m6=b
 function lab6(){const g=ctx('c6');
  if(m6==='u'){const B=sl('i6b','o6b',x=>x.toFixed(2)),A=sl('i6a','o6a')*1e-4,th=sl('i6t','o6t',x=>x.toFixed(0)+'°'),c=Math.cos(th*PI/180),s=Math.sin(th*PI/180),Phi=B*A*c;
   $('r6a').textContent='Φ_B = BA cos θ = '+sci(Phi,3)+' Wb';$('r6b').textContent='1 Wb = 1 T·m²';$('r6c').textContent=Math.abs(c)<1e-3?'The loop is parallel to B: no field line goes through it.':(c>0?'B goes through the loop along n̂.':'B goes through the loop against n̂: negative flux.');
-  for(let y=70;y<=540;y+=50)arrow(g,40,y,1160,y,css('--grid'),2);text(g,'B',1150,50,css('--muted'),'right',26,true);
-  const cx=600,cy=300,ry=200,rx=Math.max(4,ry*Math.abs(c)*0.9);g.fillStyle='rgba(194,94,0,0.18)';g.strokeStyle=css('--o');g.lineWidth=5;g.beginPath();g.ellipse(cx,cy,rx,ry,0,0,7);g.fill();g.stroke();
+  for(let y=70;y<=540;y+=50)arrow(g,40,y,1160,y,css('--grid'),1+2.5*B);text(g,'B',1150,50,css('--muted'),'right',26,true);
+  const cx=600,cy=300,ry=60+170*Math.sqrt(A/0.2),rx=Math.max(4,ry*Math.abs(c)*0.9);g.fillStyle='rgba(194,94,0,0.18)';g.strokeStyle=css('--o');g.lineWidth=5;g.beginPath();g.ellipse(cx,cy,rx,ry,0,0,7);g.fill();g.stroke();
   arrow(g,cx,cy,cx+170*c,cy-170*s*0.5,css('--b'),5);text(g,'n̂',cx+190*c,cy-190*s*0.5,css('--b'),'center',26,true);
   text(g,'Edge view: the loop turns about a vertical axis',1170,585,css('--muted'),'right',18);
  } else {const I=sl('i6i','o6i'),c=sl('i6c','o6c',x=>x.toFixed(1))/100,a=sl('i6w','o6w',x=>x.toFixed(1))/100,b=sl('i6l','o6l',x=>x.toFixed(1))/100,Phi=MU0*I*b/(2*PI)*Math.log(1+a/c);
   $('r6a').textContent='Φ_B = ∫B dA = (μ₀Ib/2π) ln(1 + a/c) = '+sci(Phi,3)+' Wb';$('r6b').textContent='B = μ₀I/2πr changes across the loop, so dA = b dr and we integrate.';$('r6c').textContent='Field into the page on the right of a wire carrying current upward.';
   const wx=180,S=600/Math.max(c+a,0.1),x0=wx+c*S,x1=wx+(c+a)*S,hb=Math.min(b*S,460)/2,cy=300;
   seg(g,wx,30,wx,570,css('--o'),8);arrow(g,wx-30,cy+60,wx-30,cy-60,css('--ink'),3);text(g,'I',wx-46,cy,css('--ink'),'right',22,true);
-  for(let x=wx+40;x<1160;x+=60)for(let y=60;y<=540;y+=60){const r=(x-wx)/S,sz=Math.max(3,Math.min(14,0.6/ (r*100+0.5)*60));xsym(g,x,y,sz,css('--grid'),1.3);}
+  for(let x=wx+40;x<1160;x+=60)for(let y=60;y<=540;y+=60){const r=(x-wx)/S,sz=Math.max(2,Math.min(16,0.6/(r*100+0.5)*60*Math.sqrt(I/20)));xsym(g,x,y,sz,css('--grid'),1.3);}
   g.strokeStyle=css('--b');g.lineWidth=4;g.strokeRect(x0,cy-hb,x1-x0,2*hb);g.fillStyle='rgba(31,91,214,0.08)';g.fillRect(x0,cy-hb,x1-x0,2*hb);
   text(g,'c',(wx+x0)/2,cy+hb+30,css('--muted'),'center',20,true);text(g,'a',(x0+x1)/2,cy+hb+30,css('--muted'),'center',20,true);text(g,'b',x1+16,cy,css('--muted'),'left',20,true);
   text(g,'⊗ smaller farther from the wire: B ∝ 1/r',1170,585,css('--muted'),'right',18);}}

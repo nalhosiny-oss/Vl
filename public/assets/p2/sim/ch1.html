@@ -153,6 +153,8 @@ const ke=8.99e9,PI=Math.PI;
 
 /* ---------- 1. Charged rod ---------- */
 $('p1').onclick=()=>{$('i1q').value=22;$('i1L').value=14;$('i1d').value=36;};
+function NICE(v){v=Math.abs(v);if(!(v>0)||!isFinite(v))return 1;const e=Math.pow(10,Math.floor(Math.log10(v))),m=v/e;return (m<=1?1:m<=2?2:m<=5?5:10)*e;}
+function gauge(g,x,y,w,lab,v,lo,hi,col){const p=t=>x+(Math.max(lo,Math.min(hi,t))-lo)/(hi-lo)*w;seg(g,x,y,x+w,y,css('--muted'),2);for(let e=Math.ceil(lo);e<=hi;e++){seg(g,p(e),y-5,p(e),y+5,css('--muted'),1.5);text(g,'10'+String(e).replace('-','⁻').split('').map(c=>'⁰¹²³⁴⁵⁶⁷⁸⁹'['0123456789'.indexOf(c)]||c).join(''),p(e),y+22,css('--muted'),'center',13);}const lv=v>0?Math.log10(v):lo;dot(g,p(lv),y,8,col||css('--o'));text(g,lab+' = '+sci(v,3),x,y-12,col||css('--o'),'left',16);}
 function lab1(){const g=ctx('c1');const Qu=sl('i1q','o1q',v=>v.toFixed(1)),Lc=sl('i1L','o1L',v=>v.toFixed(1)),N=sl('i1n','o1n');
  let dc=+$('i1d').value;if(dc<Lc/2+0.5){dc=Lc/2+0.5;}$('o1d').textContent=dc.toFixed(1);
  const Q=Qu*1e-6,L=Lc/100,d=dc/100,Eex=ke*Q/(d*d-L*L/4),Ept=ke*Q/(d*d);
@@ -214,11 +216,11 @@ function lab3(){const g=ctx('c3');const su=sl('i3s','o3s',v=>v.toFixed(2)),Rc=sl
  $('r3a').textContent='Disk: E = 2πkσ[1 − x/√(x²+R²)] = '+sci(Ed)+' N/C';
  $('r3b').textContent='Infinite plane: σ/2ε₀ = '+sci(Ep)+' N/C ('+((Ep/Ed-1)*100).toFixed(1)+'% off)';
  $('r3c').textContent='Point charge Q = σπR²: kQ/x² = '+sci(Eq)+' N/C ('+((Eq/Ed-1)*100).toFixed(1)+'% off)';
- const cx=150,cy=300,k=0.38,rp=140;g.fillStyle=css('--fill');g.beginPath();g.ellipse(cx,cy,k*rp,rp,0,0,7);g.fill();
+ const cx=150,cy=300,k=0.38,rp=140;g.fillStyle='rgba(200,50,47,'+(0.08+0.5*su/10).toFixed(2)+')';g.beginPath();g.ellipse(cx,cy,k*rp,rp,0,0,7);g.fill();
  for(let i=1;i<=6;i++){g.strokeStyle=i===4?css('--o'):css('--r');g.lineWidth=i===4?3:1.2;g.beginPath();g.ellipse(cx,cy,k*rp*i/6,rp*i/6,0,0,7);g.stroke();}
  text(g,'one ring',cx+20,cy-rp*4/6-10,css('--o'),'left',16);
  seg(g,30,cy,620,cy,css('--muted'),1.5,[5,6]);const xp=cx+Math.min(x/R*rp,440);dot(g,xp,cy,7,css('--ink'));text(g,'P',xp,cy+34,css('--ink'),'center',24,true);
- arrow(g,xp,cy,xp+70,cy,css('--ink'),4);text(g,'E',xp+72,cy-14,css('--ink'),'center',22,true);text(g,'R',cx-k*rp-10,cy-rp/2,css('--muted'),'right',22);seg(g,cx,cy,cx,cy-rp,css('--muted'),1.5,[4,4]);
+ const El=20+130*Math.max(0,Math.min(1,(Math.log10(Ed)-2)/7));arrow(g,xp,cy,xp+El,cy,css('--ink'),4);text(g,'E',xp+El+2,cy-14,css('--ink'),'center',22,true);gauge(g,60,560,520,'E at P (N/C)',Ed,2,9,css('--ink'));text(g,'R',cx-k*rp-10,cy-rp/2,css('--muted'),'right',22);seg(g,cx,cy,cx,cy-rp,css('--muted'),1.5,[4,4]);
  // log-log plot of E/Eplane vs x/R
  const X0=680,Y0=50,X1=1170,Y1=510,lx0=-2,lx1=2,ly0=-5,ly1=1,px=l=>X0+(l-lx0)/(lx1-lx0)*(X1-X0),py=l=>Y1-(l-ly0)/(ly1-ly0)*(Y1-Y0);
  g.strokeStyle=css('--grid');g.lineWidth=1;for(let i=lx0;i<=lx1;i++){seg(g,px(i),Y0,px(i),Y1,css('--grid'),1);text(g,'10'+String(i).split('').map(c=>sup[c]).join(''),px(i),Y1+24,css('--muted'),'center',16);}

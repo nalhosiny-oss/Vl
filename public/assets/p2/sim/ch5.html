@@ -142,8 +142,11 @@ const MU0=4*Math.PI*1e-7,EPS=8.85e-12,ke=8.99e9,PI=Math.PI,QE=1.602e-19,ME=9.11e
 function xsym(g,x,y,r,col,w){g.strokeStyle=col;g.lineWidth=w||2;g.beginPath();g.arc(x,y,r,0,7);g.stroke();const d=r*0.62;seg(g,x-d,y-d,x+d,y+d,col,w||2);seg(g,x-d,y+d,x+d,y-d,col,w||2);}
 function osym(g,x,y,r,col,w){g.strokeStyle=col;g.lineWidth=w||2;g.beginPath();g.arc(x,y,r,0,7);g.stroke();dot(g,x,y,Math.max(2.5,r*0.28),col);}
 function bgrid(g,into,x0,y0,x1,y1,step,col){for(let x=x0;x<=x1;x+=step)for(let y=y0;y<=y1;y+=step){into?xsym(g,x,y,7,col,1.3):osym(g,x,y,7,col,1.3);}}
+function NICE(v){v=Math.abs(v);if(!(v>0)||!isFinite(v))return 1;const e=Math.pow(10,Math.floor(Math.log10(v))),m=v/e;return (m<=1?1:m<=2?2:m<=5?5:10)*e;}
+function gauge(g,x,y,w,lab,v,lo,hi,col){const p=t=>x+(Math.max(lo,Math.min(hi,t))-lo)/(hi-lo)*w;seg(g,x,y,x+w,y,css('--muted'),2);for(let e=Math.ceil(lo);e<=hi;e++){seg(g,p(e),y-5,p(e),y+5,css('--muted'),1.5);text(g,'10'+String(e).replace('-','⁻').split('').map(c=>'⁰¹²³⁴⁵⁶⁷⁸⁹'['0123456789'.indexOf(c)]||c).join(''),p(e),y+22,css('--muted'),'center',13);}const lv=v>0?Math.log10(v):lo;dot(g,p(lv),y,8,col||css('--o'));text(g,lab+' = '+sci(v,3),x,y-12,col||css('--o'),'left',16);}
 function plotXY(g,X0,Y0,X1,Y1,fns,xmin,xmax,ymin,ymax,cols,lw){axes(g,X0,Y0,X1,Y1);if(ymin<0&&ymax>0){const yz=Y1-(0-ymin)/(ymax-ymin)*(Y1-Y0);seg(g,X0,yz,X1,yz,css('--muted'),1,[4,4]);}
  fns.forEach((f,k)=>{g.strokeStyle=cols[k];g.lineWidth=lw||3;g.beginPath();let st=false;for(let i=0;i<=400;i++){const x=xmin+(xmax-xmin)*i/400,v=f(x);if(!isFinite(v)||v>ymax*1.02||v<ymin-(ymax-ymin)*0.02){st=false;continue;}const px=X0+(x-xmin)/(xmax-xmin)*(X1-X0),py=Y1-(v-ymin)/(ymax-ymin)*(Y1-Y0);st?g.lineTo(px,py):g.moveTo(px,py);st=true;}g.stroke();});
+ for(let k=0;k<=4;k++){const v=ymin+(ymax-ymin)*k/4,yy=Y1-(v-ymin)/(ymax-ymin)*(Y1-Y0);seg(g,X0-6,yy,X0,yy,css('--muted'),1.5);text(g,Math.abs(v)<(ymax-ymin)*1e-6?'0':sci(v,1),X0-8,yy+5,css('--muted'),'right',13);}
  return {px:x=>X0+(x-xmin)/(xmax-xmin)*(X1-X0),py:v=>Y1-(v-ymin)/(ymax-ymin)*(Y1-Y0)};}
 function setPressed(sel,b){document.querySelectorAll(sel).forEach(x=>x.setAttribute('aria-pressed',x===b));}
 function curArrows(g,cx,cy,hw,hh,cw,col){/* current arrows around a rectangle, cw = clockwise on screen */const s=cw?1:-1;
@@ -161,8 +164,8 @@ function lab1(now){const g=ctx('c1');const N=sl('i1n','o1n'),s=sl('i1s','o1s')/1
  const sz=Math.min(11,Math.abs(Bt)/Bm*11);if(sz>1)for(let x=cx-h+30;x<cx+h;x+=60)for(let y=cy-h+30;y<cy+h;y+=60)(Bt>0?osym:xsym)(g,x,y,sz,css('--b'),1.5);
  g.strokeStyle=css('--o');g.lineWidth=6;g.strokeRect(cx-h,cy-h,2*h,2*h);if(Math.abs(emf)>emfmax*0.02)curArrows(g,cx,cy,h,h,emf<0,css('--r'));
  text(g,'B (⊙ out, ⊗ in)',cx,cy+h+34,css('--b'),'center',18);
- const G1=plotXY(g,560,40,1170,270,[t=>N*A*Bf(t)],0,tmax,-N*A*Bm*1.15*(m1==='sin'),N*A*Bm*1.15,[css('--b')]);seg(g,G1.px(tc),40,G1.px(tc),270,css('--o'),1.5);text(g,'NΦ_B (Wb)',570,32,css('--b'),'left',17,true);
- const G2=plotXY(g,560,320,1170,550,[t=>-N*A*dB(t)],0,tmax,-emfmax*1.2,emfmax*1.2,[css('--r')]);seg(g,G2.px(tc),320,G2.px(tc),550,css('--o'),1.5);text(g,'ε = −N dΦ/dt (V)',570,312,css('--r'),'left',17,true);text(g,'t',1170,572,css('--ink'),'right',18);}
+ const Y1m=NICE(N*A*Bm*1.15),G1=plotXY(g,600,40,1170,270,[t=>N*A*Bf(t)],0,tmax,-Y1m*(m1==='sin'),Y1m,[css('--b')]);seg(g,G1.px(tc),40,G1.px(tc),270,css('--o'),1.5);text(g,'NΦ_B (Wb)',610,32,css('--b'),'left',17,true);
+ const Y2m=NICE(emfmax*1.2),G2=plotXY(g,600,320,1170,550,[t=>-N*A*dB(t)],0,tmax,-Y2m,Y2m,[css('--r')]);gauge(g,60,575,440,'I (A)',emfmax/R,-4,2,css('--r'));seg(g,G2.px(tc),320,G2.px(tc),550,css('--o'),1.5);text(g,'ε = −N dΦ/dt (V)',610,312,css('--r'),'left',17,true);text(g,'t',1170,572,css('--ink'),'right',18);}
 
 /* ---------- 2. Lenz's law ---------- */
 let pole='N',pause2=false,t2=0,last2=0;document.querySelectorAll('[data-pole]').forEach(b=>b.onclick=()=>{pole=b.dataset.pole;setPressed('[data-pole]',b);});
@@ -188,7 +191,7 @@ function lab2(now){const g=ctx('c2');const w=sl('i2w','o2w',x=>x.toFixed(1));con
 /* ---------- 3. Sliding bar ---------- */
 let m3='push',t3=0,last3=0;document.querySelectorAll('[data-m3]').forEach(b=>b.onclick=()=>{m3=b.dataset.m3;setPressed('[data-m3]',b);t3=0;});$('go3').onclick=()=>{t3=0;};
 function lab3(now){const g=ctx('c3');const B=sl('i3b','o3b',x=>x.toFixed(2)),l=sl('i3l','o3l',x=>x.toFixed(2)),v0=sl('i3v','o3v',x=>x.toFixed(1)),R=sl('i3r','o3r',x=>x.toFixed(1)),m=sl('i3m','o3m',x=>x.toFixed(2));
- const dt=Math.min(0.05,(now-last3)/1000||0);last3=now;if(!reduce)t3+=dt*0.5;const tau=m*R/(B*B*l*l),v=m3==='push'?v0:v0*Math.exp(-t3/tau);
+ $('i3m').disabled=m3==='push';const dt=Math.min(0.05,(now-last3)/1000||0);last3=now;if(!reduce)t3+=dt*0.5;const tau=m*R/(B*B*l*l),v=m3==='push'?v0:v0*Math.exp(-t3/tau);
  const emf=B*l*v,I=emf/R,F=I*l*B;
  $('r3a').textContent='ε = Bℓv = '+sci(emf,3)+' V;  I = ε/R = '+sci(I,3)+' A';
  $('r3b').textContent='F_B = IℓB = '+sci(F,3)+' N (to the left);  P = I²R = '+sci(I*I*R,3)+' W';
@@ -199,7 +202,7 @@ function lab3(now){const g=ctx('c3');const B=sl('i3b','o3b',x=>x.toFixed(2)),l=s
  g.fillStyle=css('--o');g.fillRect(xb-8,Yt-12,16,Yb-Yt+24);arrow(g,xb+14,Yt+60,xb+14+30+12*Math.min(v,10),Yt+60,css('--b'),4);text(g,'v',xb+20,Yt+48,css('--b'),'left',22,true);
  if(I>1e-6){arrow(g,xb-24,(Yt+Yb)/2+40,xb-24,(Yt+Yb)/2-40,css('--r'),4);text(g,'I',xb-40,(Yt+Yb)/2,css('--r'),'right',22,true);arrow(g,X0+80,Yt+20,X0+40,Yt+20,css('--r'),3);
   arrow(g,xb-14,Yb-70,xb-14-30-40*Math.min(1,F),Yb-70,css('--g'),4);text(g,'F_B',xb-20,Yb-86,css('--g'),'right',20,true);}
- text(g,'ℓ',xb+30,Yb-20,css('--muted'),'left',22,true);text(g,'B into the page.  Current counterclockwise (it opposes the growing flux into the page).',600,585,css('--muted'),'center',17);}
+ text(g,'ℓ',xb+30,Yb-20,css('--muted'),'left',22,true);if(m3==='coast'){const PX0=720,PX1=1160,PY0=20,PY1=120,tm=5;seg(g,PX0,PY1,PX1,PY1,css('--muted'),1.5);seg(g,PX0,PY0,PX0,PY1,css('--muted'),1.5);g.beginPath();for(let i=0;i<=200;i++){const t=tm*i/200,x=PX0+(PX1-PX0)*i/200,y=PY1-(PY1-PY0)*Math.exp(-t/tau);i?g.lineTo(x,y):g.moveTo(x,y);}g.strokeStyle=css('--b');g.lineWidth=2.5;g.stroke();seg(g,PX0+(PX1-PX0)*Math.min(1,tau/tm),PY0,PX0+(PX1-PX0)*Math.min(1,tau/tm),PY1,css('--o'),1.5,[4,4]);text(g,'v/v₀ over 0–5 s;  τ = mR/B²ℓ²',PX1,PY1+18,css('--muted'),'right',14);}text(g,'B into the page.  Current counterclockwise (it opposes the growing flux into the page).',600,585,css('--muted'),'center',17);}
 
 /* ---------- 4. AC generator ---------- */
 $('p4').onclick=()=>{$('i4n').value=8;$('i4a').value=0.09;$('i4b').value=0.5;$('i4f').value=60;$('i4r').value=12;};
@@ -211,9 +214,9 @@ function lab4(now){const g=ctx('c4');const N=sl('i4n','o4n'),A=sl('i4a','o4a',x=
  for(let y=cy-90;y<=cy+90;y+=45)arrow(g,115,y,425,y,css('--grid'),2);
  const wd=130*Math.abs(Math.cos(ph)),hh=110;g.fillStyle='rgba(194,94,0,0.15)';g.fillRect(cx-wd,cy-hh,2*wd,2*hh);g.strokeStyle=css('--o');g.lineWidth=6;g.strokeRect(cx-wd,cy-hh,2*wd,2*hh);seg(g,cx,cy-hh-30,cx,cy+hh+30,css('--muted'),1.5,[5,5]);
  const n=[Math.sin(ph),Math.cos(ph)];arrow(g,cx,cy,cx+90*Math.cos(ph),cy,css('--b'),3);text(g,'n̂ ⟂ coil',cx,cy+hh+52,css('--muted'),'center',16);
- const G=plotXY(g,600,60,1170,520,[t=>em*Math.sin(t),t=>em*0.55*Math.cos(t)],0,4*PI,-em*1.2,em*1.2,[css('--r'),css('--b')]);
+ const Ym=NICE(em*1.2),G=plotXY(g,640,60,1170,520,[t=>em*Math.sin(t),t=>em*0.55*Math.cos(t)],0,4*PI,-Ym,Ym,[css('--r'),css('--b')]);gauge(g,60,560,460,'I_max (A)',em/R,-4,3,css('--r'));
  const tc=ph<2*PI?ph:ph;seg(g,G.px(tc),60,G.px(tc),520,css('--o'),1.5);seg(g,G.px(tc+2*PI),60,G.px(tc+2*PI),520,css('--o'),1,[4,4]);dot(g,G.px(tc),G.py(em*Math.sin(tc)),7,css('--r'));
- text(g,'ε(t)',610,52,css('--r'),'left',18,true);text(g,'Φ_B(t) (scaled)',680,52,css('--b'),'left',18,true);text(g,'ωt',1170,545,css('--ink'),'right',18);}
+ text(g,'ε(t) (V)',650,52,css('--r'),'left',18,true);text(g,'Φ_B(t) (scaled)',740,52,css('--b'),'left',18,true);text(g,'ωt',1170,545,css('--ink'),'right',18);}
 
 const LABS={t1:lab1,t4:lab2,t2:lab3,t3:lab4};
 function loop(t){T=reduce?0:t/1000;const f=LABS[active];if(f)f(t);requestAnimationFrame(loop);}
