@@ -214,8 +214,8 @@ function lab4(){const g=$('c4').getContext('2d');g.clearRect(0,0,1200,620);const
  const n0=1e7/lam,X=60,W=1080,sy=470,sh=330,span=Math.max(...smp.map(x=>x[0]))*1.25,xs=v=>X+W/2+(v/span)*(W/2);
  seg(g,X,sy,X+W,sy,css('--muted'),1.5);
  seg(g,xs(0),sy,xs(0),sy-sh-40,colStr(lam,1)==='rgb(0,0,0)'?css('--ink'):colStr(lam,1),8);txt(g,'رايلي (أقوى بنحو مليون مرة)',xs(0),sy-sh-50,css('--ink'),'center',16,1);
- let st=null;smp.forEach(([d,a])=>{const IS=a*Math.pow(n0-d,4)/Math.pow(n0,4),IA=a*Math.pow(n0+d,4)/Math.pow(n0,4)*Math.exp(-d/(kBc*T));const ls=1e7/(n0-d),la=1e7/(n0+d);
-  seg(g,xs(-d),sy,xs(-d),sy-sh*IS,ls<=750?colStr(ls,1):'#8C6414',5);seg(g,xs(d),sy,xs(d),sy-sh*IA,la>=380&&la<=750?colStr(la,1):'#3D4E8C',5);txt(g,String(d),xs(-d),sy-sh*IS-8,css('--ink'),'center',14);
+ let st=null,px=-1e9,lift=0;smp.forEach(([d,a])=>{const IS=a*Math.pow(n0-d,4)/Math.pow(n0,4),IA=a*Math.pow(n0+d,4)/Math.pow(n0,4)*Math.exp(-d/(kBc*T));const ls=1e7/(n0-d),la=1e7/(n0+d);
+  seg(g,xs(-d),sy,xs(-d),sy-sh*IS,ls<=750?colStr(ls,1):'#8C6414',5);seg(g,xs(d),sy,xs(d),sy-sh*IA,la>=380&&la<=750?colStr(la,1):'#3D4E8C',5);{const xp=xs(-d);lift=Math.abs(xp-px)<34?lift+18:0;px=xp;txt(g,String(d),xp,sy-sh*IS-8-lift,css('--ink'),'center',14);}
   if(!st||a>st[1])st=[d,a,ls,la,IA/IS];});
  txt(g,'ستوكس (طاقة أقل)',xs(-span*0.55),110,css('--golddk'),'center',19,1,1);txt(g,'ضد ستوكس (طاقة أعلى)',xs(span*0.55),110,'#3D4E8C','center',19,1,1);
  const stp=span>2000?500:(span>800?200:100);for(let v=-Math.floor(span/stp)*stp;v<=span;v+=stp){seg(g,xs(v),sy,xs(v),sy+8,css('--muted'),1.5);txt(g,String(-v),xs(v),sy+28,css('--muted'),'center',14);}
@@ -285,12 +285,12 @@ function lab5(){const g=Ng('c5'),d=UV5[K5],c=Math.pow(10,+N$('i5c').value)*1e-6,
  Nro('r5a',d.n+(d.k?' — عدد الروابط المزدوجة المترافقة '+d.k:'')+' ؛ λ_max = '+d.b.map(b=>b[0]+' nm ، '+b[2]+' ، ε ≈ '+b[1]).join(' ؛ '));
  Nro('r5b','A = εcl = '+Nsci(main[1],3)+' × '+Nsci(c,3)+' × '+l.toFixed(1)+' = '+Amax.toFixed(3)+' ؛ النفاذية T = 10^(−A) = '+(Math.pow(10,-Amax)*100).toFixed(1)+'%');
  Nro('r5c','اللون المرئي للمحلول: '+comp5(lmax));
- const ink=Nc('--ink'),mu=Nc('--muted'),lev=[['σ*',70],['π*',150],['n',300],['π',380],['σ',500]];
+ const ink=Nc('--ink'),mu=Nc('--muted'),yE=lm=>150+230*171/lm,/* gap ∝ 1/λ, ethylene (171 nm) = 230 px */pp=d.b.find(b=>!b[2].startsWith('n'))[0],nb=d.b.find(b=>b[2].startsWith('n')),yPi=yE(pp),yN=nb?yE(nb[0]):Math.min(300,yPi-25),lev=[['σ*',70],['π*',150],['n',yN],['π',yPi],['σ',Math.min(560,yPi+120)]];
  lev.forEach(v=>{Nlev(g,v[1],90,330,ink,3);Ntx(g,v[0],70,v[1]+7,ink,'right',22);});
- d.b.forEach((b,i)=>{const nb=b[2].startsWith('n'),y0=nb?300:380,x=170+i*90;Nar(g,x,y0,x,150+3,i===d.b.length-1?Nc('--r'):Nc('--b'),3);Ntx(g,b[2].split(' ')[0],x+6,(y0+150)/2,Nc('--b'),'left',16);});
+ d.b.forEach((b,i)=>{const y0=yE(b[0]),x=170+i*90;Nar(g,x,y0,x,150+3,i===d.b.length-1?Nc('--r'):Nc('--b'),3);Ntx(g,b[2].split(' ')[0],x+6,(y0+150)/2,Nc('--b'),'left',16);});
  Ntx(g,'فجوة π→π* تصغر كلما طال الترافق',210,560,mu,'center',16);
  const spec=x=>d.b.reduce((s,b)=>s+b[1]*Math.exp(-Math.pow((x-b[0])/(b[0]>400?45:16),2)),0)*c*l,ymax=Math.max(0.2,Amax*1.15);
- const F=Nfr(g,{x0:470,y0:520,w:690,h:440,xa:150,xb:700,ya:0,yb:ymax,xt:[200,300,400,500,600,700],xl:'λ (nm)',yl:'الامتصاصية A'});
+ const F=Nfr(g,{x0:470,y0:520,w:690,h:440,xa:150,xb:700,ya:0,yb:ymax,xt:[200,300,400,500,600,700],xl:'λ (nm)',yl:'الامتصاصية A',yt:[0,ymax/2,ymax].map(v=>+v.toPrecision(2))});
  const gr=g.createLinearGradient(F.X(380),0,F.X(700),0);['#7a00c8','#0000ff','#00c0ff','#00c000','#e0d000','#ff0000'].forEach((cc,k)=>gr.addColorStop(k/5,cc));g.globalAlpha=0.18;g.fillStyle=gr;g.fillRect(F.X(380),80,F.X(700)-F.X(380),440);g.globalAlpha=1;
  Npl(g,F,spec,150,700,500,Nc('--o'),3);d.b.forEach(b=>{Nln(g,F.X(b[0]),F.Y(0),F.X(b[0]),F.Y(spec(b[0])),Nc('--r'),1.5,[4,4]);Ntx(g,b[0]+' nm',F.X(b[0]),F.Y(spec(b[0]))-10,Nc('--r'),'center',16);});}
 

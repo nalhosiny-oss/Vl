@@ -156,7 +156,7 @@ function lab1(t){const g=$('c1').getContext('2d');g.clearRect(0,0,1200,620);cons
  const xr=r=>X+W*(r-r0)/(r1-r0);seg(g,xr(m.re),yy(-m.De),xr(m.re),bot+10,css('--muted'),1,[4,4]);txt(g,'rₑ',xr(m.re),bot+30,css('--muted'),'center',18);
   seg(g,xr(ra),yy(Ev),xr(rb),yy(Ev),css('--gold'),3);const ph=(Math.sin(t*2.2)+1)/2,rp=ra+(rb-ra)*ph;g.fillStyle='#3D4E8C';g.beginPath();g.arc(xr(rp),yy(Ev),9,0,7);g.fill();
  seg(g,X+W+30,yy(-m.De),X+W+30,yy(0),'#B23A2E',2);txt(g,'Dₑ',X+W+40,(yy(-m.De)+yy(0))/2,'#B23A2E','left',20);
- txt(g,'r (Å)',X+W,bot+30,css('--muted'),'right',16);for(let r=Math.ceil(r0*2)/2;r<=r1;r+=0.5){seg(g,xr(r),bot,xr(r),bot+6,css('--muted'),1.5);}
+ txt(g,'r (Å)',X+W,bot+50,css('--muted'),'right',16);for(let r=Math.ceil(r0*2)/2;r<=r1;r+=0.5){seg(g,xr(r),bot,xr(r),bot+6,css('--muted'),1.5);if(Math.abs(r-m.re)>0.2)txt(g,String(r),xr(r),bot+22,css('--muted'),'center',13);}seg(g,X,top,X,bot,css('--muted'),1.5);txt(g,'E (eV)',X+6,top-8,css('--muted'),'left',15);for(const v of [0,-m.De/2,-m.De]){seg(g,X-6,yy(v),X,yy(v),css('--muted'),1.5);txt(g,v===0?'0':'−'+H(-v,3),X-9,yy(v)+5,css('--muted'),'right',13);}
  /* atoms picture */
  const ax=960,ay=150,sep=Math.min(150,40+(rp-r0)/(r1-r0)*260);g.fillStyle='#B8862B';g.beginPath();g.arc(ax,ay,26,0,7);g.fill();g.fillStyle='#3D4E8C';g.beginPath();g.arc(ax+sep,ay,26,0,7);g.fill();
  $('r1').innerHTML='<b>'+key+'</b>: رابطة '+m.t+'<span class="eq">D<sub>e</sub> = '+H(m.De,3)+' eV ,  r<sub>e</sub> = '+H(m.re,4)+' Å</span><span class="eq">kT (300 K) = 0.0259 eV</span><div class="note">نقطتا الارتداد: '+H(ra,3)+' Å و'+H(rb,3)+' Å — '+(f>0.4?'الاهتزاز غير متماثل: الجدار الأيسر أشد انحدارًا (تنافر) من الأيمن.':'قرب القاع يشبه المنحنى قطعًا مكافئًا (اهتزاز توافقي).')+'</div>';}
