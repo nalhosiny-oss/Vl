@@ -99,8 +99,8 @@ requestAnimationFrame(loop);
 
 SIMS['x1']={anim:false,draw:function(time){const k=1;const v=n=>V('i1_'+n);const cv=$('c1');
 const m=v('n');const ns=[],es=[];let s=0,N=Math.pow(10,m),next=1;for(let i=1;i<=N;i++){s+=0.1;if(i===next){ns.push(i);es.push(Math.abs(s-0.1*i)||1e-18);next*=2;}}
-const P=Plot(cv,1,Math.max(10,N),1e-18,1e-6,{logx:true,logy:true,xl:'number of additions',yl:'|error|'});P.line(ns,es,C.yel,2.5);P.pts(ns,es,C.yel,3.5);
-P.fn(x=>1.1e-16*Math.sqrt(x)*0.1,C.blue,1.5,[6,4]);P.legend([['accumulated error',C.yel],['~ eps*sqrt(n) trend',C.blue]]);
+const P=Plot(cv,1,Math.max(10,N),1e-18,1e-3,{logx:true,logy:true,xl:'number of additions',yl:'|error|'});P.line(ns,es,C.yel,2.5);P.pts(ns,es,C.yel,3.5);
+P.fn(x=>2.2e-16*0.01*x*x,C.blue,1.5,[6,4]);P.legend([['accumulated error',C.yel],['~ 0.01·eps·n² (systematic rounding)',C.blue]]);
 py('p1',`s = 0.0\nfor i in range(${N}):\n    s += 0.1\nprint(s, abs(s - 0.1*${N}))\nprint(0.1 + 0.2 == 0.3)   # False!\nimport sys; print(sys.float_info.epsilon)`);
 out('r1','<span class="eq">sum = '+s.toPrecision(17)+'</span><span class="eq">error = '+Math.abs(s-0.1*N).toExponential(2)+'</span><span class="eq">eps = 2.22e-16</span>');
 }};

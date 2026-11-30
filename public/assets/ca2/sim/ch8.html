@@ -126,7 +126,7 @@ const g=cv.getContext('2d');g.fillStyle=C.panel;g.fillRect(0,0,cv.width,cv.heigh
 const cmap=t=>{const a=[[15,20,26],[75,139,190],[57,197,207],[255,212,59]];const u=Math.max(0,Math.min(0.999,t))*3,i=Math.floor(u),f=u-i;return 'rgb('+a[i].map((c,k2)=>Math.round(c+(a[i+1][k2]-c)*f)).join(',')+')';};
 for(let i=0;i<n;i++)for(let j=0;j<n;j++){g.fillStyle=cmap(Vg[i][j]);g.fillRect(ox+j*cs,oy+i*cs,cs+0.5,cs+0.5);}
 for(let q=0;q<100;q++){g.fillStyle=cmap(1-q/100);g.fillRect(ox+sz+40,oy+q*sz/100,26,sz/100+1);}g.fillStyle=C.ink;g.font='16px Consolas';g.textAlign='left';g.fillText('V0',ox+sz+72,oy+12);g.fillText('0',ox+sz+72,oy+sz);
-const c=Vg[Math.floor(n/2)][Math.floor(n/2)];
+const h2=Math.floor(n/2),c=n%2?Vg[h2][h2]:(Vg[h2-1][h2-1]+Vg[h2-1][h2]+Vg[h2][h2-1]+Vg[h2][h2])/4;/* even grid: the centre lies between four nodes */
 py('p2',`n = 30\nV = np.zeros((n, n)); V[0, :] = 1.0     # top side at V0 = 1\nfor k in range(${it}):\n    V[1:-1, 1:-1] = 0.25*(V[2:, 1:-1] + V[:-2, 1:-1]\n                        + V[1:-1, 2:] + V[1:-1, :-2])`);
 out('r2','<span class="eq">V(center) = '+fmt(c,4)+' V0</span><span class="eq">exact = 0.25 V0</span><span class="eq">max change = '+fmt(dlt)+'</span>');
 }};
@@ -141,12 +141,12 @@ out('r3','<span class="eq">step = '+nst+'</span><span class="eq">C = '+cfl+(cfl<
 }};
 
 let C84=null,K84='';
-function wp4(V0,k0){const N=400,dx=0.1,dt=0.02,xs=[],V=[];for(let i=0;i<N;i++){const x=i*dx;xs.push(x);V.push(Math.abs(x-20)<0.5?V0:0);}
- let re=xs.map(x=>Math.exp(-Math.pow((x-10)/2,2)/2)*Math.cos(k0*x)),im=xs.map(x=>Math.exp(-Math.pow((x-10)/2,2)/2)*Math.sin(k0*x));const nm=Math.sqrt(re.reduce((s,a,i)=>s+a*a+im[i]*im[i],0)*dx);re=re.map(a=>a/nm);im=im.map(a=>a/nm);
- const r=dt/(4*dx*dx),frames=[],steps=Math.round((22/Math.max(k0,0.3))/dt),every=Math.max(1,Math.floor(steps/220));
+function wp4(V0,k0){const N=1200,dx=0.1,dt=0.02,xs=[],V=[];for(let i=0;i<N;i++){const x=i*dx;xs.push(x);V.push(Math.abs(x-40)<0.5?V0:0);}
+ let re=xs.map(x=>Math.exp(-Math.pow((x-20)/5,2)/2)*Math.cos(k0*x)),im=xs.map(x=>Math.exp(-Math.pow((x-20)/5,2)/2)*Math.sin(k0*x));/* wide packet: narrow momentum spread, so almost no k < 0 components */const nm=Math.sqrt(re.reduce((s,a,i)=>s+a*a+im[i]*im[i],0)*dx);re=re.map(a=>a/nm);im=im.map(a=>a/nm);
+ const r=dt/(4*dx*dx),frames=[],steps=Math.round((90/Math.max(k0,0.3))/dt),every=Math.max(1,Math.floor(steps/220));/* run until the packet has left the barrier region (box 0–70 so it does not reach the wall) */
  // (1 + i dt H/2) psi_new = (1 - i dt H/2) psi ; H psi = -psi''/2 + V psi
  const ar=-0,ai=-r,bi=i=>2*r+dt*V[i]/2;
- for(let s=0;s<=steps;s++){if(s%every===0)frames.push(re.map((a,i)=>a*a+im[i]*im[i]));
+ for(let s=0;s<=steps;s++){if(s%every===0){const pf=re.map((a,i)=>a*a+im[i]*im[i]);frames.push(pf);if(s>0){let near=0,edge=0;for(let i=0;i<N;i++){if(Math.abs(xs[i]-40)<10)near+=pf[i];if(xs[i]>112)edge+=pf[i];}if((s*dt>25/k0&&near*dx<0.003)||edge*dx>0.002)break;}}
   const dr=[],di=[];for(let i=0;i<N;i++){const lr=(i>0?re[i-1]:0)+(i<N-1?re[i+1]:0)-2*re[i],li=(i>0?im[i-1]:0)+(i<N-1?im[i+1]:0)-2*im[i];
    // rhs = psi - i dt H psi /2  with H psi = -(lap)/(2dx^2) + V psi
    const hr=-lr/(2*dx*dx)+V[i]*re[i],hi=-li/(2*dx*dx)+V[i]*im[i];dr.push(re[i]+dt/2*hi);di.push(im[i]-dt/2*hr);}
@@ -156,11 +156,11 @@ function wp4(V0,k0){const N=400,dx=0.1,dt=0.02,xs=[],V=[];for(let i=0;i<N;i++){c
    const den=mR*mR+mI*mI;/* c' = c/m, c = -i od */cpR.push((0*mR+(-od)*mI)/den);cpI.push(((-od)*mR-0*mI)/den);
    let rR=dr[i],rI=di[i];if(i>0){/* r - a*d'_{i-1} */const pR=dpR[i-1],pI=dpI[i-1];rR-=od*pI;rI-=-od*pR;}dpR.push((rR*mR+rI*mI)/den);dpI.push((rI*mR-rR*mI)/den);}
   for(let i=N-1;i>=0;i--){if(i===N-1){re[i]=dpR[i];im[i]=dpI[i];}else{const cR=cpR[i],cI=cpI[i],xR=re[i+1],xI=im[i+1];re[i]=dpR[i]-(cR*xR-cI*xI);im[i]=dpI[i]-(cR*xI+cI*xR);}}}
- const last=frames[frames.length-1],T=last.reduce((s,p,i)=>s+(xs[i]>20.5?p:0),0)*dx,R=last.reduce((s,p,i)=>s+(xs[i]<19.5?p:0),0)*dx;return {xs,V,frames,T,R};}
+ const last=frames[frames.length-1],T=last.reduce((s,p,i)=>s+(xs[i]>40.5?p:0),0)*dx,R=last.reduce((s,p,i)=>s+(xs[i]<39.5?p:0),0)*dx;return {xs,V,frames,T,R};}
 SIMS['x5']={anim:true,draw:function(time){const v=n=>V('i4_'+n);const cv=$('c4');const V0=v('V0'),k0=v('k0'),key=V0+'_'+k0;if(key!==K84){C84=wp4(V0,k0);K84=key;}
- const fr=C84.frames,i=Math.min(fr.length-1,Math.floor((time*25)%(fr.length+30)));const P=Plot(cv,0,40,0,0.45,{xl:'x',yl:'|psi|^2'});
- P.line(C84.xs,C84.V.map(a=>a*0.15),C.red,2);P.line(C84.xs,fr[i],C.yel,2.5);P.vline(20,C.mut);
- py('p4',`import numpy as np\nfrom scipy.sparse import diags\nfrom scipy.sparse.linalg import splu\nN, dx, dt = 400, 0.1, 0.02          # hbar = m = 1\nx = np.arange(N)*dx\nV = np.where(abs(x - 20) < 0.5, ${V0}, 0.0)\npsi = np.exp(-((x - 10)/2)**2/2 + 1j*${k0}*x); psi /= np.sqrt(np.sum(abs(psi)**2)*dx)\nH = diags([-0.5/dx**2, 1/dx**2 + V, -0.5/dx**2], [-1, 0, 1], shape=(N, N))\nA = splu((np.eye(N) + 0.5j*dt*H).tocsc()); B = np.eye(N) - 0.5j*dt*H   # Crank-Nicolson\nfor n in range(${Math.round(22/Math.max(k0,0.3)/0.02)}):\n    psi = A.solve(B @ psi)`);
+ const fr=C84.frames,i=Math.min(fr.length-1,Math.floor((time*25)%(fr.length+30)));const P=Plot(cv,0,120,0,0.2,{xl:'x',yl:'|psi|^2'});
+ P.line(C84.xs,C84.V.map(a=>a*0.15),C.red,2);P.line(C84.xs,fr[i],C.yel,2.5);P.vline(40,C.mut);
+ py('p4',`import numpy as np\nfrom scipy.sparse import diags\nfrom scipy.sparse.linalg import splu\nN, dx, dt = 1200, 0.1, 0.02          # hbar = m = 1\nx = np.arange(N)*dx\nV = np.where(abs(x - 40) < 0.5, ${V0}, 0.0)\npsi = np.exp(-((x - 20)/5)**2/2 + 1j*${k0}*x); psi /= np.sqrt(np.sum(abs(psi)**2)*dx)\nH = diags([-0.5/dx**2, 1/dx**2 + V, -0.5/dx**2], [-1, 0, 1], shape=(N, N))\nA = splu((np.eye(N) + 0.5j*dt*H).tocsc()); B = np.eye(N) - 0.5j*dt*H   # Crank-Nicolson\nfor n in range(${Math.round(90/Math.max(k0,0.3)/0.02)}):   # stop once the packet has left the barrier\n    psi = A.solve(B @ psi)`);
  out('r4','<span class="eq">E = k0^2/2 = '+fmt(k0*k0/2,4)+'   V0 = '+V0+'</span><span class="eq">transmitted T = '+fmt(C84.T,3)+'</span><span class="eq">reflected   R = '+fmt(C84.R,3)+'</span><span class="eq">T + R = '+fmt(C84.T+C84.R,4)+'</span>');}};
 
 
