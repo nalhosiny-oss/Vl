@@ -135,7 +135,7 @@ const lnC=(n,k)=>{let s=0;for(let i=1;i<=k;i++)s+=Math.log((n-k+i)/i);return s;}
 
 const debye=x=>{if(x<1e-6)return 1;const n=400,h=x/n;let s=0;for(let i=1;i<=n;i++){const t=(i-0.5)*h;s+=Math.pow(t,4)*Math.exp(t)/Math.pow(Math.exp(t)-1,2);}return 3/Math.pow(x,3)*s*h;};const ein=x=>x>50?0:x*x*Math.exp(x)/Math.pow(Math.exp(x)-1,2);
 function lab1(){const g=ctx('c1'),t=sl('i1t','o1t',v=>v.toFixed(2));const M=frame(g,90,555,1060,510,0,1.5,0,1.1,'T/θ','C_V/3Nk');plot(g,M,[[0,1],[1.5,1]],css('--muted'),2,[6,5]);plot(g,M,fn(M,x=>ein(1/Math.max(x,1e-3)*0.77),300),css('--o'),3);plot(g,M,fn(M,x=>debye(1/Math.max(x,1e-3)),300),css('--b'),3.5);
- [0.05,0.1,0.15,0.2,0.3,0.4,0.6,0.8,1,1.2].forEach(x=>mark(g,M,x,debye(1/x)*(1+0.02*Math.sin(x*40)),css('--r'),5));text(g,'رمادي: كلاسيكي · برتقالي: آينشتاين · أزرق: ديباي · نقاط: «قياسات»',620,40,css('--muted'),'center',17,true);
+ [0.05,0.1,0.15,0.2,0.3,0.4,0.6,0.8,1,1.2].forEach(x=>mark(g,M,x,debye(1/x)*(1+0.02*Math.sin(x*40)),css('--r'),5));text(g,'رمادي: كلاسيكي · برتقالي: آينشتاين · أزرق: ديباي · نقاط: «قياسات»',620,40,css('--muted'),'center',17,true);plot(g,M,[[t,0],[t,1.1]],css('--ink'),1.5,[3,4]);mark(g,M,t,ein(1/t*0.77),css('--o'),8);mark(g,M,t,debye(1/t),css('--b'),8);
  R('r1a','كلاسيكي: 3N متذبذبًا، كل منها kT ⇒ C = 3Nk');R('r1b','آينشتاين: كل الذرات بتردد واحد ω_E → C = '+ein(1/t*0.77).toFixed(3));R('r1c','ديباي: طيف موجات صوتية حتى ω_D → C = '+debye(1/t).toFixed(3));R('r1d','عند T ≪ θ_D: C ∝ T³ (ديباي) بينما آينشتاين يهبط أسيًّا');}
 
 const LABS={t1:lab1};

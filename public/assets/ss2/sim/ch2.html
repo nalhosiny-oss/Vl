@@ -122,6 +122,7 @@ function mark(g,M,x,y,col,r){if(x>=M.xa&&x<=M.xb&&y>=M.ya&&y<=M.yb)dot(g,M.X(x),
 const cbrt=Math.cbrt,ex=Math.exp,sq=Math.sqrt;
 
 let CT=1;['kc1','kc2','kc3'].forEach((id,i)=>$(id).onclick=()=>CT=i);
+function lgauge(g,x,y,w,lab,v,lo,hi,col){const p=t=>x+(Math.max(lo,Math.min(hi,t))-lo)/(hi-lo)*w;seg(g,x,y,x+w,y,css('--muted'),2);for(let e=Math.ceil(lo);e<=hi;e++){seg(g,p(e),y-5,p(e),y+5,css('--muted'),1.5);text(g,'10^'+e,p(e),y+20,css('--muted'),'center',12);}dot(g,p(Math.log10(v)),y,8,col);text(g,lab,x,y-12,col,'left',15);}
 function lab1(){const g=ctx('c1'),Tk=sl('i1t','o1t',v=>v.toFixed(0)),Eg=[0,1.1,6][CT],kT=8.617e-5*Math.max(Tk,1);const x0=120,w=380,y=E=>480-E*40;
  g.fillStyle='rgba(43,90,200,.35)';g.fillRect(x0,y(0),w,y(-4)-y(0)<0?0:y(-4)-y(0));g.fillRect(x0,y(0),w,-1);if(CT===0){g.fillStyle='rgba(43,90,200,.35)';g.fillRect(x0,y(3),w,y(0)-y(3));g.fillStyle='rgba(43,90,200,.12)';g.fillRect(x0,y(6),w,y(3)-y(6));}
  else{g.fillStyle='rgba(43,90,200,.4)';g.fillRect(x0,y(0),w,y(-3)-y(0));g.fillStyle='rgba(43,90,200,.08)';g.fillRect(x0,y(Eg+3),w,y(Eg)-y(Eg+3));g.strokeStyle=css('--ink');g.strokeRect(x0,y(0),w,y(-3)-y(0));g.strokeRect(x0,y(Eg+3),w,y(Eg)-y(Eg+3));}
@@ -131,7 +132,7 @@ function lab1(){const g=ctx('c1'),Tk=sl('i1t','o1t',v=>v.toFixed(0)),Eg=[0,1.1,6
  R('r1a',['موصل: حزمة مملوءة جزئيًا (أو متداخلة)','شبه موصل: فجوة صغيرة E_g ≈ 1.1 eV','عازل: فجوة كبيرة E_g ≈ 6 eV'][CT]);R('r1b','كثافة الحاملات ≈ '+ni.toExponential(1).replace('e+','×10^')+' m⁻³');R('r1c',CT===0?'ρ تزداد مع T (تشتت الفونونات)':'n_i ∝ T^(3/2) e^(−E_g/2kT): التوصيل يزداد بشدة مع T');R('r1d','kT = '+(kT*1000).toFixed(1)+' meV');}
 let HT=0;['kh1','kh2','kh3'].forEach((id,i)=>$(id).onclick=()=>HT=i);
 function lab2(){const g=ctx('c2'),Bf=sl('i2b','o2b',v=>v.toFixed(1)),ln=sl('i2n','o2n',v=>'10^'+v.toFixed(1)),n=Math.pow(10,ln),e=1.602e-19,I=0.01,t=1e-4;
- if(HT<2){const sgn=HT?1:-1,VH=I*Bf/(n*e*t)*sgn*-1*-1;g.fillStyle='rgba(120,120,140,.2)';g.fillRect(250,200,700,200);g.strokeStyle=css('--ink');g.lineWidth=2;g.strokeRect(250,200,700,200);arrow(g,200,300,320,300,css('--o'),4);text(g,'I',190,295,css('--o'),'right',22);text(g,'⊙ B',600,450,css('--ink'),'center',20);
+ $('i2n').disabled=HT===2;if(HT<2){lgauge(g,250,560,700,'|V_H| = IB/(nqt) (V) — يصغر كلما زادت n',Math.abs(I*Bf/(n*e*t)),-9,1,css('--o'));const sgn=HT?1:-1,VH=I*Bf/(n*e*t)*sgn*-1*-1;g.fillStyle='rgba(120,120,140,.2)';g.fillRect(250,200,700,200);g.strokeStyle=css('--ink');g.lineWidth=2;g.strokeRect(250,200,700,200);arrow(g,200,300,320,300,css('--o'),4);text(g,'I',190,295,css('--o'),'right',22);text(g,'⊙ B',600,450,css('--ink'),'center',20);
   const top=HT?'+':'−',bot=HT?'−':'+';for(let x=280;x<940;x+=40){text(g,top,x,222,HT?css('--r'):css('--b'),'center',20);text(g,bot,x,392,HT?css('--b'):css('--r'),'center',20);}
   for(let i=0;i<8;i++){const x=300+((T*80+i*90)%620);const yy=300+(HT?-1:1)*-50*Math.min(1,Bf/2)*0+(HT?-30:-30)*Math.min(1,Bf/3);HT?ring(g,x,yy,6,css('--r'),2):dot(g,x,yy,5,css('--b'));}
   R('r2a','R_H = 1/(nq) = '+(1/(n*e)*(HT?1:-1)).toExponential(2).replace('e','×10^')+' m³/C');R('r2b','V_H = IB/(nqt) = '+Math.abs(I*Bf/(n*e*t)).toExponential(2).replace('e','×10^')+' V  (I = 10 mA، t = 0.1 mm)');R('r2c','إشارة V_H: '+(HT?'موجبة ⇒ فجوات':'سالبة ⇒ إلكترونات'));R('r2d','قوة لورنتز تدفع الحاملات إلى أحد الجانبين حتى يوازنها مجال هول');}

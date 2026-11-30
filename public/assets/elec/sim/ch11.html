@@ -120,8 +120,9 @@ function mark(g,M,x,y,col,r){if(x>=M.xa&&x<=M.xb&&y>=M.ya&&y<=M.yb)dot(g,M.X(x),
 const cbrt=Math.cbrt,ex=Math.exp,sq=Math.sqrt;
 
 let WO={t0:0};$('kw1').onclick=()=>rs('t1');
+function lgauge(g,x,y,w,lab,v,lo,hi,col){const p=t=>x+(Math.max(lo,Math.min(hi,t))-lo)/(hi-lo)*w;seg(g,x,y,x+w,y,css('--muted'),2);for(let e=Math.ceil(lo);e<=hi;e++){seg(g,p(e),y-5,p(e),y+5,css('--muted'),1.5);text(g,'10^'+e,p(e),y+20,css('--muted'),'center',12);}dot(g,p(Math.log10(v)),y,8,col);text(g,lab,x,y-12,col,'left',15);}
 function lab1(){const g=ctx('c1'),A=sl('i1a','o1a',v=>v.toFixed(2)),Rk=sl('i1r','o1r',v=>v.toFixed(1)),Cn=sl('i1c','o1c',v=>v.toFixed(0)),f=1/(2*Math.PI*Rk*1e3*Cn*1e-9),loop=A/3,t=el('t1');const M=frame(g,90,555,1060,510,0,20,-13,13,'t (دورة)','v_out (V)');
- const gr=(loop-1)*8;const v=x=>{const env=Math.min(12,0.6*Math.exp(gr*x));return env*Math.sin(2*Math.PI*x);};const lim=Math.min(20,t*2);plot(g,M,fn(M,x=>x<=lim?v(x):NaN,2000).filter(p=>isFinite(p[1])),css('--b'),2.5);
+ const gr=(loop-1)*8;const v=x=>{const env=Math.min(12,0.6*Math.exp(gr*x));return env*Math.sin(2*Math.PI*x);};const lim=Math.min(20,t*2);plot(g,M,fn(M,x=>v(x),2000),css('--line'),1.2);plot(g,M,fn(M,x=>x<=lim?v(x):NaN,2000).filter(p=>isFinite(p[1])),css('--b'),2.5);lgauge(g,700,24,420,'f = 1/(2πRC) = '+(f>=1000?(f/1000).toFixed(2)+' kHz':f.toFixed(1)+' Hz'),f,1,6,css('--o'));
  R('r1a','f = 1/(2πRC) = '+(f>=1000?(f/1000).toFixed(2)+' kHz':f.toFixed(1)+' Hz'));R('r1b','β = 1/3 عند هذا التردد،  Aβ = '+loop.toFixed(3));R('r1c',loop>1.005?'Aβ > 1: يتنامى التذبذب حتى يحده التشبع':loop<0.995?'Aβ < 1: يتلاشى التذبذب':'Aβ ≈ 1: تذبذب بسعة ثابتة');R('r1d','معيار باركهاوزن: |Aβ| = 1 وإزاحة طور الحلقة = 0° (أو 360°)');}
 
 const LABS={t1:lab1};

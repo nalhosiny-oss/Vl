@@ -125,7 +125,7 @@ function heat2(g,M,F,cmax){const img=g.getImageData(0,0,1200,600);for(let i=M.X0
 
 let LP={k:'',p:[]};
 function lab1(){const g=ctx('c1'),Bz=sl('i1b','o1b',v=>v.toFixed(2)),Ey=sl('i1e','o1e',v=>v.toFixed(2)),vz=sl('i1v','o1v',v=>v.toFixed(2)),key=[Bz,Ey,vz].join();if(LP.k!==key){LP.k=key;let x=-4,y=0,z=0,vx=0,vy=1,dt=0.01;LP.p=[];for(let i=0;i<4000;i++){const ax=vy*Bz,ay=Ey-vx*Bz;vx+=ax*dt;vy+=ay*dt;x+=vx*dt;y+=vy*dt;z+=vz*dt;LP.p.push([x,y,z]);}}
- const P=p=>[600+p[0]*55+p[2]*45,300-p[1]*55+p[2]*25];const n=Math.min(LP.p.length-1,Math.floor((el('t2')*300)%LP.p.length));poly(g,LP.p.slice(0,n).map(P),css('--b'),2);const q=P(LP.p[n]);dot(g,q[0],q[1],9,css('--r'));
+ const P=p=>[600+p[0]*55+p[2]*45,300-p[1]*55+p[2]*25];const n=Math.min(LP.p.length-1,Math.floor((el('t2')*300)%LP.p.length));poly(g,LP.p.map(P),css('--line'),1.5);poly(g,LP.p.slice(0,n).map(P),css('--b'),2);const q=P(LP.p[n]);dot(g,q[0],q[1],9,css('--r'));
  arrow(g,100,520,100,440,css('--o'),3);text(g,'E',110,445,css('--o'),'left',18);text(g,'⊙ B',160,525,css('--ink'),'left',18);
  R('r1a','F = q(E + v × B)');R('r1b','نصف قطر الدوران r = mv⊥/(qB) = '+(1/Bz).toFixed(2)+'،  ω_c = qB/m');R('r1c',Ey>0?'سرعة الانجراف v_d = E/B = '+(Ey/Bz).toFixed(2)+' في اتجاه E × B (+x)':'E = 0: '+(vz>0?'مسار حلزوني':'دائرة'));R('r1d','B يغير الاتجاه فقط: F·v = 0 فلا شغل');}
 function lab2(){const g=ctx('c2'),a=sl('i2a','o2a',v=>v.toFixed(1))/1000,I=sl('i2i','o2i',v=>v.toFixed(0)),mu=4*Math.PI*1e-7;const Bf=r=>r<a?mu*I*r/(2*Math.PI*a*a):mu*I/(2*Math.PI*r);const M=frame(g,500,555,660,510,0,0.03,0,Bf(a)*1e3*1.15,'r (m)','B (mT)');

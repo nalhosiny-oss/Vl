@@ -121,6 +121,7 @@ function field(g,M,f,nx,col){const ny=Math.round(nx*M.H/M.W),L=M.W/nx*0.36,kx=M.
 function mark(g,M,x,y,col,r){if(x>=M.xa&&x<=M.xb&&y>=M.ya&&y<=M.yb)dot(g,M.X(x),M.Y(y),r||8,col);}
 const cbrt=Math.cbrt,ex=Math.exp,sq=Math.sqrt;
 
+function lgauge(g,x,y,w,lab,v,lo,hi,col){const p=t=>x+(Math.max(lo,Math.min(hi,t))-lo)/(hi-lo)*w;seg(g,x,y,x+w,y,css('--muted'),2);for(let e=Math.ceil(lo);e<=hi;e++){seg(g,p(e),y-5,p(e),y+5,css('--muted'),1.5);text(g,'10^'+e,p(e),y+20,css('--muted'),'center',12);}dot(g,p(Math.log10(v)),y,8,col);text(g,lab,x,y-12,col,'left',15);}
 function lab1(){const g=ctx('c1'),Bf=sl('i1b','o1b',v=>v.toFixed(1)),Tk=sl('i1t','o1t',v=>v.toFixed(0)),muB=9.274e-24,k=1.380649e-23;const x=b=>muB*b/(k*Tk);const M=frame(g,90,555,1060,510,0,10,0,1.1,'B (T)','M/M_s');
  [1,4,10,50,300].forEach(TT=>plot(g,M,fn(M,b=>Math.tanh(muB*b/(k*TT))),TT===Math.round(Tk)?css('--b'):'#D8D0C6',1.6));plot(g,M,fn(M,b=>Math.tanh(x(b))),css('--b'),3.5);plot(g,M,fn(M,b=>Math.min(1.1,x(b))),css('--r'),1.5,[5,5]);mark(g,M,Bf,Math.tanh(x(Bf)),css('--r'),9);
  R('r1a','M = Nμ_B tanh(μ_B B/kT)  (J = ½)');R('r1b','μ_B B/kT = '+x(Bf).toFixed(3)+'،  M/M_s = '+Math.tanh(x(Bf)).toFixed(3));R('r1c','حد المجال الضعيف: χ = Nμ₀μ_B²/(kT) = C/T (قانون كوري، المتقطع)');R('r1d',x(Bf)>2?'μB ≫ kT: تشبع، كل العزوم مصطفة':'μB ≪ kT: استجابة خطية');}
@@ -131,7 +132,7 @@ function lab2(){const g=ctx('c2'),t=sl('i2t','o2t',v=>v.toFixed(2));const ms=tt=
 let RT=0;$('kr1').onclick=()=>RT=0;$('kr2').onclick=()=>RT=1;
 function lab3(){const g=ctx('c3'),Bf=sl('i3b','o3b',v=>v.toFixed(2)),fr=sl('i3f','o3f',v=>v.toFixed(3));const gam=RT?42.58e6:28.0e9,fL=gam*Bf,G=0.03;const L=x=>G*G/((x-1)**2+G*G);
  const cx=280,cy=330;arrow(g,cx,cy+150,cx,cy-200,css('--muted'),3);text(g,'B₀',cx+10,cy-190,css('--muted'),'left',18);const th=0.5+1.0*L(fr),ph=T*4;const tip=[cx+150*Math.sin(th)*Math.cos(ph),cy-150*Math.cos(th)+30*Math.sin(th)*Math.sin(ph)];g.strokeStyle='rgba(244,162,89,.6)';g.lineWidth=2;g.beginPath();g.ellipse(cx,cy-150*Math.cos(th),150*Math.sin(th),30*Math.sin(th),0,0,7);g.stroke();arrow(g,cx,cy,tip[0],tip[1],css('--r'),5);
- const M=frame(g,560,555,600,480,0.5,1.5,0,1.1,'f/f_L','الامتصاص');plot(g,M,fn(M,L,600),css('--b'),3.5);mark(g,M,fr,L(fr),css('--r'),9);
+ lgauge(g,60,590,440,'f_L = γB/2π (Hz)',fL,6,11,css('--o'));const M=frame(g,560,555,600,480,0.5,1.5,0,1.1,'f/f_L','الامتصاص');plot(g,M,fn(M,L,600),css('--b'),3.5);mark(g,M,fr,L(fr),css('--r'),9);
  const fmt=f=>f>=1e9?(f/1e9).toFixed(2)+' GHz':(f/1e6).toFixed(2)+' MHz';R('r3a',RT?'NMR للبروتون: γ/2π = 42.58 MHz/T':'ESR للإلكترون: γ/2π ≈ 28.0 GHz/T (g ≈ 2)');R('r3b','تردد لارمور f_L = γB/2π = '+fmt(fL));R('r3c','الطاقة ħω = '+(6.626e-34*fL/1.602e-19*1e6).toFixed(3)+' μeV');R('r3d',Math.abs(fr-1)<G?'رنين: امتصاص أعظم وزيادة زاوية المبادرة':'خارج الرنين: امتصاص ضعيف');}
 
 const LABS={t1:lab1,t2:lab2,t3:lab3};

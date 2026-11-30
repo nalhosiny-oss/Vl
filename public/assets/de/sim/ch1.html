@@ -130,7 +130,7 @@ function lab1(){const g=ctx('c1'),x0=sl('i1a','o1a',v=>v.toFixed(1)),y0=sl('i1b'
  const k=Math.floor((el('t1')*60)%fw.length);if(fw[k])mark(g,M,fw[k][0],fw[k][1],css('--r'),8);mark(g,M,x0,y0,css('--ink'),9);
  const s=f(x0,y0);R('r1a',FN[FA]+'،  y('+x0.toFixed(1)+') = '+y0.toFixed(1));R('r1b','الميل عند النقطة الابتدائية: f(x₀, y₀) = '+(isFinite(s)?s.toFixed(3):'غير معرّف'));R('r1c','منحنى الحل مماس لقطع الحقل في كل نقطة');R('r1d',NOTE[FA]);}
 let OB=0;$('kb1').onclick=()=>OB=0;$('kb2').onclick=()=>OB=1;
-function lab2(){const g=ctx('c2'),k=sl('i2k','o2k',v=>v.toFixed(1)),a=sl('i2a','o2a',v=>v.toFixed(1)),b=sl('i2b','o2b',v=>v.toFixed(1));const M=frame(g,70,555,1080,510,-1,6,-3,3,'x','y');
+function lab2(){$('i2b').disabled=OB!==1;const g=ctx('c2'),k=sl('i2k','o2k',v=>v.toFixed(1)),a=sl('i2a','o2a',v=>v.toFixed(1)),b=sl('i2b','o2b',v=>v.toFixed(1));const M=frame(g,70,555,1080,510,-1,6,-3,3,'x','y');
  if(OB===0){for(let C=-3;C<=3.01;C+=0.5)plot(g,M,fn(M,x=>C*Math.exp(k*x)),'#B9C6D6',1.5);plot(g,M,fn(M,x=>a*Math.exp(k*x)),css('--b'),4);mark(g,M,0,a,css('--r'),9);
   R('r2a','المعادلة: y′ = ky  (رتبة أولى)');R('r2b','الحل العام: y = C e^(kx)  (ثابت اختياري واحد)');R('r2c','الشرط y(0) = '+a.toFixed(1)+' يعطي C = '+a.toFixed(1));R('r2d','الحل الخاص: y = '+a.toFixed(1)+' e^('+k.toFixed(1)+'x)');}
  else{const w=Math.abs(k)<0.05?0.05:Math.abs(k);for(let B=-2;B<=2.01;B+=0.5)plot(g,M,fn(M,x=>a*Math.cos(w*x)+B/w*Math.sin(w*x)),'#B9C6D6',1.5);plot(g,M,fn(M,x=>a*Math.cos(w*x)+b/w*Math.sin(w*x)),css('--b'),4);mark(g,M,0,a,css('--r'),9);

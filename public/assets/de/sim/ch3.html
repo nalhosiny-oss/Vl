@@ -125,7 +125,7 @@ function mark(g,M,x,y,col,r){if(x>=M.xa&&x<=M.xb&&y>=M.ya&&y<=M.yb)dot(g,M.X(x),
 const cbrt=Math.cbrt,ex=Math.exp,sq=Math.sqrt;
 
 let GT=0;['kg1','kg2','kg3'].forEach((id,i)=>$(id).onclick=()=>{GT=i;rs('t1');});
-function lab1(){const g=ctx('c1'),k=sl('i1k','o1k',v=>v.toFixed(2)),a=sl('i1a','o1a',v=>v.toFixed(0)),Ts=sl('i1b','o1b',v=>v.toFixed(0));const tm=(el('t1')*1.5)%12;
+function lab1(){$('i1b').disabled=GT!==2;const g=ctx('c1'),k=sl('i1k','o1k',v=>v.toFixed(2)),a=sl('i1a','o1a',v=>v.toFixed(0)),Ts=sl('i1b','o1b',v=>v.toFixed(0));const tm=(el('t1')*1.5)%12;
  let y,M,lab,eq,so,ex;if(GT===0){y=t=>a*Math.exp(k*t);M=frame(g,90,555,1060,510,0,12,0,Math.min(a*Math.exp(k*12),5000)*1.05,'t','N');eq='dN/dt = kN';so='N = N₀e^(kt) = '+a.toFixed(0)+'e^('+k.toFixed(2)+'t)';ex='زمن التضاعف = ln2/k = '+(Math.LN2/k).toFixed(2);}
  else if(GT===1){y=t=>a*Math.exp(-k*t);M=frame(g,90,555,1060,510,0,12,0,a*1.05,'t','N');eq='dN/dt = −kN';so='N = N₀e^(−kt)';ex='عمر النصف = ln2/k = '+(Math.LN2/k).toFixed(2);const h=Math.LN2/k;if(h<12){plot(g,M,[[h,0],[h,a/2],[0,a/2]],css('--o'),2,[6,5]);}}
  else{const T0=Math.max(a,Ts);y=t=>Ts+(a-Ts)*Math.exp(-k*t);M=frame(g,90,555,1060,510,0,12,0,105,'t','T (°C)');plot(g,M,[[0,Ts],[12,Ts]],css('--o'),2,[6,5]);eq='dT/dt = −k(T − Tₛ)';so='T = Tₛ + (T₀ − Tₛ)e^(−kt)';ex='بعد t = 1/k يبقى 37% من الفرق الابتدائي';}

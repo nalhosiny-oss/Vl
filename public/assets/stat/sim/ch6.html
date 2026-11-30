@@ -138,7 +138,7 @@ const lnC=(n,k)=>{let s=0;for(let i=1;i<=k;i++)s+=Math.log((n-k+i)/i);return s;}
 
 function lab1(){const g=ctx('c1'),x0=sl('i1x','o1x',v=>v.toFixed(2));const M=frame(g,90,555,1060,510,-3,5,0,3,'(ε − μ)/kT','⟨n⟩');
  plot(g,M,fn(M,x=>Math.exp(-x)),css('--muted'),3);plot(g,M,fn(M,x=>x>0.01?1/(Math.exp(x)-1):NaN,800).filter(p=>isFinite(p[1])),css('--b'),3.5);plot(g,M,fn(M,x=>1/(Math.exp(x)+1)),css('--r'),3.5);plot(g,M,[[0,0],[0,3]],css('--line'),1.5,[4,4]);
- text(g,'رمادي: MB · أزرق: BE · أحمر: FD',620,40,css('--muted'),'center',17,true);const fmt=v=>isFinite(v)&&v>=0?v.toFixed(4):'غير معرّف (ε ≤ μ)';
+ text(g,'رمادي: MB · أزرق: BE · أحمر: FD',620,40,css('--muted'),'center',17,true);plot(g,M,[[x0,0],[x0,3]],css('--ink'),1.5,[3,4]);mark(g,M,x0,Math.min(3,Math.exp(-x0)),css('--muted'),7);if(x0>0.01)mark(g,M,x0,Math.min(3,1/(Math.exp(x0)-1)),css('--b'),7);mark(g,M,x0,1/(Math.exp(x0)+1),css('--r'),7);const fmt=v=>isFinite(v)&&v>=0?v.toFixed(4):'غير معرّف (ε ≤ μ)';
  R('r1a','MB: e^(−x) = '+Math.exp(-x0).toFixed(4));R('r1b','BE: 1/(eˣ − 1) = '+fmt(x0>0?1/(Math.exp(x0)-1):NaN));R('r1c','FD: 1/(eˣ + 1) = '+(1/(Math.exp(x0)+1)).toFixed(4));R('r1d',x0>3?'x ≫ 1: الإحصاءات الثلاث تتطابق (الحد الكلاسيكي)':'x صغير: تظهر الفروق الكمية');}
 function lab2(){const g=ctx('c2'),Tk=sl('i2t','o2t',v=>v.toFixed(0)),h=6.626e-34,c=3e8,k=1.380649e-23;const B=(l,T)=>2*h*c*c/Math.pow(l,5)/(Math.exp(h*c/(l*k*T))-1);const RJ=(l,T)=>2*c*k*T/Math.pow(l,4);
  const ym=B(2.898e-3/Tk,Tk)*1.2;const M=frame(g,90,555,1060,510,0,3000,0,ym/1e13,'λ (nm)','B_λ (×10¹³)');for(let l=380;l<=750;l+=4){g.fillStyle='hsla('+(270-(l-380)/370*270)+',90%,50%,.18)';g.fillRect(M.X(l),M.Y0-M.H,M.X(l+4)-M.X(l),M.H);}
@@ -201,7 +201,7 @@ document.querySelectorAll('[data-g3]').forEach(b=>b.addEventListener('click',()=
 function lab3(){const g=Ng('c3'),ink=Nc('--ink'),mu=Nc('--muted'),r=Nv('i3t','o3t',v=>v.toFixed(2)),ln=+N$('i3n').value,n=Math.pow(10,ln);N$('o3n').textContent=Nsci(n,2)+' m⁻³';
  const hb=1.0546e-34,kB=1.381e-23,m=G3[0]*1.6605e-27,Tc=3.3125*hb*hb*Math.pow(n,2/3)/(m*kB),f0=r<1?1-Math.pow(r,1.5):0;
  const F=Nfr(g,{x0:110,y0:530,w:520,h:440,xa:0,xb:2,ya:0,yb:1.05,xt:[0,0.5,1,1.5,2],yt:[0,0.5,1],xl:'T/T_c',yl:'N₀/N'});
- Npl(g,F,x=>x<1?1-Math.pow(x,1.5):0,0,2,300,Nc('--o'),3.5);Ndot(g,F.X(r),F.Y(f0),9,Nc('--b'));
+ Npl(g,F,x=>x<1?1-Math.pow(x,1.5):0,0,2,300,Nc('--o'),3.5);Ndot(g,F.X(r),F.Y(f0),9,Nc('--b'));{const lx=110,lw=520,ly=585,lo=-9,hi=1,p=t=>lx+(Math.max(lo,Math.min(hi,t))-lo)/(hi-lo)*lw;Nln(g,lx,ly,lx+lw,ly,mu,2);for(let e=lo;e<=hi;e+=2){Nln(g,p(e),ly-5,p(e),ly+5,mu,1.5);Ntx(g,'10^'+e+' K',p(e),ly+18,mu,'center',12);}Ndot(g,p(Math.log10(Tc)),ly,8,Nc('--r'));Ntx(g,'T_c يزداد مع الكثافة n',lx+lw,ly-10,Nc('--r'),'right',14);}
  const bx=720,by=90,bw=420,bh=400;g.strokeStyle=ink;g.lineWidth=2.5;g.strokeRect(bx,by,bw,bh);const t=Nnow(),N0=Math.round(160*f0);
  B3.forEach((p,i)=>{let x,y;if(i<N0){x=bx+bw/2+18*Math.cos(p[2]+t*0.3)*p[1];y=by+bh/2+18*Math.sin(p[2]+t*0.3)*p[1];}
   else{const sp=0.15*Math.sqrt(Math.max(r,0.05))*p[3];x=bx+10+(bw-20)*Math.abs(((p[0]+sp*t*Math.cos(p[2]))%2+2)%2-1);y=by+10+(bh-20)*Math.abs(((p[1]+sp*t*Math.sin(p[2]))%2+2)%2-1);}
