@@ -143,10 +143,10 @@ function chg(g,x,y,q,r){if(q===0||Math.abs(q)<1e-15){dot(g,x,y,r||14,'#9AA3B2');
 const ke=8.99e9;
 function lab1(){const g=ctx('c1'),q1=sl('i1a','o1a',v=>v.toFixed(1))*1e-6,q2=sl('i1b','o1b',v=>v.toFixed(1))*1e-6,r=sl('i1r','o1r',v=>v.toFixed(1))*1e-2,F=ke*Math.abs(q1*q2)/(r*r),att=q1*q2<0;
  $('r1a').textContent='F = k_e|q₁q₂|/r² = '+sci(F)+' N';$('r1b').textContent=q1*q2===0?'No force':(att?'Attraction':'Repulsion')+' — for hydrogen: F_e = 8.2×10⁻⁸ N and F_g = 3.6×10⁻⁴⁷ N';
- const c=600,d=Math.min(500,r*800+80);chg(g,c-d/2,250,q1,22);chg(g,c+d/2,250,q2,22);const L=Math.min(250,30+Math.log10(F+1e-12)*15+60);if(F>0){const s=att?1:-1;arrow(g,c-d/2,250,c-d/2+s*L,250,css('--o'),4);arrow(g,c+d/2,250,c+d/2-s*L,250,css('--o'),4);}
+ const c=600,d=80+r/(+$('i1r').max*1e-2)*900;/* separation drawn in proportion to r */chg(g,c-d/2,250,q1,22);chg(g,c+d/2,250,q2,22);const L=Math.min(250,30+Math.log10(F+1e-12)*15+60);if(F>0){const s=att?1:-1;arrow(g,c-d/2,250,c-d/2+s*L,250,css('--o'),4);arrow(g,c+d/2,250,c+d/2-s*L,250,css('--o'),4);}
  seg(g,c-d/2,360,c+d/2,360,css('--muted'),1.5,[6,6]);text(g,'r',c,390,css('--muted'),'center',22);}
 $('p2').onclick=()=>{const a=+$('i2d').value,q1=+$('i2a').value,q2=+$('i2b').value;$('i2x').value=(a*Math.sqrt(q2)/(Math.sqrt(q1)+Math.sqrt(q2))).toFixed(3);};
-function lab2(){const g=ctx('c2'),q1=sl('i2a','o2a',v=>v.toFixed(1)),q2=sl('i2b','o2b',v=>v.toFixed(1)),a=sl('i2d','o2d',v=>v.toFixed(2)),xs=Math.min(+$('i2x').value,a-0.005);$('o2x').textContent=xs.toFixed(3);
+function lab2(){const g=ctx('c2'),q1=sl('i2a','o2a',v=>v.toFixed(1)),q2=sl('i2b','o2b',v=>v.toFixed(1)),a=sl('i2d','o2d',v=>v.toFixed(2)),xs=(()=>{const e=$('i2x');e.max=(a-0.005).toFixed(3);if(+e.value>a-0.005)e.value=a-0.005;return +e.value;})();/* slider limited to the gap */$('o2x').textContent=xs.toFixed(3);
  const F2=ke*q2*1e-6/(xs*xs),F1=ke*q1*1e-6/((a-xs)**2),x0=a*Math.sqrt(q2)/(Math.sqrt(q1)+Math.sqrt(q2));$('r2a').textContent='x₀ = a√q₂/(√q₁ + √q₂) = '+x0.toFixed(3)+' m';$('r2b').textContent='(F₂ − F₁)/|q₃| = '+sci(F2-F1)+' N/C';
  const sc=1000/a,X=v=>100+v*sc;seg(g,60,300,1140,300,css('--muted'),2);chg(g,X(0),300,1,20);chg(g,X(a),300,1,24);chg(g,X(xs),300,-1,14);const sF=240/Math.max(F1,F2);arrow(g,X(xs),360,X(xs)-F2*sF,360,css('--b'),4);arrow(g,X(xs),400,X(xs)+F1*sF,400,css('--r'),4);seg(g,X(x0),200,X(x0),460,css('--ink'),1.5,[6,6]);
  text(g,'q₂',X(0),260,css('--ink'),'center',20);text(g,'q₁',X(a),255,css('--ink'),'center',20);text(g,'q₃',X(xs),268,css('--ink'),'center',20);text(g,'x₀',X(x0),190,css('--ink'),'center',20);}

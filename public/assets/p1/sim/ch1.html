@@ -155,7 +155,7 @@ function lab2(){const g=ctx('c2'),A=sl('i2a','o2a',v=>v.toFixed(1)),ta=sl('i2t',
  const cx=650,cy=300,sc=Math.min(7,270/Math.max(1,A+Bm));grid(g,cx,cy,5*sc,Math.ceil(560/(5*sc)),Math.ceil(300/(5*sc)),5,['x','y']);/* auto-scale so A + B fits */const a=[cx+Ax*sc,cy-Ay*sc],b=[a[0]+Bx*sc,a[1]-By*sc];arrow(g,cx,cy,a[0],a[1],css('--o'),4);arrow(g,a[0],a[1],b[0],b[1],css('--b'),4);arrow(g,cx,cy,b[0],b[1],css('--ink'),5);
  text(g,'A',(cx+a[0])/2+10,(cy+a[1])/2,css('--o'));text(g,'B',(a[0]+b[0])/2+10,(a[1]+b[1])/2,css('--b'));text(g,'R',(cx+b[0])/2-25,(cy+b[1])/2,css('--ink'));text(g,'N',cx+8,cy-245,css('--muted'),'left',20);}
 function lab3(){const g=ctx('c3'),A=sl('i3a','o3a',v=>v.toFixed(1)),th=sl('i3t','o3t',v=>v+'°'),Ax=A*Math.cos(th*deg),Ay=A*Math.sin(th*deg);
- $('r3a').textContent='Aₓ = A cosθ = '+Ax.toFixed(2);$('r3b').textContent='A_y = A sinθ = '+Ay.toFixed(2);$('r3c').textContent='A = '+Ax.toFixed(2)+' î + '+Ay.toFixed(2)+' ĵ';
+ $('r3a').textContent='Aₓ = A cosθ = '+Ax.toFixed(2);$('r3b').textContent='A_y = A sinθ = '+Ay.toFixed(2);$('r3c').textContent='A = '+Ax.toFixed(2)+' î '+(Ay<0?'− ':'+ ')+Math.abs(Ay).toFixed(2)+' ĵ';
  const cx=600,cy=300,sc=50;grid(g,cx,cy,sc,10,5,1,['x','y']);arrow(g,cx,cy,cx+Ax*sc,cy,css('--o'),5);arrow(g,cx+Ax*sc,cy,cx+Ax*sc,cy-Ay*sc,css('--b'),5);arrow(g,cx,cy,cx+Ax*sc,cy-Ay*sc,css('--ink'),5);
  text(g,'Ax',cx+Ax*sc/2,cy+(Ay>0?30:-12),css('--o'),'center');text(g,'Ay',cx+Ax*sc+(Ax>0?12:-12),cy-Ay*sc/2,css('--b'),Ax>0?'left':'right');}
 $('p4').onclick=()=>{$('i4ax').value=2;$('i4ay').value=2;$('i4bx').value=2;$('i4by').value=-4;};

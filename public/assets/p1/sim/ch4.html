@@ -194,7 +194,7 @@ function lab4(t){const c=$('c4').getContext('2d'),W=1200,H=600;c.clearRect(0,0,W
  $('r4a').textContent='T = Mg + f = '+T.toFixed(0)+' N';$('r4b').textContent='P = Tv = '+(P/1000).toFixed(1)+' kW = '+(P/746).toFixed(1)+' hp';
  const s0=20,s1=580,cx=300,cy=420-((reduce?0:t*0.001*v*45)%220);c.strokeStyle=css('--muted');c.lineWidth=3;c.beginPath();c.moveTo(170,s0);c.lineTo(170,s1);c.moveTo(430,s0);c.lineTo(430,s1);c.stroke();
  c.strokeStyle=css('--ink');c.lineWidth=2;c.beginPath();c.moveTo(cx,s0);c.lineTo(cx,cy-90);c.stroke();box(c,cx-90,cy-90,180,180);
- const sc=0.004;arrow(c,cx,cy-90,cx,cy-90-T*sc,css('--o'),6);arrow(c,cx-40,cy+90,cx-40,cy+90+M*g*sc,css('--b'),6);if(f>0)arrow(c,cx+40,cy+90,cx+40,cy+90+f*sc,css('--r'),6);
+ const sc=Math.min(0.004,110/Math.max(T,1));/* arrows stay on the canvas */arrow(c,cx,cy-90,cx,cy-90-T*sc,css('--o'),6);arrow(c,cx-40,cy+90,cx-40,cy+90+M*g*sc,css('--b'),6);if(f>0)arrow(c,cx+40,cy+90,cx+40,cy+90+f*sc,css('--r'),6);
  text(c,'T',cx+14,cy-110,css('--o'));text(c,'Mg',cx-60,cy+130,css('--b'),'right');text(c,'f',cx+56,cy+120,css('--r'));
  text(c,'a = 0',560,120,css('--ink'),'left',30);text(c,'P = T v',560,190,css('--ink'),'left',30);
  c.strokeStyle=css('--muted');c.lineWidth=2;c.strokeRect(560,260,580,40);c.fillStyle=css('--o');c.fillRect(560,260,Math.min(580,P/150000*580),40);text(c,'0',560,330,css('--muted'),'center',22);text(c,'150 kW',1140,330,css('--muted'),'center',22);}
