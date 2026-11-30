@@ -191,7 +191,10 @@ function lab4(){const g=$('c4').getContext('2d');g.clearRect(0,0,1200,600);const
  $('r4a').textContent='d ≈ (F/D) λ = '+sci(d)+' m,   d_Airy = 2.44 Fλ/D = '+sci(2.44*d)+' m';$('r4b').textContent='I ≈ P/(πd²/4) = '+sci(I)+' W/m²';
  const lx=420,y0=300,Dp=Math.min(240,D*1000),fx=lx+Math.min(600,F*1200+40),dp=Math.max(2,Math.min(60,d*1e6*4));g.fillStyle=wl(l*1e9);g.globalAlpha=.5;g.fillRect(40,y0-Dp/2,lx-40,Dp);
  g.beginPath();g.moveTo(lx,y0-Dp/2);g.lineTo(fx,y0-dp/2);g.lineTo(fx,y0+dp/2);g.lineTo(lx,y0+Dp/2);g.closePath();g.fill();g.globalAlpha=1;g.strokeStyle=css('--ink');g.lineWidth=3;g.beginPath();g.ellipse(lx,y0,18,Math.max(Dp/2+20,40),0,0,7);g.stroke();
- seg(g,lx,y0+Dp/2+50,fx,y0+Dp/2+50,css('--muted'),2);text(g,'F',(lx+fx)/2,y0+Dp/2+80,css('--muted'),'center',22);}
+ seg(g,lx,y0+Dp/2+50,fx,y0+Dp/2+50,css('--muted'),2);text(g,'F',(lx+fx)/2,y0+Dp/2+80,css('--muted'),'center',22);
+ const S0=4,S1=18,sx0=120,sx1=1140,ys=560,mxI=v=>sx0+(Math.max(S0,Math.min(S1,v))-S0)/(S1-S0)*(sx1-sx0);seg(g,sx0,ys,sx1,ys,css('--muted'),2);for(let k=S0;k<=S1;k+=2){seg(g,mxI(k),ys-8,mxI(k),ys+8,css('--muted'),2);text(g,'10^'+k,mxI(k),ys+30,css('--muted'),'center',15);}
+ const lI=Math.log10(I);g.fillStyle=css('--o');g.beginPath();g.arc(mxI(lI),ys,10,0,7);g.fill();text(g,'شدة البقعة I (W/m²)',sx0,ys-16,css('--muted'),'left',16,1);
+ g.fillStyle=wl(l*1e9);g.globalAlpha=Math.max(0.25,Math.min(1,(lI-S0)/(S1-S0)+0.2));g.beginPath();g.arc(fx,y0,Math.max(6,dp/2+6),0,7);g.fill();g.globalAlpha=1;}
 
 /* 5 brightness, B = P/(S Ω) and spectral brightness B/Δλ */
 $('p5a').onclick=()=>{$('i5p').value=40;$('i5s').value=Math.log10(700);$('i5o').value=Math.log10(Math.PI);$('i5w').value=Math.log10(0.1);};
@@ -202,6 +205,8 @@ function lab5(){const g=$('c5').getContext('2d');g.clearRect(0,0,1200,600);const
  const X0=80,X1=1120,mx=v=>X0+(v+2)/16*(X1-X0);seg(g,X0,400,X1,400,css('--muted'),2);for(let e=-2;e<=14;e+=2){seg(g,mx(e),390,mx(e),410,css('--muted'),2);text(g,'10^'+e,mx(e),440,css('--muted'),'center',18);}
  const lb=Math.log10(B);g.fillStyle=css('--o');g.fillRect(X0,330,Math.max(4,Math.min(X1-X0,mx(lb)-X0)),50);text(g,'log B',X0,310,css('--muted'),'left',20);
  const sunB=2e7;seg(g,mx(Math.log10(sunB)),300,mx(Math.log10(sunB)),420,css('--b'),3);text(g,'الشمس',mx(Math.log10(sunB)),290,css('--b'),'center',20,1);
+ const Y2=200,ma=v=>X0+(v+2)/22*(X1-X0);seg(g,X0,Y2,X1,Y2,css('--muted'),2);for(let e=-2;e<=20;e+=2){seg(g,ma(e),Y2-10,ma(e),Y2+10,css('--muted'),2);text(g,'10^'+e,ma(e),Y2+36,css('--muted'),'center',16);}
+ const lbl=Math.log10(B/dl);g.fillStyle=css('--b');g.fillRect(X0,Y2-70,Math.max(4,Math.min(X1-X0,ma(lbl)-X0)),50);text(g,'log Bλ = log(B/Δλ)',X0,Y2-80,css('--muted'),'left',20);
  text(g,'Ω = 4π تقريباً لمصدر يشع في كل الاتجاهات، و Ω = π لسطح يشع بانتظام في نصف فضاء',1120,540,css('--muted'),'right',18,1);}
 
 function loop(t){T=reduce?0:t/1000;({t1:lab1,t2:lab2,t3:lab3,t5:lab4,t4:lab5})[active]();requestAnimationFrame(loop);}requestAnimationFrame(loop);

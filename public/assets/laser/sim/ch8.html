@@ -107,7 +107,10 @@ function plot(g,arr,x0,y0,w,hh,col,mx){const m=mx||Math.max(...arr,1e-12);g.begi
 
 $('p1a').onclick=()=>{$('i1t').value=6.67;};$('p1b').onclick=()=>{$('i1t').value=2560000;};
 function lab1(){const g=ctx('c1'),t=sl('i1t','o1t',v=>sci(v)),d=c0*t*1e-6/2;$('r1a').textContent='d = ct/2 = '+sci(d)+' m';$('r1b').textContent='= '+sci(d/1000)+' km';const u=reduce?0.5:(T*0.3)%1,p=u<0.5?u*2:2-u*2;
- g.fillStyle=css('--fill');g.fillRect(60,250,80,100);g.fillRect(1060,150,80,300);dot(g,140+p*920,u<0.5?285:315,10,css('--r'));}
+ const D0=0,D1=9,xa=200,xb=1120,mxd=v=>xa+(Math.max(D0,Math.min(D1,v))-D0)/(D1-D0)*(xb-xa),tx=mxd(Math.log10(d));
+ g.fillStyle=css('--fill');g.fillRect(60,250,80,100);text(g,'الليزر',100,240,css('--muted'),'center',16,1);g.fillRect(tx,150,30,300);text(g,'الهدف',tx+15,140,css('--muted'),'center',16,1);dot(g,140+p*(tx-140),u<0.5?285:315,10,css('--r'));
+ seg(g,xa,520,xb,520,css('--muted'),2);for(let k=D0;k<=D1;k++){seg(g,mxd(k),512,mxd(k),528,css('--muted'),2);text(g,'10^'+k,mxd(k),552,css('--muted'),'center',15);}text(g,'المسافة d (m) — مقياس لوغاريتمي',xb,585,css('--muted'),'right',16,1);
+ const mn=mxd(Math.log10(3.84e8));seg(g,mn,500,mn,540,css('--b'),2);text(g,'القمر',mn,495,css('--b'),'center',15,1);dot(g,tx+15,520,8,css('--o'));}
 function lab2(){const g=ctx('c2'),n1=sl('i2a','o2a',v=>v.toFixed(3)),n2=sl('i2b','o2b',v=>v.toFixed(3));if(n2>=n1){$('r2a').textContent='لا يحدث انعكاس كلي: يجب أن يكون n₂ < n₁';$('r2a').className='';$('r2b').textContent='';$('r2c').textContent='';return;}
  const tc=Math.asin(n2/n1),NA=Math.sqrt(n1*n1-n2*n2),ta=Math.asin(Math.min(1,NA));$('r2a').className='eq';$('r2a').textContent='θc = asin(n₂/n₁) = '+(tc*180/Math.PI).toFixed(2)+'°';$('r2b').textContent='NA = √(n₁² − n₂²) = '+NA.toFixed(3);$('r2c').textContent='زاوية القبول = '+(ta*180/Math.PI).toFixed(2)+'°';
  g.fillStyle='rgba(31,91,214,.12)';g.fillRect(60,180,1080,240);g.fillStyle='rgba(31,91,214,.28)';g.fillRect(60,240,1080,120);const a=Math.PI/2-tc;let px=60,py=300,dir=-1;g.beginPath();g.moveTo(px,py);while(px<1140){const nx=px+60/Math.tan(a)*(px===60?1:2);const ny=dir<0?240:360;g.lineTo(Math.min(1140,nx),ny);px=nx;py=ny;dir=-dir;}g.strokeStyle=css('--r');g.lineWidth=3;g.stroke();}

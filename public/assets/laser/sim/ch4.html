@@ -178,18 +178,27 @@ function lab5(){const g=Ng('c5'),lam=Math.pow(10,+N$('i5l').value)*1e-9,w0=Math.
  Nro('r5a','z_R = πw₀²/λ = '+Nlen(zR)+' ؛  θ = λ/(πw₀) = '+Nsci(th*1e3)+' mrad');
  Nro('r5b','عند z = '+Nlen(z)+':  w = '+Nlen(wz)+' ،  R = '+(isFinite(Rz)?Nlen(Rz):'∞ (جبهة مستوية)'));
  Nro('r5c','بعد عدسة f = '+(f*1e3).toFixed(0)+' mm:  w_f ≈ λf/(πw₀) = '+Nlen(wf)+(f>0.3*zR?' ؛ تنبيه: التقريب يتطلب f ≪ z_R':''));
- const ink=Nc('--ink'),mu=Nc('--muted'),cx=600,cy=200,sx=130,sy=36,col=Nwl2rgb(lam*1e9)||Nc('--r');
- g.save();g.beginPath();for(let i=0;i<=200;i++){const u=-4+8*i/200;g.lineTo(cx+u*sx,cy-sy*Math.sqrt(1+u*u));}for(let i=200;i>=0;i--){const u=-4+8*i/200;g.lineTo(cx+u*sx,cy+sy*Math.sqrt(1+u*u));}g.closePath();g.globalAlpha=0.22;g.fillStyle=col;g.fill();g.globalAlpha=1;g.strokeStyle=col;g.lineWidth=2.5;g.stroke();g.restore();
- Nln(g,cx-4*sx,cy-4*sy,cx+4*sx,cy+4*sy,mu,1.5,[6,6]);Nln(g,cx-4*sx,cy+4*sy,cx+4*sx,cy-4*sy,mu,1.5,[6,6]);Nln(g,cx-4*sx,cy,cx+4*sx,cy,Nc('--grid'),1);
- [-1,1].forEach(s=>{Nln(g,cx+s*sx,cy-90,cx+s*sx,cy+90,Nc('--b'),2,[4,5]);Ntx(g,s>0?'+z_R':'−z_R',cx+s*sx,cy+112,Nc('--b'),'center',18);});
- Nar(g,cx,cy,cx,cy-sy,ink,2);Ntx(g,'w₀',cx+8,cy-10,ink,'left',20);Ntx(g,'√2 w₀',cx-sx-8,cy-sy*1.41-6,Nc('--b'),'right',16);
- [1.5,2.5,3.5].forEach(u=>[-1,1].forEach(s=>{const Rp=(u*(1+1/(u*u)))*sx*0.55,hh=sy*Math.sqrt(1+u*u)*0.9,x=cx+s*u*sx;g.beginPath();for(let k=-10;k<=10;k++){const yy=hh*k/10;g.lineTo(x-s*(Rp-Math.sqrt(Math.max(0,Rp*Rp-yy*yy))),cy+yy);}g.strokeStyle=mu;g.lineWidth=1.2;g.stroke();}));
- const zx=cx+Math.min(4,zr)*sx;Nln(g,zx,cy-sy*Math.sqrt(1+zr*zr)-14,zx,cy+sy*Math.sqrt(1+zr*zr)+14,Nc('--o'),3);Ntx(g,'z',zx,cy-sy*Math.sqrt(1+zr*zr)-20,Nc('--o'),'center',18);
- Ntx(g,'تباعد الحزمة وجبهات الموجة (رسم توضيحي غير متناسب المقاييس)',1160,36,mu,'right',16,1);
- const F=Nfr(g,{x0:140,y0:570,w:920,h:170,xa:-5,xb:5,ya:0,yb:1.05,xt:[-4,-2,0,2,4],yt:[0,0.5,1],xf:v=>v===0?'0':v+'w₀',xl:'البعد عن المحور r',xr:1,yl:'I(r)/I(0, z=0)',yr:0});
- const rho=wz/w0;Npl(g,F,r=>Math.exp(-2*r*r),-5,5,300,mu,1.5,[5,5]);Npl(g,F,r=>Math.exp(-2*r*r/(rho*rho))/(rho*rho),-5,5,300,Nc('--o'),3);
- Nln(g,F.X(-rho),F.Y(0),F.X(-rho),F.Y(0.135/(rho*rho)+0.12),Nc('--b'),1.5,[4,4]);Nln(g,F.X(rho),F.Y(0),F.X(rho),F.Y(0.135/(rho*rho)+0.12),Nc('--b'),1.5,[4,4]);
- Ntx(g,'داخل ±w تمر 86.5% من القدرة',1060,420,Nc('--b'),'right',17,1);}
+ const ink=Nc('--ink'),mu=Nc('--muted'),col=Nwl2rgb(lam*1e9)||Nc('--r');
+ const nice=v=>{const e=Math.pow(10,Math.floor(Math.log10(v))),m=v/e;return (m<=1?1:m<=2?2:m<=5?5:10)*e;};
+ // upper panel: real axes (z in length units, w in length units) so λ, w0 change z_R and θ visibly
+ const cx=600,cy=180,PX=480,PY=125,Zh=nice(4*zR),Wh=nice(w0*Math.sqrt(1+(Zh/zR)**2)),sx=PX/Zh,sy=PY/Wh,wf_=z=>w0*Math.sqrt(1+(z/zR)**2);
+ g.save();g.beginPath();for(let i=0;i<=240;i++){const z=-Zh+2*Zh*i/240;g.lineTo(cx+z*sx,cy-wf_(z)*sy);}for(let i=240;i>=0;i--){const z=-Zh+2*Zh*i/240;g.lineTo(cx+z*sx,cy+wf_(z)*sy);}g.closePath();g.globalAlpha=0.22;g.fillStyle=col;g.fill();g.globalAlpha=1;g.strokeStyle=col;g.lineWidth=2.5;g.stroke();g.restore();
+ const ay=Math.min(PY+10,th*Zh*sy),axz=ay/(th*sy);Nln(g,cx-axz*sx,cy-ay,cx+axz*sx,cy+ay,mu,1.5,[6,6]);Nln(g,cx-axz*sx,cy+ay,cx+axz*sx,cy-ay,mu,1.5,[6,6]);Nln(g,cx-PX,cy,cx+PX,cy,Nc('--grid'),1);
+ [-1,1].forEach(s=>{Nln(g,cx+s*zR*sx,cy-PY-10,cx+s*zR*sx,cy+PY+10,Nc('--b'),2,[4,5]);Ntx(g,s>0?'+z_R':'−z_R',cx+s*zR*sx,cy-PY-16,Nc('--b'),'center',18);});
+ Nar(g,cx,cy,cx,cy-w0*sy,ink,2);Ntx(g,'w₀',cx+8,cy-w0*sy/2,ink,'left',20);
+ if(zR*sx>=40)[1.5,2.5,3.5].forEach(u=>{if(u*zR>Zh)return;const z=u*zR,Rm=z*(1+1/(u*u)),hh=wf_(z)*0.9;[-1,1].forEach(s=>{g.beginPath();for(let k=-10;k<=10;k++){const yy=hh*k/10;g.lineTo(cx+s*z*sx-s*(Rm-Math.sqrt(Math.max(0,Rm*Rm-yy*yy)))*sx,cy+yy*sy);}g.strokeStyle=mu;g.lineWidth=1.2;g.stroke();});});
+ const zx=cx+Math.min(Zh,z)*sx,wz_=wf_(Math.min(Zh,z))*sy;Nln(g,zx,cy-wz_-14,zx,cy+wz_+14,Nc('--o'),3);Ntx(g,'z',zx,cy+wz_+34,Nc('--o'),'center',18);
+ [-1,-0.5,0,0.5,1].forEach(k=>{const x=cx+k*PX;Nln(g,x,cy+PY+4,x,cy+PY+12,mu,2);Ntx(g,k===0?'0':(k<0?'−':'')+Nlen(Math.abs(k)*Zh),x,cy+PY+32,mu,'center',15);});
+ Ntx(g,'z',1130,cy+PY+32,mu,'left',16);Ntx(g,'نصف العرض الرأسي = '+Nlen(Wh)+' ؛ المحور الأفقي بمقياس مختلف',1160,30,mu,'right',15,1);
+ // lower-left: intensity profile at z (absolute r); lower-right: focused spot after lens f (absolute r)
+ const Rh=nice(2.2*Math.max(w0,wz)),rho=wz/w0;
+ const F=Nfr(g,{x0:110,y0:560,w:560,h:150,xa:-Rh,xb:Rh,ya:0,yb:1.05,xt:[-Rh,-Rh/2,0,Rh/2,Rh],yt:[0,0.5,1],xf:v=>v===0?'0':(v<0?'−':'')+Nlen(Math.abs(v)),xl:'r',xr:0,yl:'I(r)/I(0, z=0)',yr:0});
+ Npl(g,F,r=>Math.exp(-2*r*r/(w0*w0)),-Rh,Rh,400,mu,1.5,[5,5]);Npl(g,F,r=>Math.exp(-2*r*r/(wz*wz))/(rho*rho),-Rh,Rh,400,Nc('--o'),3);
+ Nln(g,F.X(-wz),F.Y(0),F.X(-wz),F.Y(Math.min(1,0.135/(rho*rho)+0.12)),Nc('--b'),1.5,[4,4]);Nln(g,F.X(wz),F.Y(0),F.X(wz),F.Y(Math.min(1,0.135/(rho*rho)+0.12)),Nc('--b'),1.5,[4,4]);
+ Ntx(g,'متقطع: عند z = 0 ؛ متصل: عند z (داخل ±w تمر 86.5%)',670,372,mu,'right',15,1);
+ const Rf=nice(2.2*w0),F2=Nfr(g,{x0:780,y0:560,w:370,h:150,xa:-Rf,xb:Rf,ya:0,yb:1.05,xt:[-Rf,0,Rf],yt:[0,1],xf:v=>v===0?'0':(v<0?'−':'')+Nlen(Math.abs(v)),xl:'r',xr:0});
+ Npl(g,F2,r=>Math.exp(-2*r*r/(w0*w0)),-Rf,Rf,300,mu,1.5,[5,5]);Npl(g,F2,r=>Math.exp(-2*r*r/(wf*wf)),-Rf,Rf,1200,Nc('--r'),2.5);
+ Ntx(g,'البقعة في البؤرة w_f (مطبّعة) مقابل w₀',1150,372,mu,'right',15,1);}
 
 /* 6 المضخِّم والمذبذب وتشبّع الكسب */
 let M6=0;Npick('[data-a6]',b=>{M6=+b.dataset.a6;});
