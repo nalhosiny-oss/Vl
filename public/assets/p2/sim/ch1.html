@@ -91,7 +91,7 @@ html.vl-solo #vlFS,html.vl-solo #vlLaunch{display:none!important}
 <label><span>Rod length L (cm)</span> <b id="o1L"></b></label><input id="i1L" type="range" min="2" max="40" step="0.5" value="14">
 <label><span>Distance of P from rod centre d (cm)</span> <b id="o1d"></b></label><input id="i1d" type="range" min="1" max="100" step="0.5" value="36">
 <label><span>Number of elements N</span> <b id="o1n"></b></label><input id="i1n" type="range" min="1" max="60" step="1" value="8">
-<div class="row"><button class="btn" type="button" id="p1">Exercise values (22 μC, 14 cm, 36 cm)</button></div>
+<div class="row"><button class="btn" type="button" id="p1">Exercise values (−22 μC, 14 cm, 36 cm)</button></div>
 <div class="readout"><span class="eq" id="r1a"></span><span class="eq" id="r1b"></span><span class="eq" id="r1c"></span><span id="r1d"></span></div>
 <div class="task"><h3>Question</h3>Increase N from 1 to 60. Why does the sum of the elements approach the exact integral? Now make d much larger than L: which simple formula does E approach, and why?</div></div></section>
 
@@ -159,7 +159,7 @@ function axes(g,x0,y0,x1,y1){seg(g,x0,y1,x1,y1,css('--muted'),2);seg(g,x0,y0,x0,
 const ke=8.99e9,PI=Math.PI;
 
 /* ---------- 1. Charged rod ---------- */
-$('p1').onclick=()=>{$('i1q').value=22;$('i1L').value=14;$('i1d').value=36;};
+$('p1').onclick=()=>{$('i1q').value=-22;$('i1L').value=14;$('i1d').value=36;};
 function NICE(v){v=Math.abs(v);if(!(v>0)||!isFinite(v))return 1;const e=Math.pow(10,Math.floor(Math.log10(v))),m=v/e;return (m<=1?1:m<=2?2:m<=5?5:10)*e;}
 function gauge(g,x,y,w,lab,v,lo,hi,col){const p=t=>x+(Math.max(lo,Math.min(hi,t))-lo)/(hi-lo)*w;seg(g,x,y,x+w,y,css('--muted'),2);for(let e=Math.ceil(lo);e<=hi;e++){seg(g,p(e),y-5,p(e),y+5,css('--muted'),1.5);text(g,'10'+String(e).replace('-','⁻').split('').map(c=>'⁰¹²³⁴⁵⁶⁷⁸⁹'['0123456789'.indexOf(c)]||c).join(''),p(e),y+22,css('--muted'),'center',13);}const lv=v>0?Math.log10(v):lo;dot(g,p(lv),y,8,col||css('--o'));text(g,lab+' = '+sci(v,3),x,y-12,col||css('--o'),'left',16);}
 function lab1(){const g=ctx('c1');const Qu=sl('i1q','o1q',v=>v.toFixed(1)),Lc=sl('i1L','o1L',v=>v.toFixed(1)),N=sl('i1n','o1n');
@@ -213,7 +213,7 @@ function lab2(){const g=ctx('c2');const Qu=sl('i2q','o2q',v=>v.toFixed(0)),ac=sl
  axes(g,X0,Y0,X1,Y1);const px=t=>X0+t/xmax*(X1-X0),py=v=>Y1-v/ymax*(Y1-Y0);
  g.strokeStyle=css('--b');g.lineWidth=3;g.beginPath();for(let i=0;i<=300;i++){const t=xmax*i/300;i?g.lineTo(px(t),py(f(t))):g.moveTo(px(t),py(f(t)));}g.stroke();
  seg(g,px(xm),Y0,px(xm),Y1,css('--g'),1.5,[6,6]);text(g,'a/√2',px(xm),Y1+26,css('--g'),'center',18);
- dot(g,px(x),py(Math.abs(E)),8,css('--o'));text(g,'|E|',X0+8,Y0-14,css('--ink'),'left',20);text(g,'x',X1,Y1+26,css('--ink'),'right',20);text(g,xmax*100>=10?(xmax*100).toFixed(0)+' cm':(xmax*100).toFixed(1)+' cm',X1,Y1+50,css('--muted'),'right',16);}
+ dot(g,px(x),py(Math.abs(E)),8,css('--o'));text(g,'|E|',X0+8,Y0-14,css('--ink'),'left',20);text(g,'x',X1,Y1+26,css('--ink'),'right',20);g.direction='ltr';for(let k=1;k<=4;k++){const v=ymax/1.15*k/4;seg(g,X0-6,py(v),X0,py(v),css('--muted'),1.5);text(g,sci(v,1),X0-8,py(v)+5,css('--muted'),'right',13);}for(let k=1;k<=4;k++){const t=xmax*k/4;seg(g,px(t),Y1,px(t),Y1+6,css('--muted'),1.5);text(g,(t*100).toPrecision(2),px(t),Y1+44,css('--muted'),'center',14);}text(g,'x (cm), |E| (N/C)',X1,Y1+66,css('--muted'),'right',15);}
 
 /* ---------- 3. Charged disk ---------- */
 document.querySelectorAll('[data-x3]').forEach(b=>b.onclick=()=>{$('i3x').value=b.dataset.x3;});
@@ -293,7 +293,7 @@ function lab5(now){const g=ctx('c5');const E=sl('i5e','o5e'),q=pt==='e'?-1.6e-19
   const tt=l/vi,y=0.5*a*tt*tt,vy=a*tt,hit=y>gap/2,th=Math.atan2(vy,vi)*180/PI;let xh=l;if(hit){xh=vi*Math.sqrt(gap/a);}
   $('r5a').textContent='a = |q|E/m = '+sci(a)+' m/s²';$('r5b').textContent='t = ℓ/vᵢ = '+sci(tt)+' s';
   $('r5c').textContent=hit?'Hits the plate at x = '+sci(xh*100)+' cm':'Deflection y = ½at² = '+sci(y*100)+' cm';
-  $('r5d').textContent=hit?'(the gap is only '+(gap*100).toFixed(1)+' cm)':'Exit angle = '+th.toFixed(1)+'° below/above the axis';
+  $('r5d').textContent=hit?'(the gap is only '+(gap*100).toFixed(1)+' cm)':'Exit angle = '+th.toFixed(1)+'° '+(pt==='e'?'above the axis (toward the + plate)':'below the axis (toward the − plate)');
   const X0=200,X1=1000,Yt=110,Yb=490,cy=300,sx=(X1-X0)/l,sy=(Yb-Yt)/gap,up=pt==='e'?-1:1; // + plate top, E downward; electron goes up
   g.fillStyle=css('--r');g.fillRect(X0,Yt-14,X1-X0,14);g.fillStyle=css('--b');g.fillRect(X0,Yb,X1-X0,14);
   text(g,'+ + + + + + + + +',600,Yt-24,css('--r'),'center',22);text(g,'− − − − − − − − −',600,Yb+44,css('--b'),'center',22);

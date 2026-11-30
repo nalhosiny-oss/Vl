@@ -153,7 +153,7 @@ function NICE(v){v=Math.abs(v);if(!(v>0)||!isFinite(v))return 1;const e=Math.pow
 function gauge(g,x,y,w,lab,v,lo,hi,col){const p=t=>x+(Math.max(lo,Math.min(hi,t))-lo)/(hi-lo)*w;seg(g,x,y,x+w,y,css('--muted'),2);for(let e=Math.ceil(lo);e<=hi;e++){seg(g,p(e),y-5,p(e),y+5,css('--muted'),1.5);text(g,'10'+String(e).replace('-','⁻').split('').map(c=>'⁰¹²³⁴⁵⁶⁷⁸⁹'['0123456789'.indexOf(c)]||c).join(''),p(e),y+22,css('--muted'),'center',13);}const lv=v>0?Math.log10(v):lo;dot(g,p(lv),y,8,col||css('--o'));text(g,lab+' = '+sci(v,3),x,y-12,col||css('--o'),'left',16);}
 function plotXY(g,X0,Y0,X1,Y1,fns,xmin,xmax,ymin,ymax,cols,lw){axes(g,X0,Y0,X1,Y1);if(ymin<0&&ymax>0){const yz=Y1-(0-ymin)/(ymax-ymin)*(Y1-Y0);seg(g,X0,yz,X1,yz,css('--muted'),1,[4,4]);}
  fns.forEach((f,k)=>{g.strokeStyle=cols[k];g.lineWidth=lw||3;g.beginPath();let st=false;for(let i=0;i<=400;i++){const x=xmin+(xmax-xmin)*i/400,v=f(x);if(!isFinite(v)||v>ymax*1.02||v<ymin-(ymax-ymin)*0.02){st=false;continue;}const px=X0+(x-xmin)/(xmax-xmin)*(X1-X0),py=Y1-(v-ymin)/(ymax-ymin)*(Y1-Y0);st?g.lineTo(px,py):g.moveTo(px,py);st=true;}g.stroke();});
- for(let k=0;k<=4;k++){const v=ymin+(ymax-ymin)*k/4,yy=Y1-(v-ymin)/(ymax-ymin)*(Y1-Y0);seg(g,X0-6,yy,X0,yy,css('--muted'),1.5);text(g,Math.abs(v)<(ymax-ymin)*1e-6?'0':sci(v,1),X0-8,yy+5,css('--muted'),'right',13);}
+ for(let k=0;k<=4;k++){const v=ymin+(ymax-ymin)*k/4,yy=Y1-(v-ymin)/(ymax-ymin)*(Y1-Y0);seg(g,X0-6,yy,X0,yy,css('--muted'),1.5);text(g,Math.abs(v)<(ymax-ymin)*1e-6?'0':sci(v,2),X0-8,yy+5,css('--muted'),'right',13);}
  return {px:x=>X0+(x-xmin)/(xmax-xmin)*(X1-X0),py:v=>Y1-(v-ymin)/(ymax-ymin)*(Y1-Y0)};}
 function setPressed(sel,b){document.querySelectorAll(sel).forEach(x=>x.setAttribute('aria-pressed',x===b));}
 function curArrows(g,cx,cy,hw,hh,cw,col){/* current arrows around a rectangle, cw = clockwise on screen */const s=cw?1:-1;
@@ -166,7 +166,7 @@ function lab1(now){const g=ctx('c1');const N=sl('i1n','o1n'),s=sl('i1s','o1s')/1
  const tc=(reduce?0.5:((now/1000)*0.18)%1)*tmax,Bt=Bf(tc),emf=-N*A*dB(tc),emfmax=m1==='ramp'?N*A*Bm/tt:N*A*Bm*2*PI/tt;
  $('r1a').textContent=m1==='ramp'?'|ε| = NA ΔB/Δt = '+sci(emfmax,3)+' V  (while B changes)':'ε_max = NAB_max ω = '+sci(emfmax,3)+' V';
  $('r1b').textContent='I = |ε|/R = '+sci(emfmax/R,3)+' A;  A = '+sci(A,3)+' m²';
- $('r1c').textContent=Math.abs(emf)<1e-9*emfmax+1e-12?'B is not changing now: no emf.':(dB(tc)*1>0?'B out of the page is growing: the induced current flows clockwise (its field points into the page).':'B out of the page is shrinking: the induced current flows counterclockwise.');
+ $('r1c').textContent=Math.abs(emf)<1e-9*emfmax+1e-12?'B is not changing now: no emf.':(dB(tc)>0?(Bt>=0?'B out of the page is growing':'B into the page is shrinking')+': the induced current flows clockwise (its field points into the page).':(Bt>0?'B out of the page is shrinking':'B into the page is growing')+': the induced current flows counterclockwise (its field points out of the page).');
  const cx=230,cy=290,h=150;g.fillStyle='rgba(31,91,214,0.06)';g.fillRect(cx-h,cy-h,2*h,2*h);
  const sz=Math.min(11,Math.abs(Bt)/Bm*11);if(sz>1)for(let x=cx-h+30;x<cx+h;x+=60)for(let y=cy-h+30;y<cy+h;y+=60)(Bt>0?osym:xsym)(g,x,y,sz,css('--b'),1.5);
  g.strokeStyle=css('--o');g.lineWidth=6;g.strokeRect(cx-h,cy-h,2*h,2*h);if(Math.abs(emf)>emfmax*0.02)curArrows(g,cx,cy,h,h,emf<0,css('--r'));
@@ -181,7 +181,7 @@ function lab2(now){const g=ctx('c2');const w=sl('i2w','o2w',x=>x.toFixed(1));con
  const zc=t=>2.2+1.4*Math.cos(t),Rl=1,phi=t=>(pole==='N'?1:-1)/Math.pow(Rl*Rl+zc(t)**2,1.5),z=zc(t2),em=-(phi(t2+1e-3)-phi(t2-1e-3))/2e-3*w;
  hist.push(em);if(hist.length>300)hist.shift();
  const moving=Math.abs(Math.sin(t2))>0.05;
- $('r2a').textContent='The magnet is '+(moving?(Math.sin(t2)>0?'moving toward':'moving away from'):'momentarily at rest near')+' the loop.';
+ $('r2a').textContent='The magnet is '+(moving?(Math.sin(t2)>0?'moving toward':'moving away from'):(Math.cos(t2)>0?'momentarily at rest far from':'momentarily at rest near'))+' the loop.';
  const Bind=em>0?1:-1; // sign of induced field along +x (toward the loop's far side)
  $('r2b').textContent=Math.abs(em)<0.02?'Flux not changing: no induced current.':'The loop’s face toward the magnet acts as '+((Bind<0)?'an N':'an S')+' pole.';
  $('r2c').textContent=Math.abs(em)<0.02?'':(Math.sin(t2)>0?'Approaching: like poles face each other, the loop repels the magnet.':'Receding: unlike poles face each other, the loop attracts the magnet back.')+' Lenz: the induced current opposes the change.';
