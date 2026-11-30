@@ -95,7 +95,7 @@ function Plot(cv,x0,x1,y0,y1,opt={}){const g=cv.getContext('2d'),W=cv.width,H=cv
  ticks(x0,x1,lx).forEach(v=>{const p=tx(v);g.beginPath();g.moveTo(p,T);g.lineTo(p,T+h);g.stroke();g.fillText(lab(v),p,T+h+20);});
  g.textAlign='right';ticks(y0,y1,ly).forEach(v=>{const p=ty(v);g.beginPath();g.moveTo(L,p);g.lineTo(L+w,p);g.stroke();g.fillText(lab(v),L-6,p+5);});
  g.strokeStyle=C.mut;g.strokeRect(L,T,w,h);
- if(opt.xl){g.textAlign='center';g.fillStyle=C.mut;g.fillText(opt.xl,L+w/2,H-8);}if(opt.yl){g.save();g.translate(16,T+h/2);g.rotate(-Math.PI/2);g.textAlign='center';g.fillText(opt.yl,0,0);g.restore();}
+ if(opt.xl){g.textAlign='center';g.fillStyle=C.mut;g.fillText(opt.xl,L+w/2,H-8);}if(opt.yl){g.save();g.translate(Math.max(16,L-52),T+h/2);/* y-title next to its own panel */g.rotate(-Math.PI/2);g.textAlign='center';g.fillText(opt.yl,0,0);g.restore();}
  const P={g,tx,ty,L,T,w,h,
   line(xs,ys,col,lw=2.2,dash){g.save();g.beginPath();g.rect(L,T,w,h);g.clip();g.strokeStyle=col;g.lineWidth=lw;g.setLineDash(dash||[]);g.beginPath();let pen=false;xs.forEach((x,i)=>{const y=ys[i];if(!isFinite(y)||(ly&&y<=0)){pen=false;return;}pen?g.lineTo(tx(x),ty(y)):g.moveTo(tx(x),ty(y));pen=true;});g.stroke();g.restore();},
   fn(f,col,lw,dash,n=400){const xs=[],ys=[];for(let i=0;i<=n;i++){const x=x0+(x1-x0)*i/n;xs.push(x);ys.push(f(x));}P.line(xs,ys,col,lw,dash);},

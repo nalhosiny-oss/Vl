@@ -330,7 +330,7 @@ function polyfitA(x,y,n){if(x.length!==y.length)err('X and Y vectors must be the
 /* ---------------- display ---------------- */
 const W={fmt:'short',out:s=>{},warn:s=>W.out(s+'\n'),plot:null,hold:false};
 function fnum(v,mode){if(Number.isNaN(v))return 'NaN';if(v===Infinity)return 'Inf';if(v===-Infinity)return '-Inf';
- switch(mode){case 'long':return (Math.abs(v)>=1e5||(v!==0&&Math.abs(v)<1e-3))?expo(v,15):v.toFixed(15).replace(/^(-?\d+\.\d{15})\d*/,'$1');
+ switch(mode){case 'long':return (Math.abs(v)>=1e3||(v!==0&&Math.abs(v)<1e-3))?expo(v,15):v.toFixed(15).replace(/^(-?\d+\.\d{15})\d*/,'$1');
   case 'shortE':return expo(v,4);case 'longE':return expo(v,15);case 'bank':return v.toFixed(2);case 'rat':return rat(v);
   case 'shortG':return (+v.toPrecision(5)).toString();case 'longG':return (+v.toPrecision(15)).toString();
   default:return (Math.abs(v)>=1e5||(v!==0&&Math.abs(v)<1e-3))?expo(v,4):v.toFixed(4);}}
@@ -469,11 +469,12 @@ function minmax(a,nout,big){if(a.length>=2&&numel(a[1])>0){return bcast(a[0],a[1
  const x=num(a[0]);const vec=x.r===1||x.c===1;const cols=vec?[Array.from(x.d)]:[...Array(x.c).keys()].map(j=>Array.from(x.d.slice(j*x.r,(j+1)*x.r)));
  const v=[],ix=[];cols.forEach(c=>{let k=0;c.forEach((y,i)=>{if(big?y>c[k]:y<c[k])k=i;});v.push(c[k]);ix.push(k+1);});return nout>1?[rowv(v),rowv(ix)]:rowv(v);}
 function zfill(a,v){let r,c;if(!a.length){r=c=1;}else if(a.length===1){const s=num(a[0]);if(s.r*s.c===2){r=s.d[0];c=s.d[1];}else r=c=scal(s);}else{r=scal(a[0]);c=scal(a[1]);}const m=M(r,c);m.d.fill(v);return m;}
-function fz(f,x0,self){const F=x=>scal(self.apply(f,[S(x)]));let a,b;const X=num(x0);if(X.r*X.c===2){a=X.d[0];b=X.d[1];}else{const x=X.d[0];let dx=x?Math.abs(x)/50:0.02;a=x;b=x;let fa=F(a),fb=fa;for(let k=0;k<60&&fa*fb>0;k++){a=x-dx;b=x+dx;fa=F(a);fb=F(b);dx*=1.6;}if(fa*fb>0)err('fzero: could not find a sign change around the starting point.');}
+function fz(f,x0,self){const F=x=>scal(self.apply(f,[S(x)]));let a,b;const X=num(x0);if(X.r*X.c===2){a=X.d[0];b=X.d[1];}else{const x=X.d[0];/* MATLAB-like bracket search: dx = x0/50, growing by √2 on both sides */let dx=x?Math.abs(x)/50:1/50;a=x;b=x;let fa=F(a),fb=fa;if(fa===0)return x;for(let k=0;k<120&&fa*fb>0;k++){a=x-dx;b=x+dx;fa=F(a);fb=F(b);dx*=Math.SQRT2;}if(fa*fb>0)err('fzero: could not find a sign change around the starting point.');}
  let fa=F(a),fb=F(b);if(fa===0)return a;if(fb===0)return b;if(fa*fb>0)err('fzero: the function values at the interval endpoints must differ in sign.');for(let i=0;i<200;i++){const m=(a+b)/2,fm=F(m);if(fm===0||Math.abs(b-a)<1e-15*Math.max(1,Math.abs(m)))return m;if(fa*fm<0){b=m;fb=fm;}else{a=m;fa=fm;}}return (a+b)/2;}
 function integ(f,a,b,self){const F=x=>scal(self.apply(f,[S(x)]));const simp=(a,b,fa,fm,fb)=>(b-a)/6*(fa+4*fm+fb);
  const rec=(a,b,fa,fm,fb,whole,eps,d)=>{const m=(a+b)/2,lm=(a+m)/2,rm=(m+b)/2,flm=F(lm),frm=F(rm);const L=simp(a,m,fa,flm,fm),R=simp(m,b,fm,frm,fb);if(d>40||Math.abs(L+R-whole)<=15*eps)return L+R+(L+R-whole)/15;return rec(a,m,fa,flm,fm,L,eps/2,d+1)+rec(m,b,fm,frm,fb,R,eps/2,d+1);};
  const fa=F(a),fb=F(b),fm=F((a+b)/2);return rec(a,b,fa,fm,fb,simp(a,b,fa,fm,fb),1e-10,0);}
+/* minimal TeX interpreter for labels (\\pi, \\alpha, ^{..}, _{..}) */const TEXG={alpha:'α',beta:'β',gamma:'γ',delta:'δ',epsilon:'ε',theta:'θ',lambda:'λ',mu:'μ',nu:'ν',pi:'π',rho:'ρ',sigma:'σ',tau:'τ',phi:'φ',omega:'ω',Delta:'Δ',Gamma:'Γ',Omega:'Ω',Phi:'Φ',Sigma:'Σ',Theta:'Θ',Lambda:'Λ',infty:'∞',pm:'±',circ:'°',cdot:'·',times:'×',leq:'≤',geq:'≥',approx:'≈',sqrt:'√'};const SUP={'0':'⁰','1':'¹','2':'²','3':'³','4':'⁴','5':'⁵','6':'⁶','7':'⁷','8':'⁸','9':'⁹','+':'⁺','-':'⁻','n':'ⁿ','i':'ⁱ'},SUB={'0':'₀','1':'₁','2':'₂','3':'₃','4':'₄','5':'₅','6':'₆','7':'₇','8':'₈','9':'₉','+':'₊','-':'₋'};function tex(s){return String(s).replace(/\\([A-Za-z]+)/g,(m,w)=>TEXG[w]||m).replace(/\^\{([^}]*)\}|\^(.)/g,(m,a,b)=>[...(a??b)].map(c=>SUP[c]||c).join('')).replace(/_\{([^}]*)\}|_(\d)/g,(m,a,b)=>[...(a??b)].map(c=>SUB[c]||c).join(''));}
 const BUILT={
  pi:()=>S(Math.PI),eps:()=>S(Number.EPSILON),Inf:()=>S(Infinity),inf:()=>S(Infinity),NaN:()=>S(NaN),nan:()=>S(NaN),e:null,true:()=>S(1),false:()=>S(0),realmax:()=>S(Number.MAX_VALUE),realmin:()=>S(2.2250738585072014e-308),intmax:()=>S(2147483647),
  i:()=>err('Complex numbers are not supported in this simulator.'),j:()=>err('Complex numbers are not supported in this simulator.'),
@@ -524,8 +525,8 @@ const BUILT={
    const mul=(a,b)=>[a[0]*b[0]-a[1]*b[1],a[0]*b[1]+a[1]*b[0]],sub=(a,b)=>[a[0]-b[0],a[1]-b[1]],dv=(a,b)=>{const d=b[0]*b[0]+b[1]*b[1];return [(a[0]*b[0]+a[1]*b[1])/d,(a[1]*b[0]-a[0]*b[1])/d];};
    const P=x=>{let r=[1,0];for(let k=1;k<=n;k++)r=[r[0]*x[0]-r[1]*x[1]+c[k],r[0]*x[1]+r[1]*x[0]];return r;};
    for(let it=0;it<2000;it++){let mx=0;R=R.map((x,i)=>{let den=[1,0];R.forEach((y,j)=>{if(j!==i)den=mul(den,sub(x,y));});const d=dv(P(x),den);mx=Math.max(mx,Math.hypot(d[0],d[1]));return sub(x,d);});if(mx<1e-15)break;}
-   if(R.some(x=>Math.abs(x[1])>1e-7*(1+Math.hypot(x[0],x[1]))))err('These roots are complex; complex numbers are not supported in this simulator.');
-   R.forEach(x=>out.push(snap(x[0])));}
+   /* complex roots are not supported: return the real roots only, with a warning (no abort) */const cx=R.filter(x=>Math.abs(x[1])>1e-7*(1+Math.hypot(x[0],x[1])));if(cx.length)W.warn('Warning: '+cx.length+' complex root(s) omitted (complex numbers are not supported in this simulator); real roots only.');
+   R.filter(x=>!(Math.abs(x[1])>1e-7*(1+Math.hypot(x[0],x[1])))).forEach(x=>out.push(snap(x[0])));}
   for(let k=0;k<z;k++)out.push(0);return colv(out.sort((x,y)=>y-x));},
  conv:a=>{const x=arr(a[0]),y=arr(a[1]);const o=new Array(x.length+y.length-1).fill(0);x.forEach((u,i)=>y.forEach((v,j)=>o[i+j]+=u*v));return rowv(o);},
  polyder:a=>{const p=arr(a[0]),n=p.length-1;return rowv(p.slice(0,n).map((c,i)=>c*(n-i)));},
@@ -560,8 +561,8 @@ const BUILT={
  exist:function(a){return S(this.vars.has(a[0].s)?1:(BUILT[a[0].s]?5:0));},isrow:a=>S(num(a[0]).r===1?1:0),iscolumn:a=>S(num(a[0]).c===1?1:0),
  input:()=>err('input() is not available in the browser simulator; assign the value in the script instead.'),
  load:()=>err('load: files are not available here; paste your data as a matrix, e.g. data = [1 2; 3 4];'),save:()=>W.out('(save is not available in the browser simulator)\n'),
- xlabel:a=>{W.plot&&W.plot({k:'xlabel',s:a[0].s});},ylabel:a=>{W.plot&&W.plot({k:'ylabel',s:a[0].s});},zlabel:a=>{W.plot&&W.plot({k:'zlabel',s:a[0].s});},title:a=>{W.plot&&W.plot({k:'title',s:a[0].s});},
- legend:a=>{W.plot&&W.plot({k:'legend',items:a.filter(isS).map(x=>x.s)});},grid:a=>{W.plot&&W.plot({k:'grid',on:!a.length||a[0].s!=='off'});},
+ xlabel:a=>{W.plot&&W.plot({k:'xlabel',s:tex(a[0].s)});},ylabel:a=>{W.plot&&W.plot({k:'ylabel',s:tex(a[0].s)});},zlabel:a=>{W.plot&&W.plot({k:'zlabel',s:tex(a[0].s)});},title:a=>{W.plot&&W.plot({k:'title',s:tex(a[0].s)});},
+ legend:a=>{W.plot&&W.plot({k:'legend',items:a.filter(isS).map(x=>tex(x.s))});},grid:a=>{W.plot&&W.plot({k:'grid',on:!a.length||a[0].s!=='off'});},
  hold:a=>{W.hold=!a.length||a[0].s!=='off';},axis:a=>{W.plot&&W.plot({k:'axis',a:a[0]&&(isS(a[0])?a[0].s:arr(a[0]))});},figure:()=>{W.plot&&W.plot({k:'clf'});},clf:()=>{W.plot&&W.plot({k:'clf'});},
  subplot:()=>{},close:()=>{W.plot&&W.plot({k:'clf'});},
  plot:function(a){plotCall('plot',a);},semilogy:function(a){plotCall('semilogy',a);},loglog:function(a){plotCall('loglog',a);},stem:function(a){plotCall('stem',a);},scatter:function(a){plotCall('scatter',a);},bar:function(a){plotCall('bar',a);},
@@ -613,16 +614,17 @@ Fig.prototype.draw=function(){const g=this.g,W=this.cv.width,H=this.cv.height;g.
  if(Y1===Y0){Y0-=1;Y1+=1;}if(X1===X0){X0-=1;X1+=1;}if(!(Array.isArray(this.ax))){const pad=(Y1-Y0)*0.06;Y0-=pad;Y1+=pad;}
  const tx=v=>L+(lx(v)-X0)/(X1-X0)*w,ty=v=>T+h-(ly(v)-Y0)/(Y1-Y0)*h;
  g.strokeStyle='#26332F';g.lineWidth=1.2;g.strokeRect(L,T,w,h);g.font='17px Consolas,monospace';g.fillStyle='#26332F';
- const xt=this.logx?nice(X0,X1,6).map(v=>Math.pow(10,v)):nice(X0,X1,7),yt=this.logy?nice(Y0,Y1,6).filter(v=>Number.isInteger(v)).map(v=>Math.pow(10,v)):nice(Y0,Y1,6);
+ const xt=this.logx?nice(X0,X1,6).map(v=>Math.pow(10,v)):nice(X0,X1,7),yt=this.logy?(()=>{/* decades, plus 2× and 5× when fewer than two decades are visible */const d=[];for(let e=Math.floor(Y0);e<=Math.ceil(Y1);e++)d.push(e);let t=d.filter(e=>e>=Y0-1e-9&&e<=Y1+1e-9).map(e=>Math.pow(10,e));if(t.length<2){t=[];d.forEach(e=>[1,2,5].forEach(m=>{const v=m*Math.pow(10,e),l=Math.log10(v);if(l>=Y0-1e-9&&l<=Y1+1e-9)t.push(v);}));}return t;})():nice(Y0,Y1,6);
  g.textAlign='center';g.direction='ltr';xt.forEach(v=>{const px=tx(v);if(px<L-1||px>L+w+1)return;if(this.grid){g.strokeStyle='#E3E8E6';g.beginPath();g.moveTo(px,T);g.lineTo(px,T+h);g.stroke();}g.strokeStyle='#26332F';g.beginPath();g.moveTo(px,T+h);g.lineTo(px,T+h-7);g.stroke();g.fillText(this.logx?'10^'+Math.round(Math.log10(v)):tickLbl(v),px,T+h+24);});
- g.textAlign='right';yt.forEach(v=>{const py=ty(v);if(py<T-1||py>T+h+1)return;if(this.grid){g.strokeStyle='#E3E8E6';g.beginPath();g.moveTo(L,py);g.lineTo(L+w,py);g.stroke();}g.strokeStyle='#26332F';g.beginPath();g.moveTo(L,py);g.lineTo(L+7,py);g.stroke();g.fillText(this.logy?'10^'+Math.round(Math.log10(v)):tickLbl(v),L-8,py+6);});
+ g.textAlign='right';yt.forEach(v=>{const py=ty(v);if(py<T-1||py>T+h+1)return;if(this.grid){g.strokeStyle='#E3E8E6';g.beginPath();g.moveTo(L,py);g.lineTo(L+w,py);g.stroke();}g.strokeStyle='#26332F';g.beginPath();g.moveTo(L,py);g.lineTo(L+7,py);g.stroke();g.fillText(this.logy?(Math.abs(Math.log10(v)-Math.round(Math.log10(v)))<1e-9?'10^'+Math.round(Math.log10(v)):tickLbl(v)):tickLbl(v),L-8,py+6);});
  g.save();g.beginPath();g.rect(L,T,w,h);g.clip();
  this.S.forEach((s,i)=>{const col=s.st.col||COL[i%COL.length];g.strokeStyle=col;g.fillStyle=col;g.lineWidth=2.2;
   if(s.kind==='bar'){const bw=Math.max(4,w/(s.x.length*1.6));s.x.forEach((xv,k)=>{const yv=s.y[k];const px=tx(xv),py=ty(yv),p0=ty(Math.max(0,Y0));g.fillRect(px-bw/2,Math.min(py,p0),bw,Math.abs(p0-py));});return;}
   if(s.kind==='stem'){s.x.forEach((xv,k)=>{const px=tx(xv),py=ty(s.y[k]),p0=ty(0);g.beginPath();g.moveTo(px,p0);g.lineTo(px,py);g.stroke();g.beginPath();g.arc(px,py,5,0,7);g.stroke();});return;}
   if(s.st.ls){g.setLineDash(s.st.ls==='--'?[12,7]:s.st.ls===':'?[3,5]:s.st.ls==='-.'?[12,5,3,5]:[]);g.beginPath();let pen=false;s.x.forEach((xv,k)=>{const yv=s.y[k];if(!isFinite(yv)||!isFinite(xv)||(this.logy&&yv<=0)){pen=false;return;}const px=tx(xv),py=ty(yv);pen?g.lineTo(px,py):g.moveTo(px,py);pen=true;});g.stroke();g.setLineDash([]);}
-  if(s.st.mk){s.x.forEach((xv,k)=>{const yv=s.y[k];if(!isFinite(yv))return;const px=tx(xv),py=ty(yv);mark(g,s.st.mk,px,py,col);});}});
+});
  g.restore();
+ /* markers are drawn unclipped (like MATLAB), so points on the axis limits stay whole */this.S.forEach((s,i)=>{if(s.kind==='bar'||s.kind==='stem'||!s.st.mk)return;const col=s.st.col||COL[i%COL.length];g.strokeStyle=col;g.fillStyle=col;g.lineWidth=2.2;s.x.forEach((xv,k)=>{const yv=s.y[k];if(!isFinite(yv)||!isFinite(xv)||(this.logy&&yv<=0))return;const px=tx(xv),py=ty(yv);if(px<L-2||px>L+w+2||py<T-2||py>T+h+2)return;mark(g,s.st.mk,px,py,col);});});
  g.fillStyle='#17302B';g.textAlign='center';g.font='bold 20px Tahoma,Arial';if(this.title)g.fillText(this.title,L+w/2,T-16);g.font='18px Tahoma,Arial';if(this.xl)g.fillText(this.xl,L+w/2,H-14);
  if(this.yl){g.save();g.translate(22,T+h/2);g.rotate(-Math.PI/2);g.fillText(this.yl,0,0);g.restore();}
  if(this.leg&&this.leg.length){g.font='16px Tahoma,Arial';const lw=Math.max(...this.leg.map(t=>g.measureText(t).width))+56,lh=24*Math.min(this.leg.length,this.S.length)+10;g.fillStyle='rgba(255,255,255,.92)';g.fillRect(L+w-lw-8,T+8,lw,lh);g.strokeStyle='#9AAEA9';g.strokeRect(L+w-lw-8,T+8,lw,lh);
@@ -640,13 +642,13 @@ Fig.prototype.draw3=function(){const g=this.g,W=this.cv.width,H=this.cv.height;g
  g.fillStyle='#fff';g.fillRect(0,0,W,H);
  // box floor
  g.strokeStyle='#C9D4D1';g.lineWidth=1;const corners=[[x0,y0],[x1,y0],[x1,y1],[x0,y1]].map(c=>pr(c[0],c[1],z0));g.beginPath();corners.forEach((c,i)=>i?g.lineTo(c[0],c[1]):g.moveTo(c[0],c[1]));g.closePath();g.stroke();
- g.font='15px Consolas';g.fillStyle='#26332F';g.textAlign='center';[[x0,y0],[x1,y0]].forEach(c=>{const p=pr(c[0],c[1],z0);g.fillText(tickLbl(c[0]),p[0],p[1]+20);});[[x1,y1]].forEach(c=>{const p=pr(c[0],c[1],z0);g.fillText(tickLbl(c[1]),p[0]+18,p[1]+14);});
- const pz0=pr(x0,y1,z0),pz1=pr(x0,y1,z1);g.beginPath();g.moveTo(pz0[0],pz0[1]);g.lineTo(pz1[0],pz1[1]);g.stroke();g.textAlign='right';g.fillText(tickLbl(z0),pz0[0]-6,pz0[1]);g.fillText(tickLbl(z1),pz1[0]-6,pz1[1]);
+ g.font='15px Consolas';g.fillStyle='#26332F';g.textAlign='center';/* 3 ticks per axis */[0,0.5,1].forEach(f=>{const xv=x0+(x1-x0)*f,p=pr(xv,y0,z0);g.fillText(tickLbl(+xv.toPrecision(3)),p[0],p[1]+20);});[0.5,1].forEach(f=>{const yv=y0+(y1-y0)*f,p=pr(x1,yv,z0);g.fillText(tickLbl(+yv.toPrecision(3)),p[0]+22,p[1]+14);});
+ const pz0=pr(x0,y1,z0),pz1=pr(x0,y1,z1);g.beginPath();g.moveTo(pz0[0],pz0[1]);g.lineTo(pz1[0],pz1[1]);g.stroke();g.textAlign='right';[0,0.5,1].forEach(f=>{const zv=z0+(z1-z0)*f,p=pr(x0,y1,zv);g.fillText(tickLbl(+zv.toPrecision(3)),p[0]-6,p[1]+5);});
  if(d.surf){const {X,Y,Z,mesh}=d.surf,r=Z.r,c=Z.c;const at=(i,j)=>[X?X.d[i+j*r]:j+1,Y?Y.d[i+j*r]:i+1,Z.d[i+j*r]];const faces=[];
   for(let i=0;i<r-1;i++)for(let j=0;j<c-1;j++){const q=[at(i,j),at(i+1,j),at(i+1,j+1),at(i,j+1)];if(q.some(p=>!isFinite(p[2])))continue;const pp=q.map(p=>pr(...p));const zc=(q[0][2]+q[1][2]+q[2][2]+q[3][2])/4;faces.push({pp,dep:pp.reduce((s,p)=>s+p[2],0)/4,zc});}
   faces.sort((a,b)=>a.dep-b.dep);faces.forEach(f=>{g.beginPath();f.pp.forEach((p,i)=>i?g.lineTo(p[0],p[1]):g.moveTo(p[0],p[1]));g.closePath();const cc=cmap((f.zc-z0)/((z1-z0)||1));if(mesh){g.fillStyle='#fff';g.fill();g.strokeStyle=cc;g.lineWidth=1.2;g.stroke();}else{g.fillStyle=cc;g.fill();g.strokeStyle='rgba(0,0,0,.35)';g.lineWidth=0.6;g.stroke();}});}
  d.lines.forEach((l,i)=>{const col=l.st.col||COL[i%COL.length];g.strokeStyle=col;g.lineWidth=2.2;g.beginPath();l.x.forEach((x,k)=>{const p=pr(x,l.y[k],l.z[k]);k?g.lineTo(p[0],p[1]):g.moveTo(p[0],p[1]);});if(l.st.ls)g.stroke();if(l.st.mk)l.x.forEach((x,k)=>{const p=pr(x,l.y[k],l.z[k]);mark(g,l.st.mk,p[0],p[1],col);});});
- g.fillStyle='#17302B';g.textAlign='center';g.font='bold 20px Tahoma,Arial';if(this.title)g.fillText(this.title,W/2,26);g.font='17px Tahoma';if(this.xl){const p=pr((x0+x1)/2,y0,z0);g.fillText(this.xl,p[0]-10,p[1]+42);}if(this.yl){const p=pr(x1,(y0+y1)/2,z0);g.fillText(this.yl,p[0]+40,p[1]+30);}if(this.zl){g.save();g.translate(pz0[0]-50,(pz0[1]+pz1[1])/2);g.rotate(-Math.PI/2);g.fillText(this.zl,0,0);g.restore();}};
+ g.fillStyle='#17302B';g.textAlign='center';g.font='bold 20px Tahoma,Arial';if(this.title)g.fillText(this.title,W/2,26);g.font='17px Tahoma';if(this.xl){const p=pr((x0+x1)/2,y0,z0);g.fillText(this.xl,p[0]-10,p[1]+46);}if(this.yl){const p=pr(x1,(y0+y1)/2,z0);g.fillText(this.yl,p[0]+60,p[1]+38);}if(this.zl){g.save();g.translate(pz0[0]-82,(pz0[1]+pz1[1])/2);g.rotate(-Math.PI/2);g.fillText(this.zl,0,0);g.restore();}};
 /* -------- value preview for workspace -------- */
 function preview(v){if(ML.isS(v))return ["'"+v.s+"'",'1×'+v.s.length];if(v.t==='f')return [v.src,'1×1'];const n=v.r*v.c;let s;
  const f=x=>Number.isInteger(x)?String(x):(Math.abs(x)>=1e5||(x!==0&&Math.abs(x)<1e-3))?x.toExponential(3):String(+x.toFixed(4));
