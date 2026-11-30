@@ -121,7 +121,7 @@ const cbrt=Math.cbrt,ex=Math.exp,sq=Math.sqrt;
 
 function lab1(){const g=ctx('c1'),fs=Math.round(sl('i1f','o1f')),nb=Math.round(sl('i1b','o1b')),L=Math.pow(2,nb);const sig=t=>0.6*Math.sin(2*Math.PI*t)+0.3*Math.sin(6*Math.PI*t+1);const M=frame(g,90,555,1060,510,0,2,-1.1,1.1,'t (دورة)','الإشارة');
  plot(g,M,fn(M,sig,600),css('--muted'),2.5,[6,5]);const q=v=>Math.round((v+1)/2*(L-1))/(L-1)*2-1;let pts=[],err=0,N=0;for(let k=0;k<=2*fs;k++){const t=k/fs,v=q(sig(t));pts.push([t,v],[t+1/fs,v]);err+=(v-sig(t))**2;N++;mark(g,M,t,v,css('--r'),5);}plot(g,M,pts,css('--b'),2.5);
- R('r1a','مستويات التكميم: 2^'+nb+' = '+L);R('r1b','خطوة التكميم = '+(2/(L-1)).toFixed(3));R('r1c','جذر متوسط مربع الخطأ ≈ '+Math.sqrt(err/N).toFixed(3));R('r1d',fs>=6?'معدل العينات أكبر من ضعف أعلى تردد (3 لكل دورة): يمكن إعادة البناء':'أقل من حد نايكويست: تشوه (aliasing)');}
+ R('r1a','مستويات التكميم: 2^'+nb+' = '+L);R('r1b','خطوة التكميم = '+(2/(L-1)).toFixed(3));R('r1c','جذر متوسط مربع الخطأ ≈ '+Math.sqrt(err/N).toFixed(3));R('r1d',fs>6?'معدل العينات أكبر من ضعف أعلى تردد (3 لكل دورة): يمكن إعادة البناء':fs===6?'عند حد نايكويست بالضبط (ضعف أعلى تردد): غير كافٍ، يلزم معدل أكبر تمامًا':'أقل من حد نايكويست: تشوه (aliasing)');}
 
 const LABS={t1:lab1};
 function loop(t){T=reduce?0:t/1000;try{LABS[active]();}catch(e){console.error(e);}requestAnimationFrame(loop);}
