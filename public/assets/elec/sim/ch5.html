@@ -99,8 +99,8 @@ const ctx=id=>{const g=$(id).getContext('2d');g.clearRect(0,0,1200,600);return g
 const sl=(id,out,fmt)=>{const v=+$(id).value;if(out)$(out).textContent=fmt?fmt(v):v;return v;};
 const set=(o)=>{for(const k in o)$(k).value=o[k];};
 const deg=Math.PI/180,G=9.8;
-const R=(id,s)=>{const e=$(id);if(!/[؀-ۿ]/.test(s)){e.dir='ltr';e.textContent=s;return;}e.dir='rtl';const esc=x=>x.replace(/&/g,'&amp;').replace(/</g,'&lt;');
- e.innerHTML=s.split(/(?<=[^\u0600-\u06FF\s])\s*[؛،]\s+(?![0-9−±+-])(?![^(]*\))(?![^\s،؛]{1,2}[\s،؛])/).map(ln=>ln.split(/(\(?[؀-ۿ](?:[؀-ۿ\s⚠]|\([؀-ۿ\s]*\))*\)?)/).map((p,i)=>{if(i%2)return esc(p);let t=p.trim();if(!t)return p;let lead='';while(/^[:،؛=≈]/.test(t)){lead+=t[0];t=t.slice(1).trimStart();}if(!t)return p;let tail='';while(/[:،؛]$/.test(t)&&t.length>1){tail=t.slice(-1)+tail;t=t.slice(0,-1).trimEnd();}return lead+(lead||/^\s/.test(p)?' ':'')+'<span class="ltr">'+esc(t)+'</span>'+tail+(/\s$/.test(p)?' ':'');}).join('')).join('<br>');};
+const R=(id,s)=>{const e=$(id);if(!/[؀-ۿ]/.test(s)){e.dir='ltr';e.style.direction='ltr';e.style.textAlign='';e.textContent=s;return;}e.dir='rtl';e.style.direction='rtl';e.style.textAlign='right';const esc=x=>x.replace(/&/g,'&amp;').replace(/</g,'&lt;');/* a bracket whose partner lies in Arabic text stays outside the LTR span, so bidi mirrors it */const sp=t=>{const st=[],u=[];for(let k=0;k<t.length;k++){if(t[k]==='(')st.push(k);else if(t[k]===')'){if(st.length)st.pop();else u.push(k);}}u.push(...st);if(!u.length)return '<span class="ltr">'+esc(t)+'</span>';u.sort((x,y)=>x-y);let o='',a=0;const w=q=>q.trim()?(/^\s/.test(q)?' ':'')+'<span class="ltr">'+esc(q.trim())+'</span>'+(/\s$/.test(q)?' ':''):q;u.forEach(k=>{o+=w(t.slice(a,k))+t[k];a=k+1;});return o+w(t.slice(a));};
+ e.innerHTML=s.split(/(?<=[^\u0600-\u06FF\s])\s*[؛،]\s+(?![0-9−±+-])(?![^(]*\))(?![^\s،؛]{1,2}[\s،؛])/).map(ln=>ln.split(/(\(?[؀-ۿ](?:[؀-ۿ\s⚠]|\([؀-ۿ\s]*\))*\)?)/).map((p,i)=>{if(i%2)return esc(p);let t=p.trim();if(!t)return p;let lead='';while(/^[:،؛=≈]/.test(t)){lead+=t[0];t=t.slice(1).trimStart();}if(!t)return p;let tail='';while(/[:،؛]$/.test(t)&&t.length>1){tail=t.slice(-1)+tail;t=t.slice(0,-1).trimEnd();}return lead+(lead||/^\s/.test(p)?' ':'')+sp(t)+tail+(/\s$/.test(p)?' ':'');}).join('')).join('<br>');};
 const f2=(v,d)=>{if(!isFinite(v))return '∞';const a=Math.abs(v);if(a!==0&&(a>=1e5||a<1e-3))return v.toExponential(d===undefined?2:d).replace('e','×10^').replace('+','');return v.toFixed(d===undefined?2:d);};
 
 
@@ -123,7 +123,7 @@ const cbrt=Math.cbrt,ex=Math.exp,sq=Math.sqrt;
 
 function lab1(){const g=ctx('c1'),IB=sl('i1b','o1b',v=>v.toFixed(0)),be=sl('i1k','o1k',v=>v.toFixed(0)),VA=100;const IC=(ib,v)=>be*ib*1e-3*(1-Math.exp(-v/0.15))*(1+v/VA);const M=frame(g,90,555,1060,510,0,15,0,be*100e-3*1.25,'V_CE (V)','I_C (mA)');
  for(let ib=10;ib<=100;ib+=10)plot(g,M,fn(M,v=>IC(ib,v),400),ib===Math.round(IB/10)*10?css('--o'):'#C9C3D9',2);plot(g,M,fn(M,v=>IC(IB,v),400),css('--b'),3.5);g.fillStyle='rgba(200,50,47,.08)';g.fillRect(M.X(0),M.Y0-M.H,M.X(0.3)-M.X(0),M.H);
- text(g,'تشبع',M.X(0.15),M.Y0-M.H*0.6,css('--r'),'center',15,true);R('r1a','I_C = βI_B = '+(be*IB/1000).toFixed(2)+' mA (في المنطقة الفعالة)');R('r1b','I_E = I_C + I_B = '+((be+1)*IB/1000).toFixed(2)+' mA،  α = β/(β + 1) = '+(be/(be+1)).toFixed(4));R('r1c','القطع: I_B = 0 ⇒ I_C ≈ 0؛ التشبع: V_CE < 0.3 V');R('r1d','الميل الصغير في المنطقة الفعالة: أثر إيرلي');}
+ text(g,'تشبع',M.X(0.33),M.Y0-M.H+22,css('--r'),'left',15,true);R('r1a','I_C = βI_B = '+(be*IB/1000).toFixed(2)+' mA (في المنطقة الفعالة)');R('r1b','I_E = I_C + I_B = '+((be+1)*IB/1000).toFixed(2)+' mA،  α = β/(β + 1) = '+(be/(be+1)).toFixed(4));R('r1c','القطع: I_B = 0 ⇒ I_C ≈ 0؛ التشبع: V_CE < 0.3 V');R('r1d','الميل الصغير في المنطقة الفعالة: أثر إيرلي');}
 
 const LABS={t1:lab1};
 function loop(t){T=reduce?0:t/1000;try{LABS[active]();}catch(e){console.error(e);}requestAnimationFrame(loop);}

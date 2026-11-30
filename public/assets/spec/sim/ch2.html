@@ -139,7 +139,7 @@ function colStr(l,I){const v=l>=380&&l<=750?rgbOf(l):[0.62,0.6,0.58];const k=Mat
 function planck(lnm,T){const l=lnm*1e-9;const x=h*c/(l*kB*T);if(x>700)return 0;return 2*h*c*c/Math.pow(l,5)/(Math.expm1(x));}
 
 /* drawing helpers */
-/* RTL canvas text: isolate each LTR run (formula, number, unit) so bidi keeps its order */const iso=s=>s.replace(/[A-Za-z0-9Ͱ-Ͽ½√±−∞⁰-₟][^؀-ۿ]*/g,m=>{let t=m.replace(/[\s:،؛·(]+$/,'');let o=(t.match(/\(/g)||[]).length,c=(t.match(/\)/g)||[]).length;while(c>o&&t.endsWith(')')){t=t.slice(0,-1).replace(/\s+$/,'');c--;}return '⁦'+t+'⁩'+m.slice(t.length);});
+/* RTL canvas text: isolate each LTR run (formula, number, unit) so bidi keeps its order */const iso=s=>s.replace(/[A-Za-z0-9Ͱ-Ͽ½√±−∞⁰-₟][^؀-ۿ]*/g,m=>{const tr=m.match(/[\s:،؛·(]*$/)[0],t=m.slice(0,m.length-tr.length),st=[],u=[];for(let k=0;k<t.length;k++){if(t[k]==='(')st.push(k);else if(t[k]===')'){if(st.length)st.pop();else u.push(k);}}u.push(...st);u.sort((x,y)=>x-y);let o='',a=0;const w=q=>q.trim()?q.replace(/^([\s:،؛=≈]*)([\s\S]*?)(\s*)$/,'$1⁦$2⁩$3'):q;u.forEach(k=>{o+=w(t.slice(a,k))+t[k];a=k+1;});return o+w(t.slice(a))+tr;});
 function txt(g,s,x,y,col,al,sz,rtl,bold){g.font=(bold?'700 ':'')+(sz||22)+'px "IBM Plex Sans Arabic", Tahoma, Arial, sans-serif';g.fillStyle=col;g.textAlign=al||'left';g.direction=rtl?'rtl':'ltr';g.fillText(rtl?iso(String(s)):s,x,y);}
 function seg(g,x0,y0,x1,y1,col,w,d){g.setLineDash(d||[]);g.strokeStyle=col;g.lineWidth=w;g.beginPath();g.moveTo(x0,y0);g.lineTo(x1,y1);g.stroke();g.setLineDash([]);}
 function poly(g,pts,col,w){g.beginPath();pts.forEach((p,i)=>i?g.lineTo(p[0],p[1]):g.moveTo(p[0],p[1]));g.strokeStyle=col;g.lineWidth=w;g.stroke();}

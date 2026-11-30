@@ -73,7 +73,7 @@ html.vl-solo #vlFS,html.vl-solo #vlLaunch{display:none!important}
 </style>
 <script id="vlGA" async src="https://www.googletagmanager.com/gtag/js?id=G-7Z27Z6GK0C"></script>
 <script id="vlGAcfg">window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments)}gtag("js",new Date());(function(){var t=(document.title||"lab").trim(),solo=!!window.__vlSolo;gtag("config","G-7Z27Z6GK0C",{page_title:"Lab: "+t,page_location:location.href.split("#")[0],cookie_flags:"SameSite=None;Secure"});document.addEventListener("click",function(e){var b=e.target&&e.target.closest&&e.target.closest("button,[role=tab]");if(b)gtag("event","lab_click",{lab:t,control:(b.textContent||"").trim().slice(0,40)})},true);})();</script>
-</head>
+<style id="vlLtrFix">.readout span[id] .ltr{display:inline-block;direction:ltr;unicode-bidi:isolate}.readout span[id][dir=rtl]{direction:rtl;text-align:right}</style></head>
 <body>
 <div class="wrap">
 <header><h1>Current and Resistance Lab</h1><p>Physics 1 (Engineering &amp; Computing) – Chapter 8. Change the values and watch the result, then use the example buttons to check your solutions and answer the question under each experiment.</p></header>
@@ -126,9 +126,9 @@ html.vl-solo #vlFS,html.vl-solo #vlLaunch{display:none!important}
 
 <footer>Built with AI under the supervision of Prof. Najm Al-Hosiny – Physics 1 (Engineering &amp; Computing), Chapter 8. Works on any phone or computer; nothing to install.</footer>
 </div>
-<script>/* render Arabic + formula readouts with correct direction (shared fix) */(function(){const D=Object.getOwnPropertyDescriptor(Node.prototype,'textContent'),esc=x=>x.replace(/&/g,'&amp;').replace(/</g,'&lt;');
+<script>/* render Arabic + formula readouts with correct direction (shared fix) */(function(){const D=Object.getOwnPropertyDescriptor(Node.prototype,'textContent'),esc=x=>x.replace(/&/g,'&amp;').replace(/</g,'&lt;'),sp=t=>{const st=[],u=[];for(let k=0;k<t.length;k++){if(t[k]==='(')st.push(k);else if(t[k]===')'){if(st.length)st.pop();else u.push(k);}}u.push(...st);if(!u.length)return '<span class="ltr">'+esc(t)+'</span>';u.sort((x,y)=>x-y);let o='',a=0;const w=q=>q.trim()?(/^\s/.test(q)?' ':'')+'<span class="ltr">'+esc(q.trim())+'</span>'+(/\s$/.test(q)?' ':''):q;u.forEach(k=>{o+=w(t.slice(a,k))+t[k];a=k+1;});return o+w(t.slice(a));};
 document.querySelectorAll('.readout span[id]').forEach(e=>{Object.defineProperty(e,'textContent',{configurable:true,get(){return D.get.call(this);},set(s){s=String(s);if(!/[\u0621-\u064A]/.test(s)){this.classList.remove('ar');this.dir='ltr';D.set.call(this,s);return;}
-this.classList.add('ar');this.dir='rtl';this.innerHTML=s.split(/(?<=[^\u0600-\u06FF\s])\s*[؛،]\s+(?![0-9−±+-])(?![^(]*\))(?![^\s،؛]{1,2}[\s،؛])/).map(ln=>ln.split(/(\(?[\u0600-\u06FF](?:[\u0600-\u06FF\s⚠]|\([\u0600-\u06FF\s]*\))*\)?)/).map((p,i)=>{if(i%2)return esc(p);let t=p.trim();if(!t)return p;let lead='';while(/^[:،؛=≈]/.test(t)){lead+=t[0];t=t.slice(1).trimStart();}if(!t)return p;let tail='';while(/[:،؛]$/.test(t)&&t.length>1){tail=t.slice(-1)+tail;t=t.slice(0,-1).trimEnd();}return lead+(lead||/^\s/.test(p)?' ':'')+'<span class="ltr">'+esc(t)+'</span>'+tail+(/\s$/.test(p)?' ':'');}).join('')).join('<br>');}});});})();</script>
+this.classList.add('ar');this.dir='rtl';this.innerHTML=s.split(/(?<=[^\u0600-\u06FF\s])\s*[؛،]\s+(?![0-9−±+-])(?![^(]*\))(?![^\s،؛]{1,2}[\s،؛])/).map(ln=>ln.split(/(\(?[\u0600-\u06FF](?:[\u0600-\u06FF\s⚠]|\([\u0600-\u06FF\s]*\))*\)?)/).map((p,i)=>{if(i%2)return esc(p);let t=p.trim();if(!t)return p;let lead='';while(/^[:،؛=≈]/.test(t)){lead+=t[0];t=t.slice(1).trimStart();}if(!t)return p;let tail='';while(/[:،؛]$/.test(t)&&t.length>1){tail=t.slice(-1)+tail;t=t.slice(0,-1).trimEnd();}return lead+(lead||/^\s/.test(p)?' ':'')+sp(t)+tail+(/\s$/.test(p)?' ':'');}).join('')).join('<br>');}});});})();</script>
 <script>
 (function(){
 const $=id=>document.getElementById(id),css=n=>getComputedStyle(document.documentElement).getPropertyValue(n).trim();

@@ -218,7 +218,7 @@ function plot(cv, series, o) {
     else { g.beginPath(); for (let i = 0; i < s.x.length; i++) { const px = X(s.x[i]), py = Y(s.y[i]); i ? g.lineTo(px, py) : g.moveTo(px, py); } g.stroke(); }
   }
   g.restore(); g.setLineDash([]);
-  if (o.legend) { let ly = o.legendBottom ? h - B - 10 - 16 * (series.filter(s => s.label).length - 1) : T + 8; g.textAlign = 'left'; for (const s of series) { if (!s.label) continue; g.fillStyle = s.color; g.fillRect(w - R - 190, ly - 5, 14, 3); g.fillStyle = C.navy; g.fillText(s.label, w - R - 170, ly); ly += 16; } }
+  if (o.legend) { const nl = series.filter(s => s.label).length; let ly = o.legendBottom ? h - B - 10 - 16 * (nl - 1) : T + 16; g.textAlign = 'left'; /* legend on a white panel inside the frame, so curves and the frame line do not run through the text */ g.fillStyle = 'rgba(255,255,255,0.88)'; g.fillRect(w - R - 196, ly - 13, 192, 16 * nl + 4); for (const s of series) { if (!s.label) continue; g.fillStyle = s.color; g.fillRect(w - R - 190, ly - 5, 14, 3); g.fillStyle = C.navy; g.fillText(s.label, w - R - 170, ly); ly += 16; } }
 }
 function wl2rgb(nm) {
   let r = 0, g = 0, b = 0;

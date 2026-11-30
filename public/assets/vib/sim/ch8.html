@@ -172,7 +172,7 @@ function lab1(t){now=t;const g=$('c1').getContext('2d');g.clearRect(0,0,1200,620
  if($('k1c').checked){curve(g,y1,0,L,X,Y,BL(),1.8,800,[6,4]);curve(g,y2,0,L,X,Y,GR,1.8,800,[6,4]);}
  const env=x=>Math.sqrt(Math.max(0,1+r*r-2*r*Math.cos(2*k*x)));curve(g,env,0,L,X,Y,css('--grid'),1.4,800);curve(g,x=>-env(x),0,L,X,Y,css('--grid'),1.4,800);
  curve(g,x=>y1(x)+y2(x),0,L,X,Y,CU(),3.4,1000);
- for(let m=0;m*l/2<=L+1e-9;m++){const x=m*l/2;dot(g,X(x),Y(0),7,INK());}for(let m=0;(m+0.5)*l/2<=L;m++){const x=(m+0.5)*l/2;txt(g,'ب',X(x),Y(2.15),MU(),'center',16,1);}
+ for(let m=0;m*l/2<=L+1e-9;m++){const x=m*l/2;dot(g,X(x),Y(0),7,INK());}for(let m=0;(m+0.5)*l/2<=L;m++){const x=(m+0.5)*l/2;txt(g,'ب',X(x),Y(1.95),MU(),'center',16,1);}
  for(let i=0;i<8;i++)txt(g,String(i),X(i),572,MU(),'center',15);
  $('r1').innerHTML=EQ('y = A sin(kx − ωt) + A sin(kx + ωt)')+EQ('= 2A sin(kx) cos(ωt)')+EQ('العقد: x = nλ/2 ,  Δx = λ/2 = '+(l/2).toFixed(2)+' m')+NOTE(r<1?'الموجة المنعكسة أضعف: لا تنعدم الإزاحة تمامًا عند العقد، وجزء من الطاقة ينتقل.':'النقاط السوداء عقد، والحرف «ب» يدل على البطون.');}
 /* 2 */

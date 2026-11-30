@@ -269,7 +269,8 @@ const Nnow=()=>NRED?0:performance.now()/1000;
 function Nbidi(s,a,b){return s.replace(/[^؀-ۿ]+/g,m=>{if(!/[A-Za-z0-9Ͱ-Ͽ⁰-₟√∞]/.test(m))return m;let pre='',post='',k=m;const cnt=(t,ch)=>t.split(ch).length-1,P=' :;,.=≈→';
  for(;;){const c=k[0];if(c===undefined)break;if(P.includes(c)||(c===')'&&cnt(k,')')>cnt(k,'('))||(c==='('&&cnt(k,'(')>cnt(k,')'))){pre+=c;k=k.slice(1);}else break;}
  for(;;){const c=k[k.length-1];if(c===undefined)break;if(' :;,.'.includes(c)||(c===')'&&cnt(k,')')>cnt(k,'('))||(c==='('&&cnt(k,'(')>cnt(k,')'))){post=c+post;k=k.slice(0,-1);}else break;}
- return k?pre+a+k+b+post:pre+post;});}
+ const st=[],u=[];for(let i=0;i<k.length;i++){if(k[i]==='(')st.push(i);else if(k[i]===')'){if(st.length)st.pop();else u.push(i);}}u.push(...st);u.sort((x,y)=>x-y);/* a bracket whose partner is in the Arabic text stays outside the LTR isolate */const w=q=>q.trim()?q.replace(/^(\s*)([\s\S]*?)(\s*)$/,(_,x,y,z)=>x+a+y+b+z):q;let o='',j=0;u.forEach(i=>{o+=w(k.slice(j,i))+k[i];j=i+1;});o+=w(k.slice(j));
+ return k?pre+o+post:pre+post;});}
 const Nesc=s=>s.replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;');
 function Nro(id,s){const el=N$(id);if(document.documentElement.lang==='en')s=s.replace(/ ?، ?/g,', ').replace(/ ?؛ ?/g,'; ');if(/[\u0621-\u064A]/.test(s)){el.className='eq ar';el.innerHTML=Nesc(s).split(/(?<=[^\u0600-\u06FF\s])\s*[؛،]\s+(?![0-9−±+-])(?![^(]*\))(?![^\s،؛]{1,2}[\s،؛])/).map(p=>Nbidi(p,'<bdi dir="ltr">','</bdi>')).join('<br>');}else{el.className='eq';el.textContent=s;}}
 function Ntx(g,s,x,y,col,al,sz,rtl,bold){if(rtl===undefined)rtl=/[\u0600-\u06FF]/.test(s);if(rtl)s=Nbidi(s,'\u2066','\u2069');g.font=(bold?'bold ':'')+(sz||22)+'px Tahoma, Arial, sans-serif';g.fillStyle=col;g.textAlign=al||'left';g.direction=rtl?'rtl':'ltr';g.fillText(s,x,y);g.direction='ltr';}

@@ -73,7 +73,7 @@ html.vl-solo #vlFS,html.vl-solo #vlLaunch{display:none!important}
 </style>
 <script id="vlGA" async src="https://www.googletagmanager.com/gtag/js?id=G-7Z27Z6GK0C"></script>
 <script id="vlGAcfg">window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments)}gtag("js",new Date());(function(){var t=(document.title||"lab").trim(),solo=!!window.__vlSolo;gtag("config","G-7Z27Z6GK0C",{page_title:"Lab: "+t,page_location:location.href.split("#")[0],cookie_flags:"SameSite=None;Secure"});document.addEventListener("click",function(e){var b=e.target&&e.target.closest&&e.target.closest("button,[role=tab]");if(b)gtag("event","lab_click",{lab:t,control:(b.textContent||"").trim().slice(0,40)})},true);})();</script>
-</head>
+<style id="vlLtrFix">.readout span[id] .ltr{display:inline-block;direction:ltr;unicode-bidi:isolate}.readout span[id][dir=rtl]{direction:rtl;text-align:right}</style></head>
 <body>
 <div class="wrap">
 <header><h1>Energy of a System Lab</h1><p>Physics 1 (Engineering &amp; Computing) – Chapter 4. Change the values and watch the result, then use the example buttons to check your solutions and answer the question under each experiment.</p></header>
@@ -123,9 +123,9 @@ html.vl-solo #vlFS,html.vl-solo #vlLaunch{display:none!important}
 <div class="task"><h3>Question</h3>Move only the reference level. Which values change and which stay the same? What do you conclude?</div></div></section>
 <footer>Built with AI under the supervision of Prof. Najm Al-Hosiny – Physics 1 (Engineering &amp; Computing), Chapter 4. Works on any phone or computer; nothing to install.</footer>
 </div>
-<script>/* render Arabic + formula readouts with correct direction (shared fix) */(function(){const D=Object.getOwnPropertyDescriptor(Node.prototype,'textContent'),esc=x=>x.replace(/&/g,'&amp;').replace(/</g,'&lt;');
+<script>/* render Arabic + formula readouts with correct direction (shared fix) */(function(){const D=Object.getOwnPropertyDescriptor(Node.prototype,'textContent'),esc=x=>x.replace(/&/g,'&amp;').replace(/</g,'&lt;'),sp=t=>{const st=[],u=[];for(let k=0;k<t.length;k++){if(t[k]==='(')st.push(k);else if(t[k]===')'){if(st.length)st.pop();else u.push(k);}}u.push(...st);if(!u.length)return '<span class="ltr">'+esc(t)+'</span>';u.sort((x,y)=>x-y);let o='',a=0;const w=q=>q.trim()?(/^\s/.test(q)?' ':'')+'<span class="ltr">'+esc(q.trim())+'</span>'+(/\s$/.test(q)?' ':''):q;u.forEach(k=>{o+=w(t.slice(a,k))+t[k];a=k+1;});return o+w(t.slice(a));};
 document.querySelectorAll('.readout span[id]').forEach(e=>{Object.defineProperty(e,'textContent',{configurable:true,get(){return D.get.call(this);},set(s){s=String(s);if(!/[\u0621-\u064A]/.test(s)){this.classList.remove('ar');this.dir='ltr';D.set.call(this,s);return;}
-this.classList.add('ar');this.dir='rtl';this.innerHTML=s.split(/(?<=[^\u0600-\u06FF\s])\s*[؛،]\s+(?![0-9−±+-])(?![^(]*\))(?![^\s،؛]{1,2}[\s،؛])/).map(ln=>ln.split(/(\(?[\u0600-\u06FF](?:[\u0600-\u06FF\s⚠]|\([\u0600-\u06FF\s]*\))*\)?)/).map((p,i)=>{if(i%2)return esc(p);let t=p.trim();if(!t)return p;let lead='';while(/^[:،؛=≈]/.test(t)){lead+=t[0];t=t.slice(1).trimStart();}if(!t)return p;let tail='';while(/[:،؛]$/.test(t)&&t.length>1){tail=t.slice(-1)+tail;t=t.slice(0,-1).trimEnd();}return lead+(lead||/^\s/.test(p)?' ':'')+'<span class="ltr">'+esc(t)+'</span>'+tail+(/\s$/.test(p)?' ':'');}).join('')).join('<br>');}});});})();</script>
+this.classList.add('ar');this.dir='rtl';this.innerHTML=s.split(/(?<=[^\u0600-\u06FF\s])\s*[؛،]\s+(?![0-9−±+-])(?![^(]*\))(?![^\s،؛]{1,2}[\s،؛])/).map(ln=>ln.split(/(\(?[\u0600-\u06FF](?:[\u0600-\u06FF\s⚠]|\([\u0600-\u06FF\s]*\))*\)?)/).map((p,i)=>{if(i%2)return esc(p);let t=p.trim();if(!t)return p;let lead='';while(/^[:،؛=≈]/.test(t)){lead+=t[0];t=t.slice(1).trimStart();}if(!t)return p;let tail='';while(/[:،؛]$/.test(t)&&t.length>1){tail=t.slice(-1)+tail;t=t.slice(0,-1).trimEnd();}return lead+(lead||/^\s/.test(p)?' ':'')+sp(t)+tail+(/\s$/.test(p)?' ':'');}).join('')).join('<br>');}});});})();</script>
 <script>
 (function(){
 const $=id=>document.getElementById(id),css=n=>getComputedStyle(document.documentElement).getPropertyValue(n).trim();
@@ -179,8 +179,8 @@ function lab3(t){const c=$('c3').getContext('2d'),W=1200,H=600;c.clearRect(0,0,W
  $('r3b').textContent=moves?('ΔK = '+(net*d).toFixed(1)+' J,  v = '+vf.toFixed(2)+' m/s'):'F ≤ f: the box does not move';
  const fy=330,sc=600/5,xb=60+s*sc;floor(c,fy,30,820);if(mu>0){c.strokeStyle=css('--muted');c.lineWidth=1.5;for(let q=40;q<820;q+=14){c.beginPath();c.moveTo(q,fy-1);c.lineTo(q+7,fy-9);c.stroke();}}
  for(let q=0;q<=5;q++){text(c,q+' m',60+50+q*sc,fy+50,css('--muted'),'center',22);}
- box(c,xb,fy-100,100,100);if(F>0)arrow(c,xb+100,fy-50,xb+100+Math.min(30+F*3,240),fy-50,css('--o'),6);{const fr=moves?f:F;/* static friction equals F when the block does not move */if(fr>0&&(s<d||!moves))arrow(c,xb,fy-15,xb-Math.min(20+fr*3,200),fy-15,css('--r'),5);}
- if(v>0.01)arrow(c,xb+50,fy-140,xb+50+v*35,fy-140,css('--b'),5);text(c,'v = '+v.toFixed(2)+' m/s',40,50,css('--b'));
+ box(c,xb,fy-100,100,100);if(F>0)arrow(c,xb+100,fy-50,Math.min(860,xb+100+Math.min(30+F*3,240)),fy-50,css('--o'),6);/* stop short of the energy bars */{const fr=moves?f:F;/* static friction equals F when the block does not move */if(fr>0&&(s<d||!moves))arrow(c,xb,fy-15,xb-Math.min(20+fr*3,200),fy-15,css('--r'),5);}
+ if(v>0.01)arrow(c,xb+50,fy-140,Math.min(860,xb+50+v*35),fy-140,css('--b'),5);text(c,'v = '+v.toFixed(2)+' m/s',40,50,css('--b'));
  const yb=300,Mx=Math.max(Math.abs(F*d),1),h=x=>x/Mx*240;/* bars scaled to the largest energy */c.strokeStyle=css('--muted');c.lineWidth=2;c.beginPath();c.moveTo(880,yb);c.lineTo(1180,yb);c.stroke();
  bar(c,930,yb,h(WF),css('--o'),70);bar(c,1030,yb,h(Q),css('--r'),70);bar(c,1130,yb,h(K),css('--b'),70);
  text(c,'W',930,yb+40,css('--o'),'center');text(c,'Q',1030,yb+40,css('--r'),'center');text(c,'K',1130,yb+40,css('--b'),'center');[[930,WF],[1030,Q],[1130,K]].forEach(([x,v])=>text(c,v.toFixed(0)+' J',x,yb-h(v)-10,css('--muted'),'center',16));
