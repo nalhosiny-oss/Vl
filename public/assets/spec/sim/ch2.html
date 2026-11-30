@@ -139,7 +139,8 @@ function colStr(l,I){const v=l>=380&&l<=750?rgbOf(l):[0.62,0.6,0.58];const k=Mat
 function planck(lnm,T){const l=lnm*1e-9;const x=h*c/(l*kB*T);if(x>700)return 0;return 2*h*c*c/Math.pow(l,5)/(Math.expm1(x));}
 
 /* drawing helpers */
-function txt(g,s,x,y,col,al,sz,rtl,bold){g.font=(bold?'700 ':'')+(sz||22)+'px "IBM Plex Sans Arabic", Tahoma, Arial, sans-serif';g.fillStyle=col;g.textAlign=al||'left';g.direction=rtl?'rtl':'ltr';g.fillText(s,x,y);}
+/* RTL canvas text: isolate each LTR run (formula, number, unit) so bidi keeps its order */const iso=s=>s.replace(/[A-Za-z0-9Ͱ-Ͽ½√±−∞⁰-₟][^؀-ۿ]*/g,m=>{let t=m.replace(/[\s:،؛·(]+$/,'');let o=(t.match(/\(/g)||[]).length,c=(t.match(/\)/g)||[]).length;while(c>o&&t.endsWith(')')){t=t.slice(0,-1).replace(/\s+$/,'');c--;}return '⁦'+t+'⁩'+m.slice(t.length);});
+function txt(g,s,x,y,col,al,sz,rtl,bold){g.font=(bold?'700 ':'')+(sz||22)+'px "IBM Plex Sans Arabic", Tahoma, Arial, sans-serif';g.fillStyle=col;g.textAlign=al||'left';g.direction=rtl?'rtl':'ltr';g.fillText(rtl?iso(String(s)):s,x,y);}
 function seg(g,x0,y0,x1,y1,col,w,d){g.setLineDash(d||[]);g.strokeStyle=col;g.lineWidth=w;g.beginPath();g.moveTo(x0,y0);g.lineTo(x1,y1);g.stroke();g.setLineDash([]);}
 function poly(g,pts,col,w){g.beginPath();pts.forEach((p,i)=>i?g.lineTo(p[0],p[1]):g.moveTo(p[0],p[1]));g.strokeStyle=col;g.lineWidth=w;g.stroke();}
 function strip(g,x,y,w,hh,l0,l1,If){g.fillStyle='#0D0B09';g.fillRect(x,y,w,hh);for(let i=0;i<w;i++){const l=l0+(l1-l0)*i/w;const I=If(l);if(I<=0.003)continue;g.fillStyle=colStr(l,I);g.fillRect(x+i,y,1.2,hh);}g.strokeStyle=css('--line');g.lineWidth=1;g.strokeRect(x,y,w,hh);}
@@ -171,7 +172,7 @@ $('b1a').onclick=()=>{const d=dist1(),bmax=mode1==='R'?BMAX:R_T;for(let i=0;i<50
 function lab1(){const g=$('c1').getContext('2d');g.clearRect(0,0,1200,620);const d=dist1(),K=+$('i1k').value;$('o1k').textContent=K.toFixed(1);
  const dref=d*K/5,cx=420,cy=330,sc=mode1==='R'?42/dref:0.0026;
  if(mode1==='R'){g.fillStyle='#B23A2E';g.beginPath();g.arc(cx,cy,6,0,7);g.fill();txt(g,'النواة',cx,cy+30,css('--ink'),'center',18,1);}
- else{g.fillStyle='rgba(178,58,46,.12)';g.beginPath();g.arc(cx,cy,R_T*sc,0,7);g.fill();g.strokeStyle='rgba(178,58,46,.5)';g.stroke();for(let i=0;i<14;i++){const a=i*2.4,r=R_T*sc*Math.sqrt((i+.5)/14);g.fillStyle='#3D4E8C';g.beginPath();g.arc(cx+r*Math.cos(a),cy+r*Math.sin(a),4,0,7);g.fill();}txt(g,'ذرة طومسون: شحنة موجبة موزعة وإلكترونات',cx,cy+R_T*sc+30,css('--ink'),'center',18,1);}
+ else{g.fillStyle='rgba(178,58,46,.12)';g.beginPath();g.arc(cx,cy,R_T*sc,0,7);g.fill();g.strokeStyle='rgba(178,58,46,.5)';g.stroke();for(let i=0;i<14;i++){const a=i*2.4,r=R_T*sc*Math.sqrt((i+.5)/14);g.fillStyle='#3D4E8C';g.beginPath();g.arc(cx+r*Math.cos(a),cy+r*Math.sin(a),4,0,7);g.fill();}txt(g,'ذرة طومسون: شحنة موجبة موزعة وإلكترونات',cx,Math.min(cy+R_T*sc+30,604),css('--ink'),'center',18,1);}
  const bs=mode1==='R'?[0.12,0.25,0.5,0.8,1.2,2,3.2,5]:[0.15,0.35,0.55,0.75,0.95].map(x=>x*R_T/d);
  bs.forEach(bb=>{[1,-1].forEach(sg=>{const b=bb*(mode1==='R'?dref:d),th=theta1(b,d),pts=[];
   if(mode1==='R'){const phmax=Math.PI-th;for(let k=1;k<=900;k++){const ph=phmax*k/901;const inv=Math.sin(ph)/b+d*(Math.cos(ph)-1)/(2*b*b);if(inv<=0)continue;const r=1/inv;const X=cx-r*Math.cos(ph)*sc,Y=cy-sg*r*Math.sin(ph)*sc;if(Math.abs(X-cx)<420&&Math.abs(Y-cy)<300)pts.push([X,Y]);else if(pts.length)pts.push(null);}}

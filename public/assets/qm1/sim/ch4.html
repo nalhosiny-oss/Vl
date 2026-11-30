@@ -101,7 +101,7 @@ const sl=(id,out,fmt)=>{const v=+$(id).value;if(out)$(out).textContent=fmt?fmt(v
 const set=(o)=>{for(const k in o)$(k).value=o[k];};
 const deg=Math.PI/180,G=9.8;
 const R=(id,s)=>{const e=$(id);if(!/[؀-ۿ]/.test(s)){e.dir='ltr';e.textContent=s;return;}e.dir='rtl';const esc=x=>x.replace(/&/g,'&amp;').replace(/</g,'&lt;');
- e.innerHTML=s.split(/(?<=[^\u0600-\u06FF\s])\s*[؛،]\s+/).map(ln=>ln.split(/(\(?[؀-ۿ](?:[؀-ۿ\s⚠]|\([؀-ۿ\s]*\))*\)?)/).map((p,i)=>{if(i%2)return esc(p);let t=p.trim();if(!t)return p;let lead='';while(/^[:،؛=≈]/.test(t)){lead+=t[0];t=t.slice(1).trimStart();}if(!t)return p;return lead+(lead||/^\s/.test(p)?' ':'')+'<span class="ltr">'+esc(t)+'</span>'+(/\s$/.test(p)?' ':'');}).join('')).join('<br>');};
+ e.innerHTML=s.split(/(?<=[^\u0600-\u06FF\s])\s*[؛،]\s+(?![0-9−±+-])(?![^(]*\))/).map(ln=>ln.split(/(\(?[؀-ۿ](?:[؀-ۿ\s⚠]|\([؀-ۿ\s]*\))*\)?)/).map((p,i)=>{if(i%2)return esc(p);let t=p.trim();if(!t)return p;let lead='';while(/^[:،؛=≈]/.test(t)){lead+=t[0];t=t.slice(1).trimStart();}if(!t)return p;return lead+(lead||/^\s/.test(p)?' ':'')+'<span class="ltr">'+esc(t)+'</span>'+(/\s$/.test(p)?' ':'');}).join('')).join('<br>');};
 const f2=(v,d)=>{if(!isFinite(v))return '∞';const a=Math.abs(v);if(a!==0&&(a>=1e5||a<1e-3))return v.toExponential(d===undefined?2:d).replace('e','×10^').replace('+','');return v.toFixed(d===undefined?2:d);};
 
 
@@ -136,13 +136,14 @@ const LAG=(n,a,x)=>{if(n===0)return 1;let l0=1,l1=1+a-x;for(let k=1;k<n;k++){con
 
 function heat(g,M,F,cmax,col){const img=g.getImageData(0,0,1200,600);const c=col||[214,51,108];for(let i=M.X0;i<M.X0+M.W;i+=2)for(let j=M.Y0-M.H;j<M.Y0;j+=2){const x=M.xa+(i-M.X0)/M.W*(M.xb-M.xa),y=M.yb-(j-(M.Y0-M.H))/M.H*(M.yb-M.ya);const v=Math.min(1,F(x,y)/cmax);for(let a=0;a<2;a++)for(let b=0;b<2;b++){const o=((j+b)*1200+i+a)*4;img.data[o]=255-(255-c[0])*v;img.data[o+1]=255-(255-c[1])*v;img.data[o+2]=255-(255-c[2])*v;img.data[o+3]=255;}}g.putImageData(img,0,0);}
 
-function lab1(){const g=ctx('c1'),l=Math.round(sl('i1l','o1l'));let m=Math.round(sl('i1m','o1m'));if(Math.abs(m)>l){m=Math.sign(m)*l;}const Lm=Math.sqrt(l*(l+1)),cx=450,cy=300,s=l?220/Math.max(Lm,1):100;
+function lab1(){{const L=+$('i1l').value;$('i1m').min=-L;$('i1m').max=L;}/* |m| ≤ l */const g=ctx('c1'),l=Math.round(sl('i1l','o1l'));let m=Math.round(sl('i1m','o1m'));if(Math.abs(m)>l){m=Math.sign(m)*l;}const Lm=Math.sqrt(l*(l+1)),cx=450,cy=300,s=l?220/Math.max(Lm,1):100;
  seg(g,cx,40,cx,560,css('--muted'),2);text(g,'z',cx+8,52,css('--muted'),'left',20);for(let k=-l;k<=l;k++){const y=cy-k*s;seg(g,cx-12,y,cx+12,y,css('--line'),2);text(g,'m = '+k,cx-20,y+5,css('--muted'),'right',15);}
  ring(g,cx,cy,Lm*s,css('--line'),1.5,[4,4]);if(l){const r=Math.sqrt(Math.max(0,Lm*Lm-m*m))*s,ph=T*1.2;g.strokeStyle='rgba(214,51,108,.5)';g.lineWidth=2;g.beginPath();g.ellipse(cx,cy-m*s,r,r*0.25,0,0,7);g.stroke();arrow(g,cx,cy,cx+r*Math.cos(ph),cy-m*s+r*0.25*Math.sin(ph),css('--r'),5);}
  R('r1a','|L| = √(l(l + 1)) ħ = '+Lm.toFixed(3)+' ħ');R('r1b','L_z = mħ = '+m+'ħ،  m = −l … l  ('+(2*l+1)+' قيمة)');R('r1c','زاوية المخروط cosθ = m/√(l(l + 1))  ⇒  θ = '+(l?(Math.acos(m/Lm)/deg).toFixed(1):'—')+'°');R('r1d','[L_x, L_y] = iħL_z: لا يمكن تحديد مركبتين معًا');
  const M=frame(g,800,555,360,500,-0.5,4.5,0,4.6,'l','|L|/ħ');for(let k=0;k<=4;k++){mark(g,M,k,Math.sqrt(k*(k+1)),k===l?css('--r'):css('--b'),k===l?9:6);mark(g,M,k,k,css('--muted'),4);}}
 let LS={m:0,l:2,msg:''};$('kl1').onclick=()=>{if(LS.m<LS.l){LS.msg='L₊|'+LS.l+', '+LS.m+'⟩ = '+Math.sqrt(LS.l*(LS.l+1)-LS.m*(LS.m+1)).toFixed(3)+'ħ |'+LS.l+', '+(LS.m+1)+'⟩';LS.m++;$('i2m').value=LS.m;}else LS.msg='L₊|l, l⟩ = 0: لا توجد حالة أعلى';};$('kl2').onclick=()=>{if(LS.m>-LS.l){LS.msg='L₋|'+LS.l+', '+LS.m+'⟩ = '+Math.sqrt(LS.l*(LS.l+1)-LS.m*(LS.m-1)).toFixed(3)+'ħ |'+LS.l+', '+(LS.m-1)+'⟩';LS.m--;$('i2m').value=LS.m;}else LS.msg='L₋|l, −l⟩ = 0: لا توجد حالة أدنى';};
-function lab2(){const g=ctx('c2'),l=Math.round(sl('i2l','o2l'));let m=Math.round(sl('i2m','o2m'));if(Math.abs(m)>l)m=Math.sign(m)*l;LS.l=l;LS.m=m;const x0=200,s=110;
+['i2l','i2m'].forEach(id=>$(id).addEventListener('input',()=>{LS.msg='';}));
+function lab2(){{const L=+$('i2l').value;$('i2m').min=-L;$('i2m').max=L;}const g=ctx('c2'),l=Math.round(sl('i2l','o2l'));let m=Math.round(sl('i2m','o2m'));if(Math.abs(m)>l)m=Math.sign(m)*l;LS.l=l;LS.m=m;const x0=200,s=110;
  for(let k=-l;k<=l;k++){const x=600+k*s;g.fillStyle=k===m?css('--r'):css('--plot');g.strokeStyle=css('--ink');g.lineWidth=2;g.beginPath();g.arc(x,300,38,0,7);g.fill();g.stroke();text(g,(k>0?'+':'')+k,x,308,k===m?'#fff':css('--ink'),'center',22);
   if(k<l){const c=Math.sqrt(l*(l+1)-k*(k+1));arrow(g,x+40,270,x+s-40,270,css('--b'),2.5);text(g,c.toFixed(2),x+s/2,255,css('--b'),'center',15);arrow(g,x+s-40,330,x+40,330,css('--o'),2.5);text(g,c.toFixed(2),x+s/2,358,css('--o'),'center',15);}}
  text(g,'أزرق: L₊ (يرفع m) · برتقالي: L₋ (يخفض m) · الأرقام بوحدة ħ',600,450,css('--muted'),'center',18,true);

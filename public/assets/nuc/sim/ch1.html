@@ -101,7 +101,7 @@ const sl=(id,out,fmt)=>{const v=+$(id).value;if(out)$(out).textContent=fmt?fmt(v
 const set=(o)=>{for(const k in o)$(k).value=o[k];};
 const deg=Math.PI/180,G=9.8;
 const R=(id,s)=>{const e=$(id);if(!/[؀-ۿ]/.test(s)){e.dir='ltr';e.textContent=s;return;}e.dir='rtl';const esc=x=>x.replace(/&/g,'&amp;').replace(/</g,'&lt;');
- e.innerHTML=s.split(/(?<=[^\u0600-\u06FF\s])\s*[؛،]\s+/).map(ln=>ln.split(/(\(?[؀-ۿ](?:[؀-ۿ\s⚠]|\([؀-ۿ\s]*\))*\)?)/).map((p,i)=>{if(i%2)return esc(p);let t=p.trim();if(!t)return p;let lead='';while(/^[:،؛=≈]/.test(t)){lead+=t[0];t=t.slice(1).trimStart();}if(!t)return p;return lead+(lead||/^\s/.test(p)?' ':'')+'<span class="ltr">'+esc(t)+'</span>'+(/\s$/.test(p)?' ':'');}).join('')).join('<br>');};
+ e.innerHTML=s.split(/(?<=[^\u0600-\u06FF\s])\s*[؛،]\s+(?![0-9−±+-])(?![^(]*\))/).map(ln=>ln.split(/(\(?[؀-ۿ](?:[؀-ۿ\s⚠]|\([؀-ۿ\s]*\))*\)?)/).map((p,i)=>{if(i%2)return esc(p);let t=p.trim();if(!t)return p;let lead='';while(/^[:،؛=≈]/.test(t)){lead+=t[0];t=t.slice(1).trimStart();}if(!t)return p;return lead+(lead||/^\s/.test(p)?' ':'')+'<span class="ltr">'+esc(t)+'</span>'+(/\s$/.test(p)?' ':'');}).join('')).join('<br>');};
 const f2=(v,d)=>{if(!isFinite(v))return '∞';const a=Math.abs(v);if(a!==0&&(a>=1e5||a<1e-3))return v.toExponential(d===undefined?2:d).replace('e','×10^').replace('+','');return v.toFixed(d===undefined?2:d);};
 
 
@@ -126,7 +126,7 @@ const SEMF=(A,Z)=>{const N=A-Z,av=15.75,as=17.8,ac=0.711,aa=23.7,ap=11.18;let d=
 const Zst=A=>A/(1.98+0.0155*Math.pow(A,2/3));
 const EL=['','H','He','Li','Be','B','C','N','O','F','Ne','Na','Mg','Al','Si','P','S','Cl','Ar','K','Ca','Sc','Ti','V','Cr','Mn','Fe','Co','Ni','Cu','Zn','Ga','Ge','As','Se','Br','Kr','Rb','Sr','Y','Zr','Nb','Mo','Tc','Ru','Rh','Pd','Ag','Cd','In','Sn','Sb','Te','I','Xe','Cs','Ba','La','Ce','Pr','Nd','Pm','Sm','Eu','Gd','Tb','Dy','Ho','Er','Tm','Yb','Lu','Hf','Ta','W','Re','Os','Ir','Pt','Au','Hg','Tl','Pb','Bi','Po','At','Rn','Fr','Ra','Ac','Th','Pa','U'];
 
-function lab1(){const g=ctx('c1'),Z=Math.round(sl('i1z','o1z')),A=Math.max(Z,Math.round(sl('i1a','o1a'))),N=A-Z;const M=frame(g,90,555,1060,510,0,150,0,100,'N','Z');plot(g,M,[[0,0],[100,100]],css('--muted'),1.5,[5,5]);
+function lab1(){{const z=+$('i1z').value;$('i1a').min=z;$('i1a').max=Math.min(240,3*z);}/* Z ≤ A ≤ 3Z */const g=ctx('c1'),Z=Math.round(sl('i1z','o1z')),A=Math.max(Z,Math.round(sl('i1a','o1a'))),N=A-Z;const M=frame(g,90,555,1060,510,0,150,0,100,'N','Z');plot(g,M,[[0,0],[100,100]],css('--muted'),1.5,[5,5]);
  for(let a=2;a<=240;a+=1){const zs=Zst(a);g.fillStyle='rgba(193,255,114,.6)';g.fillRect(M.X(a-zs)-2,M.Y(zs)-2,5,5);}plot(g,M,[[0,Z],[150,Z]],'rgba(94,140,31,.6)',2);plot(g,M,[[N,0],[N,100]],'rgba(43,90,200,.5)',2);plot(g,M,[[A,0],[A-100,100]],'rgba(200,50,47,.5)',2);mark(g,M,N,Z,css('--r'),9);
  text(g,'أخضر: نظائر (Z ثابت) · أزرق: متساويات نيوترونية (N ثابت) · أحمر: متساويات كتلية (A ثابت)',620,40,css('--muted'),'center',16,true);const zs=Zst(A);
  R('r1a','النواة '+String(A).replace(/[0-9]/g,d=>'⁰¹²³⁴⁵⁶⁷⁸⁹'[d])+(EL[Z]||'X')+'، Z = '+Z+'، N = '+N);R('r1b','Z المستقر لهذا A ≈ '+zs.toFixed(1));R('r1c',Math.abs(Z-zs)<1?'قرب خط الاستقرار':Z>zs?'فائض بروتونات: تميل لاضمحلال β⁺ أو أسر إلكترون':'فائض نيوترونات: تميل لاضمحلال β⁻');R('r1d','N/Z = '+(N/Z).toFixed(2));}

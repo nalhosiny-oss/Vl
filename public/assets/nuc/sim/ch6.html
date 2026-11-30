@@ -101,7 +101,7 @@ const sl=(id,out,fmt)=>{const v=+$(id).value;if(out)$(out).textContent=fmt?fmt(v
 const set=(o)=>{for(const k in o)$(k).value=o[k];};
 const deg=Math.PI/180,G=9.8;
 const R=(id,s)=>{const e=$(id);if(!/[؀-ۿ]/.test(s)){e.dir='ltr';e.textContent=s;return;}e.dir='rtl';const esc=x=>x.replace(/&/g,'&amp;').replace(/</g,'&lt;');
- e.innerHTML=s.split(/(?<=[^\u0600-\u06FF\s])\s*[؛،]\s+/).map(ln=>ln.split(/(\(?[؀-ۿ](?:[؀-ۿ\s⚠]|\([؀-ۿ\s]*\))*\)?)/).map((p,i)=>{if(i%2)return esc(p);let t=p.trim();if(!t)return p;let lead='';while(/^[:،؛=≈]/.test(t)){lead+=t[0];t=t.slice(1).trimStart();}if(!t)return p;return lead+(lead||/^\s/.test(p)?' ':'')+'<span class="ltr">'+esc(t)+'</span>'+(/\s$/.test(p)?' ':'');}).join('')).join('<br>');};
+ e.innerHTML=s.split(/(?<=[^\u0600-\u06FF\s])\s*[؛،]\s+(?![0-9−±+-])(?![^(]*\))/).map(ln=>ln.split(/(\(?[؀-ۿ](?:[؀-ۿ\s⚠]|\([؀-ۿ\s]*\))*\)?)/).map((p,i)=>{if(i%2)return esc(p);let t=p.trim();if(!t)return p;let lead='';while(/^[:،؛=≈]/.test(t)){lead+=t[0];t=t.slice(1).trimStart();}if(!t)return p;return lead+(lead||/^\s/.test(p)?' ':'')+'<span class="ltr">'+esc(t)+'</span>'+(/\s$/.test(p)?' ':'');}).join('')).join('<br>');};
 const f2=(v,d)=>{if(!isFinite(v))return '∞';const a=Math.abs(v);if(a!==0&&(a>=1e5||a<1e-3))return v.toExponential(d===undefined?2:d).replace('e','×10^').replace('+','');return v.toFixed(d===undefined?2:d);};
 
 
@@ -128,8 +128,8 @@ const EL=['','H','He','Li','Be','B','C','N','O','F','Ne','Na','Mg','Al','Si','P'
 
 const RX=[['¹⁴N + α → ¹⁷O + p',-1.19,4,14],['⁶Li + n → ³H + α',4.78,1,6],['²H + d → ³He + n',3.27,2,2],['¹²C + p → ¹³N + γ',1.94,1,12]];let RI=0;['kr1','kr2','kr3','kr4'].forEach((id,i)=>$(id).onclick=()=>RI=i);
 function lab1(){const g=ctx('c1'),K=sl('i1e','o1e',v=>v.toFixed(2));const [nm,Q,ma,mX]=RX[RI],Kth=Q<0?-Q*(1+ma/mX):0,ok=K>=Kth;
- const M=frame(g,90,555,1060,510,0,10,-3,12,'K (MeV)','الطاقة المتاحة (MeV)');plot(g,M,fn(M,k=>Q+k*mX/(mX+ma)),css('--b'),3.5);plot(g,M,[[0,0],[10,0]],css('--muted'),1.5);if(Kth>0)plot(g,M,[[Kth,-3],[Kth,12]],css('--r'),2,[5,4]);mark(g,M,K,Q+K*mX/(mX+ma),ok?css('--b'):css('--r'),9);
- R('r1a',nm);R('r1b','Q = (m_i − m_f)c² = '+(Q>0?'+':'')+Q.toFixed(2)+' MeV  ('+(Q>0?'طارد':'ماص')+' للطاقة)');R('r1c',Q<0?'طاقة العتبة K_th = −Q(1 + m_a/m_X) = '+Kth.toFixed(2)+' MeV':'لا عتبة (عدا حاجز كولوم)');R('r1d','الطاقة في إطار مركز الكتلة = '+(K*mX/(mX+ma)).toFixed(2)+' MeV؛ '+(ok?'التفاعل ممكن':'دون العتبة'));}
+ const yt=Math.max(12,Math.ceil(Q+10*mX/(mX+ma)+1)),M=frame(g,90,555,1060,510,0,10,-3,yt,'K (MeV)','الطاقة المتاحة (MeV)');plot(g,M,fn(M,k=>Q+k*mX/(mX+ma)),css('--b'),3.5);plot(g,M,[[0,0],[10,0]],css('--muted'),1.5);if(Kth>0)plot(g,M,[[Kth,-3],[Kth,yt]],css('--r'),2,[5,4]);mark(g,M,K,Q+K*mX/(mX+ma),ok?css('--b'):css('--r'),9);
+ R('r1a',nm);R('r1b','Q = (m_i − m_f)c² = '+(Q>0?'+':'')+Q.toFixed(2)+' MeV  ('+(Q>0?'طارد':'ماص')+' للطاقة)');R('r1c',Q<0?'طاقة العتبة K_th = −Q(1 + m_a/m_X) = '+Kth.toFixed(2)+' MeV':(RI===1?'لا عتبة (القذيفة نيوترون: لا حاجز كولوم)':'لا عتبة (عدا حاجز كولوم)'));R('r1d','الطاقة في إطار مركز الكتلة = '+(K*mX/(mX+ma)).toFixed(2)+' MeV؛ '+(ok?'التفاعل ممكن':'دون العتبة'));}
 function lab2(){const g=ctx('c2'),s=sl('i2s','o2s',v=>v.toFixed(1))*1e-28,n=sl('i2n','o2n',v=>v.toFixed(1))*1e28,G=sl('i2g','o2g',v=>v.toFixed(2)),Sig=n*s,lam=1/Sig;
  const A=frame(g,90,555,500,510,0,5*lam*100,0,1.05,'x (cm)','I/I₀');plot(g,A,fn(A,x=>Math.exp(-Sig*x/100)),css('--b'),3.5);plot(g,A,[[lam*100,0],[lam*100,Math.exp(-1)]],css('--r'),2,[4,4]);
  const Bm=frame(g,660,555,500,510,5,7,0,1.05,'E (eV)','σ(E)/σ_max');plot(g,Bm,fn(Bm,E=>(G/2)**2/((E-6)**2+(G/2)**2),600),css('--o'),3.5);

@@ -127,7 +127,8 @@ function colStr(l,I){const v=l>=380&&l<=750?rgbOf(l):[0.62,0.6,0.58];const k=Mat
 function planck(lnm,T){const l=lnm*1e-9;const x=h*c/(l*kB*T);if(x>700)return 0;return 2*h*c*c/Math.pow(l,5)/(Math.expm1(x));}
 
 /* drawing helpers */
-function txt(g,s,x,y,col,al,sz,rtl,bold){g.font=(bold?'700 ':'')+(sz||22)+'px "IBM Plex Sans Arabic", Tahoma, Arial, sans-serif';g.fillStyle=col;g.textAlign=al||'left';g.direction=rtl?'rtl':'ltr';g.fillText(s,x,y);}
+/* RTL canvas text: isolate each LTR run (formula, number, unit) so bidi keeps its order */const iso=s=>s.replace(/[A-Za-z0-9Ͱ-Ͽ½√±−∞⁰-₟][^؀-ۿ]*/g,m=>{let t=m.replace(/[\s:،؛·(]+$/,'');let o=(t.match(/\(/g)||[]).length,c=(t.match(/\)/g)||[]).length;while(c>o&&t.endsWith(')')){t=t.slice(0,-1).replace(/\s+$/,'');c--;}return '⁦'+t+'⁩'+m.slice(t.length);});
+function txt(g,s,x,y,col,al,sz,rtl,bold){g.font=(bold?'700 ':'')+(sz||22)+'px "IBM Plex Sans Arabic", Tahoma, Arial, sans-serif';g.fillStyle=col;g.textAlign=al||'left';g.direction=rtl?'rtl':'ltr';g.fillText(rtl?iso(String(s)):s,x,y);}
 function seg(g,x0,y0,x1,y1,col,w,d){g.setLineDash(d||[]);g.strokeStyle=col;g.lineWidth=w;g.beginPath();g.moveTo(x0,y0);g.lineTo(x1,y1);g.stroke();g.setLineDash([]);}
 function poly(g,pts,col,w){g.beginPath();pts.forEach((p,i)=>i?g.lineTo(p[0],p[1]):g.moveTo(p[0],p[1]));g.strokeStyle=col;g.lineWidth=w;g.stroke();}
 function strip(g,x,y,w,hh,l0,l1,If){g.fillStyle='#0D0B09';g.fillRect(x,y,w,hh);for(let i=0;i<w;i++){const l=l0+(l1-l0)*i/w;const I=If(l);if(I<=0.003)continue;g.fillStyle=colStr(l,I);g.fillRect(x+i,y,1.2,hh);}g.strokeStyle=css('--line');g.lineWidth=1;g.strokeRect(x,y,w,hh);}
@@ -164,7 +165,7 @@ function lab1(){const g=$('c1').getContext('2d');g.clearRect(0,0,1200,620);const
  seg(g,X,Y0,X+W,Y0,css('--muted'),1.5);poly(g,P.map((v,i)=>[X+W*i/400,Y0-Hh*v/mv]),css('--golddk'),3);txt(g,'P(r) = r²|R|²',X+W,Y0-Hh-12,css('--muted'),'right',18);
  for(let a=0;a<=rmax;a+=(n>2?10:5)){const p=X+W*a/rmax;seg(g,p,Y0,p,Y0+8,css('--muted'),1.5);txt(g,String(a),p,Y0+26,css('--muted'),'center',15);}txt(g,'r / a₀',X+W,Y0+50,css('--muted'),'right',16);
  /* subshell list */
- txt(g,'حالات القشرة n = '+n+':',X+W,400,css('--ink'),'right',20,1,1);let y=440;for(let ll=0;ll<n;ll++){txt(g,n+sub[ll]+' : '+(2*ll+1)+' مدارات × 2 = '+(2*(2*ll+1))+' إلكترونات',X+W,y,ll===l?css('--golddk'):css('--muted'),'right',18,1,ll===l);y+=30;}
+ txt(g,'حالات القشرة n = '+n+':',X+W,400,css('--ink'),'right',20,1,1);let y=440;for(let ll=0;ll<n;ll++){txt(g,n+sub[ll]+' : '+(ll===0?'مدار واحد × 2 = إلكترونان':(2*ll+1)+' مدارات × 2 = '+(2*(2*ll+1))+' إلكترونات'),X+W,y,ll===l?css('--golddk'):css('--muted'),'right',18,1,ll===l);y+=30;}
  txt(g,'المجموع 2n² = '+2*n*n,X+W,y+6,css('--ink'),'right',18,1,1);
  $('r1').innerHTML='<b>المدار '+n+sub[l]+'</b> ، m<sub>l</sub> = '+m+'<span class="eq">E<sub>n</sub> = −13.6/n² = '+H(-13.6057/(n*n),4)+' eV</span><span class="eq">|L| = √(l(l+1)) ħ = '+H(Math.sqrt(l*(l+1)),3)+' ħ ,  L<sub>z</sub> = m<sub>l</sub>ħ = '+m+'ħ</span><div class="note">العقد نصف القطرية: n − l − 1 = <b>'+(n-l-1)+'</b> ، العقد الزاوية: l = <b>'+l+'</b><br>في الهيدروجين تتساوى طاقات كل المدارات ذات n نفسه (انحلال قدره n² = '+n*n+'، و2n² مع المغزل).</div>';}
 /* 2. aufbau */
@@ -203,13 +204,13 @@ function lab4(t){const g=$('c4').getContext('2d');g.clearRect(0,0,1200,620);cons
  const Js=[];for(let j=Math.abs(a-b);j<=a+b+1e-9;j+=1)Js.push(j);const sum=Js.reduce((s,j)=>s+2*j+1,0);
  const ma=Math.sqrt(a*(a+1)),mb=Math.sqrt(b*(b+1)),mJ=Math.sqrt(J*(J+1)),sc=105,cx=330,cy=470;
  /* resultant along vertical; angle between j1 and J by cosine rule */
- const cosA=mJ>0?(ma*ma+mJ*mJ-mb*mb)/(2*ma*mJ):0,A=Math.acos(Math.max(-1,Math.min(1,cosA)));const ph=t*0.9;
+ const cosA=mJ>0&&ma>0?(ma*ma+mJ*mJ-mb*mb)/(2*ma*mJ):mJ>0?1:0,/* j₁ = 0: j₂ lies along J */A=Math.acos(Math.max(-1,Math.min(1,cosA)));const ph=t*0.9;
  const jx=ma*Math.sin(A)*Math.cos(ph),jy=ma*Math.cos(A),jz=ma*Math.sin(A)*Math.sin(ph);
  const P=(x,y,z)=>[cx+sc*(x+0.35*z),cy-sc*(y+0.2*z)];
  const arrow=(p0,p1,col,w,lb)=>{seg(g,p0[0],p0[1],p1[0],p1[1],col,w);const an=Math.atan2(p1[1]-p0[1],p1[0]-p0[0]);g.fillStyle=col;g.beginPath();g.moveTo(p1[0],p1[1]);g.lineTo(p1[0]-14*Math.cos(an-0.4),p1[1]-14*Math.sin(an-0.4));g.lineTo(p1[0]-14*Math.cos(an+0.4),p1[1]-14*Math.sin(an+0.4));g.fill();txt(g,lb,p1[0]+10,p1[1],col,'left',22);};
  g.strokeStyle=css('--line');g.lineWidth=1;g.beginPath();for(let k=0;k<=60;k++){const q=k/60*2*Math.PI,p=P(ma*Math.sin(A)*Math.cos(q),jy,ma*Math.sin(A)*Math.sin(q));k?g.lineTo(p[0],p[1]):g.moveTo(p[0],p[1]);}g.stroke();
  const O=P(0,0,0),pJ=P(0,mJ,0),p1=P(jx,jy,jz);if(mJ>0)arrow(O,pJ,css('--ink'),4,'J');arrow(O,p1,'#3D4E8C',3,'j₁');arrow(p1,pJ,'#B23A2E',3,'');txt(g,'j₂',(p1[0]+pJ[0])/2+12,(p1[1]+pJ[1])/2,'#B23A2E','left',22);
- txt(g,mJ>0?'يدور j₁ وj₂ معًا حول J الثابت':'J = 0: المتجهان متعاكسان تمامًا فلا محصلة',cx,600,css('--muted'),'center',17,1);
+ txt(g,ma===0||mb===0?'أحد الزخمين صفر: J يساوي الزخم الآخر':mJ>0?'يدور j₁ وj₂ معًا حول J الثابت':'J = 0: المتجهان متعاكسان تمامًا فلا محصلة',cx,600,css('--muted'),'center',17,1);
  /* list of J */
  const X=700;txt(g,'قيم J الممكنة:',1140,60,css('--ink'),'right',20,1,1);txt(g,'|j₁ − j₂| ≤ J ≤ j₁ + j₂',1140,92,css('--ink'),'right',20);
  Js.forEach((j,i)=>{const y=120+i*52+10;g.fillStyle=Math.abs(j-J)<1e-9?'rgba(184,134,43,.18)':css('--chip');g.fillRect(X,y,440,42);txt(g,'J = '+fr(j),X+420,y+28,css('--ink'),'right',20,0,1);txt(g,'عدد الحالات (2J + 1): '+(2*j+1),X+250,y+28,css('--ink'),'right',18,1);});

@@ -119,7 +119,7 @@ function fixNode(n){
   var w=document.createElement('span');w.className='tfx';w.appendChild(out);n.parentNode.replaceChild(w,n);
 }
 function fixEq(e){ /* Arabic sentences inside LTR equation boxes */
-  if(e.dataset&&e.dataset.tfx)return;
+  if(e.dataset&&e.dataset.tfx){if(AR.test(e.textContent))return;e.style.direction='';e.style.textAlign='';delete e.dataset.tfx;return}/* text no longer Arabic: drop the forced RTL */
   if(AR.test(e.textContent)&&getComputedStyle(e).direction==='ltr'){var s=e.textContent.trim();if(AR.test(s.charAt(0))||AR.test(s.slice(0,12))){e.style.direction='rtl';e.style.textAlign='right';e.dataset.tfx='1'}}
 }
 function walk(root){

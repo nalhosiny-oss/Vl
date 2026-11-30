@@ -75,7 +75,7 @@ html.vl-solo #vlFS,html.vl-solo #vlLaunch{display:none!important}
 <div class="wrap">
 <header><h1>معمل القوة النووية</h1><p>الفيزياء النووية – الوحدة الثانية. القوة النووية: خواصها ومداها ونظرية يوكاوا.</p></header>
 <nav class="tabs" role="tablist" aria-label="المعامل"><button role="tab" aria-selected="true" data-t="t1">1. جهد يوكاوا</button></nav>
-<section class="lab on" id="t1" role="tabpanel"><canvas id="c1" width="1200" height="600" aria-label="جهد القوة النووية القوية قصيرة المدى مقارنة بجهد كولوم بين بروتونين"></canvas><div class="ctrl"><label>كتلة الجسيم الوسيط (MeV/c²) <b id="o1m"></b></label><input id="i1m" type="range" min="50" max="800" step="5" value="140"><label>شدة الاقتران g² (نسبية) <b id="o1g"></b></label><input id="i1g" type="range" min="1" max="20" step="0.5" value="10"><div class="readout"><span class="eq" id="r1a"></span><span class="eq" id="r1b"></span><span class="eq" id="r1c"></span><span class="eq" id="r1d"></span></div><div class="task"><h3>سؤال</h3>كيف يحدد مدى القوة كتلة الجسيم الوسيط (البيون)؟ لماذا تكون القوة النووية مستقلة عن الشحنة وقصيرة المدى ومتشبعة؟</div></div></section>
+<section class="lab on" id="t1" role="tabpanel"><canvas id="c1" width="1200" height="600" aria-label="جهد القوة النووية القوية قصيرة المدى مقارنة بجهد كولوم بين بروتونين"></canvas><div class="ctrl"><label>كتلة الجسيم الوسيط (MeV/c²) <b id="o1m"></b></label><input id="i1m" type="range" min="50" max="800" step="5" value="140"><label>شدة الاقتران g² (نسبية) <b id="o1g"></b></label><input id="i1g" type="range" min="4" max="80" step="2" value="40"><div class="readout"><span class="eq" id="r1a"></span><span class="eq" id="r1b"></span><span class="eq" id="r1c"></span><span class="eq" id="r1d"></span></div><div class="task"><h3>سؤال</h3>كيف يحدد مدى القوة كتلة الجسيم الوسيط (البيون)؟ لماذا تكون القوة النووية مستقلة عن الشحنة وقصيرة المدى ومتشبعة؟</div></div></section>
 <footer>المعامل الافتراضية · بُني بالذكاء الاصطناعي تحت إشراف أ.د. نجم الحصيني · قسم الفيزياء، جامعة الطائف</footer>
 </div>
 <script>
@@ -100,7 +100,7 @@ const sl=(id,out,fmt)=>{const v=+$(id).value;if(out)$(out).textContent=fmt?fmt(v
 const set=(o)=>{for(const k in o)$(k).value=o[k];};
 const deg=Math.PI/180,G=9.8;
 const R=(id,s)=>{const e=$(id);if(!/[؀-ۿ]/.test(s)){e.dir='ltr';e.textContent=s;return;}e.dir='rtl';const esc=x=>x.replace(/&/g,'&amp;').replace(/</g,'&lt;');
- e.innerHTML=s.split(/(?<=[^\u0600-\u06FF\s])\s*[؛،]\s+/).map(ln=>ln.split(/(\(?[؀-ۿ](?:[؀-ۿ\s⚠]|\([؀-ۿ\s]*\))*\)?)/).map((p,i)=>{if(i%2)return esc(p);let t=p.trim();if(!t)return p;let lead='';while(/^[:،؛=≈]/.test(t)){lead+=t[0];t=t.slice(1).trimStart();}if(!t)return p;return lead+(lead||/^\s/.test(p)?' ':'')+'<span class="ltr">'+esc(t)+'</span>'+(/\s$/.test(p)?' ':'');}).join('')).join('<br>');};
+ e.innerHTML=s.split(/(?<=[^\u0600-\u06FF\s])\s*[؛،]\s+(?![0-9−±+-])(?![^(]*\))/).map(ln=>ln.split(/(\(?[؀-ۿ](?:[؀-ۿ\s⚠]|\([؀-ۿ\s]*\))*\)?)/).map((p,i)=>{if(i%2)return esc(p);let t=p.trim();if(!t)return p;let lead='';while(/^[:،؛=≈]/.test(t)){lead+=t[0];t=t.slice(1).trimStart();}if(!t)return p;return lead+(lead||/^\s/.test(p)?' ':'')+'<span class="ltr">'+esc(t)+'</span>'+(/\s$/.test(p)?' ':'');}).join('')).join('<br>');};
 const f2=(v,d)=>{if(!isFinite(v))return '∞';const a=Math.abs(v);if(a!==0&&(a>=1e5||a<1e-3))return v.toExponential(d===undefined?2:d).replace('e','×10^').replace('+','');return v.toFixed(d===undefined?2:d);};
 
 
@@ -125,9 +125,9 @@ const SEMF=(A,Z)=>{const N=A-Z,av=15.75,as=17.8,ac=0.711,aa=23.7,ap=11.18;let d=
 const Zst=A=>A/(1.98+0.0155*Math.pow(A,2/3));
 const EL=['','H','He','Li','Be','B','C','N','O','F','Ne','Na','Mg','Al','Si','P','S','Cl','Ar','K','Ca','Sc','Ti','V','Cr','Mn','Fe','Co','Ni','Cu','Zn','Ga','Ge','As','Se','Br','Kr','Rb','Sr','Y','Zr','Nb','Mo','Tc','Ru','Rh','Pd','Ag','Cd','In','Sn','Sb','Te','I','Xe','Cs','Ba','La','Ce','Pr','Nd','Pm','Sm','Eu','Gd','Tb','Dy','Ho','Er','Tm','Yb','Lu','Hf','Ta','W','Re','Os','Ir','Pt','Au','Hg','Tl','Pb','Bi','Po','At','Rn','Fr','Ra','Ac','Th','Pa','U'];
 
-function lab1(){const g=ctx('c1'),m=sl('i1m','o1m',v=>v.toFixed(0)),g2=sl('i1g','o1g',v=>v.toFixed(1));const r0=197.3/m;const Vy=r=>-g2*Math.exp(-r/r0)/r*4,Vc=r=>1.44/r;const M=frame(g,90,555,1060,510,0.3,6,-60,10,'r (fm)','V (MeV)');
- plot(g,M,fn(M,Vy,600),css('--b'),3.5);plot(g,M,fn(M,Vc,600),css('--r'),3);plot(g,M,fn(M,r=>Vy(r)+Vc(r),600),css('--o'),2,[6,5]);plot(g,M,[[r0,-60],[r0,10]],css('--muted'),1.5,[4,4]);let rx=0;for(let r=0.3;r<6;r+=0.005)if(Math.abs(Vy(r))>Vc(r))rx=r;
- R('r1a','V(r) = −g² e^(−r/r₀)/r،  r₀ = ħ/(mc)');R('r1b','مدى القوة r₀ = 197.3/'+m+' = '+r0.toFixed(2)+' fm');R('r1c','القوة النووية تغلب كولوم حتى r ≈ '+rx.toFixed(2)+' fm');R('r1d','البيون (140 MeV) يعطي مدى ≈ 1.4 fm');}
+function lab1(){const g=ctx('c1'),m=sl('i1m','o1m',v=>v.toFixed(0)),g2=sl('i1g','o1g',v=>v.toFixed(1));const r0=197.3/m;const Vy=r=>-g2*Math.exp(-r/r0)/r,Vc=r=>1.44/r;const M=frame(g,90,555,1060,510,0.3,6,-60,10,'r (fm)','V (MeV)');
+ plot(g,M,fn(M,Vy,600),css('--b'),3.5);plot(g,M,fn(M,Vc,600),css('--r'),3);plot(g,M,fn(M,r=>Vy(r)+Vc(r),600),css('--o'),2,[6,5]);plot(g,M,[[r0,-60],[r0,10]],css('--muted'),1.5,[4,4]);let rx=0;for(let r=0.3;r<30;r+=0.005)if(Math.abs(Vy(r))>Vc(r))rx=r;
+ R('r1a','V(r) = −g² e^(−r/r₀)/r،  r₀ = ħ/(mc)');R('r1b','مدى القوة r₀ = 197.3/'+m+' = '+r0.toFixed(2)+' fm');R('r1c',rx>=29.9?'القوة النووية تغلب كولوم حتى r > 30 fm':rx===0?'كولوم يغلب في كل المدى المعروض':'القوة النووية تغلب كولوم حتى r ≈ '+rx.toFixed(2)+' fm');R('r1d','البيون (140 MeV) يعطي مدى ≈ 1.4 fm');}
 
 const LABS={t1:lab1};
 function loop(t){T=reduce?0:t/1000;try{LABS[active]();}catch(e){console.error(e);}requestAnimationFrame(loop);}

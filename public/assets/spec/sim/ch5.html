@@ -129,7 +129,8 @@ function colStr(l,I){const v=l>=380&&l<=750?rgbOf(l):[0.62,0.6,0.58];const k=Mat
 function planck(lnm,T){const l=lnm*1e-9;const x=h*c/(l*kB*T);if(x>700)return 0;return 2*h*c*c/Math.pow(l,5)/(Math.expm1(x));}
 
 /* drawing helpers */
-function txt(g,s,x,y,col,al,sz,rtl,bold){g.font=(bold?'700 ':'')+(sz||22)+'px "IBM Plex Sans Arabic", Tahoma, Arial, sans-serif';g.fillStyle=col;g.textAlign=al||'left';g.direction=rtl?'rtl':'ltr';g.fillText(s,x,y);}
+/* RTL canvas text: isolate each LTR run (formula, number, unit) so bidi keeps its order */const iso=s=>s.replace(/[A-Za-z0-9Ͱ-Ͽ½√±−∞⁰-₟][^؀-ۿ]*/g,m=>{let t=m.replace(/[\s:،؛·(]+$/,'');let o=(t.match(/\(/g)||[]).length,c=(t.match(/\)/g)||[]).length;while(c>o&&t.endsWith(')')){t=t.slice(0,-1).replace(/\s+$/,'');c--;}return '⁦'+t+'⁩'+m.slice(t.length);});
+function txt(g,s,x,y,col,al,sz,rtl,bold){g.font=(bold?'700 ':'')+(sz||22)+'px "IBM Plex Sans Arabic", Tahoma, Arial, sans-serif';g.fillStyle=col;g.textAlign=al||'left';g.direction=rtl?'rtl':'ltr';g.fillText(rtl?iso(String(s)):s,x,y);}
 function seg(g,x0,y0,x1,y1,col,w,d){g.setLineDash(d||[]);g.strokeStyle=col;g.lineWidth=w;g.beginPath();g.moveTo(x0,y0);g.lineTo(x1,y1);g.stroke();g.setLineDash([]);}
 function poly(g,pts,col,w){g.beginPath();pts.forEach((p,i)=>i?g.lineTo(p[0],p[1]):g.moveTo(p[0],p[1]));g.strokeStyle=col;g.lineWidth=w;g.stroke();}
 function strip(g,x,y,w,hh,l0,l1,If){g.fillStyle='#0D0B09';g.fillRect(x,y,w,hh);for(let i=0;i<w;i++){const l=l0+(l1-l0)*i/w;const I=If(l);if(I<=0.003)continue;g.fillStyle=colStr(l,I);g.fillRect(x+i,y,1.2,hh);}g.strokeStyle=css('--line');g.lineWidth=1;g.strokeRect(x,y,w,hh);}
@@ -173,30 +174,30 @@ function lab2(){const g=$('c2').getContext('2d');g.clearRect(0,0,1200,620);const
  let k=0;const cols={'-1':'#3D4E8C','0':'#B23A2E','1':css('--golddk')};for(let mu=-2;mu<=2;mu++)for(let ml=-1;ml<=1;ml++){const d=mu-ml;if(Math.abs(d)>1)continue;const x=Xu+30+k*52;k++;arrowTo(g,x,yU-mu*s,x,yL-ml*s-4,cols[String(d)],2.5);}
  txt(g,'Δmₗ = −1 , 0 , +1 : تسعة انتقالات بثلاث طاقات فقط',Xu+260,560,css('--ink'),'center',18,1);
  /* spectrum */
- const SX=700,SW=440,sy=380,span=Math.max(0.12,dl*3.2),lx=l=>SX+SW/2+(l-l0)/span*SW;g.fillStyle='#0D0B09';g.fillRect(SX,sy-120,SW,120);
+ const SX=700,SW=440,sy=380,span=0.2,/* fixed 200 pm window so the splitting grows with B */lx=l=>SX+SW/2+(l-l0)/span*SW;g.fillStyle='#0D0B09';g.fillRect(SX,sy-120,SW,120);
  const comps=mode2==='tr'?[[0,'π','#B23A2E'],[-1,'σ','#3D4E8C'],[1,'σ',css('--golddk')]]:[[-1,'σ⁻ دائري','#3D4E8C'],[1,'σ⁺ دائري',css('--golddk')]];
  comps.forEach(([d,lb,c])=>{const l=l0-d*dl;seg(g,lx(l),sy-120,lx(l),sy,colStr(643.8,1),5);txt(g,lb,lx(l),sy+30,c,'center',17,1);});
  txt(g,mode2==='tr'?'رصد عمودي: ثلاث مركّبات':'رصد موازٍ: تختفي المركّبة π',SX+SW,sy-140,css('--golddk'),'right',19,1,1);
- txt(g,'Δλ = λ² μB B / hc',SX+SW/2,sy+90,css('--ink'),'center',24);
+ for(let q=-100;q<=100;q+=50){const xq=SX+SW/2+q/200*SW;seg(g,xq,sy,xq,sy+6,css('--muted'),1.5);txt(g,(q>0?'+':q<0?'−':'')+Math.abs(q),xq,sy+52,css('--muted'),'center',13);}txt(g,'Δλ (pm) حول 643.85 nm',SX+SW,sy+76,css('--muted'),'right',14,1);txt(g,'Δλ = λ² μB B / hc',SX+SW/2,sy+120,css('--ink'),'center',24);
  $('r2').innerHTML='<span class="eq">Δν̃ = μ<sub>B</sub>B/hc = 0.4669 B = '+H(dk,4)+' cm<sup>−1</sup></span><span class="eq">Δλ = λ²Δν̃ = '+H(dl*1000,4)+' pm</span><div class="note">في المستويات ذات S = 0 يكون g = 1 للمستويين، فتتساوى المسافات بين المستويات الفرعية في الأعلى والأدنى، فيعطي كل Δm<sub>l</sub> خطًا واحدًا.</div>';}
 /* 3. anomalous Zeeman */
 let mode3='D1';document.querySelectorAll('#m3 .btn').forEach(b=>b.onclick=()=>{mode3=b.dataset.m;document.querySelectorAll('#m3 .btn').forEach(x=>x.classList.toggle('sel',x===b));dirty=true;});
 const gJ=(L,S,J)=>J===0?0:1+(J*(J+1)+S*(S+1)-L*(L+1))/(2*J*(J+1));
-function lab3(){const g=$('c3').getContext('2d');g.clearRect(0,0,1200,620);const B=+$('i3b').value;$('o3b').textContent=B.toFixed(2);
+function lab3(){const g=$('c3').getContext('2d');g.clearRect(0,0,1200,620);const B=+$('i3b').value,B0=B<1e-9;$('o3b').textContent=B.toFixed(2);
  const P={D1:{u:[1,0.5,0.5],d:[0,0.5,0.5],lam:589.592,nu:'²P₁/₂',nd:'²S₁/₂'},D2:{u:[1,0.5,1.5],d:[0,0.5,0.5],lam:588.995,nu:'²P₃/₂',nd:'²S₁/₂'},N:{u:[2,0,2],d:[1,0,1],lam:643.847,nu:'¹D₂',nd:'¹P₁'}}[mode3];
  const gu=gJ(...P.u),gd=gJ(...P.d),Ju=P.u[2],Jd=P.d[2],ms=J=>{const a=[];for(let m=-J;m<=J+1e-9;m++)a.push(m);return a;};
  const Xu=80,yU=170,yL=440,s=B*22+0.0;const MU=ms(Ju),MD=ms(Jd);
- MU.forEach(m=>{seg(g,Xu,yU-gu*m*s,Xu+520,yU-gu*m*s,css('--ink'),2);txt(g,'m = '+fr(m),Xu+530,yU-gu*m*s+6,css('--muted'),'left',14);});txt(g,P.nu,Xu-10,yU+6,css('--ink'),'right',20);
- MD.forEach(m=>{seg(g,Xu,yL-gd*m*s,Xu+520,yL-gd*m*s,css('--ink'),2);txt(g,'m = '+fr(m),Xu+530,yL-gd*m*s+6,css('--muted'),'left',14);});txt(g,P.nd,Xu-10,yL+6,css('--ink'),'right',20);
+ MU.forEach(m=>{seg(g,Xu,yU-gu*m*s,Xu+520,yU-gu*m*s,css('--ink'),2);if(!B0)txt(g,'m = '+fr(m),Xu+530,yU-gu*m*s+6,css('--muted'),'left',14);});txt(g,P.nu,Xu-10,yU+6,css('--ink'),'right',20);
+ MD.forEach(m=>{seg(g,Xu,yL-gd*m*s,Xu+520,yL-gd*m*s,css('--ink'),2);if(!B0)txt(g,'m = '+fr(m),Xu+530,yL-gd*m*s+6,css('--muted'),'left',14);});txt(g,P.nd,Xu-10,yL+6,css('--ink'),'right',20);
  const comps=[];let k=0;MU.forEach(mu=>MD.forEach(md=>{const d=mu-md;if(Math.abs(d)>1+1e-9)return;const sh=gu*mu-gd*md;comps.push([sh,d]);const x=Xu+30+k*(470/Math.max(1,(MU.length*3)));k++;arrowTo(g,x,yU-gu*mu*s,x,yL-gd*md*s-4,Math.abs(d)<1e-9?'#B23A2E':'#3D4E8C',2.5);}));
- const uniq=[...new Map(comps.map(c=>[c[0].toFixed(4),c])).values()].sort((a,b)=>a[0]-b[0]);
+ let uniq=[...new Map(comps.map(c=>[c[0].toFixed(4),c])).values()].sort((a,b)=>a[0]-b[0]);if(B0)uniq=[[0,0]];/* no field: one unsplit line */
  /* pattern in units of muB B */
  const SX=700,SW=440,sy=360,mxs=Math.max(1.5,...uniq.map(c=>Math.abs(c[0]))),lx=v=>SX+SW/2+v/mxs*SW*0.45;seg(g,SX,sy,SX+SW,sy,css('--muted'),1.5);
  uniq.forEach(([sh,d])=>{const x=lx(sh);seg(g,x,sy,x,sy-(Math.abs(d)<1e-9?150:110),Math.abs(d)<1e-9?'#B23A2E':'#3D4E8C',5);txt(g,H(sh,3),x,sy+26,css('--muted'),'center',15);});
  seg(g,lx(0),sy,lx(0),sy-190,css('--muted'),1,[4,4]);txt(g,'الإزاحة بوحدة μB B',SX+SW,sy+56,css('--muted'),'right',16,1);txt(g,'π (Δm = 0)',SX+SW,sy-210,'#B23A2E','right',16);txt(g,'σ (Δm = ±1)',SX+80,sy-210,'#3D4E8C','left',16);
  txt(g,'gJ = 1 + [J(J+1) + S(S+1) − L(L+1)] / 2J(J+1)',SX+SW/2,560,css('--ink'),'center',19);
  const dk=muBcm*B;
- $('r3').innerHTML='<span class="eq">g('+P.nu+') = '+H(gu,4)+' ,  g('+P.nd+') = '+H(gd,4)+'</span><span class="eq">ΔE = (g<sub>u</sub>m<sub>u</sub> − g<sub>l</sub>m<sub>l</sub>) μ<sub>B</sub>B</span><div class="note">عدد المركّبات: <b>'+uniq.length+'</b>. عند B = '+B.toFixed(2)+' T تكون μ<sub>B</sub>B = '+H(dk,3)+' cm<sup>−1</sup>.'+(mode3==='N'?'':'<br>«شاذ» لأن عامل g يختلف بين المستويين بسبب مغزل الإلكترون، فيتجاوز عدد المركّبات ثلاثًا.')+'</div>';}
+ $('r3').innerHTML='<span class="eq">g('+P.nu+') = '+H(gu,4)+' ,  g('+P.nd+') = '+H(gd,4)+'</span><span class="eq">ΔE = (g<sub>u</sub>m<sub>u</sub> − g<sub>l</sub>m<sub>l</sub>) μ<sub>B</sub>B</span><div class="note">'+(B0?'لا انقسام دون مجال: خط واحد.':'عدد المركّبات: <b>'+uniq.length+'</b>.')+' عند B = '+B.toFixed(2)+' T تكون μ<sub>B</sub>B = '+H(dk,3)+' cm<sup>−1</sup>.'+(mode3==='N'?'':'<br>«شاذ» لأن عامل g يختلف بين المستويين بسبب مغزل الإلكترون، فيتجاوز عدد المركّبات ثلاثًا.')+'</div>';}
 /* 4. Stark */
 function lab4(){const g=$('c4').getContext('2d');g.clearRect(0,0,1200,620);const F=+$('i4f').value,FV=F*1e5;$('o4f').textContent=F;
  const a0=5.29177e-11,ea0=1.602176634e-19*a0,Jcm=1/(hP*2.99792458e10),lin=n12=>1.5*2*n12*ea0*FV*Jcm,lin3=n12=>1.5*3*n12*ea0*FV*Jcm;
@@ -206,12 +207,12 @@ function lab4(){const g=$('c4').getContext('2d');g.clearRect(0,0,1200,620);const
  seg(g,X,y0,X+W,y0,css('--muted'),1.5);seg(g,X,80,X,560,css('--muted'),1.5);
  [[1,'#B23A2E'],[0,css('--ink')],[-1,'#3D4E8C']].forEach(([n12,c])=>{const v=1.5*2*n12*ea0*Fm*1e5*Jcm;seg(g,xs(0),ys(0),xs(Fm),ys(v),c,3);});
  seg(g,xs(F),80,xs(F),560,css('--gold'),2,[6,5]);
- txt(g,'الهيدروجين n = 2: تأثير خطي',X+W/2,50,css('--golddk'),'center',19,1,1);txt(g,'F (kV/cm)',X+W,y0+30,css('--muted'),'right',16);txt(g,'الإزاحة (cm⁻¹)',X+8,90,css('--muted'),'left',16,1);
+ txt(g,'الهيدروجين n = 2: تأثير خطي',X+W/2,50,css('--golddk'),'center',19,1,1);txt(g,'F (kV/cm)',X+W,y0+30,css('--muted'),'right',16);txt(g,'الإزاحة (cm⁻¹)',X+8,70,css('--muted'),'left',16,1);for(const f of [250,500,750]){seg(g,xs(f),y0,xs(f),y0+6,css('--muted'),1.5);txt(g,String(f),xs(f),y0+20,css('--muted'),'center',13);}
  txt(g,'+'+U(Smax,3),X+6,ys(Smax)+18,css('--muted'),'left',14);txt(g,'−'+U(Smax,3),X+6,ys(-Smax)-6,css('--muted'),'left',14);
  /* Na quadratic */
  const X2=650,W2=480,qmax=0.5*alpha*1e16*Jcm,yq=v=>110+(v/qmax)*420;seg(g,X2,110,X2+W2,110,css('--muted'),1.5);seg(g,X2,110,X2,560,css('--muted'),1.5);
  const pts=[];for(let f=0;f<=Fm;f+=5){pts.push([X2+W2*f/Fm,yq(0.5*alpha*(f*1e5)**2*Jcm)]);}poly(g,pts,css('--golddk'),3);seg(g,X2+W2*F/Fm,110,X2+W2*F/Fm,560,css('--gold'),2,[6,5]);
- txt(g,'الصوديوم 3s: تأثير تربيعي (إزاحة سالبة)',X2+W2/2,50,css('--golddk'),'center',19,1,1);txt(g,'−'+U(qmax,3)+' cm⁻¹',X2+6,yq(qmax)-6,css('--muted'),'left',14);txt(g,'F (kV/cm)',X2+W2,600,css('--muted'),'right',16);
+ txt(g,'الصوديوم 3s: تأثير تربيعي (إزاحة سالبة)',X2+W2/2,50,css('--golddk'),'center',19,1,1);txt(g,'−'+U(qmax,3)+' cm⁻¹',X2+6,yq(qmax)-6,css('--muted'),'left',14);txt(g,'F (kV/cm)',X2+W2,600,css('--muted'),'right',16);for(const f of [0,250,500,750,1000]){const xf=X2+W2*f/Fm;seg(g,xf,110,xf,104,css('--muted'),1.5);txt(g,String(f),xf,98,css('--muted'),'center',13);}txt(g,'0',X2-6,115,css('--muted'),'right',14);
  $('r4').innerHTML='<b>H، n = 2</b> (المستويان 2s و2p منحلان):<span class="eq">ΔE = ±3 e a₀ F = ±'+H(lin(1),4)+' cm<sup>−1</sup></span><b>Na 3s</b> (لا انحلال):<span class="eq">ΔE = −½ α F² = '+H(quad,3)+' cm<sup>−1</sup></span><div class="note">النسبة بينهما ≈ '+(F>0?H(Math.abs(lin(1)/quad),3):'—')+'. التأثير الخطي يحتاج مستويات متساوية الطاقة (أو شبه متساوية) ومختلفة التماثل يمزجها المجال، كما في المستوى n = 2 للهيدروجين؛ أما المستوى الأرضي غير المنحل (للهيدروجين والصوديوم) فإزاحته تربيعية، وقد يظهر سلوك شبه خطي في حالات ريدبرغ العالية للذرات القلوية.</div>';}
 
 const NRED=matchMedia("(prefers-reduced-motion: reduce)").matches;
@@ -228,7 +229,7 @@ function Nbidi(s,a,b){return s.replace(/[^؀-ۿ]+/g,m=>{if(!/[A-Za-z0-9Ͱ-Ͽ⁰-
  for(;;){const c=k[k.length-1];if(c===undefined)break;if(' :;,.'.includes(c)||(c===')'&&cnt(k,')')>cnt(k,'('))||(c==='('&&cnt(k,'(')>cnt(k,')'))){post=c+post;k=k.slice(0,-1);}else break;}
  return k?pre+a+k+b+post:pre+post;});}
 const Nesc=s=>s.replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;');
-function Nro(id,s){const el=N$(id);if(document.documentElement.lang==='en')s=s.replace(/ ?، ?/g,', ').replace(/ ?؛ ?/g,'; ');if(/[\u0621-\u064A]/.test(s)){el.className='eq ar';el.innerHTML=Nesc(s).split(/(?<=[^\u0600-\u06FF\s])\s*[؛،]\s+/).map(p=>Nbidi(p,'<bdi dir="ltr">','</bdi>')).join('<br>');}else{el.className='eq';el.textContent=s;}}
+function Nro(id,s){const el=N$(id);if(document.documentElement.lang==='en')s=s.replace(/ ?، ?/g,', ').replace(/ ?؛ ?/g,'; ');if(/[\u0621-\u064A]/.test(s)){el.className='eq ar';el.innerHTML=Nesc(s).split(/(?<=[^\u0600-\u06FF\s])\s*[؛،]\s+(?![0-9−±+-])(?![^(]*\))/).map(p=>Nbidi(p,'<bdi dir="ltr">','</bdi>')).join('<br>');}else{el.className='eq';el.textContent=s;}}
 function Ntx(g,s,x,y,col,al,sz,rtl,bold){if(rtl===undefined)rtl=/[\u0600-\u06FF]/.test(s);if(rtl)s=Nbidi(s,'\u2066','\u2069');g.font=(bold?'bold ':'')+(sz||22)+'px Tahoma, Arial, sans-serif';g.fillStyle=col;g.textAlign=al||'left';g.direction=rtl?'rtl':'ltr';g.fillText(s,x,y);g.direction='ltr';}
 function Nln(g,x0,y0,x1,y1,col,w,d){g.setLineDash(d||[]);g.strokeStyle=col;g.lineWidth=w||2;g.beginPath();g.moveTo(x0,y0);g.lineTo(x1,y1);g.stroke();g.setLineDash([]);}
 function Nar(g,x0,y0,x1,y1,col,w,d){Nln(g,x0,y0,x1,y1,col,w,d);const L=Math.hypot(x1-x0,y1-y0);if(L<6)return;const a=Math.atan2(y1-y0,x1-x0),hh=10+(w||2)*2;g.fillStyle=col;g.beginPath();g.moveTo(x1,y1);g.lineTo(x1-hh*Math.cos(a-.42),y1-hh*Math.sin(a-.42));g.lineTo(x1-hh*Math.cos(a+.42),y1-hh*Math.sin(a+.42));g.closePath();g.fill();}
@@ -277,13 +278,13 @@ function lab5(){const g=Ng('c5'),B=Nv('i5B','o5B',v=>v.toFixed(3)),fu=M5===0?1e9
  Nro('r5c','فرق التعداد النسبي عند 300 K: ΔN/N ≈ hν₀/(2kT) = '+Nsci(pop,2)+' ؛ لذلك الإشارة ضعيفة وتحتاج مجالات كبيرة');
  const ink=Nc('--ink'),mu_=Nc('--muted'),Bmax=M5===0?Math.max(1,Bres*2):Math.max(12,Bres*1.3),k=1;
  const F=Nfr(g,{x0:90,y0:540,w:470,h:460,xa:0,xb:Bmax,ya:-1,yb:1,xt:[0,Bmax/2,Bmax].map(v=>+v.toPrecision(2)),xl:'B (T)',yl:'E (نسبية)'});
- Npl(g,F,b=>b/Bmax,0,Bmax,100,Nc('--o'),3);Npl(g,F,b=>-b/Bmax,0,Bmax,100,Nc('--b'),3);Ntx(g,M5===0?'m_s = +½':'m_I = −½',F.X(Bmax)-6,F.Y(1)-10,Nc('--o'),'right',17);Ntx(g,M5===0?'m_s = −½':'m_I = +½',F.X(Bmax)-6,F.Y(-1)+24,Nc('--b'),'right',17);
+ Npl(g,F,b=>b/Bmax,0,Bmax,100,Nc('--o'),3);Npl(g,F,b=>-b/Bmax,0,Bmax,100,Nc('--b'),3);Ntx(g,M5===0?'m_s = +½':'m_I = −½',F.X(Bmax)-6,F.Y(1)-10,Nc('--o'),'right',17);Ntx(g,M5===0?'m_s = −½':'m_I = +½',F.X(Bmax)-6,F.Y(-1)-10,Nc('--b'),'right',17);
  if(Bres<Bmax){Nar(g,F.X(Bres),F.Y(-Bres/Bmax),F.X(Bres),F.Y(Bres/Bmax)+3,Nc('--r'),3);Ntx(g,'hν₀',F.X(Bres)+8,F.Y(0),Nc('--r'),'left',18);}
  Nln(g,F.X(Math.min(B,Bmax)),F.Y(-1),F.X(Math.min(B,Bmax)),F.Y(1),ink,1.5,[5,5]);
  const w=Bres*0.004+1e-6,L=b=>1/(1+Math.pow((b-Bres)/w,2)),D=b=>-2*(b-Bres)/(w*w)/Math.pow(1+Math.pow((b-Bres)/w,2),2)*w/0.65;
  const a=Bres-12*w,bb=Bres+12*w,G=Nfr(g,{x0:680,y0:300,w:480,h:220,xa:a,xb:bb,ya:-0.1,yb:1.1,xt:[a,Bres,bb].map(v=>+v.toPrecision(4)),yl:'الامتصاص'});
  Npl(g,G,L,a,bb,300,Nc('--o'),3);if(B>=a&&B<=bb)Ndot(g,G.X(B),G.Y(L(B)),9,Nc('--r'));
- const H=Nfr(g,{x0:680,y0:560,w:480,h:200,xa:a,xb:bb,ya:-1.1,yb:1.1,xt:[a,Bres,bb].map(v=>+v.toPrecision(4)),xl:'B (T)',yl:M5===0?'المشتقة الأولى (كما يعرضها مطياف ESR)':'المشتقة الأولى'});
+ const H=Nfr(g,{x0:680,y0:540,w:480,h:185,xa:a,xb:bb,ya:-1.1,yb:1.1,xt:[a,Bres,bb].map(v=>+v.toPrecision(4)),xl:'B (T)',yl:M5===0?'المشتقة الأولى (كما يعرضها مطياف ESR)':'المشتقة الأولى'});
  Npl(g,H,D,a,bb,300,Nc('--b'),2.5);Nln(g,H.X(a),H.Y(0),H.X(bb),H.Y(0),mu_,1);}
 
 const LABS={t1:lab1,t2:lab2,t3:lab3,t4:lab4,t5:lab5};const ANIM=new Set(["t1"]);let T0=performance.now();

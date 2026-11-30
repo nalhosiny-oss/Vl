@@ -62,7 +62,7 @@ footer{margin-top:20px;color:var(--muted);font-size:.85rem}
   <div class="ctrl">
     <label>L <b id="o1l"></b></label><input id="i1l" type="range" min="0" max="3" step="1" value="1">
     <label>S <b id="o1s"></b></label><input id="i1s" type="range" min="0" max="2" step="0.5" value="0.5">
-    <label><span>ثابت الازدواج A (cm<sup>−1</sup>)</span> <b id="o1a"></b></label><input id="i1a" type="range" min="-100" max="100" step="0.01" value="11.46">
+    <label><span>ثابت الازدواج A (cm<sup>−1</sup>)</span> <b id="o1a"></b></label><input id="i1a" type="range" min="-100" max="100" step="any" value="11.46">
     <div class="row"><button class="btn" type="button" data-f="1,0.5,11.46">Na 3p</button><button class="btn" type="button" data-f="1,0.5,0.2434">H 2p</button><button class="btn" type="button" data-f="1,1,13.6">C: ³P</button><button class="btn" type="button" data-f="1,1,-77">O: ³P (مقلوب)</button></div>
     <div class="readout" id="r1"></div>
     <div class="task"><h3>سؤال</h3>اختر Na 3p واحسب الفرق بين المستويين ²P₃/₂ و²P₁/₂. ما الذي ينتج عن هذا الانقسام في طيف الصوديوم؟ وتحقق من قاعدة الفترات للانده مع الكربون.</div>
@@ -127,7 +127,8 @@ function colStr(l,I){const v=l>=380&&l<=750?rgbOf(l):[0.62,0.6,0.58];const k=Mat
 function planck(lnm,T){const l=lnm*1e-9;const x=h*c/(l*kB*T);if(x>700)return 0;return 2*h*c*c/Math.pow(l,5)/(Math.expm1(x));}
 
 /* drawing helpers */
-function txt(g,s,x,y,col,al,sz,rtl,bold){g.font=(bold?'700 ':'')+(sz||22)+'px "IBM Plex Sans Arabic", Tahoma, Arial, sans-serif';g.fillStyle=col;g.textAlign=al||'left';g.direction=rtl?'rtl':'ltr';g.fillText(s,x,y);}
+/* RTL canvas text: isolate each LTR run (formula, number, unit) so bidi keeps its order */const iso=s=>s.replace(/[A-Za-z0-9Ͱ-Ͽ½√±−∞⁰-₟][^؀-ۿ]*/g,m=>{let t=m.replace(/[\s:،؛·(]+$/,'');let o=(t.match(/\(/g)||[]).length,c=(t.match(/\)/g)||[]).length;while(c>o&&t.endsWith(')')){t=t.slice(0,-1).replace(/\s+$/,'');c--;}return '⁦'+t+'⁩'+m.slice(t.length);});
+function txt(g,s,x,y,col,al,sz,rtl,bold){g.font=(bold?'700 ':'')+(sz||22)+'px "IBM Plex Sans Arabic", Tahoma, Arial, sans-serif';g.fillStyle=col;g.textAlign=al||'left';g.direction=rtl?'rtl':'ltr';g.fillText(rtl?iso(String(s)):s,x,y);}
 function seg(g,x0,y0,x1,y1,col,w,d){g.setLineDash(d||[]);g.strokeStyle=col;g.lineWidth=w;g.beginPath();g.moveTo(x0,y0);g.lineTo(x1,y1);g.stroke();g.setLineDash([]);}
 function poly(g,pts,col,w){g.beginPath();pts.forEach((p,i)=>i?g.lineTo(p[0],p[1]):g.moveTo(p[0],p[1]));g.strokeStyle=col;g.lineWidth=w;g.stroke();}
 function strip(g,x,y,w,hh,l0,l1,If){g.fillStyle='#0D0B09';g.fillRect(x,y,w,hh);for(let i=0;i<w;i++){const l=l0+(l1-l0)*i/w;const I=If(l);if(I<=0.003)continue;g.fillStyle=colStr(l,I);g.fillRect(x+i,y,1.2,hh);}g.strokeStyle=css('--line');g.lineWidth=1;g.strokeRect(x,y,w,hh);}
@@ -149,7 +150,7 @@ const LET='SPDFGHI';function fr(x){return Number.isInteger(x)?String(x):(Math.ro
 function termLbl(g,S,L,J,x,y,col,sz){g.font=(sz||22)+'px "STIX Two Text", serif';g.fillStyle=col;g.textAlign='left';g.direction='ltr';const s1=String(Math.round(2*S+1));g.font=Math.round((sz||22)*0.7)+'px "STIX Two Text", serif';g.fillText(s1,x,y-8);const w1=g.measureText(s1).width;g.font=(sz||22)+'px "STIX Two Text", serif';g.fillText(LET[L],x+w1,y);const w2=g.measureText(LET[L]).width;if(J===null)return;g.font=Math.round((sz||22)*0.7)+'px "STIX Two Text", serif';g.fillText(fr(J),x+w1+w2,y+7);}
 /* 1. fine structure */
 document.querySelectorAll('[data-f]').forEach(b=>b.onclick=()=>{const [l,s,a]=b.dataset.f.split(',');$('i1l').value=l;$('i1s').value=s;$('i1a').value=a;dirty=true;});
-function lab1(){const g=$('c1').getContext('2d');g.clearRect(0,0,1200,620);const L=+$('i1l').value,S=+$('i1s').value,A=+$('i1a').value;$('o1l').textContent=L+' ('+LET[L]+')';$('o1s').textContent=fr(S);$('o1a').textContent=A.toFixed(2);
+function lab1(){const g=$('c1').getContext('2d');g.clearRect(0,0,1200,620);const L=+$('i1l').value,S=+$('i1s').value,A=+$('i1a').value;$('o1l').textContent=L+' ('+LET[L]+')';$('o1s').textContent=fr(S);$('o1a').textContent=Math.abs(A)<1?A.toFixed(4):A.toFixed(2);
  const Js=[];for(let j=Math.abs(L-S);j<=L+S+1e-9;j++)Js.push(j);const E=j=>A/2*(j*(j+1)-L*(L+1)-S*(S+1));const Es=Js.map(E),span=Math.max(1e-9,Math.max(...Es)-Math.min(...Es));
  const y0=330,sc=Js.length>1?380/span:1,yc=e=>y0-(e-(Math.max(...Es)+Math.min(...Es))/2)*sc;
  seg(g,120,y0,380,y0,css('--ink'),3);termLbl(g,S,L,null,232,y0-14,css('--ink'),28);txt(g,'(دون ازدواج)',250,y0+36,css('--muted'),'center',17,1);
@@ -176,7 +177,7 @@ function lab2(){const g=$('c2').getContext('2d');g.clearRect(0,0,1200,620);let u
  $('r2').innerHTML=nl(u)+' → '+nl(d)+'<div class="note">'+ck(okL,'Δl = ±1 (هنا Δl = '+dl+')')+'<br>'+ck(okJ,'ΔJ = 0, ±1 (هنا ΔJ = '+fr(dJ)+')')+'<br>'+ck(okP,'تغيّر التماثل (الزوجية)')+'</div>'+(ok?'<span class="eq">λ (هواء) = '+la.toFixed(2)+' nm</span><span class="eq">ν̃ = '+dE.toFixed(2)+' cm<sup>−1</sup></span>':'<div class="note badx">انتقال ممنوع للإشعاع الثنائي القطب الكهربي.</div>');}
 /* 3. hyperfine */
 document.querySelectorAll('[data-h]').forEach(b=>b.onclick=()=>{const [i,j,a]=b.dataset.h.split(',');$('i3i').value=i;$('i3j').value=j;$('i3a').value=Math.log10(+a);dirty=true;});
-function lab3(){const g=$('c3').getContext('2d');g.clearRect(0,0,1200,620);const I=+$('i3i').value,J=+$('i3j').value,A=Math.pow(10,+$('i3a').value);$('o3i').textContent=fr(I);$('o3j').textContent=fr(J);$('o3a').textContent=H(A,5);
+function lab3(){const g=$('c3').getContext('2d');g.clearRect(0,0,1200,620);const I=+$('i3i').value,J=+$('i3j').value,A=Math.pow(10,+$('i3a').value);$('o3i').textContent=fr(I);$('o3j').textContent=fr(J);$('o3a').innerHTML=H(A,5);
  const Fs=[];for(let f=Math.abs(I-J);f<=I+J+1e-9;f++)Fs.push(f);const E=f=>A/2*(f*(f+1)-I*(I+1)-J*(J+1)),Es=Fs.map(E),mn=Math.min(...Es),mx=Math.max(...Es),span=Math.max(1e-9,mx-mn),y0=320,yc=e=>y0-(e-(mx+mn)/2)*(Fs.length>1?340/span:1);
  seg(g,120,y0,380,y0,css('--ink'),3);txt(g,'المستوى J = '+fr(J),250,y0-14,css('--ink'),'center',20,1);txt(g,'(دون مغزل نووي)',250,y0+30,css('--muted'),'center',16,1);
  Fs.forEach(f=>{const y=yc(E(f));seg(g,380,y0,560,y,css('--line'),1.5,[5,5]);seg(g,560,y,860,y,css('--golddk'),3);txt(g,'F = '+fr(f),880,y+7,css('--ink'),'left',22);txt(g,'2F+1 = '+(2*f+1),1000,y+7,css('--muted'),'left',16);});

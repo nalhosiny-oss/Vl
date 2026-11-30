@@ -100,7 +100,7 @@ const sl=(id,out,fmt)=>{const v=+$(id).value;if(out)$(out).textContent=fmt?fmt(v
 const set=(o)=>{for(const k in o)$(k).value=o[k];};
 const deg=Math.PI/180,G=9.8;
 const R=(id,s)=>{const e=$(id);if(!/[؀-ۿ]/.test(s)){e.dir='ltr';e.textContent=s;return;}e.dir='rtl';const esc=x=>x.replace(/&/g,'&amp;').replace(/</g,'&lt;');
- e.innerHTML=s.split(/(?<=[^\u0600-\u06FF\s])\s*[؛،]\s+/).map(ln=>ln.split(/(\(?[؀-ۿ](?:[؀-ۿ\s⚠]|\([؀-ۿ\s]*\))*\)?)/).map((p,i)=>{if(i%2)return esc(p);let t=p.trim();if(!t)return p;let lead='';while(/^[:،؛=≈]/.test(t)){lead+=t[0];t=t.slice(1).trimStart();}if(!t)return p;return lead+(lead||/^\s/.test(p)?' ':'')+'<span class="ltr">'+esc(t)+'</span>'+(/\s$/.test(p)?' ':'');}).join('')).join('<br>');};
+ e.innerHTML=s.split(/(?<=[^\u0600-\u06FF\s])\s*[؛،]\s+(?![0-9−±+-])(?![^(]*\))/).map(ln=>ln.split(/(\(?[؀-ۿ](?:[؀-ۿ\s⚠]|\([؀-ۿ\s]*\))*\)?)/).map((p,i)=>{if(i%2)return esc(p);let t=p.trim();if(!t)return p;let lead='';while(/^[:،؛=≈]/.test(t)){lead+=t[0];t=t.slice(1).trimStart();}if(!t)return p;return lead+(lead||/^\s/.test(p)?' ':'')+'<span class="ltr">'+esc(t)+'</span>'+(/\s$/.test(p)?' ':'');}).join('')).join('<br>');};
 const f2=(v,d)=>{if(!isFinite(v))return '∞';const a=Math.abs(v);if(a!==0&&(a>=1e5||a<1e-3))return v.toExponential(d===undefined?2:d).replace('e','×10^').replace('+','');return v.toFixed(d===undefined?2:d);};
 
 
@@ -143,7 +143,7 @@ function lab1(){const g=ctx('c1'),k=Math.round(sl('i1k','o1k'));const F=[x=>[Mat
  plot(g,M,fn(M,x=>F(x)[0]),css('--muted'),2.5,[6,5]);plot(g,M,fn(M,x=>AF(x)[0]),css('--b'),3);plot(g,M,fn(M,x=>AF(x)[1]),css('--o'),2);
  let lam=null,ok=true;const xs=[-2.3,-1.1,0.4,1.7,2.6];const ratios=xs.map(x=>{const f=F(x),a=AF(x);const den=f[0]*f[0]+f[1]*f[1];if(den<1e-6)return null;return [(a[0]*f[0]+a[1]*f[1])/den,(a[1]*f[0]-a[0]*f[1])/den];}).filter(r=>r);ratios.forEach(r=>{if(!lam)lam=r;else if(Math.hypot(r[0]-lam[0],r[1]-lam[1])>1e-2)ok=false;});
  text(g,'رمادي: Re f · أزرق: Re(Âf) · برتقالي: Im(Âf) (ħ = 1)',620,40,css('--muted'),'center',17,true);const nm=['−iħ d/dx','d²/dx²','x','L_z'][OP],fnm=['e^(ikx)','sin kx','e^(−x²)'][FN];
- R('r1a','Â = '+nm+'،  f = '+fnm.replace('k',k));R('r1b',ok&&lam?'Âf = λf: دالة ذاتية، λ = '+lam[0].toFixed(2)+(Math.abs(lam[1])>1e-3?' + '+lam[1].toFixed(2)+'i':''):'Âf ليست مضاعفًا لـ f: ليست دالة ذاتية');R('r1c','المؤثرات الهرميتية لها قيم ذاتية حقيقية ودوال ذاتية متعامدة');R('r1d','مبدأ التراكب: أي تركيب خطي لحلول معادلة شرودنغر حل أيضًا');}
+ R('r1a','Â = '+nm+'،  f = '+fnm.replace('k',k).replace(/x/g,OP===3?'φ':'x'));R('r1b',ok&&lam?'Âf = λf: دالة ذاتية، λ = '+lam[0].toFixed(2)+(Math.abs(lam[1])>1e-3?' + '+lam[1].toFixed(2)+'i':''):'Âf ليست مضاعفًا لـ f: ليست دالة ذاتية');R('r1c','المؤثرات الهرميتية لها قيم ذاتية حقيقية ودوال ذاتية متعامدة');R('r1d','مبدأ التراكب: أي تركيب خطي لحلول معادلة شرودنغر حل أيضًا');}
 
 const LABS={t1:lab1};
 function loop(t){T=reduce?0:t/1000;try{LABS[active]();}catch(e){console.error(e);}requestAnimationFrame(loop);}

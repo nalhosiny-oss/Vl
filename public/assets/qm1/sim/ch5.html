@@ -101,7 +101,7 @@ const sl=(id,out,fmt)=>{const v=+$(id).value;if(out)$(out).textContent=fmt?fmt(v
 const set=(o)=>{for(const k in o)$(k).value=o[k];};
 const deg=Math.PI/180,G=9.8;
 const R=(id,s)=>{const e=$(id);if(!/[؀-ۿ]/.test(s)){e.dir='ltr';e.textContent=s;return;}e.dir='rtl';const esc=x=>x.replace(/&/g,'&amp;').replace(/</g,'&lt;');
- e.innerHTML=s.split(/(?<=[^\u0600-\u06FF\s])\s*[؛،]\s+/).map(ln=>ln.split(/(\(?[؀-ۿ](?:[؀-ۿ\s⚠]|\([؀-ۿ\s]*\))*\)?)/).map((p,i)=>{if(i%2)return esc(p);let t=p.trim();if(!t)return p;let lead='';while(/^[:،؛=≈]/.test(t)){lead+=t[0];t=t.slice(1).trimStart();}if(!t)return p;return lead+(lead||/^\s/.test(p)?' ':'')+'<span class="ltr">'+esc(t)+'</span>'+(/\s$/.test(p)?' ':'');}).join('')).join('<br>');};
+ e.innerHTML=s.split(/(?<=[^\u0600-\u06FF\s])\s*[؛،]\s+(?![0-9−±+-])(?![^(]*\))/).map(ln=>ln.split(/(\(?[؀-ۿ](?:[؀-ۿ\s⚠]|\([؀-ۿ\s]*\))*\)?)/).map((p,i)=>{if(i%2)return esc(p);let t=p.trim();if(!t)return p;let lead='';while(/^[:،؛=≈]/.test(t)){lead+=t[0];t=t.slice(1).trimStart();}if(!t)return p;return lead+(lead||/^\s/.test(p)?' ':'')+'<span class="ltr">'+esc(t)+'</span>'+(/\s$/.test(p)?' ':'');}).join('')).join('<br>');};
 const f2=(v,d)=>{if(!isFinite(v))return '∞';const a=Math.abs(v);if(a!==0&&(a>=1e5||a<1e-3))return v.toExponential(d===undefined?2:d).replace('e','×10^').replace('+','');return v.toFixed(d===undefined?2:d);};
 
 
@@ -136,7 +136,7 @@ const LAG=(n,a,x)=>{if(n===0)return 1;let l0=1,l1=1+a-x;for(let k=1;k<n;k++){con
 
 function heat(g,M,F,cmax,col){const img=g.getImageData(0,0,1200,600);const c=col||[214,51,108];for(let i=M.X0;i<M.X0+M.W;i+=2)for(let j=M.Y0-M.H;j<M.Y0;j+=2){const x=M.xa+(i-M.X0)/M.W*(M.xb-M.xa),y=M.yb-(j-(M.Y0-M.H))/M.H*(M.yb-M.ya);const v=Math.min(1,F(x,y)/cmax);for(let a=0;a<2;a++)for(let b=0;b<2;b++){const o=((j+b)*1200+i+a)*4;img.data[o]=255-(255-c[0])*v;img.data[o+1]=255-(255-c[1])*v;img.data[o+2]=255-(255-c[2])*v;img.data[o+3]=255;}}g.putImageData(img,0,0);}
 
-function lab1(){const g=ctx('c1'),ni=Math.round(sl('i1i','o1i'));let nf=Math.round(sl('i1f','o1f'));if(nf>=ni)nf=ni-1;const E=n=>-13.6/(n*n);const M=frame(g,90,555,500,510,0,1,-14.5,0.5,'','E (eV)');
+function lab1(){$('i1f').max=$('i1i').value-1;/* n_f < n_i */const g=ctx('c1'),ni=Math.round(sl('i1i','o1i'));let nf=Math.round(sl('i1f','o1f'));if(nf>=ni)nf=ni-1;const E=n=>-13.6/(n*n);const M=frame(g,90,555,500,510,0,1,-14.5,0.5,'','E (eV)');
  for(let n=1;n<=8;n++)plot(g,M,[[0.1,E(n)],[0.9,E(n)]],n===ni||n===nf?css('--r'):css('--muted'),n===ni||n===nf?3:1.5);for(let n=1;n<=4;n++)text(g,'n = '+n,M.X(0.92),M.Y(E(n))+5,css('--ink'),'left',15);
  arrow(g,M.X(0.5),M.Y(E(ni)),M.X(0.5),M.Y(E(nf)),css('--o'),4);const dE=E(ni)-E(nf),lam=1239.84/dE;
  const S=frame(g,700,555,460,200,80,2000,0,1,'λ (nm) لوغاريتمي','');const lx=v=>700+(Math.log10(v)-Math.log10(80))/(Math.log10(2000)-Math.log10(80))*460;

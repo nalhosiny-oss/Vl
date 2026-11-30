@@ -67,7 +67,7 @@ footer{margin-top:20px;color:var(--muted);font-size:.85rem}
 <section class="lab on" id="t1" role="tabpanel">
   <canvas id="c1" width="1200" height="620" aria-label="الطيف الكهرومغناطيسي ومناطقه"></canvas>
   <div class="ctrl">
-    <label>الطول الموجي λ <b id="o1l"></b></label><input id="i1l" type="range" min="-12" max="3" step="0.005" value="-6.301">
+    <label>الطول الموجي λ <b id="o1l"></b></label><input id="i1l" type="range" min="-12" max="3" step="any" value="-6.301">
     <div class="row">
       <button class="btn" type="button" data-l="1.5406e-10">أشعة Cu Kα السينية</button>
       <button class="btn" type="button" data-l="656.28e-9">خط Hα الأحمر</button>
@@ -180,7 +180,8 @@ function colStr(l,I){const v=l>=380&&l<=750?rgbOf(l):[0.62,0.6,0.58];const k=Mat
 function planck(lnm,T){const l=lnm*1e-9;const x=h*c/(l*kB*T);if(x>700)return 0;return 2*h*c*c/Math.pow(l,5)/(Math.expm1(x));}
 
 /* drawing helpers */
-function txt(g,s,x,y,col,al,sz,rtl,bold){g.font=(bold?'700 ':'')+(sz||22)+'px "IBM Plex Sans Arabic", Tahoma, Arial, sans-serif';g.fillStyle=col;g.textAlign=al||'left';g.direction=rtl?'rtl':'ltr';g.fillText(s,x,y);}
+/* RTL canvas text: isolate each LTR run (formula, number, unit) so bidi keeps its order */const iso=s=>s.replace(/[A-Za-z0-9Ͱ-Ͽ½√±−∞⁰-₟][^؀-ۿ]*/g,m=>{let t=m.replace(/[\s:،؛·(]+$/,'');let o=(t.match(/\(/g)||[]).length,c=(t.match(/\)/g)||[]).length;while(c>o&&t.endsWith(')')){t=t.slice(0,-1).replace(/\s+$/,'');c--;}return '⁦'+t+'⁩'+m.slice(t.length);});
+function txt(g,s,x,y,col,al,sz,rtl,bold){g.font=(bold?'700 ':'')+(sz||22)+'px "IBM Plex Sans Arabic", Tahoma, Arial, sans-serif';g.fillStyle=col;g.textAlign=al||'left';g.direction=rtl?'rtl':'ltr';g.fillText(rtl?iso(String(s)):s,x,y);}
 function seg(g,x0,y0,x1,y1,col,w,d){g.setLineDash(d||[]);g.strokeStyle=col;g.lineWidth=w;g.beginPath();g.moveTo(x0,y0);g.lineTo(x1,y1);g.stroke();g.setLineDash([]);}
 function poly(g,pts,col,w){g.beginPath();pts.forEach((p,i)=>i?g.lineTo(p[0],p[1]):g.moveTo(p[0],p[1]));g.strokeStyle=col;g.lineWidth=w;g.stroke();}
 function strip(g,x,y,w,hh,l0,l1,If){g.fillStyle='#0D0B09';g.fillRect(x,y,w,hh);for(let i=0;i<w;i++){const l=l0+(l1-l0)*i/w;const I=If(l);if(I<=0.003)continue;g.fillStyle=colStr(l,I);g.fillRect(x+i,y,1.2,hh);}g.strokeStyle=css('--line');g.lineWidth=1;g.strokeRect(x,y,w,hh);}
@@ -237,14 +238,14 @@ function lab2(){const g=$('c2').getContext('2d');g.clearRect(0,0,1200,620);const
   const pts=[];for(let l=P0;l<=P1;l+=4)pts.push([gx+(l-P0)/(P1-P0)*gw,gy-gh*planck(l,T)/pm]);poly(g,pts,css('--ink'),3);
   seg(g,gx,gy,gx+gw,gy,css('--muted'),1.5);for(let l=500;l<=3000;l+=500){const p=gx+(l-P0)/(P1-P0)*gw;seg(g,p,gy,p,gy+8,css('--muted'),1.5);txt(g,String(l),p,gy+28,css('--muted'),'center',17);}
   if(lm>=P0&&lm<=P1){const p=gx+(lm-P0)/(P1-P0)*gw;seg(g,p,gy,p,gy-gh,css('--gold'),2,[6,5]);txt(g,'λₘₐₓ',p+6,gy-gh+18,css('--golddk'),'left',20);}
-  txt(g,'المنطقة المرئية',gx+(565-P0)/(P1-P0)*gw,gy-gh-10,css('--golddk'),'center',17,1);txt(g,'منحنى بلانك لإشعاع الجسم الأسود',X+W,250,css('--muted'),'right',18,1);
+  txt(g,'المنطقة المرئية',gx+(565-P0)/(P1-P0)*gw,gy-gh-10,css('--golddk'),'center',17,1);txt(g,'منحنى بلانك لإشعاع الجسم الأسود',X+W,250,css('--muted'),'right',18,1);txt(g,'λ (nm)',gx+gw,gy+52,css('--muted'),'right',18);txt(g,'الشدة النسبية',gx,gy-gh-36,css('--muted'),'left',18,1);
   $('r2').innerHTML='<b>طيف متصل:</b> كل الأطوال الموجية موجودة دون انقطاع.<span class="eq">λ<sub>max</sub> = b/T = '+H(lm,4)+' nm</span><div class="note">ارفع درجة الحرارة: تنزاح القمة نحو الأطوال الأقصر (قانون فين) ويبيضّ لون الطيف.</div>';}
  else if(mode2==='line'){const el=$('s2e').value,F=lineSpec(el,0.7);strip(g,X,60,W,90,l0,l1,F);axisNm(g,X,150,W,l0,l1,50);
   const gy=560,gh=300;seg(g,X,gy,X+W,gy,css('--muted'),1.5);
   let prev=-99,lift=0;LINES[el].slice().sort((u,v)=>u[0]-v[0]).forEach(([l,a])=>{if(l<l0||l>l1)return;const p=X+(l-l0)/(l1-l0)*W;lift=(l-prev<6)?lift+22:0;prev=l;seg(g,p,gy,p,gy-gh*a,colStr(l,1),5);txt(g,l.toFixed(1),p,gy-gh*a-10-lift,css('--ink'),'center',16);});
   txt(g,'الشدة النسبية',X,gy-gh-14,css('--muted'),'left',18,1);
   const vis=LINES[el].filter(x=>x[0]>=380&&x[0]<=750).length;
-  $('r2').innerHTML='<b>طيف خطي ل'+NAME[el]+':</b> '+vis+' خطوط مرئية عند أطوال موجية محددة، بينها ظلام.<div class="note">لكل عنصر خطوطه الخاصة كبصمة الإصبع؛ لأن مستويات طاقة ذراته المنفردة محددة (مكمّاة).</div>';}
+  $('r2').innerHTML='<b>طيف خطي لل'+NAME[el].slice(2)+':</b> '+vis+' خطوط مرئية عند أطوال موجية محددة، بينها ظلام.<div class="note">لكل عنصر خطوطه الخاصة كبصمة الإصبع؛ لأن مستويات طاقة ذراته المنفردة محددة (مكمّاة).</div>';}
  else{const F=swan;let mxv=0;for(let l=380;l<=750;l+=0.2)mxv=Math.max(mxv,F(l));strip(g,X,60,W,90,l0,l1,l=>F(l)/mxv);axisNm(g,X,150,W,l0,l1,50);
   const Z0=500,Z1=520,gy=560,gh=280;seg(g,X,gy,X+W,gy,css('--muted'),1.5);const pts=[];for(let l=Z0;l<=Z1;l+=0.01)pts.push([X+(l-Z0)/(Z1-Z0)*W,gy-gh*F(l)/mxv]);poly(g,pts,css('--ink'),1.6);
   for(let l=500;l<=520;l+=5){const p=X+(l-Z0)/(Z1-Z0)*W;seg(g,p,gy,p,gy+8,css('--muted'),1.5);txt(g,String(l),p,gy+28,css('--muted'),'center',17);}
@@ -314,9 +315,9 @@ function lab4(){const g=$('c4').getContext('2d');g.clearRect(0,0,1200,620);
  txt(g,'λ (nm)',X+W,gy+52,css('--muted'),'right',17);txt(g,'الطيف المسجّل في نافذة العرض',X+W,gy-gh-14,css('--muted'),'right',18,1);
  /* signal bar */
  const sig=Math.min(1,s/300e-6);g.fillStyle=css('--chip');g.fillRect(X,gy-gh-40,240,14);g.fillStyle=css('--gold');g.fillRect(X,gy-gh-40,240*sig,14);txt(g,'شدة الإشارة',X+250,gy-gh-28,css('--muted'),'left',16,1);
- const sep=0.597,res=ok&&fw<sep;
+ /* the D-line verdict uses the bandpass at 589.3 nm, not at the window centre */const fwAt=L=>{const lm=L*1e-9;if(disp==='g'){const n=+$('i4n').value,Wd=+$('i4w').value,m=+$('i4m').value,d=1e-3/n,sn=m*lm/d;if(sn>=1)return NaN;const Rr=m*n*Wd,ds=s*d*Math.cos(Math.asin(sn))/(m*f);return Math.hypot(L/Rr,ds*1e9);}const b=+$('i4b').value,lu=L/1000,dn=2*0.0102/Math.pow(lu,3),Rr=b*1e4*dn,ds=s*0.02/(f*Rr);return Math.hypot(L/Rr,ds*1e9);};const sep=0.597,fwD=fwAt(589.3),res=isFinite(fwD)&&fwD<sep;
  $('r4').innerHTML=info+(ok?'<span class="eq">Δλ (الحيود) = λ/R = '+H(dlD,3)+' nm</span><span class="eq">Δλ (الشق) = '+H(dlS*1e9,3)+' nm</span><span class="eq">Δλ (الفعلي) ≈ '+H(fw,3)+' nm</span>':'')+
-  '<div class="note">'+(ok?(res?'<span class="good">✔ يفصل خطّي D</span> (المسافة بينهما 0.597 nm).':'<span class="badx">✘ لا يفصل خطّي D</span>: الفاصل الفعلي أكبر من 0.597 nm.'):'<span class="badx">غيّر الرتبة أو عدد الخطوط.</span>')+'<br>القدرة التحليلية المطلوبة ≈ 589.3/0.597 ≈ 990.</div><span class="eq">استجابة '+({eye:'العين',ccd:'CCD',pmt:'PMT'}[det])+' عند λ<sub>c</sub> = '+Math.round(100*Dr(lc))+'% من قمتها</span>';}
+  '<div class="note">'+(ok?(res?'<span class="good">✔ يفصل خطّي D</span> (المسافة بينهما 0.597 nm).':'<span class="badx">✘ لا يفصل خطّي D</span>: الفاصل الفعلي عند 589.3 nm أكبر من 0.597 nm.'):'<span class="badx">غيّر الرتبة أو عدد الخطوط.</span>')+'<br>القدرة التحليلية المطلوبة ≈ 589.3/0.597 ≈ 990.</div><span class="eq">استجابة '+({eye:'العين',ccd:'CCD',pmt:'PMT'}[det])+' عند λ<sub>c</sub> = '+Math.round(100*Dr(lc))+'% من قمتها</span>';}
 
 /* ---------- 5. Beer-Lambert ---------- */
 const gs=(l,m,s)=>Math.exp(-0.5*Math.pow((l-m)/s,2));
