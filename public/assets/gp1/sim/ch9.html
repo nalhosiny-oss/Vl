@@ -196,7 +196,7 @@ function lab5(){const g=Ng('c5'),p=Nv('i5p','o5p',v=>v.toFixed(0)),ey=Nv('i5e','
   Ntx(g,TX.obj,cx+R*Math.cos(-phi*Math.PI/180)+20,cy+R*Math.sin(-phi*Math.PI/180)-14,Nc('--o'),'left',17);Ntx(g,'θ = '+A5+'°',cx+60,cy-14,ink,'left',20);Ntx(g,TX.nimg+' '+N,1100,80,ink,'right',22);}}
 
 /* 6 طبيعة الضوء والطيف / Nature of light */
-const B6=[[-12,-11,'γ'],[-11,-8,'X'],[-8,Math.log10(380e-9),'UV'],[Math.log10(380e-9),Math.log10(750e-9),''],[Math.log10(750e-9),-3,'IR'],[-3,-1,'μwave'],[-1,3,'radio']];
+const B6=[[-12,-11,'γ'],[-11,-8,'X'],[-8,Math.log10(380e-9),'UV'],[Math.log10(380e-9),Math.log10(750e-9),''],[Math.log10(750e-9),-3,'IR'],[-3,0,'μwave'],[0,3,'radio']];
 document.querySelectorAll('[data-l6]').forEach(b=>b.onclick=()=>Nset({i6l:b.dataset.l6}));
 function lab6(){const g=Ng('c6'),lg=+N$('i6l').value,lam=Math.pow(10,lg),n=Nv('i6n','o6n',v=>v.toFixed(2)),c=2.998e8,f=c/lam,E=6.626e-34*f/1.602e-19,nm=lam*1e9;N$('o6l').textContent=Nlam(nm);
  const band=TX.bands[B6.findIndex(b=>lg>=b[0]&&lg<b[1])]||TX.bands[6];

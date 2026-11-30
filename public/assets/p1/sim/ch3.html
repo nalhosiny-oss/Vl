@@ -155,9 +155,9 @@ function lab3(){const g=ctx('c3'),m=sl('i3m','o3m',v=>v.toFixed(1)),ms=sl('i3s',
  seg(g,X0,Y0,X0+fsmax/mxF*gx,Y0-fsmax/mxf*gy,css('--r'),3);seg(g,X0+fsmax/mxF*gx,Y0-mk*n/mxf*gy,X0+gx,Y0-mk*n/mxf*gy,css('--r'),3);dot(g,X0+Math.min(F,mxF)/mxF*gx,Y0-f/mxf*gy,8,css('--ink'));text(g,'F',X0+gx,Y0+25,css('--muted'),'center',20);text(g,'f',X0-12,Y0-gy+10,css('--muted'),'right',20);}
 function lab4(){const g=ctx('c4'),m1=sl('i4a','o4a',v=>v.toFixed(1)),m2=sl('i4b','o4b',v=>v.toFixed(1)),F=sl('i4f','o4f'),th=sl('i4t','o4t',v=>v+'°')*deg,mk=sl('i4k','o4k',v=>v.toFixed(2)),gg=9.8;
  const n=Math.max(0,m1*gg-F*Math.sin(th)),drive=F*Math.cos(th)-m2*gg,fk=mk*n;let a=0,st='';if(drive>fk)a=(drive-fk)/(m1+m2);else if(drive<-fk)a=(drive+fk)/(m1+m2);else st='  (system at rest)';const Tn=m2*(gg+a);
- $('r4a').textContent='n = m₁g − F sinθ = '+n.toFixed(1)+' N';$('r4b').textContent='f_k = μ_k n = '+fk.toFixed(1)+' N';$('r4c').textContent='a = '+a.toFixed(2)+' m/s²,  T = '+Tn.toFixed(1)+' N'+st;
- const ty=280,px=760;g.fillStyle=css('--fill');g.fillRect(40,ty,720,20);dot(g,px,ty-20,20,css('--muted'));const s=reduce?0:((T*0.6)%1)*Math.max(-120,Math.min(120,a*30)),bx=300+s;box(g,bx,ty-90,120,90);seg(g,bx+120,ty-45,px,ty-45,css('--ink'),2);seg(g,px+20,ty-20,px+20,400-s,css('--ink'),2);dot(g,px+20,425-s,25,css('--b'));
- arrow(g,bx+60,ty-45,bx+60+F*3.5*Math.cos(th),ty-45-F*3.5*Math.sin(th),css('--o'),5);if(fk>0.1)arrow(g,bx,ty-8,bx-fk*6*Math.sign(a||1),ty-8,css('--r'),5);text(g,'F',bx+70+F*3.5*Math.cos(th),ty-50-F*3.5*Math.sin(th),css('--o'));text(g,'m₁',bx+60,ty-100,css('--ink'),'center',20);text(g,'m₂',px+60,430-s,css('--b'),'left',20);}
+ $('r4a').textContent='n = m₁g − F sinθ = '+n.toFixed(1)+' N';$('r4b').textContent=st?'At rest: static friction f_s = |F cosθ − m₂g| = '+Math.abs(drive).toFixed(1)+' N (not more than '+fk.toFixed(1)+' N)':'f_k = μ_k n = '+fk.toFixed(1)+' N';$('r4c').textContent='a = '+a.toFixed(2)+' m/s²,  T = '+Tn.toFixed(1)+' N'+st;
+ const ty=280,px=760;g.fillStyle=css('--fill');g.fillRect(40,ty,720,20);dot(g,px,ty-20,20,css('--muted'));const s=reduce?0:((T*0.6)%1)*Math.max(-120,Math.min(120,a*30)),bx=300-s;box(g,bx,ty-90,120,90);seg(g,bx+120,ty-45,px,ty-45,css('--ink'),2);seg(g,px+20,ty-20,px+20,400-s,css('--ink'),2);dot(g,px+20,425-s,25,css('--b'));
+ arrow(g,bx+60,ty-45,bx+60-F*3.5*Math.cos(th),ty-45-F*3.5*Math.sin(th),css('--o'),5);{const fr=st?Math.abs(drive):fk,sg=Math.sign(st?drive:a);if(fr>0.1&&sg)arrow(g,bx+120,ty-8,bx+120+Math.min(fr*6,200)*sg,ty-8,css('--r'),5);}text(g,'F',bx+50-F*3.5*Math.cos(th),ty-50-F*3.5*Math.sin(th),css('--o'));text(g,'m₁',bx+60,ty-100,css('--ink'),'center',20);text(g,'m₂',px+60,430-s,css('--b'),'left',20);}
 const LABS={t2:lab1,t5:lab2,t7:lab3,t6:lab4};
 /* ===== إضافات نوفمبر 2026: أدوات رسم مشتركة ===== */
 const N$=id=>document.getElementById(id);
@@ -207,7 +207,7 @@ function Nrate(P,tr,Tt,beta,dt){dt=dt||0.02;const n=Math.round(Tt/dt),stp=Math.m
  for(let i=0;i<n;i++){const tt=i*dt,p=P(tt);a+=dt*(p-a-a*b)/tr;b+=dt*((a-1)*b+beta*a);if(b<0)b=0;if(i%stp===0){t.push(tt);A.push(a);S.push(b);Pp.push(p);}}return {t,A,S,P:Pp};}
 function Npeaks(S,frac){const m=Math.max(...S),pk=[];for(let i=1;i<S.length-1;i++)if(S[i]>S[i-1]&&S[i]>=S[i+1]&&S[i]>frac*m)pk.push(i);return pk;}
 
-const TX={"acc": "Acceleration", "stop": "Stops after", "never": "μk = 0: no net force, so the velocity stays constant forever", "why": "Friction is the force that stops the puck, not motion \"running out\"", "first": "First law: an object keeps its velocity unless a net force acts on it", "nofric": "Frictionless surface: motion continues", "pl": ["Earth", "the Moon", "Mars", "Jupiter", "deep space"], "mass": "Mass", "same": "the same everywhere", "wt": "Weight on", "scales": "A spring scale measures weight, so its reading changes; an equal-arm balance compares masses, so it stays balanced", "spring": "Spring scale", "beam": "Equal-arm balance", "bal": "Balanced everywhere", "after": "After the push:", "push": "During the push: equal and opposite forces on two different bodies", "glide": "After the push: each glides at constant speed"};
+const TX={"acc": "Acceleration", "stop": "Stops after", "never": "μk = 0: no net force, so the velocity stays constant forever", "why": "Friction is the force that stops the puck, not motion \"running out\"", "first": "First law: an object keeps its velocity unless a net force acts on it", "nofric": "Frictionless surface: motion continues", "pl": ["Earth", "the Moon", "Mars", "Jupiter", "deep space"], "mass": "Mass", "same": "the same everywhere", "wt": "Weight on", "scales": "A spring scale measures weight, so its reading changes; an equal-arm balance compares masses, so it stays balanced", "spring": "Spring scale", "beam": "Equal-arm balance", "bal": "Balanced wherever there is gravity", "nobal": "Does not work: no weight for the pans to compare (g = 0)", "scales0": "In deep space (g = 0) there is no weight: the spring scale reads zero, and the equal-arm balance does not work either, since it compares weights; the mass itself does not change", "after": "After the push:", "push": "During the push: equal and opposite forces on two different bodies", "glide": "After the push: each glides at constant speed"};
 const g0=9.80;
 /* 5 القصور: القانون الأول / Inertia */
 function lab5(){const g=Ng('c5'),v0=Nv('i5v','o5v',v=>v.toFixed(1)),mu=Nv('i5m','o5m',v=>v.toFixed(2)),a=mu*g0,ts=a>0?v0/a:Infinity,d=a>0?v0*v0/(2*a):Infinity;
@@ -226,14 +226,14 @@ let G6=9.80,P6=0;Npick('[data-g6]',b=>{G6=+b.dataset.g6;P6=+b.dataset.k;});
 function lab6(){const g=Ng('c6'),m=Nv('i6m','o6m',v=>v.toFixed(1)),W=m*G6,name=TX.pl[P6];
  Nro('r6a',TX.mass+' m = '+m.toFixed(1)+' kg ('+TX.same+')');
  Nro('r6b',TX.wt+' '+name+': Fg = mg = '+m.toFixed(1)+' × '+G6.toFixed(2)+' = '+W.toFixed(1)+' N');
- Nro('r6c',TX.scales);
+ Nro('r6c',G6>0?TX.scales:TX.scales0);
  const ink=Nc('--ink'),mu=Nc('--muted');Ntx(g,TX.spring,280,40,ink,'center',20);Nln(g,280,60,280,80,ink,3);
  const ext=Math.min(330,W/1000*330+2),coils=12;g.beginPath();g.moveTo(280,80);for(let k=1;k<=coils;k++){g.lineTo(280+(k%2?22:-22),80+ext*k/coils);}g.lineTo(280,80+ext+10);g.strokeStyle=Nc('--b');g.lineWidth=2.5;g.stroke();
  g.fillStyle=Nfill();g.fillRect(230,90+ext,100,60);g.strokeStyle=ink;g.strokeRect(230,90+ext,100,60);Ntx(g,m.toFixed(0)+' kg',280,128+ext,ink,'center',20);
  Ntx(g,W.toFixed(1)+' N',360,90+ext/2,Nc('--o'),'left',26);
  Ntx(g,TX.beam,850,40,ink,'center',20);Nln(g,850,140,850,420,ink,4);Nln(g,650,140,1050,140,ink,5);Nln(g,800,440,900,440,ink,5);
  [[700,m.toFixed(0)+' kg',Nc('--b')],[1000,m.toFixed(0)+' kg (std)',mu]].forEach(q=>{Nln(g,q[0],140,q[0],230,mu,1.5);g.fillStyle=Nfill();g.fillRect(q[0]-55,230,110,55);g.strokeStyle=q[2];g.strokeRect(q[0]-55,230,110,55);Ntx(g,q[1],q[0],264,ink,'center',17);});
- Ntx(g,TX.bal,850,500,Nc('--b'),'center',19);Ntx(g,'g = '+G6.toFixed(2)+' m/s² — '+name,600,570,mu,'center',18);}
+ Ntx(g,G6>0?TX.bal:TX.nobal,850,500,G6>0?Nc('--b'):Nc('--r'),'center',19);Ntx(g,'g = '+G6.toFixed(2)+' m/s² — '+name,600,570,mu,'center',18);}
 
 /* 7 الفعل ورد الفعل / Action and reaction */
 function lab7(){const g=Ng('c7'),m1=Nv('i7a','o7a',v=>v.toFixed(0)),m2=Nv('i7b','o7b',v=>v.toFixed(0)),F=Nv('i7F','o7F',v=>v.toFixed(0)),dt=0.5,a1=F/m1,a2=F/m2,v1=a1*dt,v2=a2*dt;

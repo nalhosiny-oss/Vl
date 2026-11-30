@@ -144,7 +144,7 @@ function lab1(){const g=ctx('c1'),X=sl('i1x','o1x',v=>v.toFixed(2)),Y=sl('i1y','
 $('p2').onclick=()=>{$('i2a').value=20;$('i2t').value=90;$('i2b').value=35;$('i2u').value=150;};
 function lab2(){const g=ctx('c2'),A=sl('i2a','o2a',v=>v.toFixed(1)),ta=sl('i2t','o2t',v=>v+'°'),Bm=sl('i2b','o2b',v=>v.toFixed(1)),tb=sl('i2u','o2u',v=>v+'°');
  const Ax=A*Math.cos(ta*deg),Ay=A*Math.sin(ta*deg),Bx=Bm*Math.cos(tb*deg),By=Bm*Math.sin(tb*deg),Rx=Ax+Bx,Ry=Ay+By,R=Math.hypot(Rx,Ry);let th=Math.atan2(Ry,Rx)/deg;if(th<0)th+=360;
- $('r2a').textContent='R = '+R.toFixed(1)+',  θ = '+th.toFixed(1)+'°';$('r2b').textContent='Angle between R and north = '+Math.abs(90-th).toFixed(1)+'°';
+ $('r2a').textContent='R = '+R.toFixed(1)+',  θ = '+th.toFixed(1)+'°';$('r2b').textContent=(()=>{let d=Math.abs(90-th)%360;if(d>180)d=360-d;return 'Angle between R and north = '+d.toFixed(1)+'°'+(d<0.05||d>179.95?'':(th>90&&th<270?' (west of north)':' (east of north)'));})();
  const cx=650,cy=420,sc=7;grid(g,cx,cy,50,11,5);const a=[cx+Ax*sc,cy-Ay*sc],b=[a[0]+Bx*sc,a[1]-By*sc];arrow(g,cx,cy,a[0],a[1],css('--o'),4);arrow(g,a[0],a[1],b[0],b[1],css('--b'),4);arrow(g,cx,cy,b[0],b[1],css('--ink'),5);
  text(g,'A',(cx+a[0])/2+10,(cy+a[1])/2,css('--o'));text(g,'B',(a[0]+b[0])/2+10,(a[1]+b[1])/2,css('--b'));text(g,'R',(cx+b[0])/2-25,(cy+b[1])/2,css('--ink'));text(g,'N',cx+8,cy-245,css('--muted'),'left',20);}
 function lab3(){const g=ctx('c3'),A=sl('i3a','o3a',v=>v.toFixed(1)),th=sl('i3t','o3t',v=>v+'°'),Ax=A*Math.cos(th*deg),Ay=A*Math.sin(th*deg);

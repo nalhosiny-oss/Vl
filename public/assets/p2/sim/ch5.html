@@ -212,7 +212,7 @@ function lab4(now){const g=ctx('c4');const N=sl('i4n','o4n'),A=sl('i4a','o4a',x=
  $('r4c').textContent='The animation is slowed down: one turn here stands for 1/f = '+sci(1/f,3)+' s.';
  const cx=270,cy=290;g.fillStyle=css('--r');g.fillRect(40,cy-120,70,240);g.fillStyle=css('--b');g.fillRect(430,cy-120,70,240);text(g,'N',75,cy+10,'#fff','center',30,true);text(g,'S',465,cy+10,'#fff','center',30,true);
  for(let y=cy-90;y<=cy+90;y+=45)arrow(g,115,y,425,y,css('--grid'),2);
- const wd=130*Math.abs(Math.cos(ph)),hh=110;g.fillStyle='rgba(194,94,0,0.15)';g.fillRect(cx-wd,cy-hh,2*wd,2*hh);g.strokeStyle=css('--o');g.lineWidth=6;g.strokeRect(cx-wd,cy-hh,2*wd,2*hh);seg(g,cx,cy-hh-30,cx,cy+hh+30,css('--muted'),1.5,[5,5]);
+ const wd=Math.max(3,130*Math.abs(Math.sin(ph))),hh=110;/* coil plane ⟂ n̂: edge-on when n̂ ∥ B (Φ max), face-on when Φ = 0 */g.fillStyle='rgba(194,94,0,0.15)';g.fillRect(cx-wd,cy-hh,2*wd,2*hh);g.strokeStyle=css('--o');g.lineWidth=6;g.strokeRect(cx-wd,cy-hh,2*wd,2*hh);seg(g,cx,cy-hh-30,cx,cy+hh+30,css('--muted'),1.5,[5,5]);
  const n=[Math.sin(ph),Math.cos(ph)];arrow(g,cx,cy,cx+90*Math.cos(ph),cy,css('--b'),3);text(g,'n̂ ⟂ coil',cx,cy+hh+52,css('--muted'),'center',16);
  const Ym=NICE(em*1.2),G=plotXY(g,640,60,1170,520,[t=>em*Math.sin(t),t=>em*0.55*Math.cos(t)],0,4*PI,-Ym,Ym,[css('--r'),css('--b')]);gauge(g,60,560,460,'I_max (A)',em/R,-4,3,css('--r'));
  const tc=ph<2*PI?ph:ph;seg(g,G.px(tc),60,G.px(tc),520,css('--o'),1.5);seg(g,G.px(tc+2*PI),60,G.px(tc+2*PI),520,css('--o'),1,[4,4]);dot(g,G.px(tc),G.py(em*Math.sin(tc)),7,css('--r'));

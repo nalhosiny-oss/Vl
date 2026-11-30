@@ -111,7 +111,7 @@ html.vl-solo #vlFS,html.vl-solo #vlLaunch{display:none!important}
 <label><span>R (Ω)</span> <b id="o4r"></b></label><input id="i4r" type="range" min="1" max="200" step="1" value="20">
 <label><span>L (mH)</span> <b id="o4l"></b></label><input id="i4l" type="range" min="1" max="500" step="1" value="100">
 <label><span>C (μF)</span> <b id="o4c"></b></label><input id="i4c" type="range" min="0.1" max="100" step="0.1" value="10">
-<label><span>Frequency f (Hz)</span> <b id="o4f"></b></label><input id="i4f" type="range" min="10" max="500" step="0.5" value="120">
+<label><span>Frequency f (Hz) — log scale</span> <b id="o4f"></b></label><input id="i4f" type="range" min="1" max="4.302" step="0.0001" value="2.0792">
 <label><span>Source V_rms (V)</span> <b id="o4v"></b></label><input id="i4v" type="range" min="1" max="240" step="1" value="50">
 <div class="row"><button class="btn" type="button" id="p4">Tune to resonance</button></div>
 <div class="readout"><span class="eq" id="r4a"></span><span class="eq" id="r4b"></span><span id="r4c"></span></div>
@@ -190,8 +190,8 @@ function lab3(now){const g=ctx('c3');const V=sl('i3v','o3v'),I=sl('i3i','o3i',x=
  const Vs=NICE(V*1.2),Is=NICE(I*1.2);plotXY(g,X0+40,40,X1,280,[t=>V*Math.sin(t),t=>I/Is*Vs*Math.sin(t-ph)],0,4*PI,-Vs,Vs,[css('--b'),css('--r')]);text(g,'i full scale = '+sci(Is,2)+' A',X1,30,css('--r'),'right',15);text(g,'v(t)',X0+10,32,css('--b'),'left',18,true);text(g,'i(t) (scaled)',X0+70,32,css('--r'),'left',18,true);}
 
 /* ---------- 4. Resonance ---------- */
-$('p4').onclick=()=>{const L=+$('i4l').value*1e-3,C=+$('i4c').value*1e-6;$('i4f').value=(1/(2*PI*Math.sqrt(L*C))).toFixed(1);};
-function lab4(){const g=ctx('c4');const R=sl('i4r','o4r'),L=sl('i4l','o4l')*1e-3,C=sl('i4c','o4c',x=>x.toFixed(1))*1e-6,f=sl('i4f','o4f',x=>x.toFixed(1)),Vr=sl('i4v','o4v');
+$('p4').onclick=()=>{const L=+$('i4l').value*1e-3,C=+$('i4c').value*1e-6;$('i4f').value=Math.log10(1/(2*PI*Math.sqrt(L*C)));};
+function lab4(){const g=ctx('c4');const R=sl('i4r','o4r'),L=sl('i4l','o4l')*1e-3,C=sl('i4c','o4c',x=>x.toFixed(1))*1e-6,f=Math.pow(10,sl('i4f','o4f',x=>{const v=Math.pow(10,x);return v<100?v.toFixed(2):v.toFixed(1);})),Vr=sl('i4v','o4v');
  const f0=1/(2*PI*Math.sqrt(L*C)),Irms=(ff,RR)=>{const w=2*PI*ff;return Vr/Math.hypot(RR,w*L-1/(w*C));},Q=2*PI*f0*L/R,I=Irms(f,R);
  $('r4a').textContent='f₀ = 1/(2π√LC) = '+sci(f0,3)+' Hz;  I_rms at f₀ = V_rms/R = '+sci(Vr/R,3)+' A';
  $('r4b').textContent='I_rms at f = '+sci(I,3)+' A;  P_avg = I_rms²R = '+sci(I*I*R,3)+' W;  Q = ω₀L/R = '+sci(Q,3);

@@ -103,7 +103,7 @@ html.vl-solo #vlFS,html.vl-solo #vlLaunch{display:none!important}
 <section class="lab" id="t5" role="tabpanel"><canvas id="c3" width="1200" height="600" aria-label="A velocity selector: crossed electric and magnetic fields"></canvas><div class="ctrl">
 <label><span>Electric field E (×10³ V/m)</span> <b id="o3e"></b></label><input id="i3e" type="range" min="1" max="100" step="1" value="40">
 <label><span>Magnetic field B (T)</span> <b id="o3b"></b></label><input id="i3b" type="range" min="0.05" max="1" step="0.01" value="0.2">
-<label><span>Proton speed v (×10⁵ m/s)</span> <b id="o3v"></b></label><input id="i3v" type="range" min="0.2" max="10" step="0.05" value="3">
+<label><span>Proton speed v (×10⁵ m/s)</span> <b id="o3v"></b></label><input id="i3v" type="range" min="0.01" max="20" step="0.001" value="3">
 <div class="row"><button class="btn" type="button" id="p3">Set v = E/B</button></div>
 <div class="readout"><span class="eq" id="r3a"></span><span class="eq" id="r3b"></span><span id="r3c"></span></div>
 <div class="task"><h3>Question</h3>A particle slower than E/B bends one way, a faster one bends the other way. Which force wins in each case? Does the selected speed depend on the charge or the mass?</div></div></section>
@@ -167,7 +167,7 @@ function setPressed(sel,b){document.querySelectorAll(sel).forEach(x=>x.setAttrib
 let p1='p';document.querySelectorAll('[data-p1]').forEach(b=>b.onclick=()=>{p1=b.dataset.p1;setPressed('[data-p1]',b);});
 $('p1').onclick=()=>{p1='e';setPressed('[data-p1]',document.querySelector('[data-p1="e"]'));$('i1v').value=8;$('i1b').value=0.025;$('i1t').value=60;};
 function lab1(){const g=ctx('c1');const v=sl('i1v','o1v',x=>x.toFixed(1))*1e6,B=sl('i1b','o1b',x=>x.toFixed(3)),th=sl('i1t','o1t',x=>x.toFixed(0)+'°');
- const q=p1==='p'?QE:-QE,s=Math.sin(th*PI/180),c=Math.cos(th*PI/180),F=Math.abs(q)*v*B*s,Fz=-q*v*B*s;
+ const q=p1==='p'?QE:-QE,s=Math.abs(Math.sin(th*PI/180))<1e-9?0:Math.sin(th*PI/180),c=Math.cos(th*PI/180),F=Math.abs(q)*v*B*s,Fz=-q*v*B*s;
  $('r1a').textContent='F = |q| v B sin θ = '+sci(F,3)+' N';
  $('r1b').textContent=F<1e-30?'v is parallel or antiparallel to B: no magnetic force.':'Direction: '+(Fz<0?'into the page (⊗)':'out of the page (⊙)')+' — perpendicular to both v and B (right-hand rule'+(q<0?', reversed for the negative electron':'')+').';
  for(let y=80;y<=540;y+=65){arrow(g,40,y,1160,y,css('--grid'),1+4*B);}text(g,'B',1150,60,css('--muted'),'right',28,true);
@@ -196,8 +196,8 @@ function lab2(){const g=ctx('c2');const v=sl('i2v','o2v',x=>x.toFixed(2))*1e6,B=
  const bl=bar*Sx;seg(g,60,560,60+bl,560,css('--ink'),3);text(g,sci(bar*100,2)+' cm',60+bl/2,548,css('--ink'),'center',18);}
 
 /* ---------- 3. Velocity selector ---------- */
-$('p3').onclick=()=>{$('i3v').value=(+$('i3e').value*1e3/+$('i3b').value/1e5).toFixed(2);};
-function lab3(){const g=ctx('c3');const E=sl('i3e','o3e')*1e3,B=sl('i3b','o3b',x=>x.toFixed(2)),v=sl('i3v','o3v',x=>x.toFixed(2))*1e5;
+let ex3=false;$('p3').onclick=()=>{$('i3v').value=+$('i3e').value*1e3/+$('i3b').value/1e5;ex3=true;};['i3e','i3b','i3v'].forEach(id=>$(id).addEventListener('input',()=>{ex3=false;}));
+function lab3(){const g=ctx('c3');const E=sl('i3e','o3e')*1e3,B=sl('i3b','o3b',x=>x.toFixed(2)),v0=sl('i3v','o3v',x=>x.toFixed(3))*1e5,v=ex3?E/B:v0;
  const vs=E/B,FE=QE*E,FB=QE*v*B;
  $('r3a').textContent='Selected speed v = E/B = '+sci(vs,3)+' m/s';$('r3b').textContent='F_E = qE = '+sci(FE,3)+' N (down),  F_B = qvB = '+sci(FB,3)+' N (up)';
  const L=0.10,gap=0.02,X0=150,X1=1050,Yt=170,Yb=430,sx=(X1-X0)/L,sy=(Yb-Yt)/gap,cy=300;

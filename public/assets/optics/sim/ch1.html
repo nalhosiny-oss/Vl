@@ -206,7 +206,7 @@ function lab5(){const g=$('c5').getContext('2d');g.clearRect(0,0,1200,600);const
  const yi=300,cx=600;g.fillStyle=css('--b');g.globalAlpha=.12;g.fillRect(0,yi,1200,300);g.globalAlpha=1;seg(g,0,yi,1200,yi,css('--muted'),2);seg(g,cx,20,cx,580,css('--muted'),1.5,[8,6]);
  const k=1/60,kx=k*Math.sin(t1),k1=k*Math.cos(t1),k2=Math.sqrt((k*n2)**2-kx*kx),ph=reduce?0:T*0.8;g.save();g.beginPath();g.rect(0,0,1200,600);g.clip();
  if(kx>1e-4){for(let m=-60;m<80;m++){const c0=m+ph,a1=(c0+k1*300)/kx,b1=c0/kx,b2=(c0-k2*300)/kx;seg(g,cx+a1,0,cx+b1,yi,css('--o'),2.5);seg(g,cx+b1,yi,cx+b2,600,css('--o'),2.5);}}
- else{for(let m=0;m<20;m++){const y1=((m*60+T*48)%(300+60))-60;if(y1<yi)seg(g,0,y1,1200,y1,css('--o'),2.5);const y2=yi+((m*60/n2+T*48/n2)%(300));seg(g,0,y2,1200,y2,css('--o'),2.5);}}
+ else{/* normal incidence: phase (y−48T)/60 above, continuous at y = yi, wavelength 60/n₂ below */const q=(yi-T*48)/60,f1=q-Math.floor(q),f2=Math.ceil(q)-q;for(let m=0;m*60<=yi+60;m++){const y1=yi-(f1+m)*60;if(y1>=0)seg(g,0,y1,1200,y1,css('--o'),2.5);}for(let j=0;yi+(f2+j)*60/n2<=600;j++){const y2=yi+(f2+j)*60/n2;seg(g,0,y2,1200,y2,css('--o'),2.5);}}
  g.restore();seg(g,cx-280*Math.tan(t1),20,cx,yi,css('--ink'),4);seg(g,cx,yi,cx+280*Math.tan(t2),580,css('--ink'),4);}
 
 function loop(t){T=t/1000;({t3:lab1,t2:lab2,t4:lab3,t5:lab4,t1:lab5})[active]();requestAnimationFrame(loop);}requestAnimationFrame(loop);
