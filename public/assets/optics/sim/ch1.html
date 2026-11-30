@@ -122,7 +122,7 @@ html.vl-solo #vlFS,html.vl-solo #vlLaunch{display:none!important}
 <section class="lab" id="t5" role="tabpanel">
   <canvas id="c4" width="1200" height="600" aria-label="فوتونات تصل إلى الشاشة وتبني نمط التداخل"></canvas>
   <div class="ctrl">
-    <label>معدل الفوتونات <b id="o4r">20</b></label><input id="i4r" type="range" min="1" max="200" step="1" value="20">
+    <label>معدل الفوتونات (فوتون/إطار) <b id="o4r">20</b></label><input id="i4r" type="range" min="1" max="200" step="1" value="20">
     <label>المسافة بين الشقين d (μm) <b id="o4d">50</b></label><input id="i4d" type="range" min="20" max="150" step="1" value="50">
     <label>الطول الموجي λ (nm) <b id="o4l">550</b></label><input id="i4l" type="range" min="400" max="700" step="5" value="550">
     <div class="row"><button class="btn" type="button" id="z4">مسح الشاشة</button><button class="btn" type="button" id="s4" aria-pressed="false">إظهار المنحنى النظري</button></div>
@@ -155,7 +155,7 @@ const reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;let active='
 document.querySelectorAll('.tabs button').forEach(b=>b.addEventListener('click',()=>{document.querySelectorAll('.tabs button').forEach(x=>x.setAttribute('aria-selected',x===b));
  document.querySelectorAll('.lab').forEach(s=>s.classList.toggle('on',s.id===b.dataset.t));active=b.dataset.t;}));
 const sci=(v,d=2)=>{const e=Math.floor(Math.log10(Math.abs(v)));if(e>=-2&&e<4)return v.toFixed(Math.max(0,d-e));return (v/Math.pow(10,e)).toFixed(d)+'×10^'+e;};
-function band(l){if(l>700)return 'الأشعة تحت الحمراء';if(l>=400)return 'الضوء المرئي';return 'الأشعة فوق البنفسجية';}
+function band(l){if(l>750)return 'الأشعة تحت الحمراء';if(l>=380)return 'الضوء المرئي';return 'الأشعة فوق البنفسجية';}
 function wl(l){if(l<380)return '#8a5cff';if(l>750)return '#8b0000';const t=[[380,[130,0,200]],[440,[30,30,255]],[490,[0,190,255]],[510,[0,210,60]],[580,[240,220,0]],[645,[255,40,0]],[750,[170,0,0]]];
  for(let i=0;i<t.length-1;i++)if(l<=t[i+1][0]){const f=(l-t[i][0])/(t[i+1][0]-t[i][0]),a=t[i][1],b=t[i+1][1];return 'rgb('+a.map((v,j)=>Math.round(v+(b[j]-v)*f)).join(',')+')';}}
 function text(g,s,x,y,col,al,sz){g.font=(sz||26)+'px Tahoma, Arial, sans-serif';g.fillStyle=col;g.textAlign=al||'left';g.direction='ltr';g.fillText(s,x,y);}
@@ -170,7 +170,7 @@ document.querySelectorAll('[data-l]').forEach(b=>b.onclick=()=>{$('i1l').value=b
 function lab1(){const g=$('c1').getContext('2d');g.clearRect(0,0,1200,600);const l=+$('i1l').value,f=c/(l*1e-9),E=h*f;
  $('o1l').textContent=l;$('r1a').textContent='f = c/λ = '+sci(f)+' Hz';$('r1b').textContent='E = hf = '+sci(E)+' J = '+(E/eV).toFixed(2)+' eV';$('r1c').textContent=band(l);
  for(let q=100;q<=1000;q+=3){g.fillStyle=(q>=380&&q<=750)?wl(q):css('--grid');g.fillRect(60+(q-100)/900*1080,500,4,50);}seg(g,60+(l-100)/900*1080,480,60+(l-100)/900*1080,570,css('--ink'),4);
- text(g,'UV',100,590,css('--muted'),'center',20);text(g,'IR',1100,590,css('--muted'),'center',20);
+ text(g,'UV',100,490,css('--muted'),'center',20);text(g,'IR',1100,490,css('--muted'),'center',20);[100,380,750,1000].forEach(q=>{const x=60+(q-100)/900*1080;seg(g,x,550,x,560,css('--muted'),2);text(g,q+' nm',x,582,css('--muted'),'center',16);});
  g.beginPath();for(let q=60;q<=800;q+=2){const y=250-120*Math.sin(2*Math.PI*(q-60)/(l*0.5)-T*5);q===60?g.moveTo(q,y):g.lineTo(q,y);}g.strokeStyle=wl(l);g.lineWidth=5;g.stroke();
  const hgt=Math.min(380,(E/eV)*60);g.fillStyle=wl(l);g.fillRect(950,430-hgt,120,hgt);seg(g,900,430,1120,430,css('--muted'),2);text(g,(E/eV).toFixed(2)+' eV',1010,420-hgt,css('--ink'),'center',24);}
 
@@ -188,20 +188,20 @@ function lab2(){const g=$('c2').getContext('2d');g.clearRect(0,0,1200,600);const
 let mass=9.109e-31;document.querySelectorAll('[data-m]').forEach(b=>b.onclick=()=>{mass=+b.dataset.m;document.querySelectorAll('[data-m]').forEach(x=>x.setAttribute('aria-pressed',x===b));$('i3v').value=mass>1e-3?1.4:6;});
 function lab3(){const g=$('c3').getContext('2d');g.clearRect(0,0,1200,600);const v=Math.pow(10,+$('i3v').value),lam=h/(mass*v);
  $('o3v').textContent=sci(v,1);$('r3a').textContent='p = mv = '+sci(mass*v)+' kg·m/s';$('r3b').textContent='λ = h/p = '+sci(lam)+' m';
- $('r3c').textContent=lam>1e-11?'قريب من أبعاد الذرات: يظهر الحيود والتداخل':'أصغر بكثير من أي شق أو ذرة: السلوك الموجي غير ملحوظ';
+ $('r3c').textContent=lam>=1e-8?'أكبر من أبعاد الذرات بكثير: يظهر الحيود بشقوق ومحززات عادية':lam>1e-11?'قريب من أبعاد الذرات: يظهر الحيود والتداخل في البلورات':'أصغر بكثير من أي شق أو ذرة: السلوك الموجي غير ملحوظ';
  const cx=150+((T*120)%900),Lp=Math.max(6,Math.min(220,(Math.log10(lam)+16)*25)),vis=lam>1e-15;
  g.beginPath();for(let q=Math.max(0,cx-330);q<=Math.min(1200,cx+330);q+=2){const d=q-cx,y=300-(vis?140*Math.exp(-((d/150)**2))*Math.cos(2*Math.PI*d/Lp):0);q===Math.max(0,cx-330)?g.moveTo(q,y):g.lineTo(q,y);}g.strokeStyle=css('--o');g.lineWidth=4;g.stroke();
- dot(g,cx,300,mass>1e-3?30:14,css('--b'));text(g,'λ (log scale)',40,40,css('--muted'),'left',20);}
+ dot(g,cx,300,mass>1e-3?30:14,css('--b'));/* log scale bar for λ */const lx=v=>120+(v+40)/40*960;seg(g,120,520,1080,520,css('--muted'),2);for(let e=-40;e<=0;e+=5){seg(g,lx(e),512,lx(e),528,css('--muted'),2);text(g,'10^'+e,lx(e),552,css('--muted'),'center',15);}const ll=Math.max(-40,Math.min(0,Math.log10(lam)));dot(g,lx(ll),520,9,css('--o'));text(g,'λ (m) — مقياس لوغاريتمي',1080,585,css('--muted'),'right',17);}
 
 /* 4 double slit */
 let hits=[];$('z4').onclick=()=>{hits=[]};let showT=false;$('s4').onclick=()=>{showT=!showT;$('s4').setAttribute('aria-pressed',showT);};
 let seed=1;const rand=()=>{seed=(seed*16807)%2147483647;return (seed-1)/2147483646;};
-function lab4(){const g=$('c4').getContext('2d');g.clearRect(0,0,1200,600);const rate=+$('i4r').value,d=+$('i4d').value*1e-6,l=+$('i4l').value*1e-9,L=1.0,a=d/4,Y=0.04;
+function lab4(){const g=$('c4').getContext('2d');g.clearRect(0,0,1200,600);const rate=+$('i4r').value,d=+$('i4d').value*1e-6,l=+$('i4l').value*1e-9,L=1.0,a=d/4,Y=0.04;const k4=d+'|'+l;if(k4!==lab4.k){lab4.k=k4;hits=[];}/* clear hits when d or λ changes */
  $('o4r').textContent=rate;$('o4d').textContent=Math.round(d*1e6);$('o4l').textContent=Math.round(l*1e9);
  const P=y=>{const th=y/L,b=Math.PI*a*th/l,s=b===0?1:Math.sin(b)/b;return Math.cos(Math.PI*d*th/l)**2*s*s;};
  if(!reduce)for(let n=0;n<rate&&hits.length<20000;n++){let y;do{y=(rand()*2-1)*Y}while(rand()>P(y));hits.push([rand(),y]);}
  const yb=y=>300+y/Y*270;seg(g,300,20,300,270,css('--ink'),8);seg(g,300,290,300,310,css('--ink'),8);seg(g,300,330,300,580,css('--ink'),8);dot(g,80,300,16,wl(l*1e9));
- seg(g,800,20,800,580,css('--muted'),2);g.fillStyle=wl(l*1e9);for(const [u,y] of hits){g.fillRect(780+u*40,yb(y),2,2);}
+ seg(g,800,20,800,580,css('--muted'),2);[-40,-20,0,20,40].forEach(mm=>{const yy=yb(mm/1000);seg(g,800,yy,814,yy,css('--muted'),2);text(g,(mm>0?'+':'')+mm+' mm',740,yy+6,css('--muted'),'right',15);});g.fillStyle=wl(l*1e9);for(const [u,y] of hits){g.fillRect(780+u*40,yb(y),2,2);}
  const bins=new Array(90).fill(0);for(const [,y] of hits)bins[Math.min(89,Math.floor((y+Y)/(2*Y)*90))]++;const mx=Math.max(1,...bins);g.fillStyle=css('--b');bins.forEach((v,i)=>g.fillRect(830,yb(-Y+2*Y*i/90),330*v/mx,4));
  if(showT){g.beginPath();for(let q=0;q<=540;q+=2){const y=-Y+2*Y*q/540;q?g.lineTo(830+330*P(y),yb(y)):g.moveTo(830+330*P(y),yb(y));}g.strokeStyle=css('--o');g.lineWidth=3;g.stroke();}
  $('r4a').textContent='N = '+hits.length;$('r4b').textContent='Δy = λL/d = '+(l*L/d*1000).toFixed(1)+' mm';}

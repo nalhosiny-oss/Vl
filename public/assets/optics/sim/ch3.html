@@ -215,10 +215,10 @@ document.querySelectorAll('.tabs button').forEach(b=>{
   });
 });
 
-function axes(ctx,W,H,y0){
+function axes(ctx,W,H,y0,gx){
   ctx.clearRect(0,0,W,H);
   ctx.strokeStyle=css('--grid'); ctx.lineWidth=1;
-  for(let x=0;x<=W;x+=W/12){ctx.beginPath();ctx.moveTo(x,0);ctx.lineTo(x,H);ctx.stroke();}
+  for(const x of (gx||Array.from({length:13},(_,i)=>i*W/12))){ctx.beginPath();ctx.moveTo(x,0);ctx.lineTo(x,H);ctx.stroke();}
   ctx.beginPath();ctx.moveTo(0,y0);ctx.lineTo(W,y0);ctx.strokeStyle=css('--line');ctx.lineWidth=2;ctx.stroke();
 }
 function curve(ctx,f,x0,x1,col,w,dash){
@@ -286,7 +286,7 @@ function lab2(t){
   ctx.fillStyle=css('--w2');
   ctx.beginPath(); ctx.arc(xpk,y0-2*amp*(fb>0?Math.abs(env(xpk)):1)-18,9,0,2*Math.PI); ctx.fill();
   if(fb>0){
-    const Le=2*Math.PI/(dk/2), xg=((vg*tt)%Le+Le)%Le;
+    const Le=Math.PI/(dk/2), xg=((vg*tt)%Le+Le)%Le;
     for(let x=xg-Le;x<W+Le;x+=Le){ if(x<10||x>W-10) continue;
       ctx.save(); ctx.translate(x,y0-2*amp-22); ctx.rotate(Math.PI/4); ctx.fillStyle=css('--w1'); ctx.fillRect(-9,-9,18,18); ctx.restore(); }
   }
@@ -302,7 +302,7 @@ function lab3(t){
   $('r3a').textContent='d(node–antinode) = λ/4 = '+(lam/4).toFixed(2)+' m';
   if(!paused3 && !reduce) t3+= (t-last3)*0.0015; last3=t;
   const L=2, pad=40, sx=(W-2*pad)/L, y0=H/2, amp=H*0.17, k=2*Math.PI/lam;
-  axes(ctx,W,H,y0);
+  axes(ctx,W,H,y0,[0,0.25,0.5,0.75,1,1.25,1.5,1.75,2].map(m=>pad+m*sx));/* grid on the tick positions */
   const X=px=>(px-pad)/sx;
   if(show){
     curve(ctx,px=>y0-amp*Math.sin(k*X(px)-t3),pad,W-pad,css('--w1'),2.5,[10,8]);
@@ -316,7 +316,7 @@ function lab3(t){
   for(let n=0;n*lam/2<=L+1e-9;n++){const px=pad+n*lam/2*sx; ctx.fillStyle=css('--w2'); ctx.fillText('▼',px,y0-2*amp-18);}
   for(let n=0;(2*n+1)*lam/4<=L+1e-9;n++){const px=pad+(2*n+1)*lam/4*sx; ctx.fillStyle=css('--w1'); ctx.fillText('▲',px,y0+2*amp+38);}
   ctx.fillStyle=css('--muted'); ctx.font='22px Tahoma, sans-serif';
-  for(let m=0;m<=L;m+=0.5){ctx.fillText(m.toFixed(1),pad+m*sx,H-8);}
+  for(let m=0;m<=L;m+=0.5){ctx.fillText(m.toFixed(1),pad+m*sx,H-8);}ctx.textAlign='right';ctx.fillText('x (m)',W-pad,H-34);
 }
 document.querySelectorAll('[data-p]').forEach(b=>b.addEventListener('click',()=>{const v=b.dataset.p;if(v==='eq'){$('a2').value=$('a1').value}else{$('d1').value=v}}));
 $('p3').addEventListener('click',()=>{paused3=!paused3; $('p3').textContent=paused3?'تشغيل':'إيقاف مؤقت';});
@@ -375,7 +375,7 @@ function lab5(){
   const last=fterm(N,0);
   const name={sq:'y = (4/π) Σ sin(nx)/n ,  n = 1, 3, 5, …',saw:'y = (2/π) Σ (−1)ⁿ⁺¹ sin(nx)/n ,  n = 1, 2, 3, …',tri:'y = (8/π²) Σ (−1)⁽ⁿ⁻¹⁾ᐟ² sin(nx)/n² ,  n = 1, 3, 5, …'}[f5];
   $('r5a').textContent=name;
-  $('r5b').innerHTML='آخر حدّ: التوافقية <bdi dir="ltr">n = '+last.n+'</bdi> بسعة <bdi dir="ltr">'+Math.abs(last.a).toFixed(3)+'</bdi>'+(f5!=='tri'?' — أكبر قيمة للمجموع <bdi dir="ltr">'+mx.toFixed(3)+'</bdi> (التجاوز عند القفزة لا يختفي)':' — السعات تتناقص مثل <bdi dir="ltr">1/n²</bdi> فيتقارب المجموع بسرعة');
+  $('r5b').innerHTML='آخر حدّ: التوافقية <bdi dir="ltr">n = '+last.n+'</bdi> بسعة <bdi dir="ltr">'+Math.abs(last.a).toFixed(3)+'</bdi>'+(f5!=='tri'?' — أكبر قيمة للمجموع <bdi dir="ltr">'+mx.toFixed(3)+'</bdi>'+(mx>1.001?' (التجاوز عند القفزة لا يختفي)':' (المجموع لم يبلغ القفزة بعد)'):' — السعات تتناقص مثل <bdi dir="ltr">1/n²</bdi> فيتقارب المجموع بسرعة');
 }
 
 function loop(t){

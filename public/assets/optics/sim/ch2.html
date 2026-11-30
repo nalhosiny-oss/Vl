@@ -126,7 +126,7 @@ html.vl-solo #vlFS,html.vl-solo #vlLaunch{display:none!important}
 <section class="lab" id="t4" role="tabpanel">
   <canvas id="c4" width="1200" height="600" aria-label="مصدر نقطي وشدة تتناقص مع البعد"></canvas>
   <div class="ctrl">
-    <label>قدرة المصدر P (W) <b id="o4p">100</b></label><input id="i4p" type="range" min="10" max="500" step="10" value="100">
+    <label>قدرة المصدر عند a = a₀ (P₀, W) <b id="o4p">100</b></label><input id="i4p" type="range" min="10" max="500" step="10" value="100">
     <label>البعد عن المصدر r (m) <b id="o4r">1.0</b></label><input id="i4r" type="range" min="0.5" max="4" step="0.1" value="1">
     <label>نسبة السعة a/a₀ <b id="o4a">1.0</b></label><input id="i4a" type="range" min="0.5" max="3" step="0.1" value="1">
     <div class="row"><button class="btn" type="button" id="p4">المسألة 1</button></div>
@@ -167,6 +167,7 @@ function curve(g,f,x0,x1,col,w){g.beginPath();for(let q=x0;q<=x1;q+=2){const y=f
 const tt=()=>reduce?0:T;
 
 /* 1 SHM */
+function wlc(l){if(l<380)return '#8a5cff';if(l>750)return '#8b0000';const t=[[380,[130,0,200]],[440,[30,30,255]],[490,[0,190,255]],[510,[0,210,60]],[580,[240,220,0]],[645,[255,40,0]],[750,[170,0,0]]];for(let i=0;i<t.length-1;i++)if(l<=t[i+1][0]){const f=(l-t[i][0])/(t[i+1][0]-t[i][0]),a=t[i][1],b=t[i+1][1];return 'rgb('+a.map((v,j)=>Math.round(v+(b[j]-v)*f)).join(',')+')';}}
 function lab1(){const g=$('c1').getContext('2d');g.clearRect(0,0,1200,600);const a=+$('i1a').value,f=+$('i1f').value,al=+$('i1p').value*Math.PI/180,w=2*Math.PI*f,th=w*tt()+al;
  $('o1a').textContent=a.toFixed(1);$('o1f').textContent=f.toFixed(2);$('o1p').textContent=Math.round(al*180/Math.PI)+'°';
  $('r1a').textContent='ω = 2πf = '+w.toFixed(2)+' rad/s,  τ = 1/f = '+(1/f).toFixed(2)+' s';$('r1b').textContent='y = a sin(ωt + α) = '+(a*Math.sin(th)).toFixed(2);
@@ -184,7 +185,7 @@ function lab2(){const g=$('c2').getContext('2d');g.clearRect(0,0,1200,600);const
  const xp=600;seg(g,xp,y0-A-30,xp,y0+A+30,css('--muted'),1.5,[6,6]);dot(g,xp,y0-A*Math.sin(k*X(xp)-w*tt()),12,css('--r'));
  const c0=((v*tt()+l/4)%l);for(let s=c0;s<8;s+=l){dot(g,50+s*sx,y0-A,10,css('--b'));}
  seg(g,50,y0+A+60,50+l*sx,y0+A+60,css('--o'),3);text(g,'λ',50+l*sx/2,y0+A+95,css('--o'),'center');for(let m=0;m<=8;m++)text(g,m+' m',50+m*sx,590,css('--muted'),'center',18);
- const hue=Math.max(0,Math.min(270,(700-ln)/(700-400)*270));g.fillStyle='hsl('+hue+',85%,50%)';g.fillRect(50,30,60,40);g.strokeStyle=css('--line');g.strokeRect(50,30,60,40);curve(g,q=>50-14*Math.sin(2*Math.PI*(q-120)/(ln/10)),120,420,'hsl('+hue+',85%,45%)',2);text(g,'λ = '+ln+' nm',430,58,css('--muted'),'left',17);
+ const col=wlc(ln);g.fillStyle=col;g.fillRect(50,30,60,40);g.strokeStyle=css('--line');g.strokeRect(50,30,60,40);curve(g,q=>50-14*Math.sin(2*Math.PI*(q-120)/(ln/10)),120,420,col,2);text(g,'λ = '+ln+' nm',430,58,css('--muted'),'left',17);
  const vm=Math.sqrt(eta/rho),lv=Math.log10(vm),bx=720,bw=420,mxv=v=>bx+(v-1)/4*bw;seg(g,bx,60,bx+bw,60,css('--muted'),2);for(let e=1;e<=5;e++){seg(g,mxv(e),52,mxv(e),68,css('--muted'),2);text(g,'10^'+e,mxv(e),90,css('--muted'),'center',14);}dot(g,mxv(Math.max(1,Math.min(5,lv))),60,9,css('--b'));text(g,'v = √(η/ρ) (m/s)',bx+bw,36,css('--muted'),'right',16);}
 
 /* 3 phase difference */
@@ -199,7 +200,7 @@ function lab3(){const g=$('c3').getContext('2d');g.clearRect(0,0,1200,600);const
 /* 4 inverse square and amplitude */
 $('p4').onclick=()=>{$('i4a').value=2;$('i4r').value=1;};
 function lab4(){const g=$('c4').getContext('2d');g.clearRect(0,0,1200,600);const P=+$('i4p').value,r=+$('i4r').value,a=+$('i4a').value,I=P/(4*Math.PI*r*r)*a*a;
- $('o4p').textContent=P;$('o4r').textContent=r.toFixed(1);$('o4a').textContent=a.toFixed(1);$('r4a').textContent='I = P/(4πr²) × (a/a₀)² = '+I.toFixed(2)+' W/m²';$('r4b').textContent='I/I(r = 1 m, a = a₀) = '+(a*a/(r*r)).toFixed(2);
+ $('o4p').textContent=P;$('o4r').textContent=r.toFixed(1);$('o4a').textContent=a.toFixed(1);$('r4a').textContent='I = P₀(a/a₀)²/(4πr²) = '+I.toFixed(2)+' W/m²';$('r4b').textContent='I/I(r = 1 m, a = a₀) = '+(a*a/(r*r)).toFixed(2);
  const sx=60,sy=300;dot(g,sx,sy,14,css('--o'));for(let k=0;k<6;k++){const rr=((tt()*90+k*120)%720);g.strokeStyle=css('--o');g.globalAlpha=Math.max(0,1-rr/720);g.lineWidth=2;g.beginPath();g.arc(sx,sy,rr,-0.6,0.6);g.stroke();}g.globalAlpha=1;
  const X=sx+r*240,hh=40*r;seg(g,sx,sy,X,sy-hh,css('--muted'),1.5,[6,6]);seg(g,sx,sy,X,sy+hh,css('--muted'),1.5,[6,6]);g.fillStyle=css('--o');g.globalAlpha=Math.min(1,0.15+I/60);g.fillRect(X-10,sy-hh,20,2*hh);g.globalAlpha=1;g.strokeStyle=css('--ink');g.strokeRect(X-10,sy-hh,20,2*hh);
  text(g,'r = '+r.toFixed(1)+' m',X,sy+hh+40,css('--ink'),'center',22);const bh=Math.min(400,I*4);g.fillStyle=css('--b');g.fillRect(1080,520-bh,70,bh);seg(g,1050,520,1180,520,css('--muted'),2);text(g,'I',1115,560,css('--ink'),'center');}
