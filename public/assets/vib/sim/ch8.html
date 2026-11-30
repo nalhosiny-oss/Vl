@@ -168,7 +168,7 @@ const T1=pauser('b1p');
 function lab1(t){now=t;const g=$('c1').getContext('2d');g.clearRect(0,0,1200,620);const l=+$('i1l').value,r=+$('i1r').value,tt=T1();$('o1l').textContent=l.toFixed(1);$('o1r').textContent=r.toFixed(2);
  const k=TAU/l,w=TAU*0.35,L=8,y1=x=>Math.sin(k*x-w*tt),y2=x=>r*Math.sin(k*x+w*tt);const [X,Y]=frame(g,60,50,1100,500,0,L,-2.3,2.3,'x (m)','y');
  if($('k1c').checked){curve(g,y1,0,L,X,Y,BL(),1.8,800,[6,4]);curve(g,y2,0,L,X,Y,GR,1.8,800,[6,4]);}
- const env=x=>Math.sqrt(1+r*r+2*r*Math.cos(2*k*x));curve(g,env,0,L,X,Y,css('--grid'),1.4,800);curve(g,x=>-env(x),0,L,X,Y,css('--grid'),1.4,800);
+ const env=x=>Math.sqrt(Math.max(0,1+r*r-2*r*Math.cos(2*k*x)));curve(g,env,0,L,X,Y,css('--grid'),1.4,800);curve(g,x=>-env(x),0,L,X,Y,css('--grid'),1.4,800);
  curve(g,x=>y1(x)+y2(x),0,L,X,Y,CU(),3.4,1000);
  for(let m=0;m*l/2<=L+1e-9;m++){const x=m*l/2;dot(g,X(x),Y(0),7,INK());}for(let m=0;(m+0.5)*l/2<=L;m++){const x=(m+0.5)*l/2;txt(g,'ب',X(x),Y(2.15),MU(),'center',16,1);}
  for(let i=0;i<=8;i++)txt(g,String(i),X(i),572,MU(),'center',15);

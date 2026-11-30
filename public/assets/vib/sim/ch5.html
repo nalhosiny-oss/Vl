@@ -185,7 +185,7 @@ function lab4(){const g=$('c4').getContext('2d');g.clearRect(0,0,1200,620);const
  const L=Math.min(60,380/N),cx=230,cy=420;let x=cx,y=cy;seg(g,30,cy,560,cy,css('--grid'),1);
  for(let k=0;k<N;k++){const nx=x+L*Math.cos(k*a),ny=y-L*Math.sin(k*a);arrow(g,x,y,nx,ny,k%2?BL():GR,2.6);x=nx;y=ny;}
  arrow(g,cx,cy,x,y,CU(),4.5);txt(g,'R',(cx+x)/2+14,(cy+y)/2+20,CUD(),'center',22,0,1);
- const Rf=s=>Math.abs(Math.sin(s)/N)<1e-9?N:Math.abs(Math.sin(N*s/2)/Math.sin(s/2));const [X,Y]=frame(g,620,40,540,500,0,TAU,0,N*N*1.08,'α','R²/A²');
+ const Rf=s=>Math.abs(Math.sin(s/2))<1e-9?N:Math.abs(Math.sin(N*s/2)/Math.sin(s/2));const [X,Y]=frame(g,620,40,540,500,0,TAU,0,N*N*1.08,'α','R²/A²');
  curve(g,s=>Rf(s)**2,0.0001,TAU,X,Y,CU(),2.6,1500);dot(g,X(a),Y(Rf(a)**2),7,CUD());['0','π','2π'].forEach((l,i)=>txt(g,l,X(i*Math.PI),562,MU(),'center',17));
  const z=360/N;$('r4').innerHTML=EQ('R = A sin(Nα/2)/sin(α/2) = '+Rf(a).toFixed(3)+' A')+EQ('R<sub>max</sub> = NA = '+N+'A ,  R²<sub>max</sub> = '+N*N+'A²')+NOTE('أول انعدام عند '+EQi('α = 2π/N = '+z.toFixed(1)+'°')+'، حين تنغلق السلسلة مضلعًا منتظمًا.');}
 
