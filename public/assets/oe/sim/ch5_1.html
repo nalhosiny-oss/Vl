@@ -111,6 +111,7 @@ const val=id=>+$(id).value;
 function show(id,t){$(id+'v').textContent=t}
 const subs=t=>String(t).replace(/_\{([^}]+)\}|_([A-Za-z0-9α-ωΑ-Ω]+)/g,(m,a,b)=>'<sub>'+(a||b)+'</sub>');
 function cards(id,list){$(id).innerHTML=list.map(c=>'<div class="card '+(c[2]||'')+'"><b>'+subs(c[0])+'</b><span>'+subs(c[1])+'</span></div>').join('')}
+function overlay(cv,lab,frac,col){const r=window.devicePixelRatio||1,g=cv.getContext('2d');g.save();g.setTransform(r,0,0,r,0,0);const w=cv.clientWidth||600,bw=150,x=w-bw-20,y=18;g.fillStyle='rgba(255,255,255,0.85)';g.fillRect(x-8,y-14,bw+16,38);g.fillStyle='#333';g.font='13px Calibri,Arial';g.textAlign='left';g.fillText(lab,x,y);g.fillStyle='#E3E6EC';g.fillRect(x,y+6,bw,10);g.fillStyle=col||'#C2185B';g.fillRect(x,y+6,bw*Math.max(0,Math.min(1,frac)),10);g.restore();}
 function prep(cv){const r=window.devicePixelRatio||1,w=cv.clientWidth||600,h=+cv.getAttribute('height');
  if(cv.width!==Math.round(w*r)){cv.width=Math.round(w*r);cv.height=Math.round(h*r);cv.style.height=h+'px'}
  const g=cv.getContext('2d');g.setTransform(r,0,0,r,0,0);g.clearRect(0,0,w,h);return{g,w,h}}
@@ -160,7 +161,7 @@ function e1(){const T=val('e1T'),n=Math.pow(10,val('e1n')),nr=val('e1r');show('e
  cards('e1cards',[['E_g(T)',Eg(T).toFixed(4)+' eV'],['Peak − E_g / (kT/2)',((E[j]-Eg(T))/(kT/2)).toFixed(3),'ok'],['FWHM / kT',(fw/kT).toFixed(3),'ok'],['Peak λ, width',(1240/E[j]).toFixed(1)+' nm, '+(1240/E[hi[0]]-1240/E[hi[hi.length-1]]).toFixed(1)+' nm','th'],['η_int at n',iqe(n).toFixed(3)],['Peak at √(A/C)',fmt(Math.sqrt(A/Cc),3)+' cm⁻³'],['η_extr (planar)',(100*ex).toFixed(2)+' %']]);
  const L=linspace(780,920,400),sp=t=>{const v=L.map(l=>spec(t,1240/l));const m=Math.max(...v);return v.map(x=>x/m)};
  plot($('e1s'),[{x:L,y:sp(T),color:C.mag,width:2.2,label:'T = '+T+' K'},{x:L,y:sp(300),color:C.grey,width:1.2,dash:[6,4],label:'T = 300 K'}],{xmin:780,xmax:920,ymin:0,ymax:1.05,xlabel:'Wavelength [nm]',ylabel:'Normalised intensity',legend:true,legendW:120});
- const N=logspace(15,21,300);plot($('e1q'),[{x:N,y:N.map(iqe),color:C.teal,width:2.2},{x:[n],y:[iqe(n)],color:C.mid,points:true,r:6}],{xmin:1e15,xmax:1e21,ymin:0,ymax:1,logx:true,xlabel:'Carrier density [cm⁻³]',ylabel:'η_int',bands:[{x:[Math.sqrt(A/Cc)*0.98,Math.sqrt(A/Cc)*1.02],color:'rgba(194,24,91,.4)'}]});}
+ const N=logspace(15,21,300);plot($('e1q'),[{x:N,y:N.map(iqe),color:C.teal,width:2.2},{x:[n],y:[iqe(n)],color:C.mid,points:true,r:6}],{xmin:1e15,xmax:1e21,ymin:0,ymax:1,logx:true,xlabel:'Carrier density [cm⁻³]',ylabel:'η_int',bands:[{x:[Math.sqrt(A/Cc)*0.98,Math.sqrt(A/Cc)*1.02],color:'rgba(194,24,91,.4)'}]});overlay($('e1q'),'η_extr (planar, n_r = '+nr.toFixed(2)+') = '+(100*ex).toFixed(2)+' %',ex/0.12);}
 function laser(R,Lum,ai,beta){const c=2.998e10,L=Lum*1e-4,w=2e-4,d=0.2e-4,G=0.3,a=2.5e-16,ntr=1e18,tn=2e-9,ng=3.6,hv=0.8;
  const V=L*w*d,vg=c/ng,am=Math.log(1/(R*R))/(2*L),tp=1/(vg*(ai+am)),nth=ntr+(ai+am)/(G*a),Ith=qe*V*nth/tn;
  const ss=I=>{const f=n=>{const den=1/tp-G*vg*a*(n-ntr);const S=G*beta*n/tn/den;return I/(qe*V)-n/tn-vg*a*(n-ntr)*S};let lo=0,hi=nth*(1-1e-12);for(let i=0;i<200;i++){const m=(lo+hi)/2;if(f(m)>0)lo=m;else hi=m}const n=(lo+hi)/2;const S=G*beta*n/tn/(1/tp-G*vg*a*(n-ntr));return{n,S,P:hv*qe*vg*am*S*V/G}};

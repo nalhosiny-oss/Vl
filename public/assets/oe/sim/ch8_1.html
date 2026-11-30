@@ -106,6 +106,7 @@ const val=id=>+$(id).value;
 function show(id,t){$(id+'v').textContent=t}
 const subs=t=>String(t).replace(/_\{([^}]+)\}|_([A-Za-z0-9α-ωΑ-Ω]+)/g,(m,a,b)=>'<sub>'+(a||b)+'</sub>');
 function cards(id,list){$(id).innerHTML=list.map(c=>'<div class="card '+(c[2]||'')+'"><b>'+subs(c[0])+'</b><span>'+subs(c[1])+'</span></div>').join('')}
+function overlay(cv,lab,frac,col){const r=window.devicePixelRatio||1,g=cv.getContext('2d');g.save();g.setTransform(r,0,0,r,0,0);const w=cv.clientWidth||600,bw=150,x=w-bw-20,y=18;g.fillStyle='rgba(255,255,255,0.85)';g.fillRect(x-8,y-14,bw+16,38);g.fillStyle='#333';g.font='13px Calibri,Arial';g.textAlign='left';g.fillText(lab,x,y);g.fillStyle='#E3E6EC';g.fillRect(x,y+6,bw,10);g.fillStyle=col||'#C2185B';g.fillRect(x,y+6,bw*Math.max(0,Math.min(1,frac)),10);g.restore();}
 function prep(cv){const r=window.devicePixelRatio||1,w=cv.clientWidth||600,h=+cv.getAttribute('height');
  if(cv.width!==Math.round(w*r)){cv.width=Math.round(w*r);cv.height=Math.round(h*r);cv.style.height=h+'px'}
  const g=cv.getContext('2d');g.setTransform(r,0,0,r,0,0);g.clearRect(0,0,w,h);return{g,w,h}}
@@ -176,7 +177,7 @@ function e3(){const dn=val('e3n'),a0=val('e3a'),L=val('e3L')/100,vl=val('e3v');s
  const F=logspace(8,Math.log10(3e11),600);const r=F.map(f=>20*Math.log10(m(f,dn,a0))),rb=F.map(f=>20*Math.log10(m(f,2.0,0.25)));
  const f3=arr=>{let k=-1;arr.forEach((v,i)=>{if(v>-3)k=i});return k<0?NaN:(k===arr.length-1?Infinity:F[k])};const fa=1.39*c/(Math.PI*dn*L);
  cards('e3cards',[['f_3dB (current)',isFinite(f3(r))?(f3(r)/1e9).toFixed(1)+' GHz':'> 300 GHz','th'],['Lossless formula',(fa/1e9).toFixed(1)+' GHz'],['Bulk reference f_3dB',(f3(rb)/1e9).toFixed(1)+' GHz'],['V_π',(vl/(L*100)).toFixed(2)+' V']]);
- plot($('e3r'),[{x:F,y:r,color:C.mag,width:2.4,label:'current design'},{x:F,y:rb,color:C.grey,width:1.6,dash:[6,4],label:'bulk LiNbO₃ (Δn = 2.0, a₀ = 0.25)'},{x:[1e8,3e11],y:[-3,-3],color:C.sl,width:1,dash:[3,3]}],{xmin:1e8,xmax:3e11,ymin:-15,ymax:1,logx:true,xlabel:'Frequency [Hz]',ylabel:'Response 20 log m [dB]',legend:true,legendW:240,legendBottom:true,legendLeft:true});}
+ plot($('e3r'),[{x:F,y:r,color:C.mag,width:2.4,label:'current design'},{x:F,y:rb,color:C.grey,width:1.6,dash:[6,4],label:'bulk LiNbO₃ (Δn = 2.0, a₀ = 0.25)'},{x:[1e8,3e11],y:[-3,-3],color:C.sl,width:1,dash:[3,3]}],{xmin:1e8,xmax:3e11,ymin:-15,ymax:1,logx:true,xlabel:'Frequency [Hz]',ylabel:'Response 20 log m [dB]',legend:true,legendW:240,legendBottom:true,legendLeft:true});overlay($('e3r'),'V_π = V_π·L / L = '+(vl/(L*100)).toFixed(2)+' V',(vl/(L*100))/20,'#00838F');}
 
 const FN=[e1,e2,e3];
 function draw(){const id=document.querySelector('.exp.on').id;FN[+id.slice(1)-1]();}

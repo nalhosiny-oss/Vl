@@ -164,7 +164,7 @@ function e2(){const V=val('e2V'),kL=val('e2k')*Math.PI/2,g=val('e2g')*1e-6;show(
   a1=cadd(a1,cscale(cadd(cadd(k1[0],cscale(k2[0],2)),cadd(cscale(k3[0],2),k4[0])),h/6));a2=cadd(a2,cscale(cadd(cadd(k1[1],cscale(k2[1],2)),cadd(cscale(k3[1],2),k4[1])),h/6));if(i%8==7){zz.push(z+h);p1.push(cabs2(a1));p2.push(cabs2(a2))}}
  const Vb=Math.sqrt(3)*Math.PI/dbL(1);
  cards('e2cards',[['ΔβL / π',(d/Math.PI).toFixed(3)],['P_cross analytic',Pc(d).toFixed(6),'th'],['P_cross RK4',cabs2(a2).toFixed(6),'ok'],['Cross / bar ratio',(10*Math.log10(Math.max(Pc(d),1e-9)/Math.max(1-Pc(d),1e-9))).toFixed(1)+' dB'],['Bar-state voltage (κL = π/2)',Vb.toFixed(2)+' V']]);
- const X=linspace(0,4*Math.PI,800);plot($('e2s'),[{x:X.map(v=>v/Math.PI),y:X.map(Pc),color:C.mag,width:2.2,label:'cross'},{x:X.map(v=>v/Math.PI),y:X.map(v=>1-Pc(v)),color:C.teal,width:2,dash:[6,4],label:'bar'},{x:[d/Math.PI],y:[Pc(d)],color:C.mid,points:true,r:6},{x:[Math.sqrt(3),Math.sqrt(3)],y:[0,1.05],color:C.grey,dash:[3,3],width:1}],{xmin:0,xmax:4,ymin:0,ymax:1.05,xlabel:'ΔβL / π',ylabel:'Output power',legend:true,legendW:90});
+ const X=linspace(0,4*Math.PI,800);plot($('e2s'),[{x:X.map(v=>v/Math.PI),y:X.map(Pc),color:C.mag,width:2.2,label:'cross'},{x:X.map(v=>v/Math.PI),y:X.map(v=>1-Pc(v)),color:C.teal,width:2,dash:[6,4],label:'bar'},{x:[d/Math.PI],y:[Pc(d)],color:C.mid,points:true,r:6},{x:[Math.sqrt(3),Math.sqrt(3)],y:[0,1.05],color:C.grey,dash:[3,3],width:1},{x:[dbL(1)/Math.PI,dbL(1)/Math.PI],y:[0,1.05],color:C.teal,dash:[2,4],width:1.5,label:'V = 1 V (gap g)'}],{xmin:0,xmax:4,ymin:0,ymax:1.05,xlabel:'ΔβL / π',ylabel:'Output power',legend:true,legendW:90});
  plot($('e2z'),[{x:zz,y:p1,color:C.teal,width:2,label:'input guide (bar)'},{x:zz,y:p2,color:C.mag,width:2,label:'other guide (cross)'}],{xmin:0,xmax:1,ymin:0,ymax:1.05,xlabel:'z / L',ylabel:'Power',legend:true,legendW:160});}
 function mzi(U,N,m,th,ph){for(let r=0;r<N;r++){const a=U[m][r],b=U[m+1][r];const ae=cmul(a,cexp(ph));U[m][r]=cadd(cscale(ae,Math.cos(th)),cscale(b,-Math.sin(th)));U[m+1][r]=cadd(cscale(ae,Math.sin(th)),cscale(b,Math.cos(th)))}}
 function layout(N){const L=[];for(let c=0;c<N;c++)for(let m=c%2;m<N-1;m+=2)L.push([c,m]);return L}
@@ -175,7 +175,7 @@ function e3(){const N=val('e3N'),sg=val('e3s'),lo=val('e3l');show('e3N',N+' × '
  seed=500;const F=fid(N,sg,20);
  cards('e3cards',[['MZIs N(N−1)/2',String(N*(N-1)/2)],['Phase shifters',N*(N-1)+' (+'+N+')'],['Loss: Clements / Reck',(N*lo).toFixed(1)+' / '+((2*N-3)*lo).toFixed(1)+' dB'],['max |U†U − I|',fmt(ue,2),'ok'],['Mean fidelity at σ',F.toFixed(4),'th']]);
  const cv=$('e3m');const {g,w,h}=prep(cv);const pad=30,dx=(w-2*pad)/N,dy=(h-30)/(N-1||1);g.strokeStyle=C.grey;g.lineWidth=1.2;
- for(let i=0;i<N;i++){g.beginPath();g.moveTo(pad-10,15+i*dy);g.lineTo(w-pad+10,15+i*dy);g.stroke()}
+ for(let i=0;i<N;i++){for(let c=0;c<N;c++){g.globalAlpha=Math.max(0.12,Math.pow(10,-(c+1)*lo/10*2));g.beginPath();g.moveTo(pad+c*dx-(c?0:10),15+i*dy);g.lineTo(pad+(c+1)*dx+(c===N-1?10:0),15+i*dy);g.stroke()}}g.globalAlpha=1;
  layout(N).forEach(([c,m])=>{g.fillStyle='rgba(194,24,91,.85)';g.fillRect(pad+c*dx+dx*0.15,15+m*dy-3,dx*0.7,dy+6)});
  g.fillStyle=C.sl;g.font='12px Calibri,Arial';g.fillText('inputs',2,10);
  seed=500;const S=linspace(0,0.1,11);const ser=[[4,C.teal],[8,C.mag],[16,C.gold]].map(([n,c])=>({x:S,y:S.map(s=>fid(n,s,n===16?8:20)),color:c,width:2,label:'N = '+n}));ser.push({x:[sg],y:[F],color:C.mid,points:true,r:6});

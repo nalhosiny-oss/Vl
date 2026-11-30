@@ -161,7 +161,7 @@ function e1(){const n1=val('e1n'),w=val('e1w'),s=val('e1s'),lam=val('e1l');show(
  const m=modes(n1,w,s,lam),V=m.k0*w*Math.sqrt(n1*n1-1.45*1.45);
  cards('e1cards',[['n_eff (one guide)',(m.b0/m.k0).toFixed(5)],['V-number',V.toFixed(3)+(V<Math.PI?' (single-mode)':' (multimode)')],['κ exact supermodes',fmt(m.ksm,4)+' µm⁻¹','ok'],['κ CMT',fmt(m.kcmt,4)+' µm⁻¹','th'],['CMT error',(100*(m.kcmt-m.ksm)/m.ksm).toFixed(1)+' %'],['L_c = π/2κ',fmt(Math.PI/(2*m.ksm),4)+' µm']]);
  const G=linspace(0.3,3,28),ks=[],kc=[];for(const g of G){const q=modes(n1,w,g,lam);ks.push(q.ksm);kc.push(q.kcmt)}
- const all=ks.concat(kc).filter(v=>v>0);
+ const all0=ks.concat(kc).filter(v=>v>0&&isFinite(v)),amax=Math.max(...all0),all=all0.filter(v=>v>=amax*1e-8);
  plot($('e1k'),[{x:G,y:ks,color:C.mag,width:2.2,label:'exact supermodes'},{x:G,y:kc,color:C.teal,points:true,r:3,label:'CMT formula'},{x:[s],y:[m.ksm],color:C.mid,points:true,r:6}],
   {xmin:0.3,xmax:3,ymin:Math.pow(10,Math.floor(Math.log10(Math.min(...all)))),ymax:Math.pow(10,Math.ceil(Math.log10(Math.max(...all)))),logy:true,xlabel:'Gap s [µm]',ylabel:'κ [µm⁻¹]',legend:true});
  const X=linspace(-(s/2+w+3),s/2+w+3,600);const ee=X.map(x=>field(x,m.be,s,w,true,m.h,m.p)),oo=X.map(x=>field(x,m.bo,s,w,false,m.h,m.p));
@@ -176,9 +176,9 @@ function e2(){const k=val('e2k'),r=val('e2d'),zs=val('e2z');show('e2k',k.toFixed
   a1=cadd(a1,cscale(cadd(cadd(k1[0],cscale(k2[0],2)),cadd(cscale(k3[0],2),k4[0])),dz/6));a2=cadd(a2,cscale(cadd(cadd(k1[1],cscale(k2[1],2)),cadd(cscale(k3[1],2),k4[1])),dz/6));
   const zz=z+dz,pa=k*k/(psi*psi)*Math.sin(psi*zz)**2;err=Math.max(err,Math.abs(cabs2(a2)-pa));cons=Math.max(cons,Math.abs(cabs2(a1)+cabs2(a2)-1));if((i+1)%30==0){zr.push(zz);P1.push(cabs2(a1));P2.push(cabs2(a2))}}
  cards('e2cards',[['L_c = π/2κ',fmt(Lc,4)+' µm'],['3-dB length',fmt(Lc/2,4)+' µm'],['Max transfer F',(k*k/(psi*psi)).toFixed(4),'th'],['Max |P₂ RK4 − analytic|',fmt(err,2),'ok'],['Max |P₁ + P₂ − 1|',fmt(cons,2),'ok'],['Exchange period π/ψ',fmt(Math.PI/psi/Lc,4)+' L_c']]);
- const Z=linspace(0,zmax,500);
- plot($('e2p'),[{x:Z.map(z=>z/Lc),y:Z.map(z=>1-k*k/(psi*psi)*Math.sin(psi*z)**2),color:C.teal,width:2,label:'P₁ analytic'},{x:Z.map(z=>z/Lc),y:Z.map(z=>k*k/(psi*psi)*Math.sin(psi*z)**2),color:C.mag,width:2,label:'P₂ analytic'},{x:zr.map(z=>z/Lc),y:P2,color:C.mid,points:true,r:2.5,label:'P₂ RK4'}],
-  {xmin:0,xmax:zs,ymin:0,ymax:1.05,xlabel:'z / L_c',ylabel:'Power',legend:true,legendW:130});
+ const Z=linspace(0,zmax,500),ZM=(v=>{const e=Math.pow(10,Math.floor(Math.log10(v))),m=v/e;return (m<=1?1:m<=2?2:m<=5?5:10)*e})(zmax);
+ plot($('e2p'),[{x:Z,y:Z.map(z=>1-k*k/(psi*psi)*Math.sin(psi*z)**2),color:C.teal,width:2,label:'P₁ analytic'},{x:Z,y:Z.map(z=>k*k/(psi*psi)*Math.sin(psi*z)**2),color:C.mag,width:2,label:'P₂ analytic'},{x:zr,y:P2,color:C.mid,points:true,r:2.5,label:'P₂ RK4'}],
+  {xmin:0,xmax:ZM,ymin:0,ymax:1.05,xlabel:'z [µm]  (L_c = π/2κ = '+fmt(Lc,3)+' µm)',ylabel:'Power',legend:true,legendW:130});
  const R=linspace(0,3,200);plot($('e2m'),[{x:R,y:R.map(q=>1/(1+q*q)),color:C.mag,width:2},{x:[r],y:[1/(1+r*r)],color:C.mid,points:true,r:6}],{xmin:0,xmax:3,ymin:0,ymax:1.05,xlabel:'δ/κ',ylabel:'F = κ²/(κ² + δ²)'});}
 function e3(){const N=val('e3n'),nc=val('e3c'),t=val('e3t'),w1=val('e3w1'),w2=val('e3w2'),d=val('e3o'),lam=1.55,np=1.8;
  show('e3n',N.toFixed(2));show('e3c',nc.toFixed(3));show('e3t',t.toFixed(1)+'°');show('e3w1',w1.toFixed(2)+' µm');show('e3w2',w2.toFixed(2)+' µm');show('e3o',d.toFixed(2)+' µm');

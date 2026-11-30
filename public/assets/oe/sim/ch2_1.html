@@ -152,7 +152,7 @@ function e1(){const t=val('e1t'),E=val('e1E')*1e6,L=val('e1L')*1e-3,d=val('e1d')
  const nx=1/Math.sqrt(1/ne**2+r33*E),dex=nx-ne,dlin=-0.5*ne**3*r33*E;
  const Vpi=lam*d/(ne**3*r33*L*G);
  cards('e1cards',[['n_e − n_o',(ne-no).toFixed(4)],['Half-wave plate',(lam/(2*Math.abs(ne-no))*1e6).toFixed(2)+' µm'],['n_e(θ)',nth(t).toFixed(5),'th'],['Δn exact',fmt(dex,4),'ok'],['Δn linear',fmt(dlin,4),'th'],['V_π (single arm)',Vpi.toFixed(2)+' V'],['V_π (push-pull)',(Vpi/2).toFixed(2)+' V'],['V_π·L',(Vpi*L*100).toFixed(2)+' V·cm']]);
- const T=linspace(0,90,200);plot($('e1n'),[{x:T,y:T.map(nth),color:C.mag,width:2},{x:[t],y:[nth(t)],color:C.mid,points:true,r:6}],{xmin:0,xmax:90,ymin:2.13,ymax:2.22,xlabel:'θ [deg]',ylabel:'n_e(θ)'});
+ const T=linspace(0,90,200);const nthE=a=>1/Math.sqrt(Math.cos(a*Math.PI/180)**2/no**2+Math.sin(a*Math.PI/180)**2/nx**2);plot($('e1n'),[{x:T,y:T.map(nth),color:C.mag,width:2,label:'E = 0'},{x:T,y:T.map(nthE),color:C.teal,width:2,dash:[6,4],label:'with E_z (n_e → n_e + Δn)'},{x:[t],y:[nthE(t)],color:C.mid,points:true,r:6}],{xmin:0,xmax:90,ymin:2.13,ymax:2.22,xlabel:'θ [deg]',ylabel:'n_e(θ)',legend:true,legendW:200});
  const Ls=linspace(2,60,200),f=l=>lam*d/(ne**3*r33*l*1e-3*G);
  plot($('e1v'),[{x:Ls,y:Ls.map(f),color:C.mag,width:2,label:'single-arm drive'},{x:Ls,y:Ls.map(l=>f(l)/2),color:C.teal,width:2,dash:[6,4],label:'push-pull drive'},{x:[L*1e3],y:[Vpi],color:C.mid,points:true,r:6}],{xmin:2,xmax:60,ymin:0.3,ymax:Math.max(100,f(2)),logy:true,xlabel:'Electrode length L [mm]',ylabel:'V_π [V]',legend:true,legendW:150});}
 function e2(){const pb=val('e2b')*Math.PI,m=val('e2m'),a=val('e2a');show('e2b',(pb/Math.PI).toFixed(3)+' π');show('e2m',m.toFixed(2));show('e2a',a.toFixed(3));
@@ -161,8 +161,8 @@ function e2(){const pb=val('e2b')*Math.PI,m=val('e2m'),a=val('e2a');show('e2b',(
  const th=n=>n===0?Math.abs(0.5+0.5*besselJ(0,m)*Math.cos(pb)):Math.abs(besselJ(n,m)*(n%2?Math.sin(pb):Math.cos(pb)));
  const b=1-a,ER=a===0.5?Infinity:((Math.sqrt(a)+Math.sqrt(b))/(Math.sqrt(a)-Math.sqrt(b)))**2;
  cards('e2cards',[['H₁ FFT / theory',H[1].toFixed(4)+' / '+th(1).toFixed(4),'ok'],['H₂ FFT / theory',fmt(H[2],3)+' / '+fmt(th(2),3)],['H₃ FFT / theory',H[3].toFixed(4)+' / '+th(3).toFixed(4)],['H₃/H₁',H[1]>0?(20*Math.log10(H[3]/H[1])).toFixed(1)+' dB':'—','th'],['Extinction ratio',isFinite(ER)?(10*Math.log10(ER)).toFixed(1)+' dB':'∞ (ideal)']]);
- const V=linspace(-2,2,400),sw=m/Math.PI;
- const r=plot($('e2t'),[{x:V,y:V.map(v=>0.5*(1+Math.cos(pb+Math.PI*v))),color:C.mag,width:2.2,label:'transfer curve'},{x:linspace(-sw,sw,300),y:linspace(-sw,sw,300).map(v=>0.5*(1+Math.cos(pb+Math.PI*v))),color:C.mid,width:4}],
+ const V=linspace(-2,2,400),sw=m/Math.PI,vis=2*Math.sqrt(a*(1-a));
+ const r=plot($('e2t'),[{x:V,y:V.map(v=>0.5*(1+vis*Math.cos(pb+Math.PI*v))),color:C.mag,width:2.2,label:'transfer curve (splitter a)'},{x:linspace(-sw,sw,300),y:linspace(-sw,sw,300).map(v=>0.5*(1+vis*Math.cos(pb+Math.PI*v))),color:C.mid,width:4}],
   {xmin:-2,xmax:2,ymin:0,ymax:1.05,xlabel:'Drive V / V_π  (around the bias)',ylabel:'P_out / P_in',bands:[{x:[-sw,sw]}]});
  const tt=linspace(0,2,200);const g=r.g;g.strokeStyle=C.teal;g.lineWidth=1.5;g.beginPath();tt.forEach((t,i)=>{const px=r.X(-2+0.5*t),py=r.Y(0.5*(1+Math.cos(pb+m*Math.sin(2*Math.PI*t))));i?g.lineTo(px,py):g.moveTo(px,py)});g.stroke();g.fillStyle=C.teal;g.fillText('output vs time',r.X(-1.75),r.Y(0.05));
  const n=[0,1,2,3,4,5,6],cv=$('e2h');const q=plot(cv,[{x:n,y:n.map(th),color:C.mid,points:true,r:5,label:'Bessel theory'}],{xmin:-0.6,xmax:6.6,ymin:0,ymax:Math.max(...H)*1.15+1e-3,xlabel:'Harmonic order n',ylabel:'Amplitude |H_n|',legend:true,legendW:130});
