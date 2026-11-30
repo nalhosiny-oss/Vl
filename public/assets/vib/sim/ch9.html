@@ -138,7 +138,7 @@ function frame(g,x,y,w,h,t0,t1,v0,v1,xl,yl,ticks){g.fillStyle='#fff';g.fillRect(
  const X=t=>x+(t-t0)/(t1-t0)*w,Y=v=>y+h-(v-v0)/(v1-v0)*h;
  if(v0<0&&v1>0)seg(g,x,Y(0),x+w,Y(0),css('--muted'),1.2);
  if(xl)txt(g,xl,x+w,y+h+24,css('--muted'),'right',17);if(yl)txt(g,yl,x+6,y+20,css('--muted'),'left',17);
- if(ticks!==false){const fv=v=>{if(Math.abs(v)<1e-12)return '0';const a=Math.abs(v);return a>=1e4||a<1e-2?v.toExponential(1):(+v.toPrecision(3)).toString();};for(let k=1;k<4;k++){const tv=t0+(t1-t0)*k/4;txt(g,fv(tv),X(tv),y+h+16,css('--muted'),'center',12);}[v0,(v0+v1)/2,v1].forEach(vv=>txt(g,fv(vv),x-4,Y(vv)+4,css('--muted'),'right',12));}
+ if(ticks!==false){const fv=v=>{if(Math.abs(v)<1e-12)return '0';const a=Math.abs(v);return a>=1e4||a<1e-2?v.toExponential(1):(+v.toPrecision(3)).toString();};if(ticks!=='y')for(let k=1;k<4;k++){const tv=t0+(t1-t0)*k/4;txt(g,fv(tv),X(tv),y+h+16,css('--muted'),'center',12);}/* ticks = 'y': the lab draws its own x ticks */[v0,(v0+v1)/2,v1].forEach(vv=>txt(g,fv(vv),x-4,Y(vv)+4,css('--muted'),'right',12));}
  return [X,Y];}
 function curve(g,f,a,b,X,Y,col,w,n,dash){g.setLineDash(dash||[]);g.strokeStyle=col;g.lineWidth=w||2.5;g.beginPath();n=n||400;for(let i=0;i<=n;i++){const t=a+(b-a)*i/n,v=f(t);i?g.lineTo(X(t),Y(v)):g.moveTo(X(t),Y(v));}g.stroke();g.setLineDash([]);}
 function dot(g,x,y,r,col){g.fillStyle=col;g.beginPath();g.arc(x,y,r,0,TAU);g.fill();}
@@ -165,7 +165,7 @@ function lab1(t){now=t;const g=$('c1').getContext('2d');g.clearRect(0,0,1200,620
  txt(g,'k',(wl+p1)/2,y0-28,INK(),'center',20);txt(g,'k′',(p1+p2)/2,y0-28,BL(),'center',20);txt(g,'k',(p2+wr)/2,y0-28,INK(),'center',20);
  const Tend=NICE(Math.max(6*TAU/S.w1,1));const [X,Y]=frame(g,60,200,1100,180,0,Tend,-2.2,2.2,'','x₁');curve(g,S.x1,0,Tend,X,Y,CU(),2.2,1500);seg(g,X(tt%Tend),200,X(tt%Tend),380,MU(),1,[4,4]);
  const [X2,Y2]=frame(g,60,400,1100,180,0,Tend,-2.2,2.2,'t (s)','x₂');curve(g,S.x2,0,Tend,X2,Y2,BL(),2.2,1500);seg(g,X2(tt%Tend),400,X2(tt%Tend),580,MU(),1,[4,4]);
- const md=ic==='s'?'النمط الأول (في الطور) بتردد ω₁ وحده':ic==='o'?'النمط الثاني (متعاكس) بتردد ω₂ وحده':'تراكب النمطين فتظهر ضربات';
+ const md=ic==='s'?'النمط الأول (في الطور) بتردد ω₁ وحده':ic==='o'?'النمط الثاني (متعاكس) بتردد ω₂ وحده':k===0||c===0?'لا ربط: تهتز الكتلة الأولى وحدها':'تراكب النمطين فتظهر ضربات';
  $('r1').innerHTML=EQ('ω₁ = √(k/m) = '+S.w1.toFixed(2)+' rad/s')+EQ('ω₂ = √((k + 2k′)/m) = '+S.w2.toFixed(2)+' rad/s')+NOTE('الحركة: '+md+'.');}
 /* 2 */
 function lab2(){const g=$('c2').getContext('2d');g.clearRect(0,0,1200,620);const r=+$('i2c').value,a=+$('i2a').value,b=+$('i2b').value;$('o2c').textContent=r.toFixed(2);$('o2a').textContent=a.toFixed(1);$('o2b').textContent=b.toFixed(1);
@@ -179,7 +179,7 @@ function lab3(t){now=t;const g=$('c3').getContext('2d');g.clearRect(0,0,1200,620
  const th1=s=>th0/2*(Math.cos(w1*s)+Math.cos(w2*s)),th2=s=>th0/2*(Math.cos(w1*s)-Math.cos(w2*s));
  const R=200,py=60,pa=260,pb=520;seg(g,160,py,620,py,INK(),6);[[pa,th1(tt),CU()],[pb,th2(tt),BL()]].forEach(p=>{const bx=p[0]+R*Math.sin(p[1]),by=py+R*Math.cos(p[1]);seg(g,p[0],py,bx,by,INK(),2.5);dot(g,bx,by,20,p[2]);p.push(bx,by);});
  const ax=pa+R*0.55*Math.sin(th1(tt)),ay=py+R*0.55*Math.cos(th1(tt)),bx2=pb+R*0.55*Math.sin(th2(tt)),by2=py+R*0.55*Math.cos(th2(tt));spring(g,ax,ay,bx2,8,8,MU(),2);
- const Tt=Math.PI/(w2-w1),Tend=Math.min(2.2*Tt,80);const E1=s=>{const h=1e-3,v=(th1(s+h)-th1(s-h))/(2*h);return 0.5*v*v+0.5*w0*w0*th1(s)**2;},E2=s=>{const h=1e-3,v=(th2(s+h)-th2(s-h))/(2*h);return 0.5*v*v+0.5*w0*w0*th2(s)**2;},E0=0.5*w0*w0*th0*th0;
+ const Tt=Math.PI/(w2-w1),Tend=Math.min(2.2*Tt,200);/* keep the full transfer time on the plot */const E1=s=>{const h=1e-3,v=(th1(s+h)-th1(s-h))/(2*h);return 0.5*v*v+0.5*w0*w0*th1(s)**2;},E2=s=>{const h=1e-3,v=(th2(s+h)-th2(s-h))/(2*h);return 0.5*v*v+0.5*w0*w0*th2(s)**2;},E0=0.5*w0*w0*th0*th0;
  const [X,Y]=frame(g,680,40,480,250,0,Tend,-th0*1.1,th0*1.1,'','θ');curve(g,th1,0,Tend,X,Y,CU(),1.5,2000);curve(g,th2,0,Tend,X,Y,BL(),1.5,2000);
  const [X2,Y2]=frame(g,680,320,480,250,0,Tend,0,1.1,'t (s)','E/E₀');curve(g,s=>E1(s)/E0,0,Tend,X2,Y2,CU(),2.4,800);curve(g,s=>E2(s)/E0,0,Tend,X2,Y2,BL(),2.4,800);
  const tm=tt%Tend;seg(g,X2(tm),320,X2(tm),570,MU(),1,[4,4]);seg(g,X2(Tt),320,X2(Tt),570,GR,1.5,[6,4]);txt(g,'π/(ω₂ − ω₁)',X2(Tt)+6,344,GR,'left',15);
@@ -192,7 +192,7 @@ function lab4(t){now=t;const g=$('c4').getContext('2d');g.clearRect(0,0,1200,620
  const pos=[[x0,cy]];for(let j=1;j<=N;j++){const u=A*Math.sin(j*n*Math.PI/(N+1))*c;pos.push(tr?[x0+j*dx,cy-u]:[x0+j*dx+u,cy]);}pos.push([x1,cy]);
  if(tr){g.strokeStyle=css('--grid');g.lineWidth=1.4;g.beginPath();for(let i=0;i<=300;i++){const x=x0+(x1-x0)*i/300,y=cy-A*c*Math.sin(n*Math.PI*i/300);i?g.lineTo(x,y):g.moveTo(x,y);}g.stroke();}
  for(let j=0;j<pos.length-1;j++)seg(g,pos[j][0],pos[j][1],pos[j+1][0],pos[j+1][1],MU(),2);for(let j=1;j<=N;j++)dot(g,pos[j][0],pos[j][1],13,CU());
- const [X,Y]=frame(g,80,340,1040,230,0,N+1,0,2.1,'n','ωₙ/ω₀');curve(g,m=>2*Math.sin(m*Math.PI/(2*(N+1))),0,N+1,X,Y,css('--grid'),1.5,200);seg(g,80,Y(2),1120,Y(2),MU(),1,[4,4]);txt(g,'2ω₀',86,Y(2)-6,MU(),'left',15);
+ const [X,Y]=frame(g,80,340,1040,230,0,N+1,0,2.1,'n','ωₙ/ω₀','y');curve(g,m=>2*Math.sin(m*Math.PI/(2*(N+1))),0,N+1,X,Y,css('--grid'),1.5,200);seg(g,80,Y(2),1120,Y(2),MU(),1,[4,4]);txt(g,'2ω₀',1114,Y(2)-6,MU(),'right',15);
  for(let m=1;m<=N;m++){dot(g,X(m),Y(wn(m)),m===n?9:6,m===n?CUD():BL());txt(g,String(m),X(m),592,MU(),'center',15);}
  $('r4').innerHTML=EQ('ω<sub>n</sub> = 2ω₀ sin(nπ/(2(N + 1)))')+EQ('ω<sub>'+n+'</sub> = '+w.toFixed(3)+' ω₀')+EQ('x<sub>j</sub> ∝ sin(jnπ/(N + 1)) cos ω<sub>n</sub>t')+NOTE('لسلسلة من '+EQi('N')+' كتلة '+EQi('N')+' نمطًا عاديًا فقط.');}
 

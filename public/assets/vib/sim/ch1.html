@@ -153,7 +153,7 @@ function frame(g,x,y,w,h,t0,t1,v0,v1,xl,yl,ticks){g.fillStyle='#fff';g.fillRect(
  const X=t=>x+(t-t0)/(t1-t0)*w,Y=v=>y+h-(v-v0)/(v1-v0)*h;
  if(v0<0&&v1>0)seg(g,x,Y(0),x+w,Y(0),css('--muted'),1.2);
  if(xl)txt(g,xl,x+w,y+h+24,css('--muted'),'right',17);if(yl)txt(g,yl,x+6,y+20,css('--muted'),'left',17);
- if(ticks!==false){const fv=v=>{if(Math.abs(v)<1e-12)return '0';const a=Math.abs(v);return a>=1e4||a<1e-2?v.toExponential(1):(+v.toPrecision(3)).toString();};for(let k=1;k<4;k++){const tv=t0+(t1-t0)*k/4;txt(g,fv(tv),X(tv),y+h+16,css('--muted'),'center',12);}[v0,(v0+v1)/2,v1].forEach(vv=>txt(g,fv(vv),x-4,Y(vv)+4,css('--muted'),'right',12));}
+ if(ticks!==false){const fv=v=>{if(Math.abs(v)<1e-12)return '0';const a=Math.abs(v);return a>=1e4||a<1e-2?v.toExponential(1):(+v.toPrecision(3)).toString();};if(ticks!=='y')for(let k=1;k<4;k++){const tv=t0+(t1-t0)*k/4;txt(g,fv(tv),X(tv),y+h+16,css('--muted'),'center',12);}/* ticks = 'y': the lab draws its own x ticks */[v0,(v0+v1)/2,v1].forEach(vv=>txt(g,fv(vv),x-4,Y(vv)+4,css('--muted'),'right',12));}
  return [X,Y];}
 function curve(g,f,a,b,X,Y,col,w,n,dash){g.setLineDash(dash||[]);g.strokeStyle=col;g.lineWidth=w||2.5;g.beginPath();n=n||400;for(let i=0;i<=n;i++){const t=a+(b-a)*i/n,v=f(t);i?g.lineTo(X(t),Y(v)):g.moveTo(X(t),Y(v));}g.stroke();g.setLineDash([]);}
 function dot(g,x,y,r,col){g.fillStyle=col;g.beginPath();g.arc(x,y,r,0,TAU);g.fill();}
@@ -246,7 +246,7 @@ function lab4(){const g=$('c4').getContext('2d');g.clearRect(0,0,1200,620);
  g.save();g.beginPath();g.rect(cx-R-20,cy-R-20,2*R+40,2*R+40);g.clip();g.strokeStyle=CU();g.lineWidth=2.8;g.beginPath();g.arc(cx,cy,A*s,0,TAU);g.stroke();
  if(mth){g.strokeStyle=BL();g.lineWidth=1.8;g.beginPath();num.forEach((p,i)=>{const X1=cx+p[1]*s,Y1=cy-p[2]/w*s;i?g.lineTo(X1,Y1):g.moveTo(X1,Y1);});g.stroke();}
  g.restore();dot(g,cx+x0*s,cy-v0/w*s,7,INK());txt(g,'فضاء الطور',cx,cy+R+50,INK(),'center',19,1);
- let Erat='';if(mth&&num.length>1){const L=num[num.length-1];const r=(L[1]*L[1]+(L[2]/w)**2)/(A*A);Erat='<div class="note">نسبة طاقة الحل العددي بعد 3 دورات إلى الطاقة الحقيقية: <b>'+r.toFixed(2)+'</b></div>';}
+ let Erat='';if(mth&&num.length>1){const L=num[num.length-1];const r=A>1e-12?(L[1]*L[1]+(L[2]/w)**2)/(A*A):NaN;Erat='<div class="note">نسبة طاقة الحل العددي بعد 3 دورات إلى الطاقة الحقيقية: <b>'+(isFinite(r)?r.toFixed(2):'— (لا حركة: A = 0)')+'</b></div>';}
  $('r4').innerHTML='<span class="eq">A = √(x₀² + (v₀/ω)²) = '+A.toFixed(2)+' cm</span><span class="eq">φ = tan⁻¹(−v₀/(ωx₀)) = '+(ph*180/Math.PI).toFixed(1).replace("-","−")+'°</span><span class="eq">x(t) = '+A.toFixed(2)+' cos('+w.toFixed(1)+'t '+(ph<0?'− ':'+ ')+Math.abs(ph).toFixed(2)+')</span>'+Erat;}
 /* 5 */
 let K5=20+Math.round(Math.random()*60),meas=[],show5=false,T5off=0;
@@ -256,8 +256,8 @@ function lab5(t){const g=$('c5').getContext('2d');g.clearRect(0,0,1200,620);cons
  const w=Math.sqrt(K5/m),yeq=230,yy=yeq+40*Math.cos(w*t);
  seg(g,60,40,260,40,INK(),6);vspring(g,160,40,yy-30,14,16,INK(),3);const s=40+60*m;block(g,160,yy-30+s/2,s,m.toFixed(2)+' kg');
  txt(g,'نابض ثابته مجهول',160,560,MU(),'center',17,1);
- const xs=meas.map(p=>p[0]),ys=meas.map(p=>(p[1]/10)**2);const [X,Y]=frame(g,360,40,800,500,0,1.05,0,Math.max(0.6,...ys.map(v=>v*1.15)),'m (kg)','T² (s²)');
- for(let k=0.2;k<=1.0001;k+=0.2){const p=X(k);seg(g,p,540,p,548,MU(),1.5);txt(g,k.toFixed(1),p,566,MU(),'center',15);}
+ const xs=meas.map(p=>p[0]),ys=meas.map(p=>(p[1]/10)**2);const [X,Y]=frame(g,360,40,800,500,0,1.05,0,Math.max(0.6,...ys.map(v=>v*1.15)),'m (kg)','T² (s²)','y');
+ for(let k=0.2;k<=0.8001;k+=0.2){const p=X(k);seg(g,p,540,p,548,MU(),1.5);txt(g,k.toFixed(1),p,566,MU(),'center',15);}
  meas.forEach((p,i)=>dot(g,X(xs[i]),Y(ys[i]),7,CU()));let fit='';
  const nd=new Set(xs.map(v=>v.toFixed(3))).size;
  if(meas.length>=3&&nd>=2){const n=xs.length,sx=xs.reduce((a,b)=>a+b),sy=ys.reduce((a,b)=>a+b),sxx=xs.reduce((a,b)=>a+b*b,0),sxy=xs.reduce((a,b,i)=>a+b*ys[i],0);const sl=(n*sxy-sx*sy)/(n*sxx-sx*sx),ic=(sy-sl*sx)/n;

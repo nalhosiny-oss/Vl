@@ -148,7 +148,7 @@ function frame(g,x,y,w,h,t0,t1,v0,v1,xl,yl,ticks){g.fillStyle='#fff';g.fillRect(
  const X=t=>x+(t-t0)/(t1-t0)*w,Y=v=>y+h-(v-v0)/(v1-v0)*h;
  if(v0<0&&v1>0)seg(g,x,Y(0),x+w,Y(0),css('--muted'),1.2);
  if(xl)txt(g,xl,x+w,y+h+24,css('--muted'),'right',17);if(yl)txt(g,yl,x+6,y+20,css('--muted'),'left',17);
- if(ticks!==false){const fv=v=>{if(Math.abs(v)<1e-12)return '0';const a=Math.abs(v);return a>=1e4||a<1e-2?v.toExponential(1):(+v.toPrecision(3)).toString();};for(let k=1;k<4;k++){const tv=t0+(t1-t0)*k/4;txt(g,fv(tv),X(tv),y+h+16,css('--muted'),'center',12);}[v0,(v0+v1)/2,v1].forEach(vv=>txt(g,fv(vv),x-4,Y(vv)+4,css('--muted'),'right',12));}
+ if(ticks!==false){const fv=v=>{if(Math.abs(v)<1e-12)return '0';const a=Math.abs(v);return a>=1e4||a<1e-2?v.toExponential(1):(+v.toPrecision(3)).toString();};if(ticks!=='y')for(let k=1;k<4;k++){const tv=t0+(t1-t0)*k/4;txt(g,fv(tv),X(tv),y+h+16,css('--muted'),'center',12);}/* ticks = 'y': the lab draws its own x ticks */[v0,(v0+v1)/2,v1].forEach(vv=>txt(g,fv(vv),x-4,Y(vv)+4,css('--muted'),'right',12));}
  return [X,Y];}
 function curve(g,f,a,b,X,Y,col,w,n,dash){g.setLineDash(dash||[]);g.strokeStyle=col;g.lineWidth=w||2.5;g.beginPath();n=n||400;for(let i=0;i<=n;i++){const t=a+(b-a)*i/n,v=f(t);i?g.lineTo(X(t),Y(v)):g.moveTo(X(t),Y(v));}g.stroke();g.setLineDash([]);}
 function dot(g,x,y,r,col){g.fillStyle=col;g.beginPath();g.arc(x,y,r,0,TAU);g.fill();}
@@ -168,13 +168,13 @@ function sgn(v,d){return v.toFixed(d).replace('-','−');}
 /* 1 */
 const T1=pauser('b1p');
 function lab1(t){now=t;const g=$('c1').getContext('2d');g.clearRect(0,0,1200,620);const l=+$('i1l').value,r=+$('i1r').value,tt=T1();$('o1l').textContent=l.toFixed(1);$('o1r').textContent=r.toFixed(2);
- const k=TAU/l,w=TAU*0.35,L=8,y1=x=>Math.sin(k*x-w*tt),y2=x=>r*Math.sin(k*x+w*tt);const [X,Y]=frame(g,60,50,1100,500,0,L,-2.3,2.3,'x (m)','y');
+ const k=TAU/l,w=TAU*0.35,L=8,y1=x=>Math.sin(k*x-w*tt),y2=x=>r*Math.sin(k*x+w*tt);const [X,Y]=frame(g,60,50,1100,500,0,L,-2.3,2.3,'x (m)','y','y');
  if($('k1c').checked){curve(g,y1,0,L,X,Y,BL(),1.8,800,[6,4]);curve(g,y2,0,L,X,Y,GR,1.8,800,[6,4]);}
  const env=x=>Math.sqrt(Math.max(0,1+r*r-2*r*Math.cos(2*k*x)));curve(g,env,0,L,X,Y,css('--grid'),1.4,800);curve(g,x=>-env(x),0,L,X,Y,css('--grid'),1.4,800);
  curve(g,x=>y1(x)+y2(x),0,L,X,Y,CU(),3.4,1000);
  for(let m=0;m*l/2<=L+1e-9;m++){const x=m*l/2;dot(g,X(x),Y(0),7,INK());}for(let m=0;(m+0.5)*l/2<=L;m++){const x=(m+0.5)*l/2;txt(g,'ب',X(x),Y(2.15),MU(),'center',16,1);}
- for(let i=0;i<=8;i++)txt(g,String(i),X(i),572,MU(),'center',15);
- $('r1').innerHTML=EQ('y = A sin(kx − ωt) + A sin(kx + ωt)')+EQ('= 2A sin(kx) cos(ωt)')+EQ('nodes: x = nλ/2 ,  Δx = λ/2 = '+(l/2).toFixed(2)+' m')+NOTE(r<1?'الموجة المنعكسة أضعف: لا تنعدم الإزاحة تمامًا عند العقد، وجزء من الطاقة ينتقل.':'النقاط السوداء عقد، والحرف «ب» يدل على البطون.');}
+ for(let i=0;i<8;i++)txt(g,String(i),X(i),572,MU(),'center',15);
+ $('r1').innerHTML=EQ('y = A sin(kx − ωt) + A sin(kx + ωt)')+EQ('= 2A sin(kx) cos(ωt)')+EQ('العقد: x = nλ/2 ,  Δx = λ/2 = '+(l/2).toFixed(2)+' m')+NOTE(r<1?'الموجة المنعكسة أضعف: لا تنعدم الإزاحة تمامًا عند العقد، وجزء من الطاقة ينتقل.':'النقاط السوداء عقد، والحرف «ب» يدل على البطون.');}
 /* 2 */
 let actx=null;$('b2s').onclick=()=>{try{actx=actx||new (window.AudioContext||window.webkitAudioContext)();const f=fn2();const o=actx.createOscillator(),gn=actx.createGain(),t0=actx.currentTime;o.type='triangle';o.frequency.value=Math.min(f,4000);gn.gain.setValueAtTime(0.2,t0);gn.gain.exponentialRampToValueAtTime(0.001,t0+1.8);o.connect(gn);gn.connect(actx.destination);o.start(t0);o.stop(t0+1.8);}catch(e){}};
 function fn2(){const n=+$('i2n').value,L=+$('i2l').value,T=+$('i2t').value,mu=+$('i2m').value/1000;return n*Math.sqrt(T/mu)/(2*L);}
@@ -193,7 +193,7 @@ function lab3(t){now=t;const g=$('c3').getContext('2d');g.clearRect(0,0,1200,620
  g.strokeStyle=CU();g.lineWidth=3.4;g.beginPath();for(let i=0;i<=400;i++){const x=x0+(x1-x0)*i/400,y=cy-amp*c*Math.sin(n*Math.PI*i/400);i?g.lineTo(x,y):g.moveTo(x,y);}g.stroke();
  /* energy density along string */
  for(let i=0;i<680;i++){const u=i/680,ke=(s*Math.sin(n*Math.PI*u))**2,pe=(c*Math.cos(n*Math.PI*u))**2;g.fillStyle='rgba(62,108,140,'+(0.05+0.85*ke).toFixed(3)+')';g.fillRect(x0+i,360,1.2,34);g.fillStyle='rgba(181,86,43,'+(0.05+0.85*pe).toFixed(3)+')';g.fillRect(x0+i,404,1.2,34);}
- txt(g,'كثافة الطاقة الحركية',x0-10,382,BL(),'right',15,1);txt(g,'كثافة طاقة الوضع',x0-10,426,CUD(),'right',15,1);
+ txt(g,'كثافة الطاقة الحركية',x0,354,BL(),'left',15,1);txt(g,'كثافة طاقة الوضع',x0,454,CUD(),'left',15,1);
  bars(g,850,430,300,[['حركية',s*s,BL()],['وضع',c*c,CU()],['الكلية',1,INK()]],1,80,20);
  $('r3').innerHTML=EQ('y = A sin(kx) cos(ωt)')+EQ('K ∝ sin²(ωt) ,  U ∝ cos²(ωt)')+EQ('K + U = const')+NOTE('الطاقة تتبادل في مكانها بين البطون (حركية) والعقد (وضع، حيث الاستطالة أكبر) ولا تنتقل على طول الوتر.');}
 /* 4 */
@@ -206,9 +206,9 @@ function lab4(t){now=t;const g=$('c4').getContext('2d');g.clearRect(0,0,1200,620
  const x0=80,x1=1120,cy=170,ph=TAU*0.9*t;let ys=[];for(let i=0;i<=300;i++)ys.push(shape(f,i/300,ph));const sc=110/ref;
  g.fillStyle=INK();g.fillRect(x0-12,cy-90,12,180);g.fillRect(x1,cy-90,12,180);g.strokeStyle=CU();g.lineWidth=3;g.beginPath();ys.forEach((y,i)=>{const x=x0+(x1-x0)*i/300,yy=cy-Math.max(-120,Math.min(120,y*sc));i?g.lineTo(x,yy):g.moveTo(x,yy);});g.stroke();
  const xh=x0+(x1-x0)*xd;g.fillStyle=BL();g.fillRect(xh-14,cy+105,28,30);seg(g,xh,cy,xh,cy+105,BL(),2);txt(g,'الهزّاز',xh,cy+156,BL(),'center',15,1);
- const [X,Y]=frame(g,80,360,1040,210,0,250,0,1.05,'f (Hz)','السعة النسبية');if(!lab4.cache||lab4.cache.xd!==xd){const pts=[];for(let i=0;i<=500;i++){const ff=5+245*i/500;pts.push([ff,mag(ff)]);}lab4.cache={xd,pts};}
+ const [X,Y]=frame(g,80,360,1040,210,0,250,0,1.05,'f (Hz)','السعة النسبية','y');if(!lab4.cache||lab4.cache.xd!==xd){const pts=[];for(let i=0;i<=500;i++){const ff=5+245*i/500;pts.push([ff,mag(ff)]);}lab4.cache={xd,pts};}
  g.strokeStyle=CU();g.lineWidth=2.4;g.beginPath();lab4.cache.pts.forEach((p,i)=>{const yy=Y(Math.min(1.05,p[1]/ref));i?g.lineTo(X(p[0]),yy):g.moveTo(X(p[0]),yy);});g.stroke();
- seg(g,X(f),360,X(f),570,BL(),1.5,[4,4]);for(let n=1;n*f1<=250;n++)txt(g,String(n*f1),X(n*f1),592,MU(),'center',14);
+ seg(g,X(f),360,X(f),570,BL(),1.5,[4,4]);for(let n=1;n*f1<=232;n++)txt(g,String(n*f1),X(n*f1),592,MU(),'center',14);
  $('r4').innerHTML=EQ('f<sub>n</sub> = n f₁ ,  f₁ = 30 Hz')+EQ('f = '+f.toFixed(1)+' Hz ,  f/f₁ = '+(f/f1).toFixed(2))+NOTE('الأنماط التي لها عقدة عند موضع الهزّاز لا تُثار، لأن الهزّاز لا يستطيع تحريك عقدة.');}
 /* 5 */
 let mode5='oc';document.querySelectorAll('#m5 .btn').forEach(b=>b.onclick=()=>{mode5=b.dataset.m;document.querySelectorAll('#m5 .btn').forEach(x=>x.classList.toggle('sel',x===b));dirty=true;});
@@ -218,8 +218,8 @@ function lab5(t){now=t;const g=$('c5').getContext('2d');g.clearRect(0,0,1200,620
  const ph=Math.cos(TAU*0.7*t),k=TAU/lam;const disp=u=>oc?Math.sin(k*u):Math.cos(k*u);
  [1,-1].forEach(s=>{g.strokeStyle=CU();g.lineWidth=2.6;g.beginPath();for(let i=0;i<=300;i++){const u=L*i/300,x=x0+(x1-x0)*i/300,y=cy-s*0.85*hh*disp(u)*ph;i?g.lineTo(x,y):g.moveTo(x,y);}g.stroke();});
  for(let j=0;j<14;j++){const u=L*(j+0.5)/14;const dx=12*disp(u)*ph;for(let q=-2;q<=2;q++)dot(g,x0+(x1-x0)*(j+0.5)/14+dx,cy+q*32,3.5,BL());}
- txt(g,oc?'الطرف المغلق: عقدة إزاحة':'طرف مفتوح: بطن إزاحة',x0,cy+hh+40,MU(),'left',16,1);txt(g,'طرف مفتوح: بطن إزاحة',x1,cy+hh+40,MU(),'right',16,1);tbar(g,100,520,800,'f (Hz)',f,NICE(f*1.05)>2000?5000:2000,CUD());
- $('r5').innerHTML=EQ('v = 331.3√(1 + θ/273) = '+v.toFixed(1)+' m/s')+(oc?EQ('L = (2n − 1)λ/4 ,  f = (2n − 1)v/4L'):EQ('L = nλ/2 ,  f = nv/2L'))+EQ('harmonic = '+m+' ,  λ = '+lam.toFixed(3)+' m')+EQ('f = '+f.toFixed(1)+' Hz')+NOTE(oc?'في العمود المغلق تظهر التوافقيات الفردية فقط: 1، 3، 5، …':'في العمود المفتوح تظهر جميع التوافقيات.');}
+ txt(g,oc?'الطرف المغلق: عقدة إزاحة':'طرف مفتوح: بطن إزاحة',x0,cy+hh+40,MU(),'left',16,1);txt(g,'طرف مفتوح: بطن إزاحة',x1,cy+hh+40,MU(),'right',16,1);tbar(g,100,520,800,'f (Hz)',f,NICE(f*1.05),CUD());
+ $('r5').innerHTML=EQ('v = 331.3√(1 + θ/273) = '+v.toFixed(1)+' m/s')+(oc?EQ('L = (2n − 1)λ/4 ,  f = (2n − 1)v/4L'):EQ('L = nλ/2 ,  f = nv/2L'))+EQ('رقم التوافقي = '+m+' ,  λ = '+lam.toFixed(3)+' m')+EQ('f = '+f.toFixed(1)+' Hz')+NOTE(oc?'في العمود المغلق تظهر التوافقيات الفردية فقط: 1، 3، 5، …':'في العمود المفتوح تظهر جميع التوافقيات.');}
 
 const LABS={t1:lab1,t2:lab2,t3:lab3,t4:lab4,t5:lab5};const ANIM=new Set(["t1", "t2", "t3", "t4", "t5"]);let T0=performance.now();
 function loop(t){if(dirty||ANIM.has(active)){dirty=false;LABS[active]((t-T0)/1000);}requestAnimationFrame(loop);}

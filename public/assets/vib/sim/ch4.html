@@ -147,7 +147,7 @@ function frame(g,x,y,w,h,t0,t1,v0,v1,xl,yl,ticks){g.fillStyle='#fff';g.fillRect(
  const X=t=>x+(t-t0)/(t1-t0)*w,Y=v=>y+h-(v-v0)/(v1-v0)*h;
  if(v0<0&&v1>0)seg(g,x,Y(0),x+w,Y(0),css('--muted'),1.2);
  if(xl)txt(g,xl,x+w,y+h+24,css('--muted'),'right',17);if(yl)txt(g,yl,x+6,y+20,css('--muted'),'left',17);
- if(ticks!==false){const fv=v=>{if(Math.abs(v)<1e-12)return '0';const a=Math.abs(v);return a>=1e4||a<1e-2?v.toExponential(1):(+v.toPrecision(3)).toString();};for(let k=1;k<4;k++){const tv=t0+(t1-t0)*k/4;txt(g,fv(tv),X(tv),y+h+16,css('--muted'),'center',12);}[v0,(v0+v1)/2,v1].forEach(vv=>txt(g,fv(vv),x-4,Y(vv)+4,css('--muted'),'right',12));}
+ if(ticks!==false){const fv=v=>{if(Math.abs(v)<1e-12)return '0';const a=Math.abs(v);return a>=1e4||a<1e-2?v.toExponential(1):(+v.toPrecision(3)).toString();};if(ticks!=='y')for(let k=1;k<4;k++){const tv=t0+(t1-t0)*k/4;txt(g,fv(tv),X(tv),y+h+16,css('--muted'),'center',12);}/* ticks = 'y': the lab draws its own x ticks */[v0,(v0+v1)/2,v1].forEach(vv=>txt(g,fv(vv),x-4,Y(vv)+4,css('--muted'),'right',12));}
  return [X,Y];}
 function curve(g,f,a,b,X,Y,col,w,n,dash){g.setLineDash(dash||[]);g.strokeStyle=col;g.lineWidth=w||2.5;g.beginPath();n=n||400;for(let i=0;i<=n;i++){const t=a+(b-a)*i/n,v=f(t);i?g.lineTo(X(t),Y(v)):g.moveTo(X(t),Y(v));}g.stroke();g.setLineDash([]);}
 function dot(g,x,y,r,col){g.fillStyle=col;g.beginPath();g.arc(x,y,r,0,TAU);g.fill();}
@@ -176,30 +176,30 @@ function lab1(){const g=$('c1').getContext('2d');g.clearRect(0,0,1200,620);const
  if($('k1s').checked)curve(g,ss,0,Tc,X,Y,BL(),1.8,2000,[6,5]);g.restore();
  const [X2,Y2]=frame(g,60,450,1100,130,0,Tc,-1.2,1.2,'t (s)','F/F₀');curve(g,s=>Math.cos(w*s),0,Tc,X2,Y2,MU(),1.6,2000);
  txt(g,'الحركة الكلية',1150,58,CUD(),'right',17,1);if($('k1s').checked)txt(g,'الحالة المستقرة',1150,84,BL(),'right',17,1);
- $('r1').innerHTML=EQ('ẍ + γẋ + ω₀²x = (F₀/m) cos ωt')+EQ('x = x<sub>transient</sub> + A cos(ωt − δ)')+(gm<2*w0-1e-9?EQ('τ<sub>transient</sub> = 2/γ = '+(2/gm).toFixed(2)+' s')+NOTE('ثابت اضمحلال غلاف السعة، والتخميد دون الحرج.'):Math.abs(gm-2*w0)<=1e-9?EQ('x<sub>tr</sub> = (C₁ + C₂t) e^(−γt/2),  τ = 2/γ = '+(2/gm).toFixed(2)+' s')+NOTE('تخميد حرج: يظهر حد خطي في الزمن.'):EQ('s = γ/2 ± √(γ²/4 − ω₀²) = '+(gm/2-Math.sqrt(gm*gm/4-w0*w0)).toFixed(2)+', '+(gm/2+Math.sqrt(gm*gm/4-w0*w0)).toFixed(2)+' s⁻¹,  τ<sub>slow</sub> = '+(1/(gm/2-Math.sqrt(gm*gm/4-w0*w0))).toFixed(2)+' s')+NOTE('فوق التخميد الحرج: τ هو ثابت زمن المركبة الأبطأ.'))+NOTE('بعد زوال الجزء العابر يهتز الجسم بتردد القوة '+EQi('ω')+' لا بتردده الطبيعي.');}
+ $('r1').innerHTML=EQ('ẍ + γẋ + ω₀²x = (F₀/m) cos ωt')+EQ('x = x<sub>transient</sub> + A cos(ωt − δ)')+(gm<2*w0-1e-9?EQ('τ<sub>transient</sub> = 2/γ = '+(2/gm).toFixed(2)+' s')+NOTE('ثابت اضمحلال غلاف السعة، والتخميد دون الحرج.'):Math.abs(gm-2*w0)<=1e-9?EQ('x<sub>tr</sub> = (C₁ + C₂t) e^(−γt/2),  τ = 2/γ = '+(2/gm).toFixed(2)+' s')+NOTE('تخميد حرج: يظهر حد خطي في الزمن.'):EQ('s = −γ/2 ± √(γ²/4 − ω₀²) = '+sgn(-(gm/2-Math.sqrt(gm*gm/4-w0*w0)),2)+', '+sgn(-(gm/2+Math.sqrt(gm*gm/4-w0*w0)),2)+' s⁻¹,  τ<sub>slow</sub> = '+(1/(gm/2-Math.sqrt(gm*gm/4-w0*w0))).toFixed(2)+' s')+NOTE('فوق التخميد الحرج: τ هو ثابت زمن المركبة الأبطأ.'))+NOTE('بعد زوال الجزء العابر يهتز الجسم بتردد القوة '+EQi('ω')+' لا بتردده الطبيعي.');}
 /* 2 */
 function lab2(){const g=$('c2').getContext('2d');g.clearRect(0,0,1200,620);const w0=+$('i2w0').value,gm=+$('i2g').value,w=+$('i2w').value;$('o2w0').textContent=w0.toFixed(1);$('o2g').textContent=gm.toFixed(1);$('o2w').textContent=w.toFixed(1);
  const amax=amp(w0,Math.min(gm,0.5),Math.sqrt(Math.max(w0*w0-Math.min(gm,0.5)**2/2,0.01)));const top=Math.min(amp(w0,gm,w0)*1.6,amax*1.05);
  const [X,Y]=frame(g,60,30,1100,300,0,15,0,top,'','A (F₀/m)');clip(g,60,30,1100,300);[0.5,1,2,4].forEach(gg=>{if(Math.abs(gg-gm)>0.05)curve(g,s=>amp(w0,gg,s),0.01,15,X,Y,css('--grid'),1.6,600);});curve(g,s=>amp(w0,gm,s),0.01,15,X,Y,CU(),3,800);g.restore();
  seg(g,X(w0),30,X(w0),330,MU(),1,[4,4]);txt(g,'ω₀',X(w0)+6,52,MU(),'left',17);dot(g,X(w),Y(Math.min(amp(w0,gm,w),top)),7,CUD());
- const [X2,Y2]=frame(g,60,370,1100,210,0,15,0,Math.PI,'ω (rad/s)','δ (rad)');curve(g,s=>pha(w0,gm,s),0.01,15,X2,Y2,BL(),2.8,800);seg(g,60,Y2(Math.PI/2),1160,Y2(Math.PI/2),MU(),1,[3,4]);txt(g,'π/2',66,Y2(Math.PI/2)-6,MU(),'left',15);txt(g,'π',66,Y2(Math.PI)+18,MU(),'left',15);
- dot(g,X2(w),Y2(pha(w0,gm,w)),7,BL());for(let k=0;k<=15;k+=3)txt(g,String(k),X2(k),602,MU(),'center',15);
+ const [X2,Y2]=frame(g,60,370,1100,210,0,15,0,Math.PI,'ω (rad/s)','δ (rad)','y');curve(g,s=>pha(w0,gm,s),0.01,15,X2,Y2,BL(),2.8,800);seg(g,60,Y2(Math.PI/2),1160,Y2(Math.PI/2),MU(),1,[3,4]);txt(g,'π/2',66,Y2(Math.PI/2)-6,MU(),'left',15);txt(g,'π',66,Y2(Math.PI)+18,MU(),'left',15);
+ dot(g,X2(w),Y2(pha(w0,gm,w)),7,BL());for(let k=0;k<15;k+=3)txt(g,String(k),X2(k),602,MU(),'center',15);
  const wr=w0*w0-gm*gm/2>0?Math.sqrt(w0*w0-gm*gm/2):0;
  $('r2').innerHTML=EQ('A(ω) = (F₀/m)/√((ω₀² − ω²)² + γ²ω²)')+EQ('tan δ = γω/(ω₀² − ω²)')+EQ('A = '+amp(w0,gm,w).toFixed(4)+' F₀/m ,  δ = '+(pha(w0,gm,w)*180/Math.PI).toFixed(1)+'°')+EQ('ω<sub>max</sub> = √(ω₀² − γ²/2) = '+wr.toFixed(3)+' rad/s');}
 /* 3 */
 function lab3(){const g=$('c3').getContext('2d');g.clearRect(0,0,1200,620);const w0=+$('i3w0').value,gm=+$('i3g').value;$('o3w0').textContent=w0;$('o3g').textContent=gm.toFixed(1);
- const P=w=>gm*w*w/((w0*w0-w*w)**2+(gm*w)**2),Pm=P(w0);const [X,Y]=frame(g,60,40,1100,500,0,2*w0,0,1.1,'ω (rad/s)','P/P_max');
+ const P=w=>gm*w*w/((w0*w0-w*w)**2+(gm*w)**2),Pm=P(w0);const [X,Y]=frame(g,60,40,1100,500,0,2*w0,0,1.1,'ω (rad/s)','P/P_max','y');
  curve(g,w=>P(w)/Pm,0.01,2*w0,X,Y,CU(),3,1000);seg(g,60,Y(0.5),1160,Y(0.5),MU(),1,[4,4]);txt(g,'½',66,Y(0.5)-6,MU(),'left',17);
  const a=Math.sqrt(w0*w0+gm*gm/4),w1=a-gm/2,w2=a+gm/2;seg(g,X(w1),Y(0.5),X(w1),540,BL(),1.5,[4,4]);seg(g,X(w2),Y(0.5),X(w2),540,BL(),1.5,[4,4]);arrow(g,X(w0),Y(0.5)+30,X(w1),Y(0.5)+30,BL(),2);arrow(g,X(w0),Y(0.5)+30,X(w2),Y(0.5)+30,BL(),2);txt(g,'Δω = γ',X(w0),Y(0.5)+60,BL(),'center',18);
- for(let k=0;k<=2*w0;k+=Math.max(1,Math.round(w0/5)))txt(g,String(k),X(k),562,MU(),'center',15);
+ for(let k=0;k<2*w0-0.05*w0;k+=Math.max(1,Math.round(w0/5)))txt(g,String(k),X(k),562,MU(),'center',15);
  $('r3').innerHTML=EQ('P̄(ω) = (F₀²/2m)·γω²/((ω₀² − ω²)² + γ²ω²)')+EQ('ω₁ = '+w1.toFixed(2)+' ,  ω₂ = '+w2.toFixed(2)+' rad/s')+EQ('Δω = ω₂ − ω₁ = '+(w2-w1).toFixed(2)+' = γ')+EQ('Q = ω₀/Δω = '+(w0/gm).toFixed(1));}
 /* 4 */
 function lab4(){const g=$('c4').getContext('2d');g.clearRect(0,0,1200,620);const f=+$('i4f').value,R=+$('i4r').value,L=+$('i4l').value*1e-3,C=+$('i4c').value*1e-6;$('o4f').textContent=f;$('o4r').textContent=R;$('o4l').textContent=Math.round(L*1e3);$('o4c').textContent=(C*1e6).toFixed(1);
  const V0=10,Z=ff=>{const w=TAU*ff;return Math.sqrt(R*R+(w*L-1/(w*C))**2);},I=ff=>V0/Z(ff),f0=1/(TAU*Math.sqrt(L*C)),Im=V0/R;
  const [X,Y]=frame(g,60,30,1100,330,0,400,0,Math.min(Im*1.1,V0/5*1.1),'','I₀ (A)');clip(g,60,30,1100,330);curve(g,I,1,400,X,Y,CU(),3,1000);g.restore();
  if(f0<400){seg(g,X(f0),30,X(f0),360,MU(),1,[4,4]);txt(g,'f₀',X(f0)+6,52,MU(),'left',17);}dot(g,X(f),Y(Math.min(I(f),Im)),7,CUD());
- const ph=ff=>Math.atan((TAU*ff*L-1/(TAU*ff*C))/R);const [X2,Y2]=frame(g,60,400,1100,180,0,400,-Math.PI/2,Math.PI/2,'f (Hz)','φ');curve(g,ph,1,400,X2,Y2,BL(),2.6,800);dot(g,X2(f),Y2(ph(f)),7,BL());
- for(let k=0;k<=400;k+=50)txt(g,String(k),X2(k),602,MU(),'center',15);
+ const ph=ff=>Math.atan((TAU*ff*L-1/(TAU*ff*C))/R);const [X2,Y2]=frame(g,60,400,1100,180,0,400,-Math.PI/2,Math.PI/2,'f (Hz)','φ','y');curve(g,ph,1,400,X2,Y2,BL(),2.6,800);dot(g,X2(f),Y2(ph(f)),7,BL());
+ for(let k=0;k<400;k+=50)txt(g,String(k),X2(k),602,MU(),'center',15);
  const w=TAU*f,XL=w*L,XC=1/(w*C);
  $('r4').innerHTML=EQ('X<sub>L</sub> = ωL = '+XL.toFixed(1)+' Ω ,  X<sub>C</sub> = 1/ωC = '+XC.toFixed(1)+' Ω')+EQ('Z = √(R² + (X<sub>L</sub> − X<sub>C</sub>)²) = '+Z(f).toFixed(1)+' Ω')+EQ('I₀ = V₀/Z = '+I(f).toFixed(3)+' A  (V₀ = 10 V)')+EQ('f₀ = 1/(2π√(LC)) = '+f0.toFixed(1)+' Hz')+EQ('φ = '+(ph(f)*180/Math.PI).toFixed(1).replace('-','−')+'°')+NOTE('عند الرنين '+EQi('X<sub>L</sub> = X<sub>C</sub>')+' فيكون '+EQi('Z = R')+' والتيار في طور الجهد.');}
 /* 5 */

@@ -148,7 +148,7 @@ function frame(g,x,y,w,h,t0,t1,v0,v1,xl,yl,ticks){g.fillStyle='#fff';g.fillRect(
  const X=t=>x+(t-t0)/(t1-t0)*w,Y=v=>y+h-(v-v0)/(v1-v0)*h;
  if(v0<0&&v1>0)seg(g,x,Y(0),x+w,Y(0),css('--muted'),1.2);
  if(xl)txt(g,xl,x+w,y+h+24,css('--muted'),'right',17);if(yl)txt(g,yl,x+6,y+20,css('--muted'),'left',17);
- if(ticks!==false){const fv=v=>{if(Math.abs(v)<1e-12)return '0';const a=Math.abs(v);return a>=1e4||a<1e-2?v.toExponential(1):(+v.toPrecision(3)).toString();};for(let k=1;k<4;k++){const tv=t0+(t1-t0)*k/4;txt(g,fv(tv),X(tv),y+h+16,css('--muted'),'center',12);}[v0,(v0+v1)/2,v1].forEach(vv=>txt(g,fv(vv),x-4,Y(vv)+4,css('--muted'),'right',12));}
+ if(ticks!==false){const fv=v=>{if(Math.abs(v)<1e-12)return '0';const a=Math.abs(v);return a>=1e4||a<1e-2?v.toExponential(1):(+v.toPrecision(3)).toString();};if(ticks!=='y')for(let k=1;k<4;k++){const tv=t0+(t1-t0)*k/4;txt(g,fv(tv),X(tv),y+h+16,css('--muted'),'center',12);}/* ticks = 'y': the lab draws its own x ticks */[v0,(v0+v1)/2,v1].forEach(vv=>txt(g,fv(vv),x-4,Y(vv)+4,css('--muted'),'right',12));}
  return [X,Y];}
 function curve(g,f,a,b,X,Y,col,w,n,dash){g.setLineDash(dash||[]);g.strokeStyle=col;g.lineWidth=w||2.5;g.beginPath();n=n||400;for(let i=0;i<=n;i++){const t=a+(b-a)*i/n,v=f(t);i?g.lineTo(X(t),Y(v)):g.moveTo(X(t),Y(v));}g.stroke();g.setLineDash([]);}
 function dot(g,x,y,r,col){g.fillStyle=col;g.beginPath();g.arc(x,y,r,0,TAU);g.fill();}
@@ -180,10 +180,10 @@ function lab1(t){now=t;const g=$('c1').getContext('2d');g.clearRect(0,0,1200,620
 /* 2 */
 let t2s=-99;$('b2g').onclick=()=>{t2s=now;dirty=true;};
 function lab2(t){now=t;const g=$('c2').getContext('2d');g.clearRect(0,0,1200,620);const T=+$('i2t').value,mu=+$('i2m').value/1000;$('o2t').textContent=T;$('o2m').textContent=Math.round(mu*1000);
- const v=Math.sqrt(T/mu),L=20,tt=now-t2s,xp=tt*v;const [X,Y]=frame(g,60,120,1100,260,0,L,-1.4,1.4,'x (m)','');
+ const v=Math.sqrt(T/mu),L=20,tt=now-t2s,xp=tt*v;const [X,Y]=frame(g,60,120,1100,260,0,L,-1.4,1.4,'x (m)','','y');
  const p=x=>Math.exp(-1*((x-xp)/0.6)**2);curve(g,p,0,L,X,Y,CU(),3.2,1200);
  g.fillStyle=INK();g.fillRect(40,150,20,200);g.fillRect(1160,150,20,200);txt(g,'الوتر مشدود بقوة T',600,90,MU(),'center',18,1);
- for(let i=0;i<=20;i+=2)txt(g,String(i),X(i),402,MU(),'center',15);
+ for(let i=0;i<20;i+=2)txt(g,String(i),X(i),402,MU(),'center',15);
  [5,15].forEach(xx=>{seg(g,X(xx),130,X(xx),370,BL(),1.5,[5,4]);txt(g,'حسّاس',X(xx),465-40,BL(),'center',16,1);});
  const t5=5/v,t15=15/v;let txtv='';if(tt>=t15&&tt<99)txtv=NOTE('زمن الانتقال بين الحساسين: '+EQi((t15-t5).toFixed(3)+' s')+' لمسافة '+EQi('10 m'));
  bars(g,300,580,120,[['T',T/200,RD],['μ',mu*1000/50,GR],['v',v/450,CU()]],1,90,60);
@@ -203,7 +203,7 @@ function lab4(){const g=$('c4').getContext('2d');g.clearRect(0,0,1200,620);const
  curve(g,y1,0,L,X,Y,BL(),2,800,[6,4]);curve(g,y2,0,L,X,Y,GR,2,800,[6,4]);curve(g,x=>y1(x)+y2(x),0,L,X,Y,CU(),3.4,1200);
  arrow(g,X(1+v*t),Y(1.6),X(1+v*t)+60,Y(1.6),BL(),2.5);arrow(g,X(9-v*t),Y(-1.6)+(sb>0?0:0),X(9-v*t)-60,Y(-1.6),GR,2.5);
  txt(g,'f(x − vt)',X(1+v*t),Y(1.9),BL(),'center',18);txt(g,'g(x + vt)',X(9-v*t),Y(-1.9),GR,'center',18);
- $('r4').innerHTML=EQ('∂²y/∂x² = (1/v²) ∂²y/∂t²')+EQ('y = f(x − vt) + g(x + vt)')+NOTE(sb<0?'عند التطابق التام تنعدم الإزاحة، لكن الوتر يتحرك بأقصى سرعة: الطاقة كلها حركية.':'عند التطابق تتضاعف الإزاحة ثم تفترق النبضتان دون تغيير (مبدأ التراكب).');}
+ $('r4').innerHTML=EQ('∂²y/∂x² = (1/v²) ∂²y/∂t²')+EQ('y = f(x − vt) + g(x + vt)')+NOTE(sb<0&&sa!=='g'?'نبضتان مختلفتا الشكل: عند التطابق لا تنعدم الإزاحة تمامًا، ثم تفترقان دون تغيير (مبدأ التراكب).':sb<0?'عند التطابق التام تنعدم الإزاحة، لكن الوتر يتحرك بأقصى سرعة: الطاقة كلها حركية.':'عند التطابق تتضاعف الإزاحة ثم تفترق النبضتان دون تغيير (مبدأ التراكب).');}
 /* 5 */
 let mode5='2';document.querySelectorAll('#m5 .btn').forEach(b=>b.onclick=()=>{mode5=b.dataset.m;document.querySelectorAll('#m5 .btn').forEach(x=>x.classList.toggle('sel',x===b));dirty=true;});
 let img5=null;
