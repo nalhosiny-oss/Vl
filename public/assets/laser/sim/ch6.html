@@ -115,8 +115,8 @@ let lock=true;$('lk').onclick=()=>{lock=!lock;$('lk').setAttribute('aria-pressed
 function lab2(){const g=ctx('c2'),L=sl('i2L','o2L',v=>v.toFixed(1))*1e-2,bw=sl('i2b','o2b',v=>v.toFixed(1))*1e9,T=2*L/c0,df=c0/(2*L),N=Math.max(1,Math.floor(bw/df)),tp=T/N;
  $('r2a').textContent='T = 2L/c = '+sci(T)+' s';$('r2b').textContent='عدد الأنماط N ≈ Δν/(c/2L) = '+N;$('r2b').className='';$('r2c').textContent='عرض النبضة ≈ T/N = '+sci(tp)+' s';
  const NN=Math.min(N,60),ph=[];for(let k=0;k<NN;k++)ph.push(lock?0:Math.sin(k*12.9898)*43758%6.283);curve(g,q=>{const s=(q-60)/1080*3;let re=0,im=0;for(let k=0;k<NN;k++){re+=Math.cos(2*Math.PI*k*s+ph[k]);im+=Math.sin(2*Math.PI*k*s+ph[k]);}return 540-(re*re+im*im)/(NN*NN)*480;},60,1140,css('--o'),2.5);}
-function qsw(n0){const dt=0.005,N=[],S=[];let a=n0,b=1e-6;for(let i=0;i<8000;i++){a+=dt*(-a*b);b+=dt*((a-1)*b);if(i%8===0){N.push(a);S.push(b);}}return [N,S];}
-function lab3(){const g=ctx('c3'),n0=sl('i3n','o3n',v=>v.toFixed(2)),[N,S]=qsw(n0);let nf=N[N.length-1];const E=(n0-nf)/n0,pk=Math.max(...S);$('r3a').textContent='جزء الطاقة المستخرجة = '+(E*100).toFixed(1)+'%';$('r3b').textContent='قدرة الذروة (نسبية) = '+pk.toFixed(2);$('r3a').className='';$('r3b').className='';
+function qsw(n0){/* integrate until the pulse has formed and died away (time to build up ∝ 1/(n0−1)) */const dt=0.005,NA=[],SA=[];let a=n0,b=1e-6,pk=0,past=false;for(let i=0;i<2e6;i++){a+=dt*(-a*b);b+=dt*((a-1)*b);if(b>pk)pk=b;else if(a<1)past=true;if(i%4===0){NA.push(a);SA.push(b);}if(past&&b<1e-3*pk)break;}const st=Math.max(1,Math.floor(NA.length/1000)),N=[],S=[];for(let i=0;i<NA.length;i+=st){N.push(NA[i]);S.push(SA[i]);}N.push(a);S.push(b);return [N,S,pk];}
+function lab3(){const g=ctx('c3'),n0=sl('i3n','o3n',v=>v.toFixed(2)),[N,S,pk]=qsw(n0);let nf=N[N.length-1];const E=(n0-nf)/n0;$('r3a').textContent='جزء الطاقة المستخرجة = '+(E*100).toFixed(1)+'%';$('r3b').textContent='قدرة الذروة (نسبية) = '+(pk<0.1?pk.toPrecision(3):pk.toFixed(2))+'  (النظرية: n₀ − 1 − ln n₀ = '+(n0-1-Math.log(n0)).toPrecision(3)+')';$('r3a').className='';$('r3b').className='';
  plot(g,N,60,280,1080,240,css('--b'),n0);seg(g,60,280-240/n0,1140,280-240/n0,css('--muted'),1.5,[6,6]);plot(g,S,60,560,1080,240,css('--o'));text(g,'الانعكاس السكاني',60,30,css('--b'),'left',20,1);text(g,'النبضة',60,320,css('--o'),'left',20,1);}
 let C4=null,K4='';function mod(m,f){const r=1.5,tn=200,om=f*Math.sqrt((r-1)/tn),dt=0.02,out=[];let a=1,b=0.5,tt=0;for(let i=0;i<400000;i++){tt+=dt;a+=dt*(r*(1+m*Math.sin(om*tt))-a-a*b)/tn;b+=dt*((a-1)*b+1e-7);if(b<0)b=0;if(tt>6500&&i%10===0)out.push(b);}return out;}
 function lab4(){const g=ctx('c4'),m=sl('i4m','o4m',v=>v.toFixed(2)),f=sl('i4w','o4w',v=>v.toFixed(2)),key=m+'_'+f;if(key!==K4){C4=mod(m,f);K4=key;}const pk=[];for(let i=1;i<C4.length-1;i++)if(C4[i]>C4[i-1]&&C4[i]>C4[i+1])pk.push(C4[i]);
@@ -167,8 +167,8 @@ function Nkey(g,items,x,y){items.forEach((it,i)=>{Nln(g,x-40,y+i*30-7,x-6,y+i*30
 /* أزرار اختيار ضمن مجموعة */
 function Npick(sel,cb){document.querySelectorAll(sel).forEach(b=>b.addEventListener('click',()=>{document.querySelectorAll(sel).forEach(x=>x.setAttribute('aria-pressed',x===b));cb(b);}));}
 /* تكامل معادلات المعدل المعيارية (الزمن بوحدة τc) */
-function Nrate(P,tr,Tt,beta,dt){dt=dt||0.02;const n=Math.round(Tt/dt),stp=Math.max(1,Math.floor(n/900)),t=[],A=[],S=[],Pp=[];let a=0,b=1e-6;
- for(let i=0;i<n;i++){const tt=i*dt,p=P(tt);a+=dt*(p-a-a*b)/tr;b+=dt*((a-1)*b+beta*a);if(b<0)b=0;if(i%stp===0){t.push(tt);A.push(a);S.push(b);Pp.push(p);}}return {t,A,S,P:Pp};}
+function Nrate(P,tr,Tt,beta,dt){dt=dt||0.02;const n=Math.round(Tt/dt),stp=Math.max(1,Math.floor(n/900)),t=[],A=[],S=[],Pp=[],fp=[];let a=0,b=1e-6,Smax=0,bp=0,bpp=0;
+ for(let i=0;i<n;i++){const tt=i*dt,p=P(tt);a+=dt*(p-a-a*b)/tr;b+=dt*((a-1)*b+beta*a);if(b<0)b=0;if(b>Smax)Smax=b;if(b<bp&&bp>=bpp)fp.push([tt-dt,bp]);bpp=bp;bp=b;if(i%stp===0){t.push(tt);A.push(a);S.push(b);Pp.push(p);}}return {t,A,S,P:Pp,Smax,fp};}
 function Npeaks(S,frac){const m=Math.max(...S),pk=[];for(let i=1;i<S.length-1;i++)if(S[i]>S[i-1]&&S[i]>=S[i+1]&&S[i]>frac*m)pk.push(i);return pk;}
 
 /* 5 آليات توسّع الخط الطيفي */
@@ -210,11 +210,11 @@ function lab6(){const g=Ng('c6'),r=Nv('i6r','o6r',v=>v.toFixed(2)),s=Nv('i6s','o
 N$('p7').onclick=()=>Nset({i7r:8,i7p:75,i7t:200});
 let C7=null,K7='';
 function lab7(){const g=Ng('c7'),r=Nv('i7r','o7r',v=>v.toFixed(1)),Tp=Nv('i7p','o7p',v=>v.toFixed(0)),tr=Nv('i7t','o7t',v=>v.toFixed(0)),key=[r,Tp,tr].join('_');
- if(key!==K7){C7=Nrate(t=>t<Tp?r:0,tr,Tp+3*tr,1e-6,0.02);C7.pk=Npeaks(C7.S,0.05);K7=key;}
+ if(key!==K7){C7=Nrate(t=>t<Tp?r:0,tr,Tp+3*tr,1e-6,0.02);C7.ok=Math.max(...C7.A)>1&&C7.Smax>0.01*(r-1);C7.pk=C7.ok?Npeaks(C7.S,0.05):[];C7.np=C7.ok?C7.fp.filter(q=>q[1]>0.05*C7.Smax).length:0;K7=key;}
  const R=C7,pk=R.pk,Tt=R.t[R.t.length-1];let w='—';if(pk.length){const i=pk[0],hm=R.S[i]/2;let a=i,b=i;while(a>0&&R.S[a]>hm)a--;while(b<R.S.length-1&&R.S[b]>hm)b++;w=(R.t[b]-R.t[a]).toFixed(1);}
- Nro('r7a','عدد نبضات الليزر = '+pk.length+(pk.length===1?'  ✓ نبضة واحدة (تبديل كسب ناجح)':''));
+ Nro('r7a',R.ok?'عدد نبضات الليزر = '+R.np+(R.np===1?'  ✓ نبضة واحدة (تبديل كسب ناجح)':''):'لا نبضة ليزر: الانقلاب السكاني لم يتجاوز العتبة خلال الضخ');
  Nro('r7b',pk.length?'تأخر النبضة الأولى = '+R.t[pk[0]].toFixed(0)+' τc ، عرضها ≈ '+w+' τc ، مقابل نبضة ضخ '+Tp.toFixed(0)+' τc':'الضخ لم يتجاوز العتبة بما يكفي');
- Nro('r7c','ذروة الفوتونات S_max = '+Nsci(Math.max(...R.S)));
+ Nro('r7c','ذروة الفوتونات S_max = '+Nsci(R.Smax));
  const F=Nfr(g,{x0:90,y0:170,w:1060,h:130,xa:0,xb:Tt,ya:0,yb:r*1.1,yt:[0,+r.toFixed(0)],yl:'الضخ P(t)',yr:1});Narr(g,F,R.t,R.P,Nc('--muted'),3);
  const G=Nfr(g,{x0:90,y0:350,w:1060,h:140,xa:0,xb:Tt,ya:0,yb:Math.max(...R.A)*1.1,yt:[0,1],yl:'N/N_th',yr:0});Narr(g,G,R.t,R.A,Nc('--b'),3);Nln(g,G.X(0),G.Y(1),G.X(Tt),G.Y(1),Nc('--muted'),1.5,[6,6]);
  const H=Nfr(g,{x0:90,y0:560,w:1060,h:170,xa:0,xb:Tt,ya:0,yb:Math.max(...R.S)*1.1+1e-9,xt:[0,Math.round(Tt/2),Math.round(Tt)],xf:v=>v+' τc',yl:'شدة الليزر S(t)',yr:1});Narr(g,H,R.t,R.S,Nc('--o'),3);}
@@ -224,8 +224,8 @@ let FL8=false;N$('fl8').onclick=()=>{FL8=!FL8;N$('fl8').setAttribute('aria-press
 N$('p8').onclick=()=>{Nset({i8r:3,i8t:1000});if(!FL8)N$('fl8').click();};
 let C8=null,K8='';
 function lab8(){const g=Ng('c8'),r=Nv('i8r','o8r',v=>v.toFixed(2)),tr=Nv('i8t','o8t',v=>v.toFixed(0)),key=[r,tr,FL8].join('_');
- if(key!==K8){const Tf=4*tr,Tt=FL8?Tf:8*tr;C8=Nrate(t=>FL8?(t<Tf?r*Math.pow(Math.sin(Math.PI*t/Tf),2):0):r,tr,Tt,1e-8,0.02);C8.pk=FL8?Npeaks(C8.S,0.1):Npeaks(C8.S,0).filter(i=>C8.S[i]>1.2*(r-1));K8=key;}
- const R=C8,pk=R.pk,mx=Math.max(...R.S),ss=r-1,Tt=R.t[R.t.length-1];
+ if(key!==K8){const Tf=4*tr,Tt=FL8?Tf:8*tr;C8=Nrate(t=>FL8?(t<Tf?r*Math.pow(Math.sin(Math.PI*t/Tf),2):0):r,tr,Tt,1e-8,0.02);C8.pk=FL8?C8.fp.filter(q=>q[1]>0.1*C8.Smax):C8.fp.filter(q=>q[1]>1.2*(r-1));K8=key;}
+ const R=C8,pk=R.pk,mx=R.Smax,ss=r-1,Tt=R.t[R.t.length-1];
  Nro('r8a','عدد النبضات المتقطعة الظاهرة = '+pk.length);
  Nro('r8b',FL8?'تستمر النبضات المتقطعة ما دام الضخ فوق العتبة':'النبضة المتقطعة الأولى / الشدة المستقرة = '+(mx/ss).toFixed(1)+' مرة (S_ss = r − 1 = '+ss.toFixed(2)+')');
  Nro('r8c','زمن الإخماد التقريبي ≈ 2τ/r = '+(2*tr/r).toFixed(0)+' τc');

@@ -168,7 +168,8 @@ function lab1(){const g=$('c1').getContext('2d');g.clearRect(0,0,1200,600);const
   text(g,n,(xa+xb)/2,n==='مرئي'?310:455,css('--ink'),'center',18,1);});
  g.strokeStyle=css('--line');g.lineWidth=1;g.strokeRect(X0,330,X1-X0,90);
  for(let k=-12;k<=3;k+=3){seg(g,mx(k),420,mx(k),432,css('--muted'),2);text(g,'10^'+k+' m',mx(k),500,css('--muted'),'center',16);}
- text(g,'← الطاقة تزداد',X0,540,css('--muted'),'left',18,1);text(g,'الطول الموجي يزداد →',X1,540,css('--muted'),'right',18,1);
+ {const ah=(x0,x1,y)=>{seg(g,x0,y,x1,y,css('--muted'),2);const d=Math.sign(x1-x0);g.fillStyle=css('--muted');g.beginPath();g.moveTo(x1,y);g.lineTo(x1-10*d,y-6);g.lineTo(x1-10*d,y+6);g.fill();};
+ ah(X0+46,X0,534);text(g,'الطول الموجي يزداد',X0+54,540,css('--muted'),'left',18,1);ah(X1-46,X1,534);text(g,'الطاقة والتردد يزدادان',X1-54,540,css('--muted'),'right',18,1);}
  const xm=mx(L);seg(g,xm,300,xm,440,css('--ink'),4);g.fillStyle=css('--ink');g.beginPath();g.moveTo(xm-10,290);g.lineTo(xm+10,290);g.lineTo(xm,305);g.fill();
  const col=wl(l*1e9),per=Math.max(10,Math.min(500,(L+13)/16*500)),ph=T*2;curve(g,q=>150-90*Math.sin(2*Math.PI*(q-60)/per-ph),60,1140,col,3,1);
  text(g,'تمثيل نسبي للطول الموجي (مقياس لوغاريتمي)',1140,40,css('--muted'),'right',18,1);}

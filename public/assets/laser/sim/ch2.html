@@ -96,7 +96,7 @@ html.vl-solo #vlFS,html.vl-solo #vlLaunch{display:none!important}
   <canvas id="c2" width="1200" height="600" aria-label="عرض الخط الطيفي وطول الترابط"></canvas>
   <div class="ctrl">
     <label>الطول الموجي المركزي λ (nm) <b id="o2l">633</b></label><input id="i2l" type="range" min="400" max="1600" step="1" value="633">
-    <label>عرض النطاق Δf (Hz) <b id="o2f">1.0×10^9</b></label><input id="i2f" type="range" min="3" max="15" step="0.01" value="9">
+    <label>عرض النطاق Δf (Hz) <b id="o2f">1.0×10^9</b></label><input id="i2f" type="range" min="3" max="15" step="0.0001" value="9">
     <div class="row"><button class="btn" type="button" data-df="3">ليزر مستقر</button><button class="btn" type="button" data-df="9">ليزر هيليوم-نيون</button><button class="btn" type="button" data-df="13">LED</button><button class="btn" type="button" data-df="14.5">ضوء أبيض</button></div>
     <div class="readout"><span class="eq" id="r2a"></span><span class="eq" id="r2b"></span><span class="eq" id="r2c"></span></div>
     <div class="task"><h3>سؤال (المسائل 4 و5)</h3>اختر "ضوء أبيض" ثم "ليزر هيليوم-نيون". كم مرة يزيد طول الترابط؟ ولماذا زمن ترابط الضوء الحراري أقصر؟</div>
@@ -108,7 +108,7 @@ html.vl-solo #vlFS,html.vl-solo #vlLaunch{display:none!important}
   <div class="ctrl">
     <label>الطول الموجي λ (nm) <b id="o3l">700</b></label><input id="i3l" type="range" min="200" max="11000" step="10" value="700">
     <label>قطر الحزمة D (cm) <b id="o3d">1.0</b></label><input id="i3d" type="range" min="0.1" max="100" step="0.1" value="1">
-    <label>المسافة z (m) <b id="o3z">3.84×10^8</b></label><input id="i3z" type="range" min="0" max="9" step="0.01" value="8.584">
+    <label>المسافة z (m) <b id="o3z">3.84×10^8</b></label><input id="i3z" type="range" min="0" max="9" step="0.0001" value="8.584">
     <label>المعامل β <b id="o3b">1.22</b></label><input id="i3b" type="range" min="1" max="2.44" step="0.01" value="1.22">
     <div class="row"><button class="btn" type="button" id="p3">المسألة 6 (القمر)</button></div>
     <div class="readout"><span class="eq" id="r3a"></span><span class="eq" id="r3b"></span></div>
@@ -133,9 +133,9 @@ html.vl-solo #vlFS,html.vl-solo #vlLaunch{display:none!important}
   <canvas id="c5" width="1200" height="600" aria-label="مقارنة سطوع مصدرين"></canvas>
   <div class="ctrl">
     <label>القدرة P (W) <b id="o5p">40</b></label><input id="i5p" type="range" min="0.001" max="100" step="0.001" value="40">
-    <label>مساحة السطح المشع S (cm²) <b id="o5s">700</b></label><input id="i5s" type="range" min="-4" max="3.5" step="0.01" value="2.845">
-    <label>الزاوية المجسمة Ω (sr) <b id="o5o">3.14</b></label><input id="i5o" type="range" min="-7" max="1.1" step="0.01" value="0.497">
-    <label>عرض النطاق Δλ (nm) <b id="o5w">0.1</b></label><input id="i5w" type="range" min="-6" max="2" step="0.01" value="-1">
+    <label>مساحة السطح المشع S (cm²) <b id="o5s">700</b></label><input id="i5s" type="range" min="-4" max="3.5" step="0.0001" value="2.845">
+    <label>الزاوية المجسمة Ω (sr) <b id="o5o">3.14</b></label><input id="i5o" type="range" min="-7" max="1.1" step="0.0001" value="0.497">
+    <label>عرض النطاق Δλ (nm) <b id="o5w">0.1</b></label><input id="i5w" type="range" min="-6" max="2" step="0.0001" value="-1">
     <div class="row"><button class="btn" type="button" id="p5a">المسألة 7 (مصباح صوديوم)</button><button class="btn" type="button" id="p5b">ليزر 1 mW</button></div>
     <div class="readout"><span class="eq" id="r5a"></span><span class="eq" id="r5b"></span></div>
     <div class="task"><h3>سؤال</h3>قارن سطوع المصباح وسطوع ليزر قدرته 1 mW. من أين يأتي الفرق الهائل رغم صغر قدرة الليزر؟</div>
