@@ -148,10 +148,10 @@ document.querySelectorAll('[data-xm]').forEach(b=>b.onclick=()=>{xm=+b.dataset.x
 $('p2').onclick=()=>{$('i2a').value=24;$('i2l').value=2;$('i2i').value=20;$('i2f').value=100;document.querySelector('[data-xm="1"]').click();};
 function lab2(){const g=ctx('c2'),a=sl('i2a','o2a',v=>v.toFixed(1))*1e-6,L=sl('i2l','o2l',v=>v.toFixed(2)),Ti=sl('i2i','o2i',v=>v.toFixed(1)),Tf=sl('i2f','o2f',v=>v.toFixed(1)),dL=xm*a*L*(Tf-Ti),u=XM[xm];
  $('r2a').textContent=u[1]+' = '+(xm===1?(dL*1000).toFixed(3)+' mm':sci(dL,3)+' '+u[3]);$('r2b').textContent=u[2]+' = '+u[2][0]+'ᵢ + Δ'+u[2][0]+' = '+(L+dL).toFixed(5)+' '+u[3];
- const px=a*2*(Tf-Ti)*1000*60;g.fillStyle=css('--o');g.globalAlpha=.6;
+ const px=a*L*(Tf-Ti)*1000*60;g.fillStyle=css('--o');g.globalAlpha=.6;
  if(xm===1){g.fillRect(100,250,800+px,80);g.globalAlpha=1;g.strokeStyle=css('--ink');g.lineWidth=2;g.strokeRect(100,250,800,80);if(Math.abs(px)>1)arrow(g,900,380,900+px,380,css('--r'),3);}
  else{const s0=300,s=s0+px*0.6;g.fillRect(450-s/2,300-s/2,s,s);g.globalAlpha=1;g.strokeStyle=css('--ink');g.lineWidth=2;g.strokeRect(450-s0/2,300-s0/2,s0,s0);if(xm===3){g.strokeRect(450-s0/2+40,300-s0/2-40,s0,s0);seg(g,450-s0/2,300-s0/2,450-s0/2+40,300-s0/2-40,css('--ink'),2);seg(g,450+s0/2,300-s0/2,450+s0/2+40,300-s0/2-40,css('--ink'),2);seg(g,450+s0/2,300+s0/2,450+s0/2+40,300+s0/2-40,css('--ink'),2);}}
- text(g,'Expansion magnified ×1000 (outline = initial size)',600,560,css('--muted'),'center',20);}
+ text(g,'Expansion magnified ×1000 (outline = initial size)',600,560,css('--muted'),'center',20);text(g,'Lᵢ = '+L.toFixed(2)+' m  (ΔL ∝ Lᵢ)',100,230,css('--ink'),'left',18);}
 $('p3').onclick=()=>{$('i3m').value=0.05;$('i3c').value=518;$('i3t').value=100;$('i3w').value=0.2;$('i3u').value=20;};
 function lab3(){const g=ctx('c3'),mx=sl('i3m','o3m',v=>v.toFixed(3)),cx=sl('i3c','o3c'),Tx=sl('i3t','o3t',v=>v.toFixed(1)),mw=sl('i3w','o3w',v=>v.toFixed(3)),Tw=sl('i3u','o3u',v=>v.toFixed(1)),cw=4186,Tf=(mx*cx*Tx+mw*cw*Tw)/(mx*cx+mw*cw);
  $('r3a').textContent='T_f = (mₓcₓTₓ + m_w c_w T_w)/(mₓcₓ + m_w c_w) = '+Tf.toFixed(2)+' °C';$('r3b').textContent='Q = m_w c_w (T_f − T_w) = '+(mw*cw*(Tf-Tw)).toFixed(1)+' J';

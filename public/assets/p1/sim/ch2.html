@@ -137,7 +137,11 @@ function lab1(){const g=ctx('c1'),xi=sl('i1a','o1a'),xm=sl('i1b','o1b'),xf=sl('i
  let u=run1?Math.min(1,(T-t1s)/6):1;const X=D?(u*D<=d1?xi+Math.sign(xm-xi)*u*D:xm+Math.sign(xf-xm)*(u*D-d1)):xi;
  const sc=9,cx=600,y0=330;seg(g,cx-62*sc,y0,cx+62*sc,y0,css('--muted'),2);for(let m=-60;m<=60;m+=20){seg(g,cx+m*sc,y0-6,cx+m*sc,y0+6,css('--muted'),2);text(g,String(m),cx+m*sc,y0+30,css('--muted'),'center',18);}
  text(g,'x (m)',cx+62*sc,y0-18,css('--muted'),'center',18);
- box(g,cx+X*sc-30,y0-55,60,40);arrow(g,cx+xi*sc,y0+80,cx+X*sc,y0+80,css('--o'),4);text(g,'Δx',cx+(xi+X)/2*sc,y0+110,css('--o'),'center');seg(g,cx+xi*sc,y0-90,cx+xi*sc,y0+20,css('--b'),2,[6,6]);}
+ box(g,cx+X*sc-30,y0-55,60,40);arrow(g,cx+xi*sc,y0+80,cx+X*sc,y0+80,css('--o'),4);text(g,'Δx',cx+(xi+X)/2*sc,y0+110,css('--o'),'center');seg(g,cx+xi*sc,y0-90,cx+xi*sc,y0+20,css('--b'),2,[6,6]);
+ seg(g,cx+xm*sc,y0-20,cx+xm*sc,y0+20,css('--r'),3);text(g,'turning point',cx+xm*sc,y0+56,css('--r'),'center',15);
+ const GX=120,GW=960,GY=210,GH=150,tm=D?dt*d1/D:0,px=t=>GX+t/100*GW,py=x=>GY-(x+60)/120*GH;seg(g,GX,GY,GX+GW,GY,css('--muted'),1.5);seg(g,GX,GY,GX,GY-GH,css('--muted'),1.5);seg(g,GX,py(0),GX+GW,py(0),css('--grid'),1);
+ g.beginPath();g.moveTo(px(0),py(xi));g.lineTo(px(tm),py(xm));g.lineTo(px(dt),py(xf));g.strokeStyle=css('--o');g.lineWidth=3;g.stroke();seg(g,px(0),py(xi),px(dt),py(xf),css('--b'),2,[6,6]);
+ for(let t=0;t<=100;t+=20)text(g,t+' s',px(t),GY+20,css('--muted'),'center',14);text(g,'x (m)',GX-8,GY-GH-6,css('--muted'),'left',14);text(g,'dashed: slope = average velocity',GX+GW,GY-GH-6,css('--b'),'right',14);}
 $('p2').onclick=()=>{$('i2a').value=2;$('i2b').value=-4;$('i2t').value=2.5;};
 function lab2(){const g=ctx('c2'),a=sl('i2a','o2a',v=>v.toFixed(1)),b=sl('i2b','o2b',v=>v.toFixed(1)),t0=sl('i2t','o2t',v=>v.toFixed(2)),dt=sl('i2d','o2d',v=>v.toFixed(2)),f=q=>a*q*q+b*q,s=(f(t0+dt)-f(t0))/dt,v=2*a*t0+b;
  $('r2a').textContent='Δx/Δt = '+s.toFixed(3)+' m/s';$('r2b').textContent='v = dx/dt = 2at₀ + b = '+v.toFixed(2)+' m/s';
