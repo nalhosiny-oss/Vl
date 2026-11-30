@@ -182,7 +182,7 @@ function lab2(t){now=t;const g=$('c2').getContext('2d');g.clearRect(0,0,1200,620
  for(let s=-1;s<=1;s+=2){g.strokeStyle=css('--grid');g.lineWidth=1.4;g.beginPath();for(let i=0;i<=400;i++){const x=x0+(x1-x0)*i/400,y=cy-s*amp*Math.sin(n*Math.PI*i/400);i?g.lineTo(x,y):g.moveTo(x,y);}g.stroke();}
  g.strokeStyle=CU();g.lineWidth=3.4;g.beginPath();for(let i=0;i<=400;i++){const x=x0+(x1-x0)*i/400,y=cy-amp*ph*Math.sin(n*Math.PI*i/400);i?g.lineTo(x,y):g.moveTo(x,y);}g.stroke();
  for(let m=0;m<=n;m++)dot(g,x0+(x1-x0)*m/n,cy,7,INK());
- const [X,Y]=frame(g,100,420,1000,150,0,9,0,NICE(Math.max(9*v/(2*L)*1.05,1)),'n','fₙ (Hz)',false);for(let q=0;q<=2;q++)txt(g,(+(Y.inv?0:0)).toString()==='x'?'':(+(NICE(Math.max(9*v/(2*L)*1.05,1))*q/2).toPrecision(3)).toString(),96,420+150-q*75+4,css('--muted'),'right',12);for(let m=1;m<=8;m++){g.fillStyle=m===n?CU():css('--grid');const h=Y(0)-Y(m*v/(2*L));g.fillRect(X(m)-18,Y(m*v/(2*L)),36,h);txt(g,String(m),X(m),592,MU(),'center',15);}
+ const [X,Y]=frame(g,100,420,1000,150,0,9,0,NICE(Math.max(9*v/(2*L)*1.05,1)),'n','fₙ (Hz)',false);for(let q=0;q<=2;q++)txt(g,(+(NICE(Math.max(9*v/(2*L)*1.05,1))*q/2).toPrecision(3)).toString(),96,420+150-q*75+4,css('--muted'),'right',12);for(let m=1;m<=8;m++){g.fillStyle=m===n?CU():css('--grid');const h=Y(0)-Y(m*v/(2*L));g.fillRect(X(m)-18,Y(m*v/(2*L)),36,h);txt(g,String(m),X(m),592,MU(),'center',15);}
  $('r2').innerHTML=EQ('λ<sub>n</sub> = 2L/n = '+(2*L/n).toFixed(3)+' m')+EQ('v = √(T/μ) = '+v.toFixed(1)+' m/s')+EQ('f<sub>n</sub> = nv/2L = '+f.toFixed(1)+' Hz')+EQ('f₁ = '+(v/(2*L)).toFixed(1)+' Hz')+NOTE('عدد العقد '+EQi(String(n+1))+' (مع الطرفين)، وعدد البطون '+EQi(String(n))+'.');}
 /* 3 */
 const T3=pauser('b3p');
