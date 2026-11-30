@@ -116,7 +116,7 @@ function lab1(){const g=ctx('c1'),v0=sl('i1v','o1v'),th=sl('i1t','o1t',v=>v+'°'
  const bx=X0+x*s,by=Y0-y*s;arrow(g,bx,by,bx+vx*6,by,css('--b'),4);arrow(g,bx,by,bx,by-vy*6,css('--r'),4);dot(g,bx,by,11,css('--ink'));
  text(g,'R = '+Rg.toFixed(1)+' m',X0+Rg*s,Y0+40,css('--muted'),'center',20);}
 $('p2').onclick=()=>set({i2m:5,i2t:30,i2s:0.4,i2k:0.3,i2f:0});
-function lab2(){const g=ctx('c2'),m=sl('i2m','o2m',v=>v.toFixed(1)),th=sl('i2t','o2t',v=>v+'°')*deg,ms=sl('i2s','o2s',v=>v.toFixed(2)),mk=sl('i2k','o2k',v=>v.toFixed(2)),F=sl('i2f','o2f');
+function lab2(){const g=ctx('c2'),m=sl('i2m','o2m',v=>v.toFixed(1)),th=sl('i2t','o2t',v=>v+'°')*deg,ms=sl('i2s','o2s',v=>v.toFixed(2)),mk0=sl('i2k','o2k',v=>v.toFixed(2)),F=sl('i2f','o2f');/* μk ≤ μs */if(mk0>ms){$('i2k').value=ms;$('o2k').textContent=ms.toFixed(2);}const mk=Math.min(mk0,ms);
  const W=m*G,Wp=W*Math.sin(th),n=W*Math.cos(th),D=F-Wp;let f,a,st;
  if(Math.abs(D)<=ms*n){f=-D;a=0;st='ساكن: الاحتكاك السكوني يوازن القوى';}else{const sgn=Math.sign(D);f=-sgn*mk*n;a=(D+f)/m;st=sgn>0?'ينزلق صعودًا':'ينزلق نزولًا';}
  R('r2a','mg sinθ = '+Wp.toFixed(1)+' N,  n = mg cosθ = '+n.toFixed(1)+' N');R('r2b','fs,max = μs n = '+(ms*n).toFixed(1)+' N');R('r2c','f = '+Math.abs(f).toFixed(1)+' N,  a = '+a.toFixed(2)+' m/s² (موجب = صعودًا)');R('r2d',st);
