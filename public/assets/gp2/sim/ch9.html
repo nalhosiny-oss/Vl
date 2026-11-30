@@ -124,7 +124,7 @@ function lab3(){const g=ctx('c3'),n=sl('i3n','o3n'),L=sl('i3L','o3L',v=>v.toFixe
  R('r3a','v = √(F/μ) = '+v.toFixed(1)+' m/s');R('r3b','fₙ = nv/2L = '+fn.toFixed(1)+' Hz');R('r3c','λₙ = 2L/n = '+lam.toFixed(3)+' m،  العقد: '+(n+1)+'،  البطون: '+n);
  const X0=100,W=1000*L/2,Y0=300,A=110,c=Math.cos(el('t3')*4);gauge(g,100,560,600,'fₙ (Hz)',fn,0,4,css('--o'));text(g,'L = '+L.toFixed(2)+' m (بمقياس الرسم)',X0,Y0-170,css('--ink'),'left',18,true);seg(g,X0,Y0-150,X0,Y0+150,css('--ink'),6);seg(g,X0+W,Y0-150,X0+W,Y0+150,css('--ink'),6);
  const env=s=>{const p=[];for(let i=0;i<=500;i++)p.push([X0+i*W/500,Y0-s*A*Math.sin(n*Math.PI*i/500)]);return p;};poly(g,env(1),css('--line'),2,[6,6]);poly(g,env(-1),css('--line'),2,[6,6]);poly(g,env(c),css('--b'),4);
- for(let j=0;j<=n;j++)dot(g,X0+j*W/n,Y0,8,css('--r'));for(let j=0;j<n;j++)text(g,'A',X0+(j+0.5)*W/n,Y0-A-16,css('--o'),'center',20);text(g,'N = عقدة،  A = بطن',600,520,css('--muted'),'center',20,true);}
+ for(let j=0;j<=n;j++){dot(g,X0+j*W/n,Y0,8,css('--r'));text(g,'N',X0+j*W/n,Y0+A+30,css('--r'),'center',18);}for(let j=0;j<n;j++)text(g,'A',X0+(j+0.5)*W/n,Y0-A-16,css('--o'),'center',20);text(g,'N = عقدة،  A = بطن',600,520,css('--muted'),'center',20,true);}
 
 const LABS={t1:lab1,t2:lab2,t3:lab3};
 function loop(t){T=reduce?0:t/1000;try{LABS[active]();}catch(e){console.error(e);}requestAnimationFrame(loop);}

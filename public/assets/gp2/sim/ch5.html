@@ -107,12 +107,12 @@ const R=(id,s)=>{const e=$(id);if(!/[؀-ۿ]/.test(s)){e.dir='ltr';e.textContent=
 const f2=(v,d)=>{if(!isFinite(v))return '∞';const a=Math.abs(v);if(a!==0&&(a>=1e5||a<1e-3))return v.toExponential(d===undefined?2:d).replace('e','×10^').replace('+','');return v.toFixed(d===undefined?2:d);};
 
 
-const Tc=374,Pc=218,k=4747,ks=6140,Tk=t=>t+273.15;const Psat=t=>Math.exp(k*(1/373.15-1/Tk(t))),Ptp=Psat(0.01),Psub=t=>Ptp*Math.exp(ks*(1/273.16-1/Tk(t))),Tm=p=>0.01-0.0074*(p-Ptp);
+const Tc=374,Pc=218,k=4747,ks=6140,Tk=t=>t+273.15;const Psat=t=>Math.exp(32.709-6089.06/Tk(t)-2.7678*Math.log(Tk(t))),/* ln P = a + b/T + c lnT through the triple, boiling and critical points */Ptp=Psat(0.01),Tb=p=>{let lo=0.01,hi=Tc;for(let i=0;i<50;i++){const m=(lo+hi)/2;if(Psat(m)<p)lo=m;else hi=m;}return (lo+hi)/2;},Psub=t=>Ptp*Math.exp(ks*(1/273.16-1/Tk(t))),Tm=p=>0.01-0.0074*(p-Ptp);
 function phase(t,p){if(t>=Tc&&p>=Pc)return 'مائع فوق حرج';if(p>Ptp&&t<Tm(p))return 'صلب (جليد)';if(t<0.01&&p<=Ptp)return p>Psub(t)?'صلب (جليد)':'غاز (بخار)';if(t<Tc&&p>Psat(t))return 'سائل';return 'غاز (بخار)';}
 $('p1').onclick=()=>set({i1t:25,i1p:0});$('q1').onclick=()=>set({i1t:25,i1p:-0.48});
-function lab1(){const g=ctx('c1'),t=sl('i1t','o1t'),lp=sl('i1p','o1p',v=>v.toFixed(2)),p=Math.pow(10,lp);const st=phase(t,p),tb=1/(1/373.15-Math.log(p)/k)-273.15;
+function lab1(){const g=ctx('c1'),t=sl('i1t','o1t'),lp=sl('i1p','o1p',v=>v.toFixed(2)),p=Math.pow(10,lp);const st=phase(t,p),tb=Tb(p);
  R('r1a','P = '+(p<0.1?p.toFixed(4):p.toFixed(2))+' atm,  T = '+t+' °C');R('r1b','الحالة: '+st);R('r1c',p<Pc&&p>Ptp?'درجة غليان الماء عند هذا الضغط ≈ '+tb.toFixed(0)+' °C':'');
- const X0=110,Y0=530,W=1040,H=480,xs=v=>X0+(v+50)/450*W,ys=v=>Y0-(Math.log10(v)+3)/5.6*H;axes(g,X0,Y0,W,H,'T (°C)','P (atm, log)');
+ const X0=110,Y0=530,W=1040,H=480,xs=v=>X0+(v+50)/450*W,ys=v=>Y0-(Math.log10(v)+3)/5.6*H;axes(g,X0,Y0,W,H,'','P (atm, log)');text(g,'T (°C)',X0+W,Y0+50,css('--muted'),'right',20);for(const tv of [-50,0,100,200,300,400])text(g,String(tv),xs(tv),Y0+22,css('--muted'),'center',14);for(let e=-3;e<=2;e++)text(g,'10^'+e,X0-8,ys(Math.pow(10,e))+5,css('--muted'),'right',13);
  const vp=[],sp=[],mp=[];for(let q=0.01;q<=Tc;q+=2)vp.push([xs(q),ys(Psat(q))]);for(let q=-50;q<=0.01;q+=1){if(Psub(q)>=0.001)sp.push([xs(q),ys(Psub(q))]);}for(let lq=Math.log10(Ptp);lq<=2.6;lq+=0.05){const pp=Math.pow(10,lq);mp.push([xs(Tm(pp)),ys(pp)]);}
  poly(g,vp,css('--b'),3);poly(g,sp,css('--o'),3);poly(g,mp,css('--ink'),3);dot(g,xs(0.01),ys(Ptp),7,css('--r'));dot(g,xs(Tc),ys(Pc),7,css('--r'));
  text(g,'النقطة الثلاثية',xs(0.01)+12,ys(Ptp)+28,css('--r'),'left',18,true);text(g,'النقطة الحرجة',xs(Tc)-10,ys(Pc)-14,css('--r'),'right',18,true);
@@ -121,9 +121,9 @@ function lab1(){const g=ctx('c1'),t=sl('i1t','o1t'),lp=sl('i1p','o1p',v=>v.toFix
 let RHO=1000,FN='الماء العذب';$('f1').onclick=()=>{RHO=1000;FN='الماء العذب';};$('f2').onclick=()=>{RHO=1025;FN='ماء البحر';};$('f3').onclick=()=>{RHO=900;FN='الزيت';};$('f4').onclick=()=>{RHO=13600;FN='الزئبق';};
 function lab2(){const g=ctx('c2'),h=sl('i2h','o2h',v=>v.toFixed(1)),P0=101.3e3,Pg=RHO*G*h,P=P0+Pg;R('r2a',FN+': ρ = '+RHO+' kg/m³');R('r2b','الضغط المقيس ρgh = '+(Pg/1000).toFixed(1)+' kPa');R('r2c','الضغط المطلق P = P₀ + ρgh = '+(P/1000).toFixed(1)+' kPa = '+(P/P0).toFixed(2)+' atm');
  const x0=80,y0=60,w=380,H=480,sc=H/20;g.fillStyle=RHO>5000?'rgba(150,150,160,.55)':'rgba(47,155,193,.28)';g.fillRect(x0,y0,w,H);g.strokeStyle=css('--ink');g.lineWidth=3;g.strokeRect(x0,y0,w,H);
- const py=y0+h*sc,px=x0+w/2;dot(g,px,py,10,css('--ink'));const a=10+Math.min(Pg/RHO/G,20)*2.5;[[0,-1],[0,1],[-1,0],[1,0]].forEach(([u,v])=>arrow(g,px+u*(a+20),py+v*(a+20),px+u*12,py+v*12,css('--o'),3));
+ const py=y0+h*sc,px=x0+w/2;dot(g,px,py,10,css('--ink'));const a=10+Math.min(110,Pg/1000*0.5);/* 0.5 px per kPa of ρgh */[[0,-1],[0,1],[-1,0],[1,0]].forEach(([u,v])=>arrow(g,px+u*(a+20),py+v*(a+20),px+u*12,py+v*12,css('--o'),3));
  for(let d=0;d<=20;d+=5){seg(g,x0+w,y0+d*sc,x0+w+14,y0+d*sc,css('--muted'),2);text(g,d+' m',x0+w+20,y0+d*sc+8,css('--muted'),'left',18);}
- const X0=640,Y0=540,W=500,H2=460,Pm=P0+13600*G*20;axes(g,X0,Y0,W,H2,'h (m)','P (kPa)');const yy=v=>Y0-v/(RHO>5000?Pm:P0+1025*G*20)*H2;poly(g,[[X0,yy(P0)],[X0+W,yy(P0+RHO*G*20)]],css('--b'),3);dot(g,X0+h/20*W,yy(P),9,css('--o'));text(g,'P₀',X0-8,yy(P0)+6,css('--muted'),'right',18);}
+ const X0=640,Y0=540,W=500,H2=460,Pm=P0+13600*G*20;axes(g,X0,Y0,W,H2,'h (m)','P (kPa)');const yy=v=>Y0-v/(RHO>5000?Pm:P0+1025*G*20)*H2;poly(g,[[X0,yy(P0)],[X0+W,yy(P0+RHO*G*20)]],css('--b'),3);dot(g,X0+h/20*W,yy(P),9,css('--o'));text(g,'P₀',X0+8,yy(P0)-8,css('--muted'),'left',18);{const top=RHO>5000?Pm:P0+1025*G*20;for(let i=1;i<=4;i++)text(g,fmtv(top/1000*i/4),X0-8,Y0-i*H2/4+5,css('--muted'),'right',13);for(let i=1;i<=3;i++)text(g,String(5*i),X0+i*W/4,Y0+20,css('--muted'),'center',13);}}
 function lab3(){const g=ctx('c3'),A1=sl('i3a','o3a'),A2=sl('i3b','o3b'),F1=sl('i3f','o3f'),d1=sl('i3d','o3d');const F2=F1*A2/A1,d2=d1*A1/A2;
  R('r3a','الضغط P = F₁/A₁ = '+(F1/(A1*1e-4)/1000).toFixed(1)+' kPa (ينتقل كاملًا)');R('r3b','F₂ = F₁·A₂/A₁ = '+F2.toFixed(0)+' N');R('r3c','d₂ = d₁·A₁/A₂ = '+d2.toFixed(3)+' cm');R('r3d','F₁d₁ = '+(F1*d1/100).toFixed(2)+' J,  F₂d₂ = '+(F2*d2/100).toFixed(2)+' J');
  const w1=20+Math.sqrt(A1)*10,w2=Math.min(60+Math.sqrt(A2)*9,460),yb=500,ph=(Math.sin(el('t3')*1.2)+1)/2,s1=d1*ph*6,s2=d2*ph*6;g.fillStyle='rgba(47,155,193,.28)';

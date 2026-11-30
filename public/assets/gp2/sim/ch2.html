@@ -124,7 +124,7 @@ function lab2(){const g=ctx('c2'),m=sl('i2m','o2m',v=>v.toFixed(1)),th=sl('i2t',
  R('r2a','mg sinθ = '+Wp.toFixed(1)+' N,  n = mg cosθ = '+n.toFixed(1)+' N');R('r2b','fs,max = μs n = '+(ms*n).toFixed(1)+' N');R('r2c','f = '+Math.abs(f).toFixed(1)+' N,  a = '+a.toFixed(2)+' m/s² (موجب = صعودًا)');R('r2d',st);
  const x0=120,y0=500,L=820,ex=x0+L*Math.cos(th),ey=y0-L*Math.sin(th);g.fillStyle=css('--fill');g.beginPath();g.moveTo(x0,y0);g.lineTo(x0+L*Math.cos(th),y0);g.lineTo(ex,ey);g.closePath();g.fill();seg(g,x0,y0,ex,ey,css('--ink'),3);floor(g,y0,60,1160);
  const sv=a===0?0:((el('t2')%3)/3)*Math.sign(a)*Math.min(160,Math.abs(a)*40),d=L*0.5+sv,bx=x0+d*Math.cos(th),by=y0-d*Math.sin(th);
- g.save();g.translate(bx,by);g.rotate(-th);box(g,-55,-90,110,90);g.restore();const cx=bx-45*Math.sin(th),cy=by-45*Math.cos(th),k=3.2;
+ g.save();g.translate(bx,by);g.rotate(-th);box(g,-55,-90,110,90);g.restore();const cx=bx-45*Math.sin(th),cy=by-45*Math.cos(th),k=Math.min(3.2,280/W);/* one force scale; mg ≤ 140 px */
  arrow(g,cx,cy,cx,cy+W*k*0.5,css('--ink'),4);text(g,'mg',cx+8,cy+W*k*0.5,css('--ink'),'left',22);
  arrow(g,cx,cy,cx-n*k*0.5*Math.sin(th),cy-n*k*0.5*Math.cos(th),css('--b'),4);text(g,'n',cx-n*k*0.5*Math.sin(th)-24,cy-n*k*0.5*Math.cos(th),css('--b'),'left',22);
  if(F>0)arrow(g,cx,cy,cx+F*k*0.5*Math.cos(th),cy-F*k*0.5*Math.sin(th),css('--o'),4);

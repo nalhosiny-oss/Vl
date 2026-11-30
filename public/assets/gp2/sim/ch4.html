@@ -113,7 +113,7 @@ function lab1(){const g=ctx('c1'),m1=sl('i1a','o1a',v=>v.toFixed(1)),v1=sl('i1b'
  const M=m1+m2,P=m1*v1+m2*v2,u1=(P-m2*e*(v1-v2))/M,u2=(P+m1*e*(v1-v2))/M,K0=0.5*m1*v1*v1+0.5*m2*v2*v2,K1=0.5*m1*u1*u1+0.5*m2*u2*u2,hit=v1>v2;
  R('r1a',hit?'بعد التصادم: v₁′ = '+u1.toFixed(2)+' m/s,  v₂′ = '+u2.toFixed(2)+' m/s':'لن تتصادما: يجب أن تكون v₁ > v₂');R('r1b','p = '+P.toFixed(2)+' kg·m/s  (قبل = بعد)');
  R('r1c','KE قبل = '+K0.toFixed(2)+' J,  بعد = '+(hit?K1:K0).toFixed(2)+' J');R('r1d',hit?'نسبة الطاقة الحركية الضائعة = '+(K0>0?(1-K1/K0)*100:0).toFixed(1)+' %':'');
- const s=110,X=40,w=0.7,x1=2,x2=6,tc=hit?(x2-x1-w)/(v1-v2):1e9,t=el('t1')%8;let a,b;if(t<tc){a=x1+v1*t;b=x2+v2*t;}else{a=x1+v1*tc+u1*(t-tc);b=x2+v2*tc+u2*(t-tc);}
+ const s=110,X=40,w=0.7,x1=2,x2=6,tc=hit?(x2-x1-w)/(v1-v2):1e9,pos=tt=>tt<tc?[x1+v1*tt,x2+v2*tt]:[x1+v1*tc+u1*(tt-tc),x2+v2*tc+u2*(tt-tc)];let Tl=8;for(let tt=0;tt<8;tt+=0.02){const q=pos(tt);if(q[0]<0||q[1]+w>10.5){Tl=Math.max(tt,0.5);break;}}/* restart the loop when a cart reaches the end of the track */const t=el('t1')%Tl;let [a,b]=pos(t);
  floor(g,380,20,1180);const h1=60+m1*10,h2=60+m2*10;box(g,X+a*s,380-h1,w*s,h1,css('--o'));box(g,X+b*s,380-h2,w*s,h2,css('--b'));text(g,'m₁',X+(a+w/2)*s,370-h1,css('--ink'),'center',22);text(g,'m₂',X+(b+w/2)*s,370-h2,css('--ink'),'center',22);
  const cv1=t<tc?v1:u1,cv2=t<tc?v2:u2;[[a,cv1,h1,css('--o')],[b,cv2,h2,css('--b')]].forEach(([xx,vv,hh,cc])=>{if(Math.abs(vv)>0.01)arrow(g,X+(xx+w/2)*s,380-hh-40,X+(xx+w/2)*s+vv*40,380-hh-40,cc,4);});
  if(hit){text(g,'بعد التصادم: v₁′ = '+u1.toFixed(2)+' ،  v₂′ = '+u2.toFixed(2)+' m/s',600,80,css('--ink'),'center',18,true);arrow(g,420,110,420+u1*40,110,css('--o'),4);arrow(g,780,110,780+u2*40,110,css('--b'),4);}
