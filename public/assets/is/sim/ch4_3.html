@@ -288,7 +288,7 @@ function e1() {
 let s2 = 1; $('e2run').onclick = () => { s2++; draw(); };
 function e2() {
   const FW = +$('e2f').value, sr = +$('e2r').value, K = +$('e2k').value, ex = Math.pow(10, +$('e2e').value), dark = 5, off = 100, prnu = 0.01, np = 48;
-  $('e2fv').textContent = FW.toLocaleString() + ' e⁻'; $('e2rv').textContent = sr.toFixed(1) + ' e⁻'; $('e2kv').textContent = K.toFixed(2) + ' DN/e⁻'; $('e2ev').textContent = fmt(ex, 4) + ' e⁻';
+  $('e2fv').textContent = FW.toLocaleString('en-US') + ' e⁻'; $('e2rv').textContent = sr.toFixed(1) + ' e⁻'; $('e2kv').textContent = K.toFixed(2) + ' DN/e⁻'; $('e2ev').textContent = fmt(ex, 4) + ' e⁻';
   seed = 777 + s2; const gm = Array.from({ length: np * np }, () => 1 + prnu * randn());
   const px = (mu, i) => { let s = poisson(mu * gm[i] + dark) + sr * randn(); s = Math.min(s, FW); return Math.max(0, Math.round(off + K * s)); };
   const levels = [0].concat(linspace(1, Math.log10(1.25 * FW), 26).map(v => Math.pow(10, v)));
@@ -301,7 +301,7 @@ function e2() {
   const xm = sel.map(i => mD[i]), ym = sel.map(i => vD[i]); const n = xm.length, sx = xm.reduce((a, b) => a + b), sy = ym.reduce((a, b) => a + b), sxx = xm.reduce((a, b) => a + b * b, 0), sxy = xm.reduce((a, b, i) => a + b * ym[i], 0);
   const slope = (n * sxy - sx * sy) / (n * sxx - sx * sx), icpt = (sy - slope * sx) / n;
   const Kfit = slope, srfit = Math.sqrt(Math.max((vD[0] - 1 / 12) / (Kfit * Kfit) - dark, 0));
-  cards('e2cards', [['K from slope', fmt(Kfit, 3) + ' DN/e⁻', 'ok'], ['K set', K.toFixed(3), 'th'], ['σ_r from dark pair (dark shot noise removed)', fmt(srfit, 3) + ' e⁻', 'ok'], ['σ_r set', sr.toFixed(1) + ' e⁻', 'th'], ['Dynamic range FW/σ_r', Math.round(FW / sr).toLocaleString() + ' (' + (20 * Math.log10(FW / sr)).toFixed(1) + ' dB)']]);
+  cards('e2cards', [['K from slope', fmt(Kfit, 3) + ' DN/e⁻', 'ok'], ['K set', K.toFixed(3), 'th'], ['σ_r from dark pair (dark shot noise removed)', fmt(srfit, 3) + ' e⁻', 'ok'], ['σ_r set', sr.toFixed(1) + ' e⁻', 'th'], ['Dynamic range FW/σ_r', Math.round(FW / sr).toLocaleString('en-US') + ' (' + (20 * Math.log10(FW / sr)).toFixed(1) + ' dB)']]);
   const xmx = Math.max(...mD) * 1.05;
   plot($('e2pt'), [{ x: mD, y: vD, color: C.teal, points: true, r: 4, label: 'frame pairs' }, { x: [0, xmx], y: [icpt, icpt + slope * xmx], color: C.coral, width: 1.5, dash: [6, 4], label: 'linear fit (below 70 % FW)' }],
     { xmin: 0, xmax: xmx, ymin: 0, ymax: Math.max(...vD) * 1.15, xlabel: 'Mean signal  [DN above offset]', ylabel: 'Variance  [DN²]', legend: true, legendBottom: false });

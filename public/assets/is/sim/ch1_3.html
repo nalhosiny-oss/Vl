@@ -310,7 +310,7 @@ function e2() {
   if (!dense) { const Df = linspace(-span, span, 3001); ser.push({ x: Df.map(v => v / u), y: Df.map(v => (1 + gam(v)[0]) / 2), color: C.teal, width: 0.9 }); }
   ser.push({ x: Dd.map(v => v / u), y: env.map(v => (1 + v) / 2), color: C.navy, dash: [6, 4], width: 1.6 }, { x: Dd.map(v => v / u), y: env.map(v => (1 - v) / 2), color: C.navy, dash: [6, 4], width: 1.6 });
   ser.push({ x: [D0 / u, D0 / u], y: [0, 1], color: C.coral, width: 1.4 });
-  $('e2t1').textContent = dense ? 'Envelope (1 ± V)/2 over ±3 l_c — fringes too dense to draw at this scale (' + Math.round(2 * span / lam0).toLocaleString() + ' fringes); use the zoom below' : 'Interferogram over ±3 l_c with envelope (1 ± V)/2';
+  $('e2t1').textContent = dense ? 'Envelope (1 ± V)/2 over ±3 l_c — fringes too dense to draw at this scale (' + Math.round(2 * span / lam0).toLocaleString('en-US') + ' fringes); use the zoom below' : 'Interferogram over ±3 l_c with envelope (1 ± V)/2';
   plot($('e2full'), ser, { xmin: -span / u, xmax: span / u, ymin: 0, ymax: 1, xlabel: 'Optical path difference D  [' + un + ']', ylabel: 'Normalised irradiance' });
   const Dz = linspace(D0 - 8 * lam0, D0 + 8 * lam0, 1201);
   plot($('e2zoom'), [{ x: Dz.map(v => (v - D0) * 1e6), y: Dz.map(v => (1 + gam(v)[0]) / 2), color: C.teal, width: 1.6 }, { x: [-8 * lam0 * 1e6, 8 * lam0 * 1e6], y: [(1 + Va(D0)) / 2, (1 + Va(D0)) / 2], color: C.coral, dash: [5, 4], width: 1 }, { x: [-8 * lam0 * 1e6, 8 * lam0 * 1e6], y: [(1 - Va(D0)) / 2, (1 - Va(D0)) / 2], color: C.coral, dash: [5, 4], width: 1 }],

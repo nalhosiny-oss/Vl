@@ -85,7 +85,7 @@ function serv(){if(sv==='D')return 1;if(sv==='M')return exp1();
 const theo=(r,c2)=>r*(1+c2)/(2*(1-r));
 document.querySelectorAll('button[data-s]').forEach(b=>b.onclick=()=>{sv=b.dataset.s;document.querySelectorAll('button[data-s]').forEach(x=>x.classList.toggle('main',x===b));run()});
 $('rho').oninput=()=>{$('rv').textContent=(+$('rho').value).toFixed(2);drawT()};
-$('n').oninput=()=>$('nv').textContent=Math.round(10**+$('n').value).toLocaleString();
+$('n').oninput=()=>$('nv').textContent=Math.round(10**+$('n').value).toLocaleString('en-US');
 function run(){const r=+$('rho').value,N=Math.round(10**+$('n').value),lam=r;let w=0,sum=0,mx=0;const keep=Math.min(N,600),tr=[];const run=[];
  for(let i=0;i<N;i++){const S=serv(),A=exp1()/lam;if(i<keep)tr.push(w);sum+=w;mx=Math.max(mx,w);if(i%Math.max(1,Math.floor(N/300))===0)run.push([i+1,sum/(i+1)]);w=Math.max(0,w+S-A)}
  last={r,sim:sum/N,s:sv};$('q1').textContent=(sum/N).toFixed(2);$('q2').textContent=theo(r,cs2[sv]).toFixed(2);$('q3').textContent=mx.toFixed(1);

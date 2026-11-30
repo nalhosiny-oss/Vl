@@ -4,10 +4,16 @@
 'use strict';
 var AR=/[؀-ۿ]/;
 var GREEK='Α-Ωα-ωϑϕϵ';
-var BASE='[A-Za-z0-9'+GREEK+'\\)\\]|⟩∞]';
+var BASE='[A-Za-z0-9₀-₉'+GREEK+'\\)\\]|⟩∞]';
 var SUBARG='\\{[^{}]{1,12}\\}|\\([^()]{1,8}\\)|[A-Za-z'+GREEK+'][A-Za-z0-9]{0,3}|[0-9][0-9A-Za-z]{0,3}';
-var SUPARG='\\{[^{}]{1,12}\\}|\\((?:[^()]|\\([^()]*\\)){1,24}\\)|[-−+]?[0-9]+(?:\\.[0-9]+)?|[-−]?[A-Za-z'+GREEK+'*†′][0-9]?';
+var SUPARG='\\{[^{}]{1,12}\\}|\\((?:[^()]|\\([^()]*\\)){1,24}\\)|[-−+]?[0-9]+(?:\\.[0-9]+)?|[-−]?[A-Za-z'+GREEK+'*†′∞][0-9]?';
 var RXS=('('+BASE+')(?:_('+SUBARG+'))?(?:\\^('+SUPARG+'))?');
+/* e-notation (5.01e+16) → 5.01×10^16 ، ثم يرسمها الكود أدناه أسًّا مرفوعًا. لا يُطبَّق في مقرري البرمجة حيث هي كود فعلي */
+var NOSCI=/\/(ca1|ca2)\//.test(location.pathname);
+var SCIRX=/(^|[^A-Za-z0-9_.#])([0-9]+(?:\.[0-9]+)?)[eE]([-+−]?)([0-9]+)(?!\.?[0-9A-Za-z_])/g;
+function sci(t){if(NOSCI||typeof t!=='string'||!/[0-9][eE][-+−]?[0-9]/.test(t))return t;
+  return t.replace(SCIRX,function(_,p,m,sg,ex){ex=ex.replace(/^0+(?=[0-9])/,'');if(ex==='0')return p+m;var e=(sg==='-'||sg==='−'?'-':'')+ex;return p+(m==='1'?'10^'+e:m+'×10^'+e)});}
+function hasSci(t){return !NOSCI&&/[0-9][eE][-+−]?[0-9]/.test(t)}
 function strip(a){if(!a)return a;var c=a.charAt(0);if((c==='{'&&a.slice(-1)==='}')||(c==='('&&a.slice(-1)===')'))return a.slice(1,-1);return a}
 /* tokenize → [{s,l}] l:0 base,-1 sub,1 sup ; returns null if nothing to do */
 function tok(t){
@@ -67,7 +73,7 @@ if(window.CanvasRenderingContext2D){
     return {r:r,W:W,f:f,sm:sm,h:fsize(f)};
   }
   function draw(fn,ctx,t,x,y,mw){
-    var R=runs(ctx,t);
+    t=sci(t);var R=runs(ctx,t);
     if(!R)return fn.apply(ctx,[t,x,y].concat(mw===undefined?[]:[mw]));
     if(R.plain!==undefined)return fn.apply(ctx,[R.plain,x,y].concat(mw===undefined?[]:[mw]));
     if(R.bidi){var al2=ctx.textAlign;if(al2==='start')al2='right';else if(al2==='end')al2='left';var sc2=(mw!==undefined&&R.W>mw&&mw>0)?mw/R.W:1,W2=R.W*sc2,xr=al2==='left'?x+W2:al2==='right'?x:x+W2/2;
@@ -84,7 +90,7 @@ if(window.CanvasRenderingContext2D){
   }
   P.fillText=function(t,x,y,mw){draw(fT,this,t,x,y,mw)};
   P.strokeText=function(t,x,y,mw){draw(sT,this,t,x,y,mw)};
-  P.measureText=function(t){var R=runs(this,t);if(!R)return mT.call(this,t);if(R.plain!==undefined)return mT.call(this,R.plain);if(R.bidi){var mm=mT.call(this,t);try{Object.defineProperty(mm,'width',{value:R.W})}catch(e){}return mm}var m=mT.call(this,R.r.map(function(o){return o.s}).join(''));try{Object.defineProperty(m,'width',{value:R.W})}catch(e){}return m};
+  P.measureText=function(t){t=sci(t);var R=runs(this,t);if(!R)return mT.call(this,t);if(R.plain!==undefined)return mT.call(this,R.plain);if(R.bidi){var mm=mT.call(this,t);try{Object.defineProperty(mm,'width',{value:R.W})}catch(e){}return mm}var m=mT.call(this,R.r.map(function(o){return o.s}).join(''));try{Object.defineProperty(m,'width',{value:R.W})}catch(e){}return m};
 }
 /* ---------------- DOM text ---------------- */
 var SKIP=/^(SCRIPT|STYLE|CODE|PRE|TEXTAREA|KBD|SAMP|INPUT|SELECT|OPTION|svg|text|tspan|TITLE|SUB|SUP)$/;
@@ -93,7 +99,9 @@ function codey(t){return /@\(|\.\^|\.\*|\bfunction\s*(\[[^\]]*\]|\w+)\s*=|;\s*(\
 function frag(t){var r=tok(t),fr=document.createDocumentFragment();if(!r){fr.appendChild(document.createTextNode(t));return fr}
   r.forEach(function(o){if(!o.l)fr.appendChild(document.createTextNode(o.s));else{var e=document.createElement(o.l<0?'sub':'sup');e.appendChild(tok(o.s)?frag(o.s):document.createTextNode(o.s));fr.appendChild(e)}});return fr}
 function fixNode(n){
-  var t=n.nodeValue;if(!n.parentNode||!t||(t.indexOf('_')<0&&t.indexOf('^')<0))return;
+  var t=n.nodeValue;if(!n.parentNode||!t)return;
+  if(hasSci(t)&&!codey(t)&&!skip(n)){var t2=sci(t);if(t2!==t){t=t2;if(!tok(t)){n.nodeValue=t;return}}}
+  if(t.indexOf('_')<0&&t.indexOf('^')<0)return;
   if(codey(t))return;
   if(skip(n)){var pe=n.parentNode;if(pe&&/^(OPTION|text|tspan|TITLE)$/.test(pe.nodeName)&&!(pe.closest&&pe.closest("code,pre,textarea,.nofix,.code,.matlab"))){var r0=tok(t),ok=true;if(r0){var u0=r0.map(function(o){if(!o.l)return o.s;var u=uni(o.s,o.l<0?SUB:SUP);if(u===null)ok=false;return u}).join('');if(ok&&u0!==t)n.nodeValue=u0}}return}
   if(!tok(t))return;
@@ -125,9 +133,9 @@ function walk(root){
 /* synchronous hooks so live readouts (rewritten every frame) never flicker */
 try{
   var tcD=Object.getOwnPropertyDescriptor(Node.prototype,'textContent');
-  Object.defineProperty(Node.prototype,'textContent',{configurable:true,enumerable:tcD.enumerable,get:function(){return tcD.get.call(this)},set:function(v){tcD.set.call(this,v);if(this.nodeType===1){var s=String(v);if(s.indexOf('_')>=0||s.indexOf('^')>=0)walk(this);else if(this.classList&&this.classList.contains('eq'))fixEq(this)}}});
+  Object.defineProperty(Node.prototype,'textContent',{configurable:true,enumerable:tcD.enumerable,get:function(){return tcD.get.call(this)},set:function(v){tcD.set.call(this,v);if(this.nodeType===1){var s=String(v);if(s.indexOf('_')>=0||s.indexOf('^')>=0||hasSci(s))walk(this);else if(this.classList&&this.classList.contains('eq'))fixEq(this)}}});
   var ihD=Object.getOwnPropertyDescriptor(Element.prototype,'innerHTML');
-  Object.defineProperty(Element.prototype,'innerHTML',{configurable:true,enumerable:ihD.enumerable,get:function(){return ihD.get.call(this)},set:function(v){ihD.set.call(this,v);var s=String(v);if(s.indexOf('_')>=0||s.indexOf('^')>=0||/[\u0600-\u06FF]/.test(s))walk(this)}});
+  Object.defineProperty(Element.prototype,'innerHTML',{configurable:true,enumerable:ihD.enumerable,get:function(){return ihD.get.call(this)},set:function(v){ihD.set.call(this,v);var s=String(v);if(s.indexOf('_')>=0||s.indexOf('^')>=0||hasSci(s)||/[\u0600-\u06FF]/.test(s))walk(this)}});
 }catch(e){}
 var st=document.createElement('style');st.textContent='.readout>.eq{display:block!important}';(document.head||document.documentElement).appendChild(st);
 var pend=[],sch=false;
