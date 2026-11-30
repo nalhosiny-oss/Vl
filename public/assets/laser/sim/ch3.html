@@ -28,7 +28,7 @@ canvas{width:100%;background:var(--plot);border-radius:10px;display:block}
 .ctrl label{display:flex;justify-content:space-between;font-size:.95rem;color:var(--muted)}
 .ctrl label b{color:var(--ink);font-family:'STIX Two Text',serif;font-size:1.1rem;direction:ltr;unicode-bidi:isolate}
 input[type=range]{width:100%;accent-color:var(--b)}
-input[type=number]{font:inherit;width:100%;padding:6px 10px;border:1px solid var(--line);border-radius:8px;background:var(--plot);color:var(--ink);direction:ltr}
+input[type=number],input[inputmode=decimal]{font:inherit;width:100%;padding:6px 10px;border:1px solid var(--line);border-radius:8px;background:var(--plot);color:var(--ink);direction:ltr}
 .row{display:flex;gap:6px;flex-wrap:wrap}
 .btn{font:inherit;font-size:.9rem;border:1px solid var(--line);background:var(--chip);color:var(--ink);padding:6px 12px;border-radius:8px;cursor:pointer}
 .btn[aria-pressed="true"]{background:var(--ink);color:var(--bg)}
@@ -122,9 +122,9 @@ html.vl-solo #vlFS,html.vl-solo #vlLaunch{display:none!important}
   <canvas id="c4" width="1200" height="600" aria-label="منحنى التشبع"></canvas>
   <div class="ctrl">
     <label>شدة الإشعاع I / Is <b id="o4s">1.00</b></label><input id="i4s" type="range" min="-2" max="2" step="0.01" value="0">
-    <label>المقطع العرضي σ (cm²)</label><input id="i4g" type="number" value="8.1e-16" step="any" aria-label="المقطع العرضي">
-    <label>عمر الانحلال τ (s)</label><input id="i4u" type="number" value="22e-12" step="any" aria-label="عمر الانحلال">
-    <label>الطول الموجي λ (nm)</label><input id="i4l" type="number" value="694" step="any" aria-label="الطول الموجي">
+    <label>المقطع العرضي σ (×10^-16 cm²)</label><input id="i4g" type="text" inputmode="decimal" dir="ltr" lang="en" value="8.1" aria-label="المقطع العرضي">
+    <label>عمر الانحلال τ (ps)</label><input id="i4u" type="text" inputmode="decimal" dir="ltr" lang="en" value="22" aria-label="عمر الانحلال">
+    <label>الطول الموجي λ (nm)</label><input id="i4l" type="text" inputmode="decimal" dir="ltr" lang="en" value="694" aria-label="الطول الموجي">
     <div class="row"><button class="btn" type="button" id="p4">المسألة 8</button></div>
     <div class="readout"><span class="eq" id="r4a"></span><span class="eq" id="r4b"></span></div>
     <div class="task"><h3>سؤال</h3>إذا ضاعفت عمر الانحلال τ، ماذا يحدث لشدة التشبع؟ وما الشروط المطلوبة في الممتص القابل للتشبع المستخدم في ضبط عامل النوعية، ولماذا يحتاج الوسط الفعّال نفسه إلى τ طويل؟</div>
@@ -193,8 +193,8 @@ function lab3(){const g=$('c3').getContext('2d');g.clearRect(0,0,1200,600);const
  dot(g,mx(Math.log10(nu)),my(logR),9,css('--ink'));}
 
 /* 4 saturation */
-$('p4').onclick=()=>{$('i4g').value='8.1e-16';$('i4u').value='22e-12';$('i4l').value='694';};
-function lab4(){const g=$('c4').getContext('2d');g.clearRect(0,0,1200,600);const s=Math.pow(10,+$('i4s').value),sg=parseFloat($('i4g').value),tau=parseFloat($('i4u').value),lam=parseFloat($('i4l').value);
+$('p4').onclick=()=>{$('i4g').value='8.1';$('i4u').value='22';$('i4l').value='694';};const num4=id=>parseFloat(String($(id).value).replace(/[٠-٩]/g,d=>'٠١٢٣٤٥٦٧٨٩'.indexOf(d)).replace(/[٫,]/g,'.'));
+function lab4(){const g=$('c4').getContext('2d');g.clearRect(0,0,1200,600);const s=Math.pow(10,+$('i4s').value),sg=num4('i4g')*1e-16,tau=num4('i4u')*1e-12,lam=num4('i4l');
  $('o4s').textContent=s<10?s.toFixed(2):s.toFixed(0);const hv=h*c/(lam*1e-9),Is=hv/(sg*tau);
  $('r4a').textContent=isFinite(Is)&&Is>0?'Is = hν/(στ) = '+sci(Is)+' W/cm²':'أدخل قيماً موجبة';$('r4b').textContent='ΔN/ΔN₀ = 1/(1 + I/Is) = '+(1/(1+s)).toFixed(3);
  const X0=420,Y0=520,gx=720,gy=440,mx=v=>X0+(Math.log10(v)+2)/4*gx;axes(g,X0,Y0,X0+gx,Y0-gy);
