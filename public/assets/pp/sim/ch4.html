@@ -1,0 +1,308 @@
+<!DOCTYPE html>
+<html lang="en" dir="ltr"><head><meta charset="utf-8"><script src="../../typo.js"></script>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Hadrons · Particle Physics</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Arabic:wght@400;500;700&display=swap">
+<style>:root{--bg:#F5F6FA;--panel:#FFFFFF;--ink:#0B0F1A;--muted:#525A6E;--line:#D8DCE6;--a:#1D5FA8;--t:#E07A14;--r:#C2185B;--p:#2E7D32;--plot:#FCFCFE;--grid:#E6E9F0;--chip:#ECEFF6;--fa:rgba(29,95,168,.22);--ft:rgba(224,122,20,.22);--hd:#0B0F1A;--hdk:#FF4D6D}.py{margin-top:12px;border:1px solid var(--line);border-radius:10px;background:var(--chip)}.py summary{cursor:pointer;padding:7px 10px;font-size:14px;color:var(--ink);font-weight:bold}.py pre{margin:0;padding:10px 12px;background:#101820;color:#E6EDF3;font:12.5px/1.45 Consolas,"Courier New",monospace;border-radius:0 0 10px 10px;overflow-x:auto;white-space:pre;direction:ltr;text-align:left;max-height:420px}
+@media (prefers-color-scheme: dark){:root{--bg:#090C15;--panel:#111626;--ink:#E7EAF2;--muted:#9EA6BC;--line:#222A40;--a:#4CC9F0;--t:#FFB347;--r:#FF4D6D;--p:#7BD389;--plot:#0D1220;--grid:#1A2135;--chip:#151C2E;--fa:rgba(76,201,240,.25);--ft:rgba(255,179,71,.25);--hd:#05070D}}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:Calibri,'Segoe UI',Arial,sans-serif;line-height:1.55}
+header.top{background:var(--hd);color:#F2F4F3;padding:14px 18px;border-bottom:3px solid var(--hdk)}
+header.top small{color:var(--hdk);font-weight:bold;letter-spacing:.5px}
+header.top h1{margin:4px 0 2px;font-family:Cambria,Georgia,serif;font-size:23px;font-weight:normal}
+header.top p{margin:0;color:#C9CED3;font-size:15px;max-width:80ch}
+.wrap{max-width:1120px;margin:0 auto;padding:14px 16px 26px}
+.tabs{display:flex;gap:6px;flex-wrap:wrap;margin:4px 0 12px}
+.tabs button{font:inherit;font-size:15px;border:1px solid var(--line);background:var(--panel);color:var(--ink);padding:7px 14px;border-radius:999px;cursor:pointer}
+.tabs button[aria-selected="true"]{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+button:focus-visible,input:focus-visible,select:focus-visible{outline:3px solid var(--t);outline-offset:2px}
+.lab{display:none}
+.lab.on{display:grid;grid-template-columns:minmax(0,1fr) 320px;gap:14px}
+@media (max-width:860px){.lab.on{grid-template-columns:1fr}}
+.plots canvas{width:100%;height:auto;display:block;border:1px solid var(--line);border-radius:10px;margin-bottom:10px;background:var(--plot)}
+.ctrl{background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:12px 14px;align-self:start}
+.ctrl label{display:flex;justify-content:space-between;gap:8px;font-size:14px;color:var(--muted);margin-top:10px}
+.ctrl label b{color:var(--ink);font-family:Cambria,Georgia,serif;font-weight:normal;font-size:16px;white-space:nowrap}
+input[type=range]{width:100%;accent-color:var(--a)}
+select{font:inherit;font-size:14px;padding:4px 6px;border:1px solid var(--line);border-radius:6px;background:var(--panel);color:var(--ink);max-width:100%}
+.btn{font:inherit;font-size:14px;border:1px solid var(--a);background:var(--panel);color:var(--a);border-radius:8px;padding:6px 12px;cursor:pointer;margin:10px 6px 0 0}
+.btn.main{background:var(--a);color:#fff}
+.eq{font-family:Cambria,'STIX Two Text',Georgia,serif;background:var(--chip);border-radius:8px;padding:8px 10px;text-align:center;line-height:1.7;font-size:16px}
+.ro{display:grid;grid-template-columns:1fr;gap:5px;margin-top:12px}
+.ro div{background:var(--chip);border-radius:8px;padding:5px 9px;display:flex;justify-content:space-between;gap:8px;align-items:baseline}
+.ro span{font-size:13px;color:var(--muted)}.ro b{font-family:Cambria,Georgia,serif;font-weight:normal;font-size:16px;text-align:right}
+.ar{direction:rtl;text-align:right;background:var(--chip);border-right:4px solid var(--t);border-radius:8px;padding:9px 11px;margin-top:12px;font-family:'IBM Plex Sans Arabic',Tahoma,Arial,sans-serif;font-size:14.5px;line-height:1.8}
+.task{font-size:14px;color:var(--muted);border-top:1px solid var(--line);margin-top:12px;padding-top:8px}.task b{color:var(--a)}
+footer{text-align:center;color:var(--muted);font-size:12.5px;padding:4px 0 14px}
+.plots canvas[width="600"]{max-width:520px;margin:0 auto 10px}
+.sq{width:100%;height:auto;border-radius:8px;display:block;margin-top:10px;border:1px solid var(--line)}</style><style id="vlMobCss">
+#vlFS{position:fixed;top:8px;right:8px;z-index:9999;background:#14284b;color:#fff;border:1px solid #fff6;
+  border-radius:8px;padding:5px 10px;font:600 13px system-ui,Tahoma,sans-serif;cursor:pointer;opacity:.9;box-shadow:0 2px 8px #0004}
+#vlFS:hover{opacity:1}
+html.vl-solo #vlFS,html.vl-solo #vlLaunch{display:none!important}
+#vlLaunch{display:none}
+@media (max-width:600px){
+  html.vl-framed #vlLaunch{display:block;margin:10px;padding:14px;border-radius:14px;text-align:center;
+    background:linear-gradient(135deg,#14284b,#1f4e8c);color:#fff;font-family:system-ui,Tahoma,sans-serif}
+  #vlLaunch b{display:block;font-size:17px;margin-bottom:4px}
+  #vlLaunch p{margin:0 0 10px;font-size:13px;color:#d3e0f2}
+  #vlLaunch button{width:100%;padding:12px;border:0;border-radius:10px;background:#e8742a;color:#fff;font:700 16px system-ui,Tahoma,sans-serif}
+  #vlLaunch small{display:block;margin-top:8px;color:#d3e0f2}
+  html.vl-framed #vlFS{display:none}
+  /* compact layout */
+  body{font-size:15px;line-height:1.6}
+  header{padding:12px 10px 8px!important}
+  h1{font-size:20px!important}
+  h2{font-size:18px} h3{font-size:16px}
+  .wrap,.container,main{padding:8px!important}
+  .card,section,.panel{padding:10px!important}
+  .grid,.row,.cols{grid-template-columns:1fr!important;flex-direction:column}
+  nav button{flex:1 1 45%!important;padding:7px 4px!important;font-size:13px!important}
+  canvas,svg,img,video{max-width:100%!important;height:auto!important}
+  table{display:block;overflow-x:auto;font-size:13px!important}
+  input,select,button{font-size:15px}
+  .eq.big{font-size:17px!important}
+}
+</style>
+<script id="vlGA" async src="https://www.googletagmanager.com/gtag/js?id=G-7Z27Z6GK0C"></script>
+<script id="vlGAcfg">window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments)}gtag("js",new Date());(function(){var t=(document.title||"lab").trim(),solo=!!window.__vlSolo;gtag("config","G-7Z27Z6GK0C",{page_title:"Lab: "+t,page_location:location.href.split("#")[0],cookie_flags:"SameSite=None;Secure"});document.addEventListener("click",function(e){var b=e.target&&e.target.closest&&e.target.closest("button,[role=tab]");if(b)gtag("event","lab_click",{lab:t,control:(b.textContent||"").trim().slice(0,40)})},true);})();</script>
+</head><body>
+<header class="top"><small>PARTICLE PHYSICS 203676-3 · CHAPTER 4</small><h1>Interactive lab · Hadrons</h1><p>Resonances · the Dalitz plot · vector and pseudoscalar mesons · baryons · charm and the third generation · the Standard Model.</p></header>
+<div class="wrap"><nav class="tabs" role="tablist" aria-label="Simulators"><button role="tab" aria-selected="true" data-t="t1">1. Resonances: the Δ(1232)</button><button role="tab" aria-selected="false" data-t="t2">2. The Dalitz plot and three-pion systems</button><button role="tab" aria-selected="false" data-t="t3">3. Vector and pseudoscalar mesons</button><button role="tab" aria-selected="false" data-t="t4">4. Baryons: masses and magnetic moments</button><button role="tab" aria-selected="false" data-t="t5">5. Charm and the third generation</button><button role="tab" aria-selected="false" data-t="t6">6. The Standard Model</button></nav>
+<section class="lab on" id="t1" role="tabpanel"><div class="plots"><canvas id="c1a" width="1000" height="370" aria-label="Cross section"></canvas><canvas id="c1b" width="1000" height="330" aria-label="Phase shift"></canvas></div><div class="ctrl"><div class="eq">σ(√s) = (π/k²) g Γ²/[(√s − M)² + Γ²/4] ,  g = (2J + 1)/[(2s<sub>π</sub> + 1)(2s<sub>N</sub> + 1)]<br>Γ(k) = Γ₀(k/k₀)³  (P wave) ,  τ = ħ/Γ₀ ,  ħ = 6.582×10⁻²² MeV s</div><label><span>Resonance mass M (MeV)</span> <b id="o1M"></b></label><input type="range" id="i1M" min="1150" max="1400" step="1" value="1232" aria-label="Resonance mass M (MeV)"><label><span>Width Γ (MeV)</span> <b id="o1G"></b></label><input type="range" id="i1G" min="50" max="200" step="1" value="117" aria-label="Width Γ (MeV)"><label><span>Spin J</span> <b id="o1J"></b></label><input type="range" id="i1J" min="0.5" max="2.5" step="1" value="1.5" aria-label="Spin J"><details class="py"><summary>Python code for this simulator</summary><pre id="py1"></pre></details><div class="ro"><div><span>momentum at the peak</span><b id="r1a">—</b></div><div><span>peak cross section</span><b id="r1b">—</b></div><div><span>lifetime</span><b id="r1c">—</b></div><div><span>measurement</span><b id="r1d">—</b></div></div><div class="ar">الرنين حالة قصيرة العمر جدًا تظهر قمة في المقطع العرضي عند كتلتها، ويحدد عرض القمة عمرها. والرنين Δ(1232) أول باريون متهيج اكتُشف في تشتت البيونات على البروتونات، وقيمة مغزله 3/2.</div><div class="task"><b>Try:</b> (1) Find the lifetime of the Δ. (2) Why is the π⁻p peak one third? (3) How does the spin change the peak?</div></div></section><section class="lab" id="t2" role="tabpanel"><div class="plots"><canvas id="c2a" width="1000" height="420" aria-label="Dalitz plot"></canvas><canvas id="c2b" width="1000" height="320" aria-label="Mass projection"></canvas></div><div class="ctrl"><div class="eq">dΓ ∝ |M|² dm₁₂² dm₂₃²  (phase space is uniform in the Dalitz plot)<br>J<sup>P</sup> = 1⁻ (ω): |M|² ∝ |p₊ × p₋|²  vanishes on the boundary</div><label for="s2"><span>Decay</span></label><select id="s2"><option value="om" selected>ω(782) → π⁺π⁻π⁰</option><option value="k">K⁺ → 3π</option><option value="x">hypothetical X(1200) → 3π</option></select><label for="s2b"><span>Matrix element</span></label><select id="s2b"><option value="v" selected>vector 1⁻: |p₊ × p₋|²</option><option value="ps">phase space (0⁻)</option><option value="rho">ρ resonance bands</option></select><label><span>Number of events</span> <b id="o2n"></b></label><input type="range" id="i2n" min="500" max="6000" step="500" value="3000" aria-label="Number of events"><button class="btn" id="b2">New events</button><details class="py"><summary>Python code for this simulator</summary><pre id="py2"></pre></details><div class="ro"><div><span>decay</span><b id="r2a">—</b></div><div><span>pattern</span><b id="r2b">—</b></div><div><span>range of m²</span><b id="r2c">—</b></div><div><span>events</span><b id="r2d">—</b></div></div><div class="ar">يمثل مخطط دالتز كل تحلل إلى ثلاثة جسيمات بنقطة، وتوزيع النقاط منتظم إذا كان التحلل يتبع فضاء الطور فقط. ويكشف أي بنية فيه عن رنينات وسيطة أو عن المغزل والندية، كما في تحليل الميزون أوميغا.</div><div class="task"><b>Try:</b> (1) Compare the ω pattern with pure phase space. (2) Where do ρ bands appear? (3) Why is the density zero on the boundary for 1⁻?</div></div></section><section class="lab" id="t3" role="tabpanel"><div class="plots"><canvas id="c3a" width="1000" height="360" aria-label="Meson masses"></canvas><canvas id="c3b" width="1000" height="340" aria-label="Prediction against measurement"></canvas></div><div class="ctrl"><div class="eq">M = m₁ + m₂ + A(S₁·S₂)/(m₁m₂) ,  m<sub>u</sub> = m<sub>d</sub> = 308 MeV ,  m<sub>s</sub> = 483 MeV<br>A = (2m<sub>u</sub>)² × 159 MeV ,  S₁·S₂ = −3/4 (0⁻) ,  +1/4 (1⁻)</div><label><span>m<sub>u</sub> = m<sub>d</sub> (MeV)</span> <b id="o3u"></b></label><input type="range" id="i3u" min="250" max="400" step="1" value="308" aria-label="mu = md (MeV)"><label><span>m<sub>s</sub> (MeV)</span> <b id="o3s"></b></label><input type="range" id="i3s" min="400" max="600" step="1" value="483" aria-label="ms (MeV)"><label><span>A/(2m<sub>u</sub>)² (MeV)</span> <b id="o3A"></b></label><input type="range" id="i3A" min="100" max="220" step="1" value="159" aria-label="A/(2mu)² (MeV)"><details class="py"><summary>Python code for this simulator</summary><pre id="py3"></pre></details><div class="ro"><div><span>predicted masses</span><b id="r3a">—</b></div><div><span>rms deviation</span><b id="r3b">—</b></div><div><span>ρ − π splitting</span><b id="r3c">—</b></div><div><span>η</span><b id="r3d">—</b></div></div><div class="ar">الميزونات أزواج من كوارك وكوارك مضاد. وعندما يكون مغزلاهما متعاكسين ينتج ميزون كاذب قياسي مثل البيون، وعندما يتوازيان ينتج ميزون متجهي مثل رو، ويفسر التفاعل المغزلي الفائق الفرق الكبير في الكتلة.</div><div class="task"><b>Try:</b> (1) Why is the pion so much lighter than the ρ? (2) Fit m<sub>s</sub> to the K and K*. (3) Why is the φ almost pure ss̄?</div></div></section><section class="lab" id="t4" role="tabpanel"><div class="plots"><canvas id="c4a" width="1000" height="360" aria-label="Baryon masses"></canvas><canvas id="c4b" width="1000" height="360" aria-label="Magnetic moments"></canvas></div><div class="ctrl"><div class="eq">μ<sub>p</sub> = (4μ<sub>u</sub> − μ<sub>d</sub>)/3 ,  μ<sub>n</sub> = (4μ<sub>d</sub> − μ<sub>u</sub>)/3 ,  μ<sub>q</sub> = (e<sub>q</sub>/e)(m<sub>p</sub>/m<sub>q</sub>) μ<sub>N</sub><br>SU(6): μ<sub>n</sub>/μ<sub>p</sub> = −2/3</div><label><span>m<sub>u</sub> = m<sub>d</sub> for the moments (MeV)</span> <b id="o4u"></b></label><input type="range" id="i4u" min="280" max="400" step="1" value="336" aria-label="mu = md for the moments (MeV)"><label><span>m<sub>s</sub> for the moments (MeV)</span> <b id="o4s"></b></label><input type="range" id="i4s" min="400" max="600" step="1" value="510" aria-label="ms for the moments (MeV)"><details class="py"><summary>Python code for this simulator</summary><pre id="py4"></pre></details><div class="ro"><div><span>predicted masses</span><b id="r4a">—</b></div><div><span>μ<sub>p</sub>, μ<sub>n</sub></span><b id="r4b">—</b></div><div><span>μ<sub>n</sub>/μ<sub>p</sub></span><b id="r4c">—</b></div><div><span>Ω⁻</span><b id="r4d">—</b></div></div><div class="ar">الباريونات مكونة من ثلاثة كواركات، ويعطي نموذج الكواركات كتلها وعزومها المغناطيسية بدقة جيدة. وأشهر نجاحاته نسبة العزم المغناطيسي للنيوترون إلى البروتون، والتنبؤ بكتلة Ω⁻ قبل اكتشافها عام 1964.</div><div class="task"><b>Try:</b> (1) Compare μ<sub>n</sub>/μ<sub>p</sub> with −2/3. (2) Which moments disagree most? (3) Why are the decuplet masses equally spaced?</div></div></section><section class="lab" id="t5" role="tabpanel"><div class="plots"><canvas id="c5a" width="1000" height="370" aria-label="Potential and levels"></canvas><canvas id="c5b" width="1000" height="340" aria-label="2S − 1S splittings"></canvas></div><div class="ctrl"><div class="eq">−u″/(2μ) + V(r)u = Eu ,  μ = m<sub>q</sub>/2 ,  V = −κ/r + r/a²<br>κ = 0.52 ,  a = 2.34 GeV⁻¹ ,  m<sub>c</sub> = 1.84 GeV ,  m<sub>b</sub> = 5.17 GeV  (Eichten et al.)</div><label><span>κ</span> <b id="o5k"></b></label><input type="range" id="i5k" min="0.2" max="0.8" step="0.01" value="0.52" aria-label="κ"><label><span>a (GeV⁻¹)</span> <b id="o5a"></b></label><input type="range" id="i5a" min="1.5" max="3.5" step="0.01" value="2.34" aria-label="a (GeV⁻¹)"><label><span>m<sub>c</sub> (GeV)</span> <b id="o5c"></b></label><input type="range" id="i5c" min="1.2" max="2.2" step="0.01" value="1.84" aria-label="mc (GeV)"><label><span>m<sub>b</sub> (GeV)</span> <b id="o5b"></b></label><input type="range" id="i5b" min="4.5" max="5.5" step="0.01" value="5.17" aria-label="mb (GeV)"><details class="py"><summary>Python code for this simulator</summary><pre id="py5"></pre></details><div class="ro"><div><span>charmonium</span><b id="r5a">—</b></div><div><span>bottomonium</span><b id="r5b">—</b></div><div><span>1S masses</span><b id="r5c">—</b></div><div><span>generations</span><b id="r5d">—</b></div></div><div class="ar">اكتُشف الكوارك الساحر عام 1974 في الجسيم J/ψ، ثم كوارك القاع في Υ عام 1977. وتشبه أطياف هذه الأنظمة الثقيلة أطياف الذرات، ويصفها جهد يجمع جذبًا كولوميًا قصير المدى وحصرًا خطيًا طويل المدى.</div><div class="task"><b>Try:</b> (1) Compare the model splittings with the measured ones. (2) Why is the splitting almost independent of the quark mass? (3) Why is the top quark not bound?</div></div></section><section class="lab" id="t6" role="tabpanel"><div class="plots"><canvas id="c6a" width="1000" height="360" aria-label="R ratio"></canvas><canvas id="c6b" width="1000" height="340" aria-label="W and Z masses"></canvas></div><div class="ctrl"><div class="eq">R = N<sub>c</sub> Σ e<sub>q</sub>² (1 + α<sub>s</sub>/π)<br>M<sub>W</sub> = (πα/√2G<sub>F</sub>)<sup>1/2</sup>/sin θ<sub>W</sub> ,  M<sub>Z</sub> = M<sub>W</sub>/cos θ<sub>W</sub> ,  α(M<sub>Z</sub>) ≈ 1/128</div><label><span>Number of colours N<sub>c</sub></span> <b id="o6N"></b></label><input type="range" id="i6N" min="1" max="5" step="1" value="3" aria-label="Number of colours Nc"><label><span>sin²θ<sub>W</sub></span> <b id="o6w"></b></label><input type="range" id="i6w" min="0.15" max="0.35" step="0.001" value="0.2312" aria-label="sin²θW"><details class="py"><summary>Python code for this simulator</summary><pre id="py6"></pre></details><div class="ro"><div><span>R</span><b id="r6a">—</b></div><div><span>α<sub>s</sub></span><b id="r6b">—</b></div><div><span>predicted masses</span><b id="r6c">—</b></div><div><span>measured</span><b id="r6d">—</b></div></div><div class="ar">يصف النموذج القياسي ستة كواركات وستة لبتونات وبوزونات القوى، وقد تحققت تنبؤاته بدقة كبيرة. فنسبة R لإنتاج الهادرونات تثبت أن للكواركات ثلاثة ألوان، وكتل بوزونات W و Z تُحسب من زاوية واينبرغ.</div><div class="task"><b>Try:</b> (1) Which N<sub>c</sub> fits R ≈ 3.9 above the b threshold? (2) Predict M<sub>W</sub> and M<sub>Z</sub>. (3) What does the Higgs boson add?</div></div></section></div>
+<footer>Built with AI under the supervision of Prof. Najm Al-Hosiny · Physics Department, Taif University</footer>
+<script>
+(function(){
+const $=id=>document.getElementById(id);
+const css=n=>getComputedStyle(document.documentElement).getPropertyValue(n).trim();
+const Cs=()=>({ink:css('--ink'),a:css('--a'),t:css('--t'),r:css('--r'),p:css('--p'),m:css('--muted'),g:css('--grid'),bg:css('--plot'),line:css('--line'),fa:css('--fa'),ft:css('--ft')});
+const K={kB:1.380649e-23,h:6.62607015e-34,c:299792458,e:1.602176634e-19,u:1.66053906660e-27,me:9.1093837015e-31,muB:9.2740100783e-24,mu0:1.25663706212e-6,NA:6.02214076e23,R:8.314462618};K.hb=K.h/2/Math.PI;
+const Z32=2.6123753486854883,Z52=1.3414872572509171,Z12=-1.4603545088095868,Zm12=-0.20788622497735457,Zm32=-0.025485201889833036,Zm52=0.008516928777551,Z3=1.2020569031595942;
+function niceStep(r){const p=Math.pow(10,Math.floor(Math.log10(r)));const f=r/p;return (f<1.5?1:f<3?2:f<7?5:10)*p}
+function tk(v){const a=Math.abs(v);if(v===0)return'0';if(a>=1e4||a<1e-3)return v.toExponential(0);return String(+v.toPrecision(4))}
+/* number for read-outs: plain, or a×10^n (typo.js draws the exponent) */
+function F(v,d){d=d||3;if(v===undefined||v===null||isNaN(v))return'—';if(!isFinite(v))return'∞';const a=Math.abs(v);if(v===0)return'0';if(a>=1e5||a<1e-3){const e=Math.floor(Math.log10(a));let m=v/Math.pow(10,e);m=+m.toPrecision(d);return(m===1?'':m===-1?'−':String(m).replace('-','−')+'×')+'10^'+e}return String(+v.toPrecision(d)).replace('-','−')}
+function Plot(id,o){const cv=$(id),c=cv.getContext('2d'),W=cv.width,H=cv.height,L=o.left||96,R=24,T=44,B=66;const P={c,W,H,o,L,R,T,B};
+ P.axes=function(x0,x1,y0,y1){const C=Cs();P.C=C;if(P.clipped){c.restore();P.clipped=false}Object.assign(P,{x0,x1,y0,y1});
+  c.clearRect(0,0,W,H);c.fillStyle=C.bg;c.fillRect(0,0,W,H);const lx=o.xlog,ly=o.ylog,f=(v,l)=>l?Math.log10(Math.max(v,1e-300)):v;
+  P.X=x=>L+(f(x,lx)-f(x0,lx))/(f(x1,lx)-f(x0,lx))*(W-L-R);P.Y=y=>H-B-(f(y,ly)-f(y0,ly))/(f(y1,ly)-f(y0,ly))*(H-B-T);
+  c.font='21px Calibri,Arial,sans-serif';c.lineWidth=1;
+  const ticks=(a,b,log)=>{const t=[];if(log){for(let e=Math.ceil(Math.log10(a)-1e-9);e<=Math.log10(b)+1e-9;e++)t.push(Math.pow(10,e));return t.length>7?t.filter((v,i)=>i%2==0):t}const s=niceStep((b-a)/6);for(let v=Math.ceil(a/s-1e-9)*s;v<=b+s*1e-6;v+=s)t.push(Math.abs(v)<s*1e-9?0:v);return t};
+  const lab=(v,log)=>log?'10^'+Math.round(Math.log10(v)):tk(v);
+  ticks(x0,x1,lx).forEach(v=>{const X=P.X(v);c.strokeStyle=C.g;c.beginPath();c.moveTo(X,T);c.lineTo(X,H-B);c.stroke();c.fillStyle=C.m;c.textAlign='center';c.fillText(lab(v,lx),X,H-B+26)});
+  ticks(y0,y1,ly).forEach(v=>{const Y=P.Y(v);c.strokeStyle=C.g;c.beginPath();c.moveTo(L,Y);c.lineTo(W-R,Y);c.stroke();c.fillStyle=C.m;c.textAlign='right';c.fillText(lab(v,ly),L-8,Y+7)});
+  c.strokeStyle=C.ink;c.lineWidth=1.5;c.beginPath();c.moveTo(L,T);c.lineTo(L,H-B);c.lineTo(W-R,H-B);c.stroke();
+  if(!ly&&y0<0&&y1>0){c.strokeStyle=C.m;c.beginPath();c.moveTo(L,P.Y(0));c.lineTo(W-R,P.Y(0));c.stroke()}
+  c.fillStyle=C.ink;c.textAlign='center';c.fillText(o.xlab||'',L+(W-L-R)/2,H-8);
+  c.save();c.translate(20,T+(H-B-T)/2);c.rotate(-Math.PI/2);c.fillText(o.ylab||'',0,0);c.restore();
+  if(o.title){c.textAlign='left';c.font='bold 21px Calibri,Arial,sans-serif';c.fillText(o.title,L,28);c.font='21px Calibri,Arial,sans-serif'}
+  c.save();c.beginPath();c.rect(L,T,W-L-R,H-B-T);c.clip();P.clipped=true;return P};
+ P.line=function(xs,ys,col,w,dash){c.strokeStyle=col;c.lineWidth=w||3;c.setLineDash(dash||[]);c.beginPath();let s=false;
+  for(let i=0;i<xs.length;i++){const y=ys[i],x=xs[i];if(!isFinite(y)||!isFinite(x)||(o.ylog&&y<=0)||(o.xlog&&x<=0)){s=false;continue}const X=P.X(x),Y=Math.max(-1e5,Math.min(1e5,P.Y(y)));s?c.lineTo(X,Y):c.moveTo(X,Y);s=true}c.stroke();c.setLineDash([]);return P};
+ P.fill=function(xs,ys,base,col){c.fillStyle=col;c.beginPath();c.moveTo(P.X(xs[0]),P.Y(base));for(let i=0;i<xs.length;i++)c.lineTo(P.X(xs[i]),P.Y(ys[i]));c.lineTo(P.X(xs[xs.length-1]),P.Y(base));c.closePath();c.fill();return P};
+ P.dots=function(xs,ys,col,r){c.fillStyle=col;r=r||4;for(let i=0;i<xs.length;i++){if(!isFinite(ys[i]))continue;c.beginPath();c.arc(P.X(xs[i]),P.Y(ys[i]),r,0,7);c.fill()}return P};
+ P.vline=function(x,col,dash,w){c.strokeStyle=col;c.lineWidth=w||2;c.setLineDash(dash===undefined?[7,6]:dash);c.beginPath();c.moveTo(P.X(x),T);c.lineTo(P.X(x),H-B);c.stroke();c.setLineDash([]);return P};
+ P.hline=function(y,col,dash,w){c.strokeStyle=col;c.lineWidth=w||2;c.setLineDash(dash===undefined?[7,6]:dash);c.beginPath();c.moveTo(L,P.Y(y));c.lineTo(W-R,P.Y(y));c.stroke();c.setLineDash([]);return P};
+ P.bars=function(xs,ys,w,col,base){c.fillStyle=col;const b0=base===undefined?(o.ylog?P.y0:0):base;for(let i=0;i<xs.length;i++){if(!isFinite(ys[i]))continue;const a=P.X(xs[i]-w/2),b=P.X(xs[i]+w/2);c.fillRect(a,P.Y(ys[i]),Math.max(1,b-a),P.Y(b0)-P.Y(ys[i]))}return P};
+ P.text=function(t,x,y,col,al){c.fillStyle=col||P.C.ink;c.textAlign=al||'left';c.fillText(t,P.X(x),P.Y(y));return P};
+ P.legend=function(items,pos){if(P.clipped){c.restore();P.clipped=false}c.font='20px Calibri,Arial,sans-serif';const w=Math.max(...items.map(it=>c.measureText(it[0]).width))+62,h=items.length*26+12;
+  const x=pos==='left'?L+12:W-R-w-10,y=T+8;c.fillStyle=P.C.bg;c.globalAlpha=.88;c.fillRect(x,y,w,h);c.globalAlpha=1;c.strokeStyle=P.C.line;c.lineWidth=1;c.strokeRect(x,y,w,h);
+  items.forEach((it,i)=>{const yy=y+22+i*26;c.strokeStyle=it[1];c.fillStyle=it[1];if(it[3]==='bar'){c.fillRect(x+10,yy-12,34,14)}else if(it[3]==='dot'){c.beginPath();c.arc(x+27,yy-5,6,0,7);c.fill()}else{c.lineWidth=3.5;c.setLineDash(it[2]||[]);c.beginPath();c.moveTo(x+10,yy-5);c.lineTo(x+44,yy-5);c.stroke();c.setLineDash([])}
+   c.fillStyle=P.C.ink;c.textAlign='left';c.fillText(it[0],x+52,yy)});return P};
+ P.image=function(f,nx,ny){const a=P.X(P.x0),b=P.X(P.x1),c0=P.Y(P.y1),d=P.Y(P.y0);const oc=document.createElement('canvas');oc.width=nx;oc.height=ny;const g=oc.getContext('2d'),im=g.createImageData(nx,ny);
+  for(let j=0;j<ny;j++){const y=P.y1-(j+0.5)/ny*(P.y1-P.y0);for(let i=0;i<nx;i++){const x=P.x0+(i+0.5)/nx*(P.x1-P.x0),v=f(x,y),k=4*(j*nx+i);im.data[k]=v[0];im.data[k+1]=v[1];im.data[k+2]=v[2];im.data[k+3]=v[3]===undefined?255:v[3]}}
+  g.putImageData(im,0,0);c.imageSmoothingEnabled=true;c.drawImage(oc,a,c0,b-a,d-c0);return P};
+ P.arrow=function(x,y,dx,dy,col,w){const X0=P.X(x),Y0=P.Y(y),X1=P.X(x+dx),Y1=P.Y(y+dy),L=Math.hypot(X1-X0,Y1-Y0);if(L<2)return P;c.strokeStyle=col;c.fillStyle=col;c.lineWidth=w||2;c.beginPath();c.moveTo(X0,Y0);c.lineTo(X1,Y1);c.stroke();
+  const a=Math.atan2(Y1-Y0,X1-X0),h=Math.min(12,L*0.45);c.beginPath();c.moveTo(X1,Y1);c.lineTo(X1-h*Math.cos(a-0.4),Y1-h*Math.sin(a-0.4));c.lineTo(X1-h*Math.cos(a+0.4),Y1-h*Math.sin(a+0.4));c.closePath();c.fill();return P};
+ P.circle=function(x,y,r,col,w,dash){c.strokeStyle=col;c.lineWidth=w||2;c.setLineDash(dash||[]);c.beginPath();for(let k=0;k<=200;k++){const t=2*Math.PI*k/200,X=P.X(x+r*Math.cos(t)),Y=P.Y(y+r*Math.sin(t));k?c.lineTo(X,Y):c.moveTo(X,Y)}c.stroke();c.setLineDash([]);return P};
+ return P}
+function lin(a,b,n){const r=new Array(n);for(let i=0;i<n;i++)r[i]=a+(b-a)*i/(n-1);return r}
+function logsp(a,b,n){return lin(Math.log10(a),Math.log10(b),n).map(v=>Math.pow(10,v))}
+function simp(f,a,b,n){n=n||400;if(n%2)n++;const h=(b-a)/n;let s=f(a)+f(b);for(let i=1;i<n;i++)s+=(i%2?4:2)*f(a+i*h);return s*h/3}
+function lgam(x){const g=7,p=[0.99999999999980993,676.5203681218851,-1259.1392167224028,771.32342877765313,-176.61502916214059,12.507343278686905,-0.13857109526572012,9.9843695780195716e-6,1.5056327351493116e-7];
+ if(x<0.5)return Math.log(Math.PI/Math.abs(Math.sin(Math.PI*x)))-lgam(1-x);x-=1;let a=p[0];const t=x+g+0.5;for(let i=1;i<9;i++)a+=p[i]/(x+i);return 0.5*Math.log(2*Math.PI)+(x+0.5)*Math.log(t)-t+Math.log(a)}
+function bisect(f,a,b,n){let fa=f(a);for(let i=0;i<(n||100);i++){const m=(a+b)/2,fm=f(m);if((fm>0)===(fa>0)){a=m;fa=fm}else b=m}return (a+b)/2}
+let _seed=1;function srand(s){_seed=s>>>0||1}function rnd(){_seed^=_seed<<13;_seed>>>=0;_seed^=_seed>>>17;_seed^=_seed<<5;_seed>>>=0;return (_seed+0.5)/4294967296}
+function gauss(){return Math.sqrt(-2*Math.log(rnd()))*Math.cos(2*Math.PI*rnd())}
+function hist(v,a,b,n){const h=new Array(n).fill(0),w=(b-a)/n;v.forEach(x=>{const k=Math.floor((x-a)/w);if(k>=0&&k<n)h[k]++});const c=lin(a+w/2,b-w/2,n);return{c,h,w}}
+function setv(id,t){const e=$(id);if(e)e.textContent=t}
+function bind(ids,f){ids.forEach(id=>{const e=$(id);if(e){e.addEventListener('input',f);if(e.tagName==='SELECT')e.addEventListener('change',f)}})}
+const LABS={};let active='t1';const ready={};
+function show(k){document.querySelectorAll('.tabs button').forEach(b=>b.setAttribute('aria-selected',b.dataset.t===k));document.querySelectorAll('.lab').forEach(s=>s.classList.toggle('on',s.id===k));active=k;if(LABS[k]){try{LABS[k]()}catch(e){console.error(e)}}}
+function initTabs(){document.querySelectorAll('.tabs button').forEach(b=>b.addEventListener('click',()=>show(b.dataset.t)));
+ try{matchMedia('(prefers-color-scheme: dark)').addEventListener('change',()=>show(active))}catch(e){}show('t1')}
+
+function hex2rgb(h){h=h.replace('#','');if(h.length===3)h=h.split('').map(x=>x+x).join('');return[parseInt(h.slice(0,2),16),parseInt(h.slice(2,4),16),parseInt(h.slice(4,6),16)]}
+function mixc(a,b,t){return[a[0]+(b[0]-a[0])*t,a[1]+(b[1]-a[1])*t,a[2]+(b[2]-a[2])*t]}
+function hsl(h,s,l){h=((h%1)+1)%1;const q=l<.5?l*(1+s):l+s-l*s,p=2*l-q,f=t=>{t=((t%1)+1)%1;return t<1/6?p+(q-p)*6*t:t<.5?q:t<2/3?p+(q-p)*(2/3-t)*6:p};return[255*f(h+1/3),255*f(h),255*f(h-1/3)]}
+/* complex numbers as [re, im] */
+const cx={add:(a,b)=>[a[0]+b[0],a[1]+b[1]],sub:(a,b)=>[a[0]-b[0],a[1]-b[1]],mul:(a,b)=>[a[0]*b[0]-a[1]*b[1],a[0]*b[1]+a[1]*b[0]],
+ div:(a,b)=>{const d=b[0]*b[0]+b[1]*b[1];return[(a[0]*b[0]+a[1]*b[1])/d,(a[1]*b[0]-a[0]*b[1])/d]},exp:a=>{const e=Math.exp(a[0]);return[e*Math.cos(a[1]),e*Math.sin(a[1])]},
+ abs:a=>Math.hypot(a[0],a[1]),arg:a=>Math.atan2(a[1],a[0]),log:a=>[Math.log(Math.hypot(a[0],a[1])),Math.atan2(a[1],a[0])],
+ sin:a=>[Math.sin(a[0])*Math.cosh(a[1]),Math.cos(a[0])*Math.sinh(a[1])],cos:a=>[Math.cos(a[0])*Math.cosh(a[1]),-Math.sin(a[0])*Math.sinh(a[1])],sc:(a,s)=>[a[0]*s,a[1]*s]};
+function cfmt(z,d){d=d||4;const re=F(z[0],d),im=F(Math.abs(z[1]),d);return re+(z[1]<0?' − ':' + ')+im+' i'}
+/* in-place radix-2 FFT on Float64Arrays re, im (length 2^k); inv = true for the inverse (scaled) */
+function fft(re,im,inv){const n=re.length;for(let i=1,j=0;i<n;i++){let b=n>>1;for(;j&b;b>>=1)j^=b;j^=b;if(i<j){[re[i],re[j]]=[re[j],re[i]];[im[i],im[j]]=[im[j],im[i]]}}
+ for(let len=2;len<=n;len<<=1){const a=(inv?2:-2)*Math.PI/len,wr=Math.cos(a),wi=Math.sin(a);for(let i=0;i<n;i+=len){let ur=1,ui=0;for(let k=0;k<len/2;k++){const p=i+k,q=p+len/2,tr=re[q]*ur-im[q]*ui,ti=re[q]*ui+im[q]*ur;re[q]=re[p]-tr;im[q]=im[p]-ti;re[p]+=tr;im[p]+=ti;const t=ur*wr-ui*wi;ui=ur*wi+ui*wr;ur=t}}}
+ if(inv)for(let i=0;i<n;i++){re[i]/=n;im[i]/=n}}
+/* symmetric tridiagonal eigenproblem (diagonal d, off-diagonal e): lowest K eigenvalues by Sturm bisection, vectors by inverse iteration */
+function triEig(d,e,K){const n=d.length;let lo=Infinity,hi=-Infinity;for(let i=0;i<n;i++){const r=(i>0?Math.abs(e[i-1]):0)+(i<n-1?Math.abs(e[i]):0);lo=Math.min(lo,d[i]-r);hi=Math.max(hi,d[i]+r)}
+ const cnt=x=>{let c=0,q=d[0]-x;if(q<0)c++;for(let i=1;i<n;i++){q=d[i]-x-e[i-1]*e[i-1]/(q===0?1e-300:q);if(q<0)c++}return c};
+ const vals=[],vecs=[];for(let k=0;k<K;k++){let a=lo,b=hi;for(let it=0;it<100;it++){const m=(a+b)/2;if(cnt(m)>k)b=m;else a=m}vals.push((a+b)/2)}
+ vals.forEach(lam=>{const s=lam+1e-10*(Math.abs(lam)+1);let v=new Float64Array(n).fill(1);for(let it=0;it<3;it++){const cc=new Float64Array(n),dd=new Float64Array(n),x=new Float64Array(n);
+   let bb=d[0]-s;cc[0]=(n>1?e[0]:0)/bb;dd[0]=v[0]/bb;for(let i=1;i<n;i++){bb=d[i]-s-e[i-1]*cc[i-1];if(bb===0)bb=1e-300;cc[i]=i<n-1?e[i]/bb:0;dd[i]=(v[i]-e[i-1]*dd[i-1])/bb}
+   x[n-1]=dd[n-1];for(let i=n-2;i>=0;i--)x[i]=dd[i]-cc[i]*x[i+1];let nm=0;for(let i=0;i<n;i++)nm+=x[i]*x[i];nm=Math.sqrt(nm);for(let i=0;i<n;i++)v[i]=x[i]/nm}vecs.push(v)});return{vals,vecs}}
+/* full symmetric eigenproblem (small matrices), cyclic Jacobi; returns sorted values and column vectors */
+function jacobiEig(A0){const n=A0.length,A=A0.map(r=>r.slice()),V=A0.map((r,i)=>r.map((_,j)=>i===j?1:0));for(let sw=0;sw<60;sw++){let off=0;for(let p=0;p<n;p++)for(let q=p+1;q<n;q++)off+=A[p][q]*A[p][q];if(off<1e-22)break;
+ for(let p=0;p<n;p++)for(let q=p+1;q<n;q++){if(Math.abs(A[p][q])<1e-300)continue;const th=(A[q][q]-A[p][p])/(2*A[p][q]),t=Math.sign(th||1)/(Math.abs(th)+Math.sqrt(th*th+1)),c=1/Math.sqrt(t*t+1),s=t*c;
+  for(let k=0;k<n;k++){const akp=A[k][p],akq=A[k][q];A[k][p]=c*akp-s*akq;A[k][q]=s*akp+c*akq}for(let k=0;k<n;k++){const apk=A[p][k],aqk=A[q][k];A[p][k]=c*apk-s*aqk;A[q][k]=s*apk+c*aqk}
+  for(let k=0;k<n;k++){const vkp=V[k][p],vkq=V[k][q];V[k][p]=c*vkp-s*vkq;V[k][q]=s*vkp+c*vkq}}}
+ const idx=[...Array(n).keys()].sort((a,b)=>A[a][a]-A[b][b]);return{vals:idx.map(i=>A[i][i]),vecs:idx.map(i=>V.map(r=>r[i]))}}
+
+/* Particle Physics · Chapter 4 · Hadrons */
+/* PDG masses (MeV) and constants */
+const HBARC=197.3269804,ME=0.51099895,MMU=105.6583755,MTAU=1776.86,MPI=139.57039,MPI0=134.9768,MK=493.677,MK0=497.611,MP=938.27208816,MN=939.56542052,MLAM=1115.683,ALPHA=1/137.035999;
+
+/* ---------- 1. Resonances: the Δ(1232) ---------- */
+(function(){
+const P1=Plot('c1a',{xlab:'centre-of-mass energy  √s  (MeV)',ylab:'σ  (mb)',title:'Breit–Wigner with a P-wave width  Γ(k) = Γ₀(k/k₀)³'});
+const P2=Plot('c1b',{xlab:'centre-of-mass energy  √s  (MeV)',ylab:'phase shift  δ₃₃  (degrees)',title:'The phase shift passes through 90° at the resonance mass'});
+const pcm=W=>Math.sqrt((W*W-(MP+MPI)**2)*(W*W-(MP-MPI)**2))/(2*W);
+function draw(){const C=Cs(),M=+$('i1M').value,G=+$('i1G').value,J=+$('i1J').value;setv('o1M',M+' MeV');setv('o1G',G+' MeV');setv('o1J',J===1.5?'3/2':J===0.5?'1/2':'5/2');
+ const g=(2*J+1)/2,k0=pcm(M),Gw=W=>G*Math.pow(pcm(W)/k0,3),sig=W=>{const k=pcm(W)/HBARC,gw=Gw(W);return Math.PI/(k*k)*g*gw*gw/((W-M)**2+gw*gw/4)*10},Ws=lin(MP+MPI+0.5,1600,400);
+ P1.axes(1070,1600,0,Math.max(...Ws.map(sig))*1.15).line(Ws,Ws.map(sig),C.a,3).line(Ws,Ws.map(sig).map(v=>v/3),C.r,2.5,[6,5]).vline(M,C.m,[3,4]).legend([['π⁺p (I = 3/2 only)',C.a],['π⁻p: 1/3 of it (Clebsch–Gordan)',C.r,[6,5]]],'right');
+ const d=W=>Math.atan2(Gw(W)/2,M-W)*180/Math.PI;P2.axes(1070,1600,0,180).line(Ws,Ws.map(d),C.a,3).hline(90,C.r,[6,5]).vline(M,C.m,[3,4]);
+ const k=pcm(M)/HBARC;setv('r1a',F(pcm(M),5)+' MeV/c  (λ̄ = '+F(1/k,4)+' fm)');setv('r1b',F(sig(M),5)+' mb  (= 4πg/k²)');setv('r1c',F(HBARC/G,4)+' fm/c  ⇒ τ = ħ/Γ = '+F(6.582119569e-22/G,4)+' s');setv('r1d','measured peak ≈ 200 mb at p_lab ≈ 300 MeV/c');
+ setv('py1',`import numpy as np
+
+hbarc, mp, mpi = 197.3269804, 938.27208816, 139.57039
+M, G, J = ${M}, ${G}, ${J}
+g = (2*J + 1)/((2*0 + 1)*(2*0.5 + 1))
+def pcm(W): return np.sqrt((W**2 - (mp + mpi)**2)*(W**2 - (mp - mpi)**2))/(2*W)
+def sigma(W):                                       # mb (1 fm^2 = 10 mb)
+    k = pcm(W)/hbarc
+    Gw = G*(pcm(W)/pcm(M))**3                       # P-wave energy-dependent width
+    return np.pi/k**2*g*Gw**2/((W - M)**2 + Gw**2/4)*10
+print("p* =", pcm(M), "MeV/c;  peak =", sigma(M), "mb")`);
+ window.CHECK1={pk:sig(M),p:pcm(M)}}
+bind(['i1M','i1G','i1J'],draw);LABS.t1=draw;})();
+
+/* ---------- 2. The Dalitz plot and the spin–parity of three-pion systems ---------- */
+(function(){
+const P1=Plot('c2a',{xlab:'m²(π⁺π⁰)  (GeV²)',ylab:'m²(π⁻π⁰)  (GeV²)',title:'Dalitz plot: phase space is uniform, structure comes from |M|²'});
+const P2=Plot('c2b',{xlab:'m(π⁺π⁻)  (MeV)',ylab:'events per bin',title:'Projection: invariant mass of the π⁺π⁻ pair'});
+const PAR={om:['ω(782) → π⁺π⁻π⁰',782.66],k:['K⁺ → π⁺π⁺π⁻ (pions as 139.6)',MK],x:['hypothetical X(1200) → 3π',1200]};let seed=2;
+function draw(){const C=Cs(),key=$('s2').value,me=$('s2b').value,M=PAR[key][1]/1000,m=MPI/1000,n=+$('i2n').value;setv('o2n',n);
+ const lo=(2*m)**2,hi=(M-m)**2,b=s1=>{const E2=s1/(2*Math.sqrt(s1)),E3=(M*M-s1-m*m)/(2*Math.sqrt(s1)),p2=Math.sqrt(Math.max(E2*E2-m*m,0)),p3=Math.sqrt(Math.max(E3*E3-m*m,0));return[(E2+E3)**2-(p2+p3)**2,(E2+E3)**2-(p2-p3)**2]};
+ const w=(s1,s2)=>{const s3=M*M+3*m*m-s1-s2;if(me==='ps')return 1;if(me==='v'){/* |p+ × p-|² in the parent frame */const E1=(M*M+m*m-s2)/(2*M),E2=(M*M+m*m-s1)/(2*M),q1=E1*E1-m*m,q2=E2*E2-m*m,E3=M-E1-E2,c=(E3*E3-m*m-q1-q2)/2;return Math.max(0,q1*q2-c*c)}
+  const bw=s=>1/((s-0.775*0.775)**2+(0.775*0.149)**2);return bw(s1)+bw(s2)+bw(s3)};
+ srand(seed);let wmax=0;for(let i=0;i<4000;i++){const s1=lo+(hi-lo)*rnd(),s2=lo+(hi-lo)*rnd(),[a,c]=b(s1);if(s2>=a&&s2<=c)wmax=Math.max(wmax,w(s1,s2))}
+ const ev=[];let tries=0;while(ev.length<n&&tries<2e6){tries++;const s1=lo+(hi-lo)*rnd(),s2=lo+(hi-lo)*rnd(),[a,c]=b(s1);if(s2<a||s2>c)continue;if(rnd()*wmax*1.05<w(s1,s2))ev.push([s1,s2])}
+ const S=lin(lo+1e-9,hi-1e-9,300),bl=S.map(b);P1.axes(lo*0.9,hi*1.03,lo*0.9,hi*1.03).dots(ev.map(e=>e[0]),ev.map(e=>e[1]),C.a,1.8).line(S.concat(S.slice().reverse()),bl.map(q=>q[0]).concat(bl.map(q=>q[1]).reverse()),C.r,2);
+ const m12=ev.map(e=>Math.sqrt(M*M+3*m*m-e[0]-e[1])*1000),H=hist(m12,2*MPI,(M-m)*1000,40);P2.axes(2*MPI,(M-m)*1000,0,Math.max(...H.h)*1.15).bars(H.c,H.h,H.w*0.9,C.fa);
+ setv('r2a',PAR[key][0]);setv('r2b',me==='ps'?'uniform density (J^P = 0⁻ like K → 3π)':me==='v'?'density vanishes on the boundary: J^P = 1⁻ (ω)':'three ρ bands (π π resonance)');setv('r2c',F(lo,4)+' to '+F(hi,4)+' GeV²');setv('r2d',ev.length+' events accepted');
+ setv('py2',`import numpy as np
+
+M, m = ${M}, ${m}                      # GeV
+lo, hi = (2*m)**2, (M - m)**2
+def bounds(s1):                                 # kinematic limits of s2 for given s1
+    E2 = s1/(2*np.sqrt(s1)); E3 = (M**2 - s1 - m**2)/(2*np.sqrt(s1))
+    p2, p3 = np.sqrt(max(E2**2 - m**2, 0)), np.sqrt(max(E3**2 - m**2, 0))
+    return (E2 + E3)**2 - (p2 + p3)**2, (E2 + E3)**2 - (p2 - p3)**2
+rng = np.random.default_rng(1); ev = []
+while len(ev) < ${n}:                           # uniform phase space by accept-reject
+    s1, s2 = lo + (hi - lo)*rng.random(2)
+    a, b = bounds(s1)
+    if a <= s2 <= b: ev.append((s1, s2))
+print(len(ev), "phase-space events")`);
+ window.CHECK2={n:ev.length,lo,hi}}
+bind(['s2','s2b','i2n'],draw);$('b2').onclick=()=>{seed++;draw()};LABS.t2=draw;})();
+
+/* ---------- 3. Vector and pseudoscalar mesons in the quark model ---------- */
+(function(){
+const P1=Plot('c3a',{xlab:'meson',ylab:'mass  (MeV)',title:'M = m₁ + m₂ + A (S₁·S₂)/(m₁m₂):  S₁·S₂ = −3/4 (0⁻) or +1/4 (1⁻)'});
+const P2=Plot('c3b',{xlab:'measured mass  (MeV)',ylab:'predicted mass  (MeV)',title:'Prediction against measurement'});
+const ME_=[['π',139.57,0,0,-0.75],['K',493.68,0,1,-0.75],['η',547.86,'eta',0,-0.75],['ρ',775.26,0,0,0.25],['ω',782.66,0,0,0.25],['K*',891.67,0,1,0.25],['φ',1019.46,1,1,0.25]];
+function draw(){const C=Cs(),mu=+$('i3u').value,ms=+$('i3s').value,A=+$('i3A').value;setv('o3u',mu+' MeV');setv('o3s',ms+' MeV');setv('o3A',A+' MeV');
+ const K=4*mu*mu*A,mq=f=>f?ms:mu,mass=(a,b,ss)=>mq(a)+mq(b)+K*ss/(mq(a)*mq(b));
+ const pr=ME_.map(x=>x[2]==='eta'?(2*mass(0,0,-0.75)+4*mass(1,1,-0.75))/6:mass(x[2],x[3],x[4]));
+ P1.axes(0.4,ME_.length+0.6,0,1200);ME_.forEach((x,i)=>{P1.bars([i+1-0.15],[x[1]],0.28,C.a).bars([i+1+0.15],[pr[i]],0.28,C.t).text(x[0],i+1,Math.max(x[1],pr[i])+40,C.ink,'center')});P1.legend([['measured',C.a,null,'bar'],['quark model',C.t,null,'bar']],'left');
+ P2.axes(0,1200,0,1200).line([0,1200],[0,1200],C.m,1.5,[4,4]).dots(ME_.map(x=>x[1]),pr,C.r,8);ME_.forEach((x,i)=>P2.text(x[0],x[1]+20,pr[i]-15,C.ink));
+ const rms=Math.sqrt(pr.reduce((s,v,i)=>s+(v-ME_[i][1])**2,0)/pr.length);setv('r3a',ME_.map((x,i)=>x[0]+' '+F(pr[i],4)).join(' ,  '));setv('r3b',F(rms,3)+' MeV');setv('r3c',F(pr[3]-pr[0],4)+' MeV  (ρ − π hyperfine splitting = 4A)');setv('r3d','η = (uū + dd̄ − 2ss̄)/√6 (ideal octet; mixing neglected)');
+ setv('py3',`mu, ms, A = ${mu}, ${ms}, ${A}          # MeV (constituent masses; A = (2 m_u)^2 x ${A} MeV)
+K = 4*mu**2*A
+M = lambda m1, m2, ss: m1 + m2 + K*ss/(m1*m2)   # ss = S1.S2 = -3/4 (pseudoscalar), +1/4 (vector)
+print("pi", M(mu, mu, -.75), "K", M(mu, ms, -.75), "rho", M(mu, mu, .25), "K*", M(mu, ms, .25), "phi", M(ms, ms, .25))
+print("eta", (2*M(mu, mu, -.75) + 4*M(ms, ms, -.75))/6)`);
+ window.CHECK3={pr,rms}}
+bind(['i3u','i3s','i3A'],draw);LABS.t3=draw;})();
+
+/* ---------- 4. Baryons: masses and magnetic moments ---------- */
+(function(){
+const P1=Plot('c4a',{xlab:'baryon',ylab:'mass  (MeV)',title:'M = Σm_i + A′ Σ_{i<j} (S_i·S_j)/(m_i m_j),  m_u = 363, m_s = 538 MeV, A′ = (2m_u)² × 50 MeV'});
+const P2=Plot('c4b',{xlab:'measured μ  (nuclear magnetons)',ylab:'quark-model μ  (nuclear magnetons)',title:'Magnetic moments:  μ_p = (4μ_u − μ_d)/3,  μ_q = (e_q/e)(m_p/m_q) μ_N'});
+const BM=[['N',938.9],['Λ',1115.68],['Σ',1193.15],['Ξ',1318.3],['Δ',1232],['Σ*',1384.6],['Ξ*',1533.4],['Ω',1672.45]];
+const MOM=[['p',2.7928,'(4*u-d)/3'],['n',-1.9130,'(4*d-u)/3'],['Λ',-0.613,'s'],['Σ⁺',2.458,'(4*u-s)/3'],['Σ⁻',-1.160,'(4*d-s)/3'],['Ξ⁰',-1.250,'(4*s-u)/3'],['Ξ⁻',-0.6507,'(4*s-d)/3'],['Ω⁻',-2.02,'3*s']];
+function draw(){const C=Cs(),mu=+$('i4u').value,ms=+$('i4s').value;setv('o4u',mu+' MeV');setv('o4s',ms+' MeV');
+ const r=363/538;/* masses with Griffiths' constituent masses 363/538 */const pr=[1089-150,726+538-150,1264+50-200*r,363+1076+200*r*r/4-200*r,1089+150,1264+50+100*r,363+1076+50*r*r+100*r,1614+150*r*r];
+ P1.axes(0.4,BM.length+0.6,0,1900);BM.forEach((x,i)=>{P1.bars([i+1-0.15],[x[1]],0.28,C.a).bars([i+1+0.15],[pr[i]],0.28,C.t).text(x[0],i+1,Math.max(x[1],pr[i])+50,C.ink,'center')});P1.legend([['measured',C.a,null,'bar'],['quark model',C.t,null,'bar']],'left');
+ const u=2/3*MP/mu,d=-1/3*MP/mu,s=-1/3*MP/ms,ev=f=>Function('u','d','s','return '+f)(u,d,s),pm=MOM.map(x=>ev(x[2]));
+ P2.axes(-2.6,3.2,-2.6,3.2).line([-2.6,3.2],[-2.6,3.2],C.m,1.5,[4,4]).dots(MOM.map(x=>x[1]),pm,C.r,8);MOM.forEach((x,i)=>P2.text(x[0],x[1]+0.08,pm[i]-0.05,C.ink));
+ setv('r4a',BM.map((x,i)=>x[0]+' '+F(pr[i],4)).join(' ,  '));setv('r4b',F(pm[0],4)+' (p),  '+F(pm[1],4)+' (n)');setv('r4c',F(pm[1]/pm[0],4)+'  (SU(6): −2/3;  measured −0.685)');setv('r4d','decuplet spacing ≈ 150 MeV per strange quark: Gell-Mann predicted the Ω⁻ near 1680 MeV');
+ setv('py4',`mp, mu, ms = 938.272, ${mu}, ${ms}          # MeV
+u, d, s = 2/3*mp/mu, -1/3*mp/mu, -1/3*mp/ms   # quark moments in nuclear magnetons
+moments = {"p": (4*u - d)/3, "n": (4*d - u)/3, "Lambda": s, "Sigma+": (4*u - s)/3,
+           "Sigma-": (4*d - s)/3, "Xi0": (4*s - u)/3, "Xi-": (4*s - d)/3, "Omega-": 3*s}
+for k, v in moments.items(): print(k, round(v, 3))
+print("mu_n/mu_p =", moments["n"]/moments["p"])`);
+ window.CHECK4={pr,mp:pm[0],mn:pm[1]}}
+bind(['i4u','i4s'],draw);LABS.t4=draw;})();
+
+/* ---------- 5. Charm and the third generation: quarkonium ---------- */
+(function(){
+const P1=Plot('c5a',{xlab:'radius  r  (fm)',ylab:'energy  (GeV)',title:'Cornell potential  V(r) = −κ/r + r/a²  with the S-wave levels'});
+const P2=Plot('c5b',{xlab:'state',ylab:'M(2S) − M(1S)  (MeV)',title:'2S − 1S splitting: nearly the same for charmonium and bottomonium'});
+function lev(mq,ka,a){const mu=mq/2,N=900,R=25,h=R/(N+1),d=[],e=[];for(let i=0;i<N;i++){const r=(i+1)*h;d.push(1/(mu*h*h)-ka/r+r/(a*a));if(i<N-1)e.push(-1/(2*mu*h*h))}const o=triEig(d,e,3);return{E:o.vals,u:o.vecs,h}}
+function draw(){const C=Cs(),ka=+$('i5k').value,a=+$('i5a').value,mc=+$('i5c').value,mb=+$('i5b').value;setv('o5k',F(ka,3));setv('o5a',F(a,3)+' GeV⁻¹');setv('o5c',F(mc,3)+' GeV');setv('o5b',F(mb,3)+' GeV');
+ const c=lev(mc,ka,a),bq=lev(mb,ka,a),fm=0.1973269804,rs=lin(0.02,1.6,300);
+ P1.axes(0,1.6,-1.2,2).line(rs,rs.map(r=>-ka/(r/fm)+(r/fm)/(a*a)),C.ink,3);c.E.forEach((E,k)=>P1.hline(E,C.a,k?[6,5]:[],2));bq.E.forEach((E,k)=>P1.hline(E,C.r,k?[6,5]:[],2));P1.legend([['V(r)',C.ink],['c c̄ levels',C.a],['b b̄ levels',C.r]],'right');
+ const dc=(c.E[1]-c.E[0])*1000,db=(bq.E[1]-bq.E[0])*1000;P2.axes(0.4,4.6,0,800);[[dc,'cc̄ model',C.a],[589.2,'ψ(2S) − J/ψ',C.fa],[db,'bb̄ model',C.r],[563.0,'Υ(2S) − Υ(1S)',C.ft]].forEach((q,i)=>P2.bars([i+1],[q[0]],0.55,q[2]).text(q[1]+': '+F(q[0],4),i+1,q[0]+25,C.ink,'center'));
+ setv('r5a',F(dc,4)+' MeV (model),  589.2 MeV (measured)');setv('r5b',F(db,4)+' MeV (model),  563.0 MeV (measured)');setv('r5c','1S: '+F(2*mc+c.E[0],4)+' GeV (cc̄),  '+F(2*mb+bq.E[0],4)+' GeV (bb̄)');setv('r5d','J/ψ 3.0969, Υ(1S) 9.4603 GeV: the third generation (b, t, τ, ν_τ)');
+ setv('py5',`import numpy as np
+from scipy.linalg import eigh_tridiagonal
+
+kappa, a = ${ka}, ${a}                     # Cornell potential (GeV units, r in 1/GeV)
+def levels(mq, N=900, R=25.0):
+    mu = mq/2; h = R/(N + 1); r = h*np.arange(1, N + 1)
+    d = 1/(mu*h**2) - kappa/r + r/a**2      # -u''/(2 mu) + V u = E u
+    e = np.full(N - 1, -1/(2*mu*h**2))
+    return eigh_tridiagonal(d, e, select="i", select_range=(0, 1))[0]
+for name, m in [("charm", ${mc}), ("bottom", ${mb})]:
+    E = levels(m); print(name, "2S - 1S =", (E[1] - E[0])*1000, "MeV")`);
+ window.CHECK5={dc,db}}
+bind(['i5k','i5a','i5c','i5b'],draw);LABS.t5=draw;})();
+
+/* ---------- 6. The Standard Model ---------- */
+(function(){
+const P1=Plot('c6a',{xlab:'centre-of-mass energy  √s  (GeV)',ylab:'R = σ(e⁺e⁻ → hadrons)/σ(e⁺e⁻ → μ⁺μ⁻)',title:'R = N_c Σ e_q² (1 + α_s/π): evidence for three colours'});
+const P2=Plot('c6b',{xlab:'sin²θ_W',ylab:'mass  (GeV)',title:'Electroweak theory:  M_W = (πα/√2 G_F)^{1/2}/sin θ_W ,  M_Z = M_W/cos θ_W'});
+function draw(){const C=Cs(),Nc=+$('i6N').value,sw=+$('i6w').value;setv('o6N',Nc);setv('o6w',F(sw,4));
+ const as=Q=>12*Math.PI/((33-2*(Q<3.7?3:Q<10.6?4:5))*Math.log(Q*Q/0.04)),R=(Q,n)=>{let s=2/3;if(Q>3.73)s+=4/9;if(Q>10.56)s+=1/9;return n*s*(1+as(Q)/Math.PI)},Qs=lin(2,40,500);
+ P1.axes(2,40,0,6).line(Qs,Qs.map(Q=>R(Q,3)),C.a,3).line(Qs,Qs.map(Q=>R(Q,1)),C.m,2,[6,5]).line(Qs,Qs.map(Q=>R(Q,Nc)),C.r,2.5,[3,4]).legend([['N_c = 3',C.a],['N_c = 1',C.m,[6,5]],['N_c = '+Nc,C.r,[3,4]]],'left');
+ const A=Math.sqrt(Math.PI*(1/128)/(Math.SQRT2*1.1663788e-5)),ss=lin(0.15,0.35,200);P2.axes(0.15,0.35,60,120).line(ss,ss.map(x=>A/Math.sqrt(x)),C.a,3).line(ss,ss.map(x=>A/Math.sqrt(x*(1-x))),C.r,3).hline(80.369,C.a,[6,5],1.5).hline(91.1876,C.r,[6,5],1.5).vline(sw,C.m,[3,4]).legend([['M_W',C.a],['M_Z',C.r],['measured (dashed)',C.m,[6,5]]],'right');
+ setv('r6a',F(R(5,3),4)+' at 5 GeV,  '+F(R(30,3),4)+' at 30 GeV (N_c = 3)');setv('r6b',F(as(30),3)+' at 30 GeV');setv('r6c','M_W = '+F(A/Math.sqrt(sw),5)+' GeV,  M_Z = '+F(A/Math.sqrt(sw*(1-sw)),5)+' GeV');setv('r6d','measured: 80.369, 91.188 GeV;  6 quarks, 6 leptons, γ, W, Z, g, H');
+ setv('py6',`import numpy as np
+
+alpha, GF, s2w = 1/128, 1.1663788e-5, ${sw}          # alpha(M_Z), GeV^-2
+A = np.sqrt(np.pi*alpha/(np.sqrt(2)*GF))             # = 37.3 GeV
+MW = A/np.sqrt(s2w); MZ = MW/np.sqrt(1 - s2w)
+print("M_W =", MW, "GeV  M_Z =", MZ, "GeV")
+eq2 = {"u": 4/9, "d": 1/9, "s": 1/9, "c": 4/9, "b": 1/9}
+print("R (u,d,s) =", 3*(4/9 + 1/9 + 1/9), "  R (+c) =", 3*(4/9 + 1/9 + 1/9 + 4/9), "  R (+b) =", 3*sum(eq2.values()))`);
+ window.CHECK6={MW:A/Math.sqrt(sw),MZ:A/Math.sqrt(sw*(1-sw)),R5:R(5,3)}}
+bind(['i6N','i6w'],draw);LABS.t6=draw;})();
+
+initTabs();
+})();
+</script><script>(function(){document.documentElement.classList.add("vl-solo");function s(){try{parent.postMessage({__vlh:Math.ceil(document.body.getBoundingClientRect().height+24),id:"f2"},"*")}catch(e){}}addEventListener("load",s);addEventListener("click",function(){setTimeout(s,50);setTimeout(s,400)},true);if(window.ResizeObserver)new ResizeObserver(s).observe(document.body||document.documentElement);setInterval(s,1200);s();})()</script><script src="/assets/report.js" defer></script>
+</body></html>

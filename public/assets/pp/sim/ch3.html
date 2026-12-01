@@ -1,0 +1,281 @@
+<!DOCTYPE html>
+<html lang="en" dir="ltr"><head><meta charset="utf-8"><script src="../../typo.js"></script>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Symmetries · Particle Physics</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Arabic:wght@400;500;700&display=swap">
+<style>:root{--bg:#F5F6FA;--panel:#FFFFFF;--ink:#0B0F1A;--muted:#525A6E;--line:#D8DCE6;--a:#1D5FA8;--t:#E07A14;--r:#C2185B;--p:#2E7D32;--plot:#FCFCFE;--grid:#E6E9F0;--chip:#ECEFF6;--fa:rgba(29,95,168,.22);--ft:rgba(224,122,20,.22);--hd:#0B0F1A;--hdk:#FF4D6D}.py{margin-top:12px;border:1px solid var(--line);border-radius:10px;background:var(--chip)}.py summary{cursor:pointer;padding:7px 10px;font-size:14px;color:var(--ink);font-weight:bold}.py pre{margin:0;padding:10px 12px;background:#101820;color:#E6EDF3;font:12.5px/1.45 Consolas,"Courier New",monospace;border-radius:0 0 10px 10px;overflow-x:auto;white-space:pre;direction:ltr;text-align:left;max-height:420px}
+@media (prefers-color-scheme: dark){:root{--bg:#090C15;--panel:#111626;--ink:#E7EAF2;--muted:#9EA6BC;--line:#222A40;--a:#4CC9F0;--t:#FFB347;--r:#FF4D6D;--p:#7BD389;--plot:#0D1220;--grid:#1A2135;--chip:#151C2E;--fa:rgba(76,201,240,.25);--ft:rgba(255,179,71,.25);--hd:#05070D}}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:Calibri,'Segoe UI',Arial,sans-serif;line-height:1.55}
+header.top{background:var(--hd);color:#F2F4F3;padding:14px 18px;border-bottom:3px solid var(--hdk)}
+header.top small{color:var(--hdk);font-weight:bold;letter-spacing:.5px}
+header.top h1{margin:4px 0 2px;font-family:Cambria,Georgia,serif;font-size:23px;font-weight:normal}
+header.top p{margin:0;color:#C9CED3;font-size:15px;max-width:80ch}
+.wrap{max-width:1120px;margin:0 auto;padding:14px 16px 26px}
+.tabs{display:flex;gap:6px;flex-wrap:wrap;margin:4px 0 12px}
+.tabs button{font:inherit;font-size:15px;border:1px solid var(--line);background:var(--panel);color:var(--ink);padding:7px 14px;border-radius:999px;cursor:pointer}
+.tabs button[aria-selected="true"]{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+button:focus-visible,input:focus-visible,select:focus-visible{outline:3px solid var(--t);outline-offset:2px}
+.lab{display:none}
+.lab.on{display:grid;grid-template-columns:minmax(0,1fr) 320px;gap:14px}
+@media (max-width:860px){.lab.on{grid-template-columns:1fr}}
+.plots canvas{width:100%;height:auto;display:block;border:1px solid var(--line);border-radius:10px;margin-bottom:10px;background:var(--plot)}
+.ctrl{background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:12px 14px;align-self:start}
+.ctrl label{display:flex;justify-content:space-between;gap:8px;font-size:14px;color:var(--muted);margin-top:10px}
+.ctrl label b{color:var(--ink);font-family:Cambria,Georgia,serif;font-weight:normal;font-size:16px;white-space:nowrap}
+input[type=range]{width:100%;accent-color:var(--a)}
+select{font:inherit;font-size:14px;padding:4px 6px;border:1px solid var(--line);border-radius:6px;background:var(--panel);color:var(--ink);max-width:100%}
+.btn{font:inherit;font-size:14px;border:1px solid var(--a);background:var(--panel);color:var(--a);border-radius:8px;padding:6px 12px;cursor:pointer;margin:10px 6px 0 0}
+.btn.main{background:var(--a);color:#fff}
+.eq{font-family:Cambria,'STIX Two Text',Georgia,serif;background:var(--chip);border-radius:8px;padding:8px 10px;text-align:center;line-height:1.7;font-size:16px}
+.ro{display:grid;grid-template-columns:1fr;gap:5px;margin-top:12px}
+.ro div{background:var(--chip);border-radius:8px;padding:5px 9px;display:flex;justify-content:space-between;gap:8px;align-items:baseline}
+.ro span{font-size:13px;color:var(--muted)}.ro b{font-family:Cambria,Georgia,serif;font-weight:normal;font-size:16px;text-align:right}
+.ar{direction:rtl;text-align:right;background:var(--chip);border-right:4px solid var(--t);border-radius:8px;padding:9px 11px;margin-top:12px;font-family:'IBM Plex Sans Arabic',Tahoma,Arial,sans-serif;font-size:14.5px;line-height:1.8}
+.task{font-size:14px;color:var(--muted);border-top:1px solid var(--line);margin-top:12px;padding-top:8px}.task b{color:var(--a)}
+footer{text-align:center;color:var(--muted);font-size:12.5px;padding:4px 0 14px}
+.plots canvas[width="600"]{max-width:520px;margin:0 auto 10px}
+.sq{width:100%;height:auto;border-radius:8px;display:block;margin-top:10px;border:1px solid var(--line)}</style><style id="vlMobCss">
+#vlFS{position:fixed;top:8px;right:8px;z-index:9999;background:#14284b;color:#fff;border:1px solid #fff6;
+  border-radius:8px;padding:5px 10px;font:600 13px system-ui,Tahoma,sans-serif;cursor:pointer;opacity:.9;box-shadow:0 2px 8px #0004}
+#vlFS:hover{opacity:1}
+html.vl-solo #vlFS,html.vl-solo #vlLaunch{display:none!important}
+#vlLaunch{display:none}
+@media (max-width:600px){
+  html.vl-framed #vlLaunch{display:block;margin:10px;padding:14px;border-radius:14px;text-align:center;
+    background:linear-gradient(135deg,#14284b,#1f4e8c);color:#fff;font-family:system-ui,Tahoma,sans-serif}
+  #vlLaunch b{display:block;font-size:17px;margin-bottom:4px}
+  #vlLaunch p{margin:0 0 10px;font-size:13px;color:#d3e0f2}
+  #vlLaunch button{width:100%;padding:12px;border:0;border-radius:10px;background:#e8742a;color:#fff;font:700 16px system-ui,Tahoma,sans-serif}
+  #vlLaunch small{display:block;margin-top:8px;color:#d3e0f2}
+  html.vl-framed #vlFS{display:none}
+  /* compact layout */
+  body{font-size:15px;line-height:1.6}
+  header{padding:12px 10px 8px!important}
+  h1{font-size:20px!important}
+  h2{font-size:18px} h3{font-size:16px}
+  .wrap,.container,main{padding:8px!important}
+  .card,section,.panel{padding:10px!important}
+  .grid,.row,.cols{grid-template-columns:1fr!important;flex-direction:column}
+  nav button{flex:1 1 45%!important;padding:7px 4px!important;font-size:13px!important}
+  canvas,svg,img,video{max-width:100%!important;height:auto!important}
+  table{display:block;overflow-x:auto;font-size:13px!important}
+  input,select,button{font-size:15px}
+  .eq.big{font-size:17px!important}
+}
+</style>
+<script id="vlGA" async src="https://www.googletagmanager.com/gtag/js?id=G-7Z27Z6GK0C"></script>
+<script id="vlGAcfg">window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments)}gtag("js",new Date());(function(){var t=(document.title||"lab").trim(),solo=!!window.__vlSolo;gtag("config","G-7Z27Z6GK0C",{page_title:"Lab: "+t,page_location:location.href.split("#")[0],cookie_flags:"SameSite=None;Secure"});document.addEventListener("click",function(e){var b=e.target&&e.target.closest&&e.target.closest("button,[role=tab]");if(b)gtag("event","lab_click",{lab:t,control:(b.textContent||"").trim().slice(0,40)})},true);})();</script>
+</head><body>
+<header class="top"><small>PARTICLE PHYSICS 203676-3 · CHAPTER 3</small><h1>Interactive lab · Symmetries</h1><p>Parity · C, T and CP · charged pion decay · quark flavours and baryon number · isospin · G-parity.</p></header>
+<div class="wrap"><nav class="tabs" role="tablist" aria-label="Simulators"><button role="tab" aria-selected="true" data-t="t1">1. Parity and its violation</button><button role="tab" aria-selected="false" data-t="t2">2. C, T and CP: neutral kaons</button><button role="tab" aria-selected="false" data-t="t3">3. Charged pion decay</button><button role="tab" aria-selected="false" data-t="t4">4. Quark flavours, baryon number and Gell-Mann–Nishijima</button><button role="tab" aria-selected="false" data-t="t5">5. Isospin: the sum of two isospins</button><button role="tab" aria-selected="false" data-t="t6">6. G-parity</button></nav>
+<section class="lab on" id="t1" role="tabpanel"><div class="plots"><canvas id="c1a" width="1000" height="360" aria-label="Angular distribution"></canvas><canvas id="c1b" width="1000" height="330" aria-label="Asymmetry"></canvas></div><div class="ctrl"><div class="eq">P: r → −r ,  p → −p ,  J → J  ⇒  J·p changes sign<br>W(θ) = 1 + A P (v/c) cos θ ,  A ≠ 0 means parity violation</div><label><span>Nuclear polarization P</span> <b id="o1P"></b></label><input type="range" id="i1P" min="0" max="1" step="0.01" value="0.6" aria-label="Nuclear polarization P"><label><span>Electron speed v/c</span> <b id="o1v"></b></label><input type="range" id="i1v" min="0" max="1" step="0.01" value="0.8" aria-label="Electron speed v/c"><button class="btn" id="b1">New Monte Carlo sample</button><details class="py"><summary>Python code for this simulator</summary><pre id="py1"></pre></details><div class="ro"><div><span>theoretical asymmetry</span><b id="r1a">—</b></div><div><span>Monte Carlo asymmetry</span><b id="r1b">—</b></div><div><span>observation</span><b id="r1c">—</b></div><div><span>parity of the pion</span><b id="r1d">—</b></div></div><div class="ar">كان يُعتقد أن قوانين الطبيعة لا تتغير بالانعكاس المرآتي، لكن تجربة وو عام 1957 أظهرت أن إلكترونات تحلل الكوبالت 60 المستقطب تنطلق مفضلة اتجاهًا معاكسًا لدوران النواة، فالقوة الضعيفة تنتهك الندية.</div><div class="task"><b>Try:</b> (1) What asymmetry would parity conservation require? (2) How does polarization change the result? (3) How was the pion parity found?</div></div></section><section class="lab" id="t2" role="tabpanel"><div class="plots"><canvas id="c2a" width="1000" height="370" aria-label="Decay rate to π⁺π⁻"></canvas><canvas id="c2b" width="1000" height="330" aria-label="Asymmetry"></canvas></div><div class="ctrl"><div class="eq">K<sub>S</sub> ≈ K₁ (CP = +1) → ππ ,  K<sub>L</sub> ≈ K₂ (CP = −1) → 3π<br>η₊₋ = A(K<sub>L</sub> → π⁺π⁻)/A(K<sub>S</sub> → π⁺π⁻) ≈ 2.23×10⁻³ e<sup>i43°</sup></div><label><span>|η₊₋| (10⁻³)</span> <b id="o2e"></b></label><input type="range" id="i2e" min="0" max="10" step="0.01" value="2.232" aria-label="|η₊₋| (10⁻³)"><label><span>Phase φ (degrees)</span> <b id="o2f"></b></label><input type="range" id="i2f" min="0" max="180" step="1" value="43" aria-label="Phase φ (degrees)"><details class="py"><summary>Python code for this simulator</summary><pre id="py2"></pre></details><div class="ro"><div><span>kaon parameters</span><b id="r2a">—</b></div><div><span>interference region</span><b id="r2b">—</b></div><div><span>CP violation</span><b id="r2c">—</b></div><div><span>CPT</span><b id="r2d">—</b></div></div><div class="ar">يتكون الكاون المتعادل من حالتين مختلفتين في العمر. ولو كانت CP محفوظة لما تحلل الكاون طويل العمر إلى بيونين، لكن هذا التحلل لوحظ عام 1964، ويظهر التداخل بين المسارين في معدل التحلل.</div><div class="task"><b>Try:</b> (1) Set |η| = 0: what disappears? (2) Where is the interference largest? (3) Why must CP violation imply T violation?</div></div></section><section class="lab" id="t3" role="tabpanel"><div class="plots"><canvas id="c3a" width="1000" height="360" aria-label="Decay rate against lepton mass"></canvas><canvas id="c3b" width="1000" height="330" aria-label="Lepton momenta"></canvas></div><div class="ctrl"><div class="eq">Γ(π → ℓν) ∝ m<sub>ℓ</sub>² (m<sub>π</sub>² − m<sub>ℓ</sub>²)²<br>R = Γ(eν)/Γ(μν) = (m<sub>e</sub>/m<sub>μ</sub>)² [(m<sub>π</sub>² − m<sub>e</sub>²)/(m<sub>π</sub>² − m<sub>μ</sub>²)]² = 1.28×10⁻⁴</div><label><span>Hypothetical lepton mass (MeV)</span> <b id="o3m"></b></label><input type="range" id="i3m" min="0" max="139" step="0.5" value="50" aria-label="Hypothetical lepton mass (MeV)"><details class="py"><summary>Python code for this simulator</summary><pre id="py3"></pre></details><div class="ro"><div><span>R tree level</span><b id="r3a">—</b></div><div><span>measured</span><b id="r3b">—</b></div><div><span>momenta</span><b id="r3c">—</b></div><div><span>phase space only</span><b id="r3d">—</b></div></div><div class="ar">يتحلل البيون المشحون غالبًا إلى ميون رغم أن التحلل إلى إلكترون يتيح طاقة أكبر. والسبب أن القوة الضعيفة تنتج لبتونات يسارية، فيجب أن ينقلب اتجاه المغزل، وهذا يتناسب مع مربع كتلة اللبتون.</div><div class="task"><b>Try:</b> (1) Compute R. (2) Why would a massless lepton never be produced? (3) What lepton mass gives the largest rate?</div></div></section><section class="lab" id="t4" role="tabpanel"><div class="plots"><canvas id="c4a" width="1000" height="380" aria-label="Weight diagram"></canvas><canvas id="c4b" width="1000" height="330" aria-label="Charge check"></canvas></div><div class="ctrl"><div class="eq">Q = I₃ + Y/2 ,  Y = B + S<br>quarks: u (I₃ = +½), d (I₃ = −½), s (S = −1) ,  B = ⅓ per quark</div><label for="s4"><span>Multiplet</span></label><select id="s4"><option value="oc" selected>baryon octet 1/2⁺</option><option value="ps">pseudoscalar mesons 0⁻</option><option value="de">baryon decuplet 3/2⁺</option></select><details class="py"><summary>Python code for this simulator</summary><pre id="py4"></pre></details><div class="ro"><div><span>multiplet</span><b id="r4a">—</b></div><div><span>relation</span><b id="r4b">—</b></div><div><span>baryon number</span><b id="r4c">—</b></div><div><span>flavours</span><b id="r4d">—</b></div></div><div class="ar">ترتب الهادرونات في مخططات بحسب مكون الآيزوسبين الثالث وفوق الشحنة، وتربطهما بالشحنة علاقة جيلمان ونيشيجيما. وقد قاد هذا الترتيب إلى فكرة الكواركات ذات النكهات المختلفة.</div><div class="task"><b>Try:</b> (1) Verify Q for Ξ⁻ and K⁰. (2) Why does the decuplet have a single Ω⁻? (3) Which quantum numbers does the weak interaction change?</div></div></section><section class="lab" id="t5" role="tabpanel"><div class="plots"><canvas id="c5a" width="1000" height="360" aria-label="π N cross sections"></canvas><canvas id="c5b" width="1000" height="340" aria-label="Total cross-section ratio"></canvas></div><div class="ctrl"><div class="eq">|1,−1⟩ ⊗ |½,½⟩ = √(1/3)|3/2,−½⟩ − √(2/3)|½,−½⟩<br>σ(π⁺p) : σ(π⁻p → π⁻p) : σ(π⁻p → π⁰n) = 9 : 1 : 2  when A₁/₂ = 0</div><label><span>|A₁/₂/A₃/₂|</span> <b id="o5r"></b></label><input type="range" id="i5r" min="0" max="3" step="0.01" value="0" aria-label="|A₁/₂/A₃/₂|"><label><span>Relative phase (degrees)</span> <b id="o5f"></b></label><input type="range" id="i5f" min="0" max="180" step="1" value="0" aria-label="Relative phase (degrees)"><details class="py"><summary>Python code for this simulator</summary><pre id="py5"></pre></details><div class="ro"><div><span>Clebsch–Gordan</span><b id="r5a">—</b></div><div><span>elastic : charge exchange</span><b id="r5b">—</b></div><div><span>σ<sub>tot</sub>(π⁻p)/σ(π⁺p)</span><b id="r5c">—</b></div><div><span>at the Δ</span><b id="r5d">—</b></div></div><div class="ar">القوة الشديدة لا تميز بين البروتون والنيوترون، فيُعامل الاثنان كحالتين لجسيم واحد ذي آيزوسبين نصف. ويحدد جمع الآيزوسبين بمعاملات كليبش–جوردن نسب المقاطع العرضية لتشتت البيونات على النيوكليونات.</div><div class="task"><b>Try:</b> (1) Verify the 9 : 1 : 2 ratios. (2) What ratio would A₃/₂ = 0 give? (3) Why is σ<sub>tot</sub>(π⁻p) one third of σ(π⁺p) at the Δ?</div></div></section><section class="lab" id="t6" role="tabpanel"><div class="plots"><canvas id="c6a" width="1000" height="360" aria-label="Branching fractions"></canvas><canvas id="c6b" width="1000" height="320" aria-label="G of n pions"></canvas></div><div class="ctrl"><div class="eq">G = C e<sup>iπI₂</sup> ,  G = C(−1)<sup>I</sup> for neutral members<br>G(π) = −1  ⇒  G(nπ) = (−1)ⁿ</div><label for="s6"><span>Meson</span></label><select id="s6"><option value="om" selected>ω(782)</option><option value="eta">η(548)</option><option value="rho">ρ(770)</option><option value="phi">φ(1020)</option></select><details class="py"><summary>Python code for this simulator</summary><pre id="py6"></pre></details><div class="ro"><div><span>meson</span><b id="r6a">—</b></div><div><span>rule</span><b id="r6b">—</b></div><div><span>exception</span><b id="r6c">—</b></div><div><span>conservation</span><b id="r6d">—</b></div></div><div class="ar">التماثل G يجمع مرافقة الشحنة مع دوران في فضاء الآيزوسبين، وتحفظه القوة الشديدة. فالبيون G = −1، وتتحلل الميزونات ذات G الموجبة إلى عدد زوجي من البيونات وذات G السالبة إلى عدد فردي.</div><div class="task"><b>Try:</b> (1) Why does ω decay to 3π and ρ to 2π? (2) Why is the η so narrow? (3) Is G-parity conserved in electromagnetic decays?</div></div></section></div>
+<footer>Built with AI under the supervision of Prof. Najm Al-Hosiny · Physics Department, Taif University</footer>
+<script>
+(function(){
+const $=id=>document.getElementById(id);
+const css=n=>getComputedStyle(document.documentElement).getPropertyValue(n).trim();
+const Cs=()=>({ink:css('--ink'),a:css('--a'),t:css('--t'),r:css('--r'),p:css('--p'),m:css('--muted'),g:css('--grid'),bg:css('--plot'),line:css('--line'),fa:css('--fa'),ft:css('--ft')});
+const K={kB:1.380649e-23,h:6.62607015e-34,c:299792458,e:1.602176634e-19,u:1.66053906660e-27,me:9.1093837015e-31,muB:9.2740100783e-24,mu0:1.25663706212e-6,NA:6.02214076e23,R:8.314462618};K.hb=K.h/2/Math.PI;
+const Z32=2.6123753486854883,Z52=1.3414872572509171,Z12=-1.4603545088095868,Zm12=-0.20788622497735457,Zm32=-0.025485201889833036,Zm52=0.008516928777551,Z3=1.2020569031595942;
+function niceStep(r){const p=Math.pow(10,Math.floor(Math.log10(r)));const f=r/p;return (f<1.5?1:f<3?2:f<7?5:10)*p}
+function tk(v){const a=Math.abs(v);if(v===0)return'0';if(a>=1e4||a<1e-3)return v.toExponential(0);return String(+v.toPrecision(4))}
+/* number for read-outs: plain, or a×10^n (typo.js draws the exponent) */
+function F(v,d){d=d||3;if(v===undefined||v===null||isNaN(v))return'—';if(!isFinite(v))return'∞';const a=Math.abs(v);if(v===0)return'0';if(a>=1e5||a<1e-3){const e=Math.floor(Math.log10(a));let m=v/Math.pow(10,e);m=+m.toPrecision(d);return(m===1?'':m===-1?'−':String(m).replace('-','−')+'×')+'10^'+e}return String(+v.toPrecision(d)).replace('-','−')}
+function Plot(id,o){const cv=$(id),c=cv.getContext('2d'),W=cv.width,H=cv.height,L=o.left||96,R=24,T=44,B=66;const P={c,W,H,o,L,R,T,B};
+ P.axes=function(x0,x1,y0,y1){const C=Cs();P.C=C;if(P.clipped){c.restore();P.clipped=false}Object.assign(P,{x0,x1,y0,y1});
+  c.clearRect(0,0,W,H);c.fillStyle=C.bg;c.fillRect(0,0,W,H);const lx=o.xlog,ly=o.ylog,f=(v,l)=>l?Math.log10(Math.max(v,1e-300)):v;
+  P.X=x=>L+(f(x,lx)-f(x0,lx))/(f(x1,lx)-f(x0,lx))*(W-L-R);P.Y=y=>H-B-(f(y,ly)-f(y0,ly))/(f(y1,ly)-f(y0,ly))*(H-B-T);
+  c.font='21px Calibri,Arial,sans-serif';c.lineWidth=1;
+  const ticks=(a,b,log)=>{const t=[];if(log){for(let e=Math.ceil(Math.log10(a)-1e-9);e<=Math.log10(b)+1e-9;e++)t.push(Math.pow(10,e));return t.length>7?t.filter((v,i)=>i%2==0):t}const s=niceStep((b-a)/6);for(let v=Math.ceil(a/s-1e-9)*s;v<=b+s*1e-6;v+=s)t.push(Math.abs(v)<s*1e-9?0:v);return t};
+  const lab=(v,log)=>log?'10^'+Math.round(Math.log10(v)):tk(v);
+  ticks(x0,x1,lx).forEach(v=>{const X=P.X(v);c.strokeStyle=C.g;c.beginPath();c.moveTo(X,T);c.lineTo(X,H-B);c.stroke();c.fillStyle=C.m;c.textAlign='center';c.fillText(lab(v,lx),X,H-B+26)});
+  ticks(y0,y1,ly).forEach(v=>{const Y=P.Y(v);c.strokeStyle=C.g;c.beginPath();c.moveTo(L,Y);c.lineTo(W-R,Y);c.stroke();c.fillStyle=C.m;c.textAlign='right';c.fillText(lab(v,ly),L-8,Y+7)});
+  c.strokeStyle=C.ink;c.lineWidth=1.5;c.beginPath();c.moveTo(L,T);c.lineTo(L,H-B);c.lineTo(W-R,H-B);c.stroke();
+  if(!ly&&y0<0&&y1>0){c.strokeStyle=C.m;c.beginPath();c.moveTo(L,P.Y(0));c.lineTo(W-R,P.Y(0));c.stroke()}
+  c.fillStyle=C.ink;c.textAlign='center';c.fillText(o.xlab||'',L+(W-L-R)/2,H-8);
+  c.save();c.translate(20,T+(H-B-T)/2);c.rotate(-Math.PI/2);c.fillText(o.ylab||'',0,0);c.restore();
+  if(o.title){c.textAlign='left';c.font='bold 21px Calibri,Arial,sans-serif';c.fillText(o.title,L,28);c.font='21px Calibri,Arial,sans-serif'}
+  c.save();c.beginPath();c.rect(L,T,W-L-R,H-B-T);c.clip();P.clipped=true;return P};
+ P.line=function(xs,ys,col,w,dash){c.strokeStyle=col;c.lineWidth=w||3;c.setLineDash(dash||[]);c.beginPath();let s=false;
+  for(let i=0;i<xs.length;i++){const y=ys[i],x=xs[i];if(!isFinite(y)||!isFinite(x)||(o.ylog&&y<=0)||(o.xlog&&x<=0)){s=false;continue}const X=P.X(x),Y=Math.max(-1e5,Math.min(1e5,P.Y(y)));s?c.lineTo(X,Y):c.moveTo(X,Y);s=true}c.stroke();c.setLineDash([]);return P};
+ P.fill=function(xs,ys,base,col){c.fillStyle=col;c.beginPath();c.moveTo(P.X(xs[0]),P.Y(base));for(let i=0;i<xs.length;i++)c.lineTo(P.X(xs[i]),P.Y(ys[i]));c.lineTo(P.X(xs[xs.length-1]),P.Y(base));c.closePath();c.fill();return P};
+ P.dots=function(xs,ys,col,r){c.fillStyle=col;r=r||4;for(let i=0;i<xs.length;i++){if(!isFinite(ys[i]))continue;c.beginPath();c.arc(P.X(xs[i]),P.Y(ys[i]),r,0,7);c.fill()}return P};
+ P.vline=function(x,col,dash,w){c.strokeStyle=col;c.lineWidth=w||2;c.setLineDash(dash===undefined?[7,6]:dash);c.beginPath();c.moveTo(P.X(x),T);c.lineTo(P.X(x),H-B);c.stroke();c.setLineDash([]);return P};
+ P.hline=function(y,col,dash,w){c.strokeStyle=col;c.lineWidth=w||2;c.setLineDash(dash===undefined?[7,6]:dash);c.beginPath();c.moveTo(L,P.Y(y));c.lineTo(W-R,P.Y(y));c.stroke();c.setLineDash([]);return P};
+ P.bars=function(xs,ys,w,col,base){c.fillStyle=col;const b0=base===undefined?(o.ylog?P.y0:0):base;for(let i=0;i<xs.length;i++){if(!isFinite(ys[i]))continue;const a=P.X(xs[i]-w/2),b=P.X(xs[i]+w/2);c.fillRect(a,P.Y(ys[i]),Math.max(1,b-a),P.Y(b0)-P.Y(ys[i]))}return P};
+ P.text=function(t,x,y,col,al){c.fillStyle=col||P.C.ink;c.textAlign=al||'left';c.fillText(t,P.X(x),P.Y(y));return P};
+ P.legend=function(items,pos){if(P.clipped){c.restore();P.clipped=false}c.font='20px Calibri,Arial,sans-serif';const w=Math.max(...items.map(it=>c.measureText(it[0]).width))+62,h=items.length*26+12;
+  const x=pos==='left'?L+12:W-R-w-10,y=T+8;c.fillStyle=P.C.bg;c.globalAlpha=.88;c.fillRect(x,y,w,h);c.globalAlpha=1;c.strokeStyle=P.C.line;c.lineWidth=1;c.strokeRect(x,y,w,h);
+  items.forEach((it,i)=>{const yy=y+22+i*26;c.strokeStyle=it[1];c.fillStyle=it[1];if(it[3]==='bar'){c.fillRect(x+10,yy-12,34,14)}else if(it[3]==='dot'){c.beginPath();c.arc(x+27,yy-5,6,0,7);c.fill()}else{c.lineWidth=3.5;c.setLineDash(it[2]||[]);c.beginPath();c.moveTo(x+10,yy-5);c.lineTo(x+44,yy-5);c.stroke();c.setLineDash([])}
+   c.fillStyle=P.C.ink;c.textAlign='left';c.fillText(it[0],x+52,yy)});return P};
+ P.image=function(f,nx,ny){const a=P.X(P.x0),b=P.X(P.x1),c0=P.Y(P.y1),d=P.Y(P.y0);const oc=document.createElement('canvas');oc.width=nx;oc.height=ny;const g=oc.getContext('2d'),im=g.createImageData(nx,ny);
+  for(let j=0;j<ny;j++){const y=P.y1-(j+0.5)/ny*(P.y1-P.y0);for(let i=0;i<nx;i++){const x=P.x0+(i+0.5)/nx*(P.x1-P.x0),v=f(x,y),k=4*(j*nx+i);im.data[k]=v[0];im.data[k+1]=v[1];im.data[k+2]=v[2];im.data[k+3]=v[3]===undefined?255:v[3]}}
+  g.putImageData(im,0,0);c.imageSmoothingEnabled=true;c.drawImage(oc,a,c0,b-a,d-c0);return P};
+ P.arrow=function(x,y,dx,dy,col,w){const X0=P.X(x),Y0=P.Y(y),X1=P.X(x+dx),Y1=P.Y(y+dy),L=Math.hypot(X1-X0,Y1-Y0);if(L<2)return P;c.strokeStyle=col;c.fillStyle=col;c.lineWidth=w||2;c.beginPath();c.moveTo(X0,Y0);c.lineTo(X1,Y1);c.stroke();
+  const a=Math.atan2(Y1-Y0,X1-X0),h=Math.min(12,L*0.45);c.beginPath();c.moveTo(X1,Y1);c.lineTo(X1-h*Math.cos(a-0.4),Y1-h*Math.sin(a-0.4));c.lineTo(X1-h*Math.cos(a+0.4),Y1-h*Math.sin(a+0.4));c.closePath();c.fill();return P};
+ P.circle=function(x,y,r,col,w,dash){c.strokeStyle=col;c.lineWidth=w||2;c.setLineDash(dash||[]);c.beginPath();for(let k=0;k<=200;k++){const t=2*Math.PI*k/200,X=P.X(x+r*Math.cos(t)),Y=P.Y(y+r*Math.sin(t));k?c.lineTo(X,Y):c.moveTo(X,Y)}c.stroke();c.setLineDash([]);return P};
+ return P}
+function lin(a,b,n){const r=new Array(n);for(let i=0;i<n;i++)r[i]=a+(b-a)*i/(n-1);return r}
+function logsp(a,b,n){return lin(Math.log10(a),Math.log10(b),n).map(v=>Math.pow(10,v))}
+function simp(f,a,b,n){n=n||400;if(n%2)n++;const h=(b-a)/n;let s=f(a)+f(b);for(let i=1;i<n;i++)s+=(i%2?4:2)*f(a+i*h);return s*h/3}
+function lgam(x){const g=7,p=[0.99999999999980993,676.5203681218851,-1259.1392167224028,771.32342877765313,-176.61502916214059,12.507343278686905,-0.13857109526572012,9.9843695780195716e-6,1.5056327351493116e-7];
+ if(x<0.5)return Math.log(Math.PI/Math.abs(Math.sin(Math.PI*x)))-lgam(1-x);x-=1;let a=p[0];const t=x+g+0.5;for(let i=1;i<9;i++)a+=p[i]/(x+i);return 0.5*Math.log(2*Math.PI)+(x+0.5)*Math.log(t)-t+Math.log(a)}
+function bisect(f,a,b,n){let fa=f(a);for(let i=0;i<(n||100);i++){const m=(a+b)/2,fm=f(m);if((fm>0)===(fa>0)){a=m;fa=fm}else b=m}return (a+b)/2}
+let _seed=1;function srand(s){_seed=s>>>0||1}function rnd(){_seed^=_seed<<13;_seed>>>=0;_seed^=_seed>>>17;_seed^=_seed<<5;_seed>>>=0;return (_seed+0.5)/4294967296}
+function gauss(){return Math.sqrt(-2*Math.log(rnd()))*Math.cos(2*Math.PI*rnd())}
+function hist(v,a,b,n){const h=new Array(n).fill(0),w=(b-a)/n;v.forEach(x=>{const k=Math.floor((x-a)/w);if(k>=0&&k<n)h[k]++});const c=lin(a+w/2,b-w/2,n);return{c,h,w}}
+function setv(id,t){const e=$(id);if(e)e.textContent=t}
+function bind(ids,f){ids.forEach(id=>{const e=$(id);if(e){e.addEventListener('input',f);if(e.tagName==='SELECT')e.addEventListener('change',f)}})}
+const LABS={};let active='t1';const ready={};
+function show(k){document.querySelectorAll('.tabs button').forEach(b=>b.setAttribute('aria-selected',b.dataset.t===k));document.querySelectorAll('.lab').forEach(s=>s.classList.toggle('on',s.id===k));active=k;if(LABS[k]){try{LABS[k]()}catch(e){console.error(e)}}}
+function initTabs(){document.querySelectorAll('.tabs button').forEach(b=>b.addEventListener('click',()=>show(b.dataset.t)));
+ try{matchMedia('(prefers-color-scheme: dark)').addEventListener('change',()=>show(active))}catch(e){}show('t1')}
+
+function hex2rgb(h){h=h.replace('#','');if(h.length===3)h=h.split('').map(x=>x+x).join('');return[parseInt(h.slice(0,2),16),parseInt(h.slice(2,4),16),parseInt(h.slice(4,6),16)]}
+function mixc(a,b,t){return[a[0]+(b[0]-a[0])*t,a[1]+(b[1]-a[1])*t,a[2]+(b[2]-a[2])*t]}
+function hsl(h,s,l){h=((h%1)+1)%1;const q=l<.5?l*(1+s):l+s-l*s,p=2*l-q,f=t=>{t=((t%1)+1)%1;return t<1/6?p+(q-p)*6*t:t<.5?q:t<2/3?p+(q-p)*(2/3-t)*6:p};return[255*f(h+1/3),255*f(h),255*f(h-1/3)]}
+/* complex numbers as [re, im] */
+const cx={add:(a,b)=>[a[0]+b[0],a[1]+b[1]],sub:(a,b)=>[a[0]-b[0],a[1]-b[1]],mul:(a,b)=>[a[0]*b[0]-a[1]*b[1],a[0]*b[1]+a[1]*b[0]],
+ div:(a,b)=>{const d=b[0]*b[0]+b[1]*b[1];return[(a[0]*b[0]+a[1]*b[1])/d,(a[1]*b[0]-a[0]*b[1])/d]},exp:a=>{const e=Math.exp(a[0]);return[e*Math.cos(a[1]),e*Math.sin(a[1])]},
+ abs:a=>Math.hypot(a[0],a[1]),arg:a=>Math.atan2(a[1],a[0]),log:a=>[Math.log(Math.hypot(a[0],a[1])),Math.atan2(a[1],a[0])],
+ sin:a=>[Math.sin(a[0])*Math.cosh(a[1]),Math.cos(a[0])*Math.sinh(a[1])],cos:a=>[Math.cos(a[0])*Math.cosh(a[1]),-Math.sin(a[0])*Math.sinh(a[1])],sc:(a,s)=>[a[0]*s,a[1]*s]};
+function cfmt(z,d){d=d||4;const re=F(z[0],d),im=F(Math.abs(z[1]),d);return re+(z[1]<0?' − ':' + ')+im+' i'}
+/* in-place radix-2 FFT on Float64Arrays re, im (length 2^k); inv = true for the inverse (scaled) */
+function fft(re,im,inv){const n=re.length;for(let i=1,j=0;i<n;i++){let b=n>>1;for(;j&b;b>>=1)j^=b;j^=b;if(i<j){[re[i],re[j]]=[re[j],re[i]];[im[i],im[j]]=[im[j],im[i]]}}
+ for(let len=2;len<=n;len<<=1){const a=(inv?2:-2)*Math.PI/len,wr=Math.cos(a),wi=Math.sin(a);for(let i=0;i<n;i+=len){let ur=1,ui=0;for(let k=0;k<len/2;k++){const p=i+k,q=p+len/2,tr=re[q]*ur-im[q]*ui,ti=re[q]*ui+im[q]*ur;re[q]=re[p]-tr;im[q]=im[p]-ti;re[p]+=tr;im[p]+=ti;const t=ur*wr-ui*wi;ui=ur*wi+ui*wr;ur=t}}}
+ if(inv)for(let i=0;i<n;i++){re[i]/=n;im[i]/=n}}
+/* symmetric tridiagonal eigenproblem (diagonal d, off-diagonal e): lowest K eigenvalues by Sturm bisection, vectors by inverse iteration */
+function triEig(d,e,K){const n=d.length;let lo=Infinity,hi=-Infinity;for(let i=0;i<n;i++){const r=(i>0?Math.abs(e[i-1]):0)+(i<n-1?Math.abs(e[i]):0);lo=Math.min(lo,d[i]-r);hi=Math.max(hi,d[i]+r)}
+ const cnt=x=>{let c=0,q=d[0]-x;if(q<0)c++;for(let i=1;i<n;i++){q=d[i]-x-e[i-1]*e[i-1]/(q===0?1e-300:q);if(q<0)c++}return c};
+ const vals=[],vecs=[];for(let k=0;k<K;k++){let a=lo,b=hi;for(let it=0;it<100;it++){const m=(a+b)/2;if(cnt(m)>k)b=m;else a=m}vals.push((a+b)/2)}
+ vals.forEach(lam=>{const s=lam+1e-10*(Math.abs(lam)+1);let v=new Float64Array(n).fill(1);for(let it=0;it<3;it++){const cc=new Float64Array(n),dd=new Float64Array(n),x=new Float64Array(n);
+   let bb=d[0]-s;cc[0]=(n>1?e[0]:0)/bb;dd[0]=v[0]/bb;for(let i=1;i<n;i++){bb=d[i]-s-e[i-1]*cc[i-1];if(bb===0)bb=1e-300;cc[i]=i<n-1?e[i]/bb:0;dd[i]=(v[i]-e[i-1]*dd[i-1])/bb}
+   x[n-1]=dd[n-1];for(let i=n-2;i>=0;i--)x[i]=dd[i]-cc[i]*x[i+1];let nm=0;for(let i=0;i<n;i++)nm+=x[i]*x[i];nm=Math.sqrt(nm);for(let i=0;i<n;i++)v[i]=x[i]/nm}vecs.push(v)});return{vals,vecs}}
+/* full symmetric eigenproblem (small matrices), cyclic Jacobi; returns sorted values and column vectors */
+function jacobiEig(A0){const n=A0.length,A=A0.map(r=>r.slice()),V=A0.map((r,i)=>r.map((_,j)=>i===j?1:0));for(let sw=0;sw<60;sw++){let off=0;for(let p=0;p<n;p++)for(let q=p+1;q<n;q++)off+=A[p][q]*A[p][q];if(off<1e-22)break;
+ for(let p=0;p<n;p++)for(let q=p+1;q<n;q++){if(Math.abs(A[p][q])<1e-300)continue;const th=(A[q][q]-A[p][p])/(2*A[p][q]),t=Math.sign(th||1)/(Math.abs(th)+Math.sqrt(th*th+1)),c=1/Math.sqrt(t*t+1),s=t*c;
+  for(let k=0;k<n;k++){const akp=A[k][p],akq=A[k][q];A[k][p]=c*akp-s*akq;A[k][q]=s*akp+c*akq}for(let k=0;k<n;k++){const apk=A[p][k],aqk=A[q][k];A[p][k]=c*apk-s*aqk;A[q][k]=s*apk+c*aqk}
+  for(let k=0;k<n;k++){const vkp=V[k][p],vkq=V[k][q];V[k][p]=c*vkp-s*vkq;V[k][q]=s*vkp+c*vkq}}}
+ const idx=[...Array(n).keys()].sort((a,b)=>A[a][a]-A[b][b]);return{vals:idx.map(i=>A[i][i]),vecs:idx.map(i=>V.map(r=>r[i]))}}
+
+/* Particle Physics · Chapter 3 · Symmetries */
+/* PDG masses (MeV) and constants */
+const HBARC=197.3269804,ME=0.51099895,MMU=105.6583755,MTAU=1776.86,MPI=139.57039,MPI0=134.9768,MK=493.677,MK0=497.611,MP=938.27208816,MN=939.56542052,MLAM=1115.683,ALPHA=1/137.035999;
+
+/* ---------- 1. Parity and its violation: the Wu experiment ---------- */
+(function(){
+const P1=Plot('c1a',{xlab:'angle θ between the electron and the ⁶⁰Co spin  (degrees)',ylab:'relative rate',title:'β decay of polarized ⁶⁰Co:  W(θ) = 1 + A P (v/c) cos θ,  A = −1'});
+const P2=Plot('c1b',{xlab:'nuclear polarization  P',ylab:'asymmetry  (N_up − N_down)/(N_up + N_down)',title:'Under parity cos θ → −cos θ: a non-zero asymmetry violates parity'});
+let seed=4;
+function draw(){const C=Cs(),P=+$('i1P').value,v=+$('i1v').value;setv('o1P',F(P,3));setv('o1v',F(v,3));const A=-1,W=t=>1+A*P*v*Math.cos(t*Math.PI/180),ts=lin(0,180,200);
+ srand(seed);const n=20000,th=[];while(th.length<n){const c=2*rnd()-1;if(rnd()*(1+Math.abs(P*v))<1+A*P*v*c)th.push(Math.acos(c)*180/Math.PI)}const edges=lin(0,180,19),mc=[];for(let i=0;i<18;i++){const a=edges[i],b=edges[i+1],cnt=th.filter(x=>x>=a&&x<b).length,dc=Math.cos(a*Math.PI/180)-Math.cos(b*Math.PI/180);mc.push([(a+b)/2,cnt/n*2/dc])}
+ P1.axes(0,180,0,2.05).line(ts,ts.map(W),C.a,3).line(ts,ts.map(t=>1-A*P*v*Math.cos(t*Math.PI/180)),C.r,2,[6,5]).dots(mc.map(q=>q[0]),mc.map(q=>q[1]),C.t,6).hline(1,C.m,[4,4],1).legend([['our world',C.a],['mirror (parity-transformed) world',C.r,[6,5]],['Monte Carlo',C.t,null,'dot']],'right');
+ const up=th.filter(x=>x<90).length,as=(up-(n-up))/n,Ps=lin(0,1,50);P2.axes(0,1,-0.6,0.6).line(Ps,Ps.map(p=>A*p*v/2),C.a,3).hline(0,C.m,[],1).dots([P],[as],C.r,8);
+ setv('r1a',F(A*P*v/2,4)+'  (theory: A P v/2c)');setv('r1b',F(as,4)+'  (Monte Carlo)');setv('r1c','electrons prefer the direction opposite to the nuclear spin');setv('r1d','π⁻ d → n n at rest (J = 1 ⇒ ³P₁) gives P(π) = −1');
+ setv('py1',`import numpy as np
+
+A, P, v = -1.0, ${P}, ${v}
+rng = np.random.default_rng(1); c = []
+while len(c) < 20000:                                   # accept-reject on cos(theta)
+    x = 2*rng.random() - 1
+    if rng.random()*(1 + abs(P*v)) < 1 + A*P*v*x: c.append(x)
+c = np.array(c)
+print("asymmetry:", (np.sum(c > 0) - np.sum(c < 0))/c.size, " theory:", A*P*v/2)`);
+ window.CHECK1={as,th:A*P*v/2}}
+bind(['i1P','i1v'],draw);$('b1').onclick=()=>{seed++;draw()};LABS.t1=draw;})();
+
+/* ---------- 2. C, T and CP: neutral-kaon interference ---------- */
+(function(){
+const P1=Plot('c2a',{ylog:true,xlab:'proper time  t  (units of τ_S = 0.0895 ns)',ylab:'rate of π⁺π⁻ decays  (relative)',title:'π⁺π⁻ decay rate for an initial K⁰ or K̄⁰: K_S and K_L amplitudes interfere'});
+const P2=Plot('c2b',{xlab:'proper time  t  (units of τ_S)',ylab:'asymmetry  (K̄⁰ − K⁰)/(K̄⁰ + K⁰)',title:'Interference term: visible near t ≈ 12 τ_S, where K_S and K_L amplitudes are comparable'});
+const GL=0.8954e-10/5.116e-8,DM=0.5293e10*0.8954e-10;
+function draw(){const C=Cs(),eta=+$('i2e').value*1e-3,phi=+$('i2f').value*Math.PI/180;setv('o2e',F(eta*1e3,4)+'×10⁻³');setv('o2f',$('i2f').value+'°');
+ const R=(t,s)=>Math.exp(-t)+eta*eta*Math.exp(-GL*t)+s*2*eta*Math.exp(-(1+GL)*t/2)*Math.cos(DM*t-phi),ts=lin(0,25,600);
+ P1.axes(0,25,1e-7,1.2).line(ts,ts.map(t=>R(t,1)),C.a,3).line(ts,ts.map(t=>R(t,-1)),C.r,3).line(ts,ts.map(t=>Math.exp(-t)+eta*eta*Math.exp(-GL*t)),C.m,1.5,[4,4]).legend([['initial K⁰',C.a],['initial K̄⁰',C.r],['no interference',C.m,[4,4]]],'right');
+ const as=ts.map(t=>(R(t,-1)-R(t,1))/(R(t,-1)+R(t,1)));P2.axes(0,25,-1.05,1.05).line(ts,as,C.a,3).hline(0,C.m,[],1);
+ setv('r2a','Δm τ_S = '+F(DM,4)+',  τ_L/τ_S = '+F(1/GL,4));setv('r2b',F(2*Math.log(1/eta)/(1-GL),4)+' τ_S  (where e^{−t} = |η|²e^{−Γ_L t})');setv('r2c','|η₊₋| = 2.232×10⁻³ ⇒ K_L → ππ: CP is violated');setv('r2d','CPT is conserved in every local quantum field theory');
+ setv('py2',`import numpy as np
+
+GL = 0.8954e-10/5.116e-8          # Gamma_L/Gamma_S
+DM = 0.5293e10*0.8954e-10         # delta m * tau_S
+eta, phi = ${eta.toExponential(4)}, np.radians(${$('i2f').value})
+t = np.linspace(0, 25, 600)
+R = lambda s: np.exp(-t) + eta**2*np.exp(-GL*t) + s*2*eta*np.exp(-(1 + GL)*t/2)*np.cos(DM*t - phi)
+print("K0 and K0bar rates at t = 12 tau_S:", R(1)[288], R(-1)[288])`);
+ window.CHECK2={DM,GL,tx:2*Math.log(1/eta)/(1-GL)}}
+bind(['i2e','i2f'],draw);LABS.t2=draw;})();
+
+/* ---------- 3. Charged pion decay and helicity suppression ---------- */
+(function(){
+const P1=Plot('c3a',{xlab:'charged-lepton mass  m_ℓ  (MeV)',ylab:'Γ(π → ℓν)  (relative)',title:'Γ ∝ m_ℓ² (m_π² − m_ℓ²)²: the V − A interaction suppresses π → eν'});
+const P2=Plot('c3b',{xlab:'lepton',ylab:'momentum in the pion rest frame  (MeV/c)',title:'Two-body decay: p* = (m_π² − m_ℓ²)/(2m_π)'});
+function draw(){const C=Cs(),mx=+$('i3m').value;setv('o3m',F(mx,4)+' MeV');const G=m=>m*m*Math.pow(MPI*MPI-m*m,2),ms=lin(0,MPI,300),Gm=Math.max(...ms.map(G));
+ P1.axes(0,MPI,0,1.1).line(ms,ms.map(m=>G(m)/Gm),C.a,3).dots([ME],[G(ME)/Gm],C.r,8).dots([MMU],[G(MMU)/Gm],C.t,8).dots([mx],[G(mx)/Gm],C.p,8).legend([['Γ(m_ℓ)',C.a],['e',C.r,null,'dot'],['μ',C.t,null,'dot'],['slider',C.p,null,'dot']],'left');
+ const ps=m=>(MPI*MPI-m*m)/(2*MPI);P2.axes(0.4,2.6,0,80).bars([1],[ps(ME)],0.5,C.r).bars([2],[ps(MMU)],0.5,C.t).text('e: '+F(ps(ME),5),1,ps(ME)+3,C.ink,'center').text('μ: '+F(ps(MMU),5),2,ps(MMU)+3,C.ink,'center');
+ const R=Math.pow(ME/MMU,2)*Math.pow((MPI*MPI-ME*ME)/(MPI*MPI-MMU*MMU),2);setv('r3a',F(R,5)+'  (tree level)');setv('r3b','1.2327×10⁻⁴  (measured; radiative corrections lower the tree value by ≈ 4 %)');setv('r3c',F(ps(MMU),5)+' MeV/c (μ),  '+F(ps(ME),5)+' MeV/c (e)');setv('r3d','without helicity suppression phase space alone would favour eν by ≈ 3.5');
+ setv('py3',`me, mmu, mpi = 0.51099895, 105.6583755, 139.57039
+R = (me/mmu)**2*((mpi**2 - me**2)/(mpi**2 - mmu**2))**2
+print("Gamma(e nu)/Gamma(mu nu) =", R)
+print("p* (mu) =", (mpi**2 - mmu**2)/(2*mpi), "MeV/c")`);
+ window.CHECK3={R,pmu:ps(MMU)}}
+bind(['i3m'],draw);LABS.t3=draw;})();
+
+/* ---------- 4. Quark flavours, baryon number and the Gell-Mann–Nishijima relation ---------- */
+(function(){
+const P1=Plot('c4a',{xlab:'third isospin component  I₃',ylab:'hypercharge  Y = B + S',title:'Weight diagram of the multiplet'});
+const P2=Plot('c4b',{xlab:'state',ylab:'charge Q',title:'Q = I₃ + Y/2  (bars) against the measured charge (dots)'});
+const MULT={ps:['pseudoscalar mesons 0⁻',[['K⁰',-0.5,1,0],['K⁺',0.5,1,1],['π⁻',-1,0,-1],['π⁰',0,0,0],['η',0,0,0],['π⁺',1,0,1],['K⁻',-0.5,-1,-1],['K̄⁰',0.5,-1,0]]],
+ oc:['baryon octet 1/2⁺',[['n',-0.5,1,0],['p',0.5,1,1],['Σ⁻',-1,0,-1],['Σ⁰',0,0,0],['Λ',0,0,0],['Σ⁺',1,0,1],['Ξ⁻',-0.5,-1,-1],['Ξ⁰',0.5,-1,0]]],
+ de:['baryon decuplet 3/2⁺',[['Δ⁻',-1.5,1,-1],['Δ⁰',-0.5,1,0],['Δ⁺',0.5,1,1],['Δ⁺⁺',1.5,1,2],['Σ*⁻',-1,0,-1],['Σ*⁰',0,0,0],['Σ*⁺',1,0,1],['Ξ*⁻',-0.5,-1,-1],['Ξ*⁰',0.5,-1,0],['Ω⁻',0,-2,-1]]]};
+function draw(){const C=Cs(),key=$('s4').value,[lab,L]=MULT[key];P1.axes(-2,2,-2.6,1.6).hline(0,C.m,[],1).vline(0,C.m,[],1);
+ const seen={};L.forEach(s=>{const k=s[1]+','+s[2],dup=seen[k];seen[k]=1;P1.dots([s[1]],[s[2]],s[3]>0?C.a:s[3]<0?C.r:C.t,12).text(s[0],s[1]+0.1,s[2]+(dup?-0.3:0.15),C.ink)});
+ P2.axes(0.4,L.length+0.6,-1.6,2.6).hline(0,C.m,[],1);L.forEach((s,i)=>{P2.bars([i+1],[s[1]+s[2]/2],0.55,C.fa).dots([i+1],[s[3]],C.r,7).text(s[0],i+1,2.3,C.ink,'center')});
+ const ok=L.every(s=>Math.abs(s[1]+s[2]/2-s[3])<1e-9);setv('r4a',lab+':  '+L.length+' states');setv('r4b',ok?'Q = I₃ + Y/2 holds for every state':'mismatch');setv('r4c',key==='ps'?'B = 0 (q q̄)':'B = 1 (q q q)');setv('r4d','quark flavours: u, d (I = 1/2), s (S = −1), conserved by strong and EM forces');
+ setv('py4',`states = ${JSON.stringify(L)}   # name, I3, Y = B + S, measured Q
+for name, I3, Y, Q in states:
+    print(name, "I3 + Y/2 =", I3 + Y/2, " Q =", Q)`);
+ window.CHECK4={ok}}
+bind(['s4'],draw);LABS.t4=draw;})();
+
+/* ---------- 5. Isospin: the sum of two isospins in π N scattering ---------- */
+(function(){
+const P1=Plot('c5a',{xlab:'channel',ylab:'σ  (units of |A₃/₂|²)',title:'π⁺p = A₃/₂,  π⁻p → π⁻p = (A₃/₂ + 2A₁/₂)/3,  π⁻p → π⁰n = √2(A₃/₂ − A₁/₂)/3'});
+const P2=Plot('c5b',{xlab:'|A₁/₂ / A₃/₂|',ylab:'σ_tot(π⁻p) / σ(π⁺p)',title:'Ratio of total cross sections: 1/3 at the Δ(1232), where A₁/₂ ≈ 0'});
+function draw(){const C=Cs(),r=+$('i5r').value,ph=+$('i5f').value*Math.PI/180;setv('o5r',F(r,3));setv('o5f',$('i5f').value+'°');
+ const a1=[r*Math.cos(ph),r*Math.sin(ph)],s=(x,y)=>x*x+y*y,pp=1,el=s((1+2*a1[0])/3,2*a1[1]/3),cx=2*s((1-a1[0])/3,-a1[1]/3);
+ P1.axes(0.4,3.6,0,Math.max(1.2,el*1.2,cx*1.2));[[pp,'π⁺p → π⁺p',C.a],[el,'π⁻p → π⁻p',C.t],[cx,'π⁻p → π⁰n',C.r]].forEach((q,i)=>{P1.bars([i+1],[q[0]],0.55,q[2]).text(q[1]+': '+F(q[0],3),i+1,q[0]+0.04,C.ink,'center')});
+ const rs=lin(0,3,200),tot=(rr,pp_)=>(s((1+2*rr*Math.cos(pp_))/3,2*rr*Math.sin(pp_)/3)+2*s((1-rr*Math.cos(pp_))/3,-rr*Math.sin(pp_)/3));P2.axes(0,3,0,Math.max(...rs.map(x=>tot(x,ph)))*1.1);[0,Math.PI/2,Math.PI].forEach((p_,i)=>P2.line(rs,rs.map(x=>tot(x,p_)),[C.m,C.t,C.p][i],1.8,[6,5]));P2.line(rs,rs.map(x=>tot(x,ph)),C.a,3).dots([r],[el+cx],C.r,8).hline(1/3,C.r,[3,4]).legend([['phase 0°',C.m,[6,5]],['90°',C.t,[6,5]],['180°',C.p,[6,5]],['this phase',C.a]],'left');
+ setv('r5a','⟨1,1;½,½|3/2,3/2⟩ = 1;  π⁻p = √(1/3)|3/2⟩ − √(2/3)|1/2⟩');setv('r5b',F(el,4)+' : '+F(cx,4)+'  (elastic : charge exchange)');setv('r5c',F(el+cx,4)+'  (σ_tot ratio)');setv('r5d','at the Δ: π⁺p : π⁻p elastic : charge exchange = 9 : 1 : 2');
+ setv('py5',`import numpy as np
+from sympy.physics.quantum.cg import CG
+
+# pi- p = |1,-1> x |1/2,1/2>: Clebsch-Gordan coefficients
+c32 = float(CG(1, -1, 0.5, 0.5, 1.5, -0.5).doit()); c12 = float(CG(1, -1, 0.5, 0.5, 0.5, -0.5).doit())
+print("pi- p = %.4f |3/2> + %.4f |1/2>" % (c32, c12))
+A3, A1 = 1.0, ${F(r,4)}*np.exp(1j*np.radians(${$('i5f').value}))
+el = abs((A3 + 2*A1)/3)**2; cx = abs(np.sqrt(2)*(A3 - A1)/3)**2
+print("sigma ratios  pi+p : pi-p el : pi-p cex =", 1, el, cx)`);
+ window.CHECK5={el,cx}}
+bind(['i5r','i5f'],draw);LABS.t5=draw;})();
+
+/* ---------- 6. G-parity ---------- */
+(function(){
+const P1=Plot('c6a',{xlab:'decay mode',ylab:'branching fraction  (%)',title:'Decays of the chosen meson: G = (−1)ⁿ for n pions (PDG branching fractions)'});
+const P2=Plot('c6b',{xlab:'number of pions  n',ylab:'G-parity of the n-pion state',title:'G = C (−1)^I: pions have G = −1, so n pions have G = (−1)ⁿ'});
+const M={rho:['ρ(770)  I^G = 1⁺',1,[['π π',100,2]]],om:['ω(782)  I^G = 0⁻',-1,[['π⁺π⁻π⁰',89.2,3],['π⁰γ',8.4,0],['π⁺π⁻',1.53,2]]],eta:['η(548)  I^G = 0⁺',1,[['γγ',39.36,0],['3π⁰',32.57,3],['π⁺π⁻π⁰',23.02,3],['π⁺π⁻γ',4.28,0]]],phi:['φ(1020)  I^G = 0⁻',-1,[['K⁺K⁻',49.1,0],['K_L K_S',33.9,0],['ρπ + π⁺π⁻π⁰',15.4,3],['ηγ',1.30,0]]]};
+function draw(){const C=Cs(),key=$('s6').value,[lab,G,L]=M[key];P1.axes(0.4,L.length+0.6,0,115);
+ L.forEach((d,i)=>{const pions=d[2]>0&&!/γ|K/.test(d[0]),okG=!pions||Math.pow(-1,d[2])===G;P1.bars([i+1],[d[1]],0.55,!pions?C.m:okG?C.a:C.r).text(d[0]+': '+d[1]+' %',i+1,d[1]+3,C.ink,'center')});P1.legend([['allowed by G (strong)',C.a,null,'bar'],['G-violating (electromagnetic)',C.r,null,'bar'],['photons or kaons',C.m,null,'bar']],'right');
+ const ns=[1,2,3,4,5];P2.axes(0.4,5.6,-1.5,1.5).hline(0,C.m,[],1);ns.forEach(n=>P2.bars([n],[Math.pow(-1,n)],0.5,Math.pow(-1,n)===G?C.a:C.ft));
+ setv('r6a',lab);setv('r6b','G = '+(G>0?'+1':'−1')+' ⇒ strong decays to '+(G>0?'an even':'an odd')+' number of pions');setv('r6c',key==='eta'?'η → 3π violates G: it proceeds through isospin breaking, so η is narrow (1.31 keV)':key==='om'?'ω → π⁺π⁻ (1.5 %) violates G via ρ–ω mixing':'—');setv('r6d','G is conserved only by the strong interaction');
+ setv('py6',`G_meson = ${G}
+modes = ${JSON.stringify(L)}      # name, branching (%), number of pions
+for name, br, n in modes:
+    print(name, br, "%", "G of final pions =", (-1)**n if n else "-", "allowed" if n == 0 or (-1)**n == G_meson else "G-violating")`);
+ window.CHECK6={G}}
+bind(['s6'],draw);LABS.t6=draw;})();
+
+initTabs();
+})();
+</script><script>(function(){document.documentElement.classList.add("vl-solo");function s(){try{parent.postMessage({__vlh:Math.ceil(document.body.getBoundingClientRect().height+24),id:"f2"},"*")}catch(e){}}addEventListener("load",s);addEventListener("click",function(){setTimeout(s,50);setTimeout(s,400)},true);if(window.ResizeObserver)new ResizeObserver(s).observe(document.body||document.documentElement);setInterval(s,1200);s();})()</script><script src="/assets/report.js" defer></script>
+</body></html>
