@@ -1,0 +1,239 @@
+<!DOCTYPE html>
+<html lang="en" dir="ltr"><head><meta charset="utf-8"><script src="../../typo.js"></script>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Group Theory · Advanced Mathematical Physics</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Arabic:wght@400;500;700&display=swap">
+<style>:root{--bg:#F5F4FA;--panel:#FFFFFF;--ink:#1B1838;--muted:#5C5A72;--line:#DCD9EA;--a:#4B3FA0;--t:#B7791F;--r:#C8322F;--p:#1E8E8A;--plot:#FCFCFE;--grid:#E8E6F2;--chip:#ECEAF7;--fa:rgba(75,63,160,.25);--ft:rgba(183,121,31,.28);--hd:#14112A;--hdk:#F5B841}
+@media (prefers-color-scheme: dark){:root{--bg:#121022;--panel:#1A1730;--ink:#ECEBF5;--muted:#A6A3BF;--line:#2D2948;--a:#9D8CFF;--t:#F5B841;--r:#FF7A7A;--p:#4FD1C5;--plot:#15122A;--grid:#25213D;--chip:#24203B;--fa:rgba(157,140,255,.30);--ft:rgba(245,184,65,.30);--hd:#0B0918}}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:Calibri,'Segoe UI',Arial,sans-serif;line-height:1.55}
+header.top{background:var(--hd);color:#F2F4F3;padding:14px 18px;border-bottom:3px solid var(--hdk)}
+header.top small{color:var(--hdk);font-weight:bold;letter-spacing:.5px}
+header.top h1{margin:4px 0 2px;font-family:Cambria,Georgia,serif;font-size:23px;font-weight:normal}
+header.top p{margin:0;color:#C9CED3;font-size:15px;max-width:80ch}
+.wrap{max-width:1120px;margin:0 auto;padding:14px 16px 26px}
+.tabs{display:flex;gap:6px;flex-wrap:wrap;margin:4px 0 12px}
+.tabs button{font:inherit;font-size:15px;border:1px solid var(--line);background:var(--panel);color:var(--ink);padding:7px 14px;border-radius:999px;cursor:pointer}
+.tabs button[aria-selected="true"]{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+button:focus-visible,input:focus-visible,select:focus-visible{outline:3px solid var(--t);outline-offset:2px}
+.lab{display:none}
+.lab.on{display:grid;grid-template-columns:minmax(0,1fr) 320px;gap:14px}
+@media (max-width:860px){.lab.on{grid-template-columns:1fr}}
+.plots canvas{width:100%;height:auto;display:block;border:1px solid var(--line);border-radius:10px;margin-bottom:10px;background:var(--plot)}
+.ctrl{background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:12px 14px;align-self:start}
+.ctrl label{display:flex;justify-content:space-between;gap:8px;font-size:14px;color:var(--muted);margin-top:10px}
+.ctrl label b{color:var(--ink);font-family:Cambria,Georgia,serif;font-weight:normal;font-size:16px;white-space:nowrap}
+input[type=range]{width:100%;accent-color:var(--a)}
+select{font:inherit;font-size:14px;padding:4px 6px;border:1px solid var(--line);border-radius:6px;background:var(--panel);color:var(--ink);max-width:100%}
+.btn{font:inherit;font-size:14px;border:1px solid var(--a);background:var(--panel);color:var(--a);border-radius:8px;padding:6px 12px;cursor:pointer;margin:10px 6px 0 0}
+.btn.main{background:var(--a);color:#fff}
+.eq{font-family:Cambria,'STIX Two Text',Georgia,serif;background:var(--chip);border-radius:8px;padding:8px 10px;text-align:center;line-height:1.7;font-size:16px}
+.ro{display:grid;grid-template-columns:1fr;gap:5px;margin-top:12px}
+.ro div{background:var(--chip);border-radius:8px;padding:5px 9px;display:flex;justify-content:space-between;gap:8px;align-items:baseline}
+.ro span{font-size:13px;color:var(--muted)}.ro b{font-family:Cambria,Georgia,serif;font-weight:normal;font-size:16px;text-align:right}
+.ar{direction:rtl;text-align:right;background:var(--chip);border-right:4px solid var(--t);border-radius:8px;padding:9px 11px;margin-top:12px;font-family:'IBM Plex Sans Arabic',Tahoma,Arial,sans-serif;font-size:14.5px;line-height:1.8}
+.task{font-size:14px;color:var(--muted);border-top:1px solid var(--line);margin-top:12px;padding-top:8px}.task b{color:var(--a)}
+footer{text-align:center;color:var(--muted);font-size:12.5px;padding:4px 0 14px}
+.plots canvas[width="600"]{max-width:520px;margin:0 auto 10px}
+.sq{width:100%;height:auto;border-radius:8px;display:block;margin-top:10px;border:1px solid var(--line)}</style><style id="vlMobCss">
+#vlFS{position:fixed;top:8px;right:8px;z-index:9999;background:#14284b;color:#fff;border:1px solid #fff6;
+  border-radius:8px;padding:5px 10px;font:600 13px system-ui,Tahoma,sans-serif;cursor:pointer;opacity:.9;box-shadow:0 2px 8px #0004}
+#vlFS:hover{opacity:1}
+html.vl-solo #vlFS,html.vl-solo #vlLaunch{display:none!important}
+#vlLaunch{display:none}
+@media (max-width:600px){
+  html.vl-framed #vlLaunch{display:block;margin:10px;padding:14px;border-radius:14px;text-align:center;
+    background:linear-gradient(135deg,#14284b,#1f4e8c);color:#fff;font-family:system-ui,Tahoma,sans-serif}
+  #vlLaunch b{display:block;font-size:17px;margin-bottom:4px}
+  #vlLaunch p{margin:0 0 10px;font-size:13px;color:#d3e0f2}
+  #vlLaunch button{width:100%;padding:12px;border:0;border-radius:10px;background:#e8742a;color:#fff;font:700 16px system-ui,Tahoma,sans-serif}
+  #vlLaunch small{display:block;margin-top:8px;color:#d3e0f2}
+  html.vl-framed #vlFS{display:none}
+  /* compact layout */
+  body{font-size:15px;line-height:1.6}
+  header{padding:12px 10px 8px!important}
+  h1{font-size:20px!important}
+  h2{font-size:18px} h3{font-size:16px}
+  .wrap,.container,main{padding:8px!important}
+  .card,section,.panel{padding:10px!important}
+  .grid,.row,.cols{grid-template-columns:1fr!important;flex-direction:column}
+  nav button{flex:1 1 45%!important;padding:7px 4px!important;font-size:13px!important}
+  canvas,svg,img,video{max-width:100%!important;height:auto!important}
+  table{display:block;overflow-x:auto;font-size:13px!important}
+  input,select,button{font-size:15px}
+  .eq.big{font-size:17px!important}
+}
+</style>
+<script id="vlGA" async src="https://www.googletagmanager.com/gtag/js?id=G-7Z27Z6GK0C"></script>
+<script id="vlGAcfg">window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments)}gtag("js",new Date());(function(){var t=(document.title||"lab").trim(),solo=!!window.__vlSolo;gtag("config","G-7Z27Z6GK0C",{page_title:"Lab: "+t,page_location:location.href.split("#")[0],cookie_flags:"SameSite=None;Secure"});document.addEventListener("click",function(e){var b=e.target&&e.target.closest&&e.target.closest("button,[role=tab]");if(b)gtag("event","lab_click",{lab:t,control:(b.textContent||"").trim().slice(0,40)})},true);})();</script>
+</head><body>
+<header class="top"><small>ADVANCED MATHEMATICAL PHYSICS 203522-3 · CHAPTER 4</small><h1>Interactive lab · Group Theory</h1><p>Introduction to group theory · generators of continuous groups · orbital angular momentum · the homogeneous Lorentz group · Lorentz covariance of Maxwell’s equations · discrete groups.</p></header>
+<div class="wrap"><nav class="tabs" role="tablist" aria-label="Simulators"><button role="tab" aria-selected="true" data-t="t1">1. Discrete groups: the dihedral group D_n</button><button role="tab" aria-selected="false" data-t="t2">2. Continuous groups: generators of SO(3)</button><button role="tab" aria-selected="false" data-t="t3">3. The Lorentz group and Maxwell’s equations</button></nav>
+<section class="lab on" id="t1" role="tabpanel"><div class="plots"><canvas id="c1a" width="1000" height="754" aria-label="Regular polygon after the applied symmetry operations"></canvas><canvas id="c1b" width="600" height="600" aria-label="Cayley (multiplication) table of the group"></canvas></div><div class="ctrl"><div class="eq">D<sub>n</sub> = {e, r, …, r<sup>n−1</sup>, s, rs, …, r<sup>n−1</sup>s}<br>r<sup>n</sup> = s<sup>2</sup> = e ,  srs = r<sup>−1</sup></div><label for="s1"><span>Polygon</span></label><select id="s1"><option value="3" selected>triangle (D₃)</option><option value="4">square (D₄)</option><option value="5">pentagon (D₅)</option><option value="6">hexagon (D₆)</option></select><button class="btn main" id="b1r">Apply r (rotate)</button><button class="btn main" id="b1s">Apply s (reflect)</button><button class="btn" id="b1e">Reset</button><div class="ro"><div><span>current element g</span><b id="r1a">—</b></div><div><span>operations applied (latest last)</span><b id="r1b">—</b></div><div><span>order of the group</span><b id="r1c">—</b></div><div><span>order of g</span><b id="r1d">—</b></div><div><span>inverse g<sup>−1</sup></span><b id="r1e">—</b></div><div><span>check: s r s</span><b id="r1f">—</b></div></div><div class="ar">الزمرة مجموعة من العمليات مغلقة تحت التركيب، فيها عنصر محايد ولكل عنصر معكوس. عمليات تماثل المضلع المنتظم تكوّن الزمرة الثنائية <bdi dir="ltr">D<sub>n</sub></bdi> ذات <bdi dir="ltr">2n</bdi> عنصرًا، وجدول كايلي يبيّن أن كل عنصر يظهر مرة واحدة فقط في كل صف وفي كل عمود.</div><div class="task"><b>Try:</b> (1) Apply r then s, and then s then r: are the results the same? (2) Find the order of every element of D₄. (3) Check in the Cayley table that each row is a permutation of the group.</div></div></section><section class="lab" id="t2" role="tabpanel"><div class="plots"><canvas id="c2a" width="1000" height="360" aria-label="Error of the truncated exponential series"></canvas><canvas id="c2b" width="1000" height="340" aria-label="Angle of the commutator rotation against epsilon"></canvas><canvas id="c2c" width="1000" height="340" aria-label="Rotating a function of the azimuth with the orbital generator"></canvas></div><div class="ctrl"><div class="eq">R(θ) = e<sup>θJ</sup> = Σ (θJ)<sup>k</sup>/k!<br>[J<sub>x</sub>, J<sub>y</sub>] = J<sub>z</sub> ,  L<sub>z</sub> = −iħ ∂/∂φ</div><label for="s2"><span>Rotation axis</span></label><select id="s2"><option value="z" selected>z</option><option value="x">x</option><option value="y">y</option></select><label><span>Rotation angle θ</span> <b id="o2t"></b></label><input type="range" id="i2t" min="0" max="360" step="1" value="120" aria-label="Rotation angle θ"><label><span>Number of series terms N</span> <b id="o2n"></b></label><input type="range" id="i2n" min="1" max="25" step="1" value="6" aria-label="Number of series terms N"><label><span>Azimuthal shift α</span> <b id="o2a"></b></label><input type="range" id="i2a" min="0" max="180" step="1" value="60" aria-label="Azimuthal shift α"><label><span>m in f(φ) = cos mφ + ½ sin 2mφ</span> <b id="o2m"></b></label><input type="range" id="i2m" min="1" max="4" step="1" value="1" aria-label="m in f(φ) = cos mφ + ½ sin 2mφ"><div class="ro"><div><span>‖R<sub>N</sub> − R‖ at the chosen N</span><b id="r2a">—</b></div><div><span>commutator angle at ε = 1 / ε²</span><b id="r2b">—</b></div><div><span>max error of the orbital series</span><b id="r2c">—</b></div><div><span>generator</span><b id="r2d">—</b></div></div><div class="ar">كل دوران محدود يمكن بناؤه من دوران متناهي الصغر بتطبيقه مرات كثيرة، أي بأسّ المولد <bdi dir="ltr">J</bdi>. وعدم تبادل المولدات <bdi dir="ltr">[J<sub>x</sub>, J<sub>y</sub>] = J<sub>z</sub></bdi> يعني أن دورانين صغيرين حول x وy ثم عكسهما يتركان دورانًا صغيرًا حول z مقداره <bdi dir="ltr">ε²</bdi>. ومؤثر الزخم الزاوي المداري هو مولد الدوران للدوال.</div><div class="task"><b>Try:</b> (1) For θ = 360°, how many terms are needed for an error below 10<sup>−6</sup>? (2) Compare the commutator angle with ε² for small ε. (3) For m = 3, why does the orbital series need more terms?</div></div></section><section class="lab" id="t3" role="tabpanel"><div class="plots"><canvas id="c3a" width="1000" height="714" aria-label="Minkowski diagram with boosted axes and invariant hyperbolas"></canvas><canvas id="c3b" width="1000" height="340" aria-label="Electromagnetic field components in the two frames"></canvas></div><div class="ctrl"><div class="eq">x′ = γ(x − vt) ,  t′ = γ(t − vx)   (c = 1, v = tanh η)<br>E′<sub>y</sub> = γ(E<sub>y</sub> − vB<sub>z</sub>) ,  B′<sub>z</sub> = γ(B<sub>z</sub> − vE<sub>y</sub>)<br>invariants: E<sup>2</sup> − B<sup>2</sup> ,  E·B</div><label><span>Rapidity η of the boost</span> <b id="o3e"></b></label><input type="range" id="i3e" min="-1.5" max="1.5" step="0.01" value="0.5" aria-label="Rapidity η of the boost"><label><span>Rapidity of a second boost</span> <b id="o3f"></b></label><input type="range" id="i3f" min="-1.5" max="1.5" step="0.01" value="0.4" aria-label="Rapidity of a second boost"><label><span>Event x</span> <b id="o3x"></b></label><input type="range" id="i3x" min="-2" max="2" step="0.01" value="1" aria-label="Event x"><label><span>Event ct</span> <b id="o3t"></b></label><input type="range" id="i3t" min="-1.4" max="1.4" step="0.01" value="0.8" aria-label="Event ct"><label><span>E<sub>y</sub></span> <b id="o3Ey"></b></label><input type="range" id="i3Ey" min="-1" max="1" step="0.01" value="0.8" aria-label="Ey"><label><span>E<sub>z</sub></span> <b id="o3Ez"></b></label><input type="range" id="i3Ez" min="-1" max="1" step="0.01" value="0.2" aria-label="Ez"><label><span>B<sub>y</sub></span> <b id="o3By"></b></label><input type="range" id="i3By" min="-1" max="1" step="0.01" value="0.3" aria-label="By"><label><span>B<sub>z</sub></span> <b id="o3Bz"></b></label><input type="range" id="i3Bz" min="-1" max="1" step="0.01" value="0.5" aria-label="Bz"><div class="ro"><div><span>v = tanh η  /  γ = cosh η</span><b id="r3a">—</b></div><div><span>event in S′ (x′, ct′)</span><b id="r3b">—</b></div><div><span>s² = (ct)² − x²: S / S′</span><b id="r3c">—</b></div><div><span>combined boost: tanh(η₁+η₂) / velocity addition</span><b id="r3d">—</b></div><div><span>E² − B²: S / S′</span><b id="r3e">—</b></div><div><span>E·B: S / S′</span><b id="r3f">—</b></div></div><div class="ar">تحويلات لورنتز تكوّن زمرة، وتعزيز السرعة فيها دوران زائدي بزاوية <bdi dir="ltr">η</bdi>؛ ولذلك تُجمع زوايا التعزيز مباشرة بينما تُجمع السرعات بقانون نسبي. تتغير مركبات المجالين الكهربائي والمغناطيسي من إطار لآخر، لكن الكميتين <bdi dir="ltr">E² − B²</bdi> و<bdi dir="ltr">E·B</bdi> تبقيان ثابتتين، وهذا تعبير عن لاتغير معادلات ماكسويل.</div><div class="task"><b>Try:</b> (1) Move the event: is s² the same in both frames? (2) Find a boost that makes E′<sub>y</sub> = 0 when E<sub>z</sub> = B<sub>y</sub> = 0: what condition on E<sub>y</sub> and B<sub>z</sub> is needed? (3) Check that the rapidities of two boosts simply add.</div></div></section></div>
+<footer>Built with AI under the supervision of Prof. Najm Al-Hosiny · Physics Department, Taif University</footer>
+<script>
+(function(){
+const $=id=>document.getElementById(id);
+const css=n=>getComputedStyle(document.documentElement).getPropertyValue(n).trim();
+const Cs=()=>({ink:css('--ink'),a:css('--a'),t:css('--t'),r:css('--r'),p:css('--p'),m:css('--muted'),g:css('--grid'),bg:css('--plot'),line:css('--line'),fa:css('--fa'),ft:css('--ft')});
+const K={kB:1.380649e-23,h:6.62607015e-34,c:299792458,e:1.602176634e-19,u:1.66053906660e-27,me:9.1093837015e-31,muB:9.2740100783e-24,mu0:1.25663706212e-6,NA:6.02214076e23,R:8.314462618};K.hb=K.h/2/Math.PI;
+const Z32=2.6123753486854883,Z52=1.3414872572509171,Z12=-1.4603545088095868,Zm12=-0.20788622497735457,Zm32=-0.025485201889833036,Zm52=0.008516928777551,Z3=1.2020569031595942;
+function niceStep(r){const p=Math.pow(10,Math.floor(Math.log10(r)));const f=r/p;return (f<1.5?1:f<3?2:f<7?5:10)*p}
+function tk(v){const a=Math.abs(v);if(v===0)return'0';if(a>=1e4||a<1e-3)return v.toExponential(0);return String(+v.toPrecision(4))}
+/* number for read-outs: plain, or a×10^n (typo.js draws the exponent) */
+function F(v,d){d=d||3;if(v===undefined||v===null||isNaN(v))return'—';if(!isFinite(v))return'∞';const a=Math.abs(v);if(v===0)return'0';if(a>=1e5||a<1e-3){const e=Math.floor(Math.log10(a));let m=v/Math.pow(10,e);m=+m.toPrecision(d);return(m===1?'':m===-1?'−':String(m).replace('-','−')+'×')+'10^'+e}return String(+v.toPrecision(d)).replace('-','−')}
+function Plot(id,o){const cv=$(id),c=cv.getContext('2d'),W=cv.width,H=cv.height,L=o.left||96,R=24,T=44,B=66;const P={c,W,H,o,L,R,T,B};
+ P.axes=function(x0,x1,y0,y1){const C=Cs();P.C=C;if(P.clipped){c.restore();P.clipped=false}Object.assign(P,{x0,x1,y0,y1});
+  c.clearRect(0,0,W,H);c.fillStyle=C.bg;c.fillRect(0,0,W,H);const lx=o.xlog,ly=o.ylog,f=(v,l)=>l?Math.log10(Math.max(v,1e-300)):v;
+  P.X=x=>L+(f(x,lx)-f(x0,lx))/(f(x1,lx)-f(x0,lx))*(W-L-R);P.Y=y=>H-B-(f(y,ly)-f(y0,ly))/(f(y1,ly)-f(y0,ly))*(H-B-T);
+  c.font='21px Calibri,Arial,sans-serif';c.lineWidth=1;
+  const ticks=(a,b,log)=>{const t=[];if(log){for(let e=Math.ceil(Math.log10(a)-1e-9);e<=Math.log10(b)+1e-9;e++)t.push(Math.pow(10,e));return t.length>7?t.filter((v,i)=>i%2==0):t}const s=niceStep((b-a)/6);for(let v=Math.ceil(a/s-1e-9)*s;v<=b+s*1e-6;v+=s)t.push(Math.abs(v)<s*1e-9?0:v);return t};
+  const lab=(v,log)=>log?'10^'+Math.round(Math.log10(v)):tk(v);
+  ticks(x0,x1,lx).forEach(v=>{const X=P.X(v);c.strokeStyle=C.g;c.beginPath();c.moveTo(X,T);c.lineTo(X,H-B);c.stroke();c.fillStyle=C.m;c.textAlign='center';c.fillText(lab(v,lx),X,H-B+26)});
+  ticks(y0,y1,ly).forEach(v=>{const Y=P.Y(v);c.strokeStyle=C.g;c.beginPath();c.moveTo(L,Y);c.lineTo(W-R,Y);c.stroke();c.fillStyle=C.m;c.textAlign='right';c.fillText(lab(v,ly),L-8,Y+7)});
+  c.strokeStyle=C.ink;c.lineWidth=1.5;c.beginPath();c.moveTo(L,T);c.lineTo(L,H-B);c.lineTo(W-R,H-B);c.stroke();
+  if(!ly&&y0<0&&y1>0){c.strokeStyle=C.m;c.beginPath();c.moveTo(L,P.Y(0));c.lineTo(W-R,P.Y(0));c.stroke()}
+  c.fillStyle=C.ink;c.textAlign='center';c.fillText(o.xlab||'',L+(W-L-R)/2,H-8);
+  c.save();c.translate(20,T+(H-B-T)/2);c.rotate(-Math.PI/2);c.fillText(o.ylab||'',0,0);c.restore();
+  if(o.title){c.textAlign='left';c.font='bold 21px Calibri,Arial,sans-serif';c.fillText(o.title,L,28);c.font='21px Calibri,Arial,sans-serif'}
+  c.save();c.beginPath();c.rect(L,T,W-L-R,H-B-T);c.clip();P.clipped=true;return P};
+ P.line=function(xs,ys,col,w,dash){c.strokeStyle=col;c.lineWidth=w||3;c.setLineDash(dash||[]);c.beginPath();let s=false;
+  for(let i=0;i<xs.length;i++){const y=ys[i],x=xs[i];if(!isFinite(y)||!isFinite(x)||(o.ylog&&y<=0)||(o.xlog&&x<=0)){s=false;continue}const X=P.X(x),Y=Math.max(-1e5,Math.min(1e5,P.Y(y)));s?c.lineTo(X,Y):c.moveTo(X,Y);s=true}c.stroke();c.setLineDash([]);return P};
+ P.fill=function(xs,ys,base,col){c.fillStyle=col;c.beginPath();c.moveTo(P.X(xs[0]),P.Y(base));for(let i=0;i<xs.length;i++)c.lineTo(P.X(xs[i]),P.Y(ys[i]));c.lineTo(P.X(xs[xs.length-1]),P.Y(base));c.closePath();c.fill();return P};
+ P.dots=function(xs,ys,col,r){c.fillStyle=col;r=r||4;for(let i=0;i<xs.length;i++){if(!isFinite(ys[i]))continue;c.beginPath();c.arc(P.X(xs[i]),P.Y(ys[i]),r,0,7);c.fill()}return P};
+ P.vline=function(x,col,dash,w){c.strokeStyle=col;c.lineWidth=w||2;c.setLineDash(dash===undefined?[7,6]:dash);c.beginPath();c.moveTo(P.X(x),T);c.lineTo(P.X(x),H-B);c.stroke();c.setLineDash([]);return P};
+ P.hline=function(y,col,dash,w){c.strokeStyle=col;c.lineWidth=w||2;c.setLineDash(dash===undefined?[7,6]:dash);c.beginPath();c.moveTo(L,P.Y(y));c.lineTo(W-R,P.Y(y));c.stroke();c.setLineDash([]);return P};
+ P.bars=function(xs,ys,w,col,base){c.fillStyle=col;const b0=base===undefined?(o.ylog?P.y0:0):base;for(let i=0;i<xs.length;i++){if(!isFinite(ys[i]))continue;const a=P.X(xs[i]-w/2),b=P.X(xs[i]+w/2);c.fillRect(a,P.Y(ys[i]),Math.max(1,b-a),P.Y(b0)-P.Y(ys[i]))}return P};
+ P.text=function(t,x,y,col,al){c.fillStyle=col||P.C.ink;c.textAlign=al||'left';c.fillText(t,P.X(x),P.Y(y));return P};
+ P.legend=function(items,pos){if(P.clipped){c.restore();P.clipped=false}c.font='20px Calibri,Arial,sans-serif';const w=Math.max(...items.map(it=>c.measureText(it[0]).width))+62,h=items.length*26+12;
+  const x=pos==='left'?L+12:W-R-w-10,y=T+8;c.fillStyle=P.C.bg;c.globalAlpha=.88;c.fillRect(x,y,w,h);c.globalAlpha=1;c.strokeStyle=P.C.line;c.lineWidth=1;c.strokeRect(x,y,w,h);
+  items.forEach((it,i)=>{const yy=y+22+i*26;c.strokeStyle=it[1];c.fillStyle=it[1];if(it[3]==='bar'){c.fillRect(x+10,yy-12,34,14)}else if(it[3]==='dot'){c.beginPath();c.arc(x+27,yy-5,6,0,7);c.fill()}else{c.lineWidth=3.5;c.setLineDash(it[2]||[]);c.beginPath();c.moveTo(x+10,yy-5);c.lineTo(x+44,yy-5);c.stroke();c.setLineDash([])}
+   c.fillStyle=P.C.ink;c.textAlign='left';c.fillText(it[0],x+52,yy)});return P};
+ P.image=function(f,nx,ny){const a=P.X(P.x0),b=P.X(P.x1),c0=P.Y(P.y1),d=P.Y(P.y0);const oc=document.createElement('canvas');oc.width=nx;oc.height=ny;const g=oc.getContext('2d'),im=g.createImageData(nx,ny);
+  for(let j=0;j<ny;j++){const y=P.y1-(j+0.5)/ny*(P.y1-P.y0);for(let i=0;i<nx;i++){const x=P.x0+(i+0.5)/nx*(P.x1-P.x0),v=f(x,y),k=4*(j*nx+i);im.data[k]=v[0];im.data[k+1]=v[1];im.data[k+2]=v[2];im.data[k+3]=v[3]===undefined?255:v[3]}}
+  g.putImageData(im,0,0);c.imageSmoothingEnabled=true;c.drawImage(oc,a,c0,b-a,d-c0);return P};
+ P.arrow=function(x,y,dx,dy,col,w){const X0=P.X(x),Y0=P.Y(y),X1=P.X(x+dx),Y1=P.Y(y+dy),L=Math.hypot(X1-X0,Y1-Y0);if(L<2)return P;c.strokeStyle=col;c.fillStyle=col;c.lineWidth=w||2;c.beginPath();c.moveTo(X0,Y0);c.lineTo(X1,Y1);c.stroke();
+  const a=Math.atan2(Y1-Y0,X1-X0),h=Math.min(12,L*0.45);c.beginPath();c.moveTo(X1,Y1);c.lineTo(X1-h*Math.cos(a-0.4),Y1-h*Math.sin(a-0.4));c.lineTo(X1-h*Math.cos(a+0.4),Y1-h*Math.sin(a+0.4));c.closePath();c.fill();return P};
+ P.circle=function(x,y,r,col,w,dash){c.strokeStyle=col;c.lineWidth=w||2;c.setLineDash(dash||[]);c.beginPath();for(let k=0;k<=200;k++){const t=2*Math.PI*k/200,X=P.X(x+r*Math.cos(t)),Y=P.Y(y+r*Math.sin(t));k?c.lineTo(X,Y):c.moveTo(X,Y)}c.stroke();c.setLineDash([]);return P};
+ return P}
+function lin(a,b,n){const r=new Array(n);for(let i=0;i<n;i++)r[i]=a+(b-a)*i/(n-1);return r}
+function logsp(a,b,n){return lin(Math.log10(a),Math.log10(b),n).map(v=>Math.pow(10,v))}
+function simp(f,a,b,n){n=n||400;if(n%2)n++;const h=(b-a)/n;let s=f(a)+f(b);for(let i=1;i<n;i++)s+=(i%2?4:2)*f(a+i*h);return s*h/3}
+function lgam(x){const g=7,p=[0.99999999999980993,676.5203681218851,-1259.1392167224028,771.32342877765313,-176.61502916214059,12.507343278686905,-0.13857109526572012,9.9843695780195716e-6,1.5056327351493116e-7];
+ if(x<0.5)return Math.log(Math.PI/Math.abs(Math.sin(Math.PI*x)))-lgam(1-x);x-=1;let a=p[0];const t=x+g+0.5;for(let i=1;i<9;i++)a+=p[i]/(x+i);return 0.5*Math.log(2*Math.PI)+(x+0.5)*Math.log(t)-t+Math.log(a)}
+function bisect(f,a,b,n){let fa=f(a);for(let i=0;i<(n||100);i++){const m=(a+b)/2,fm=f(m);if((fm>0)===(fa>0)){a=m;fa=fm}else b=m}return (a+b)/2}
+let _seed=1;function srand(s){_seed=s>>>0||1}function rnd(){_seed^=_seed<<13;_seed>>>=0;_seed^=_seed>>>17;_seed^=_seed<<5;_seed>>>=0;return (_seed+0.5)/4294967296}
+function gauss(){return Math.sqrt(-2*Math.log(rnd()))*Math.cos(2*Math.PI*rnd())}
+function hist(v,a,b,n){const h=new Array(n).fill(0),w=(b-a)/n;v.forEach(x=>{const k=Math.floor((x-a)/w);if(k>=0&&k<n)h[k]++});const c=lin(a+w/2,b-w/2,n);return{c,h,w}}
+function setv(id,t){const e=$(id);if(e)e.textContent=t}
+function bind(ids,f){ids.forEach(id=>{const e=$(id);if(e){e.addEventListener('input',f);if(e.tagName==='SELECT')e.addEventListener('change',f)}})}
+const LABS={};let active='t1';const ready={};
+function show(k){document.querySelectorAll('.tabs button').forEach(b=>b.setAttribute('aria-selected',b.dataset.t===k));document.querySelectorAll('.lab').forEach(s=>s.classList.toggle('on',s.id===k));active=k;if(LABS[k]){try{LABS[k]()}catch(e){console.error(e)}}}
+function initTabs(){document.querySelectorAll('.tabs button').forEach(b=>b.addEventListener('click',()=>show(b.dataset.t)));
+ try{matchMedia('(prefers-color-scheme: dark)').addEventListener('change',()=>show(active))}catch(e){}show('t1')}
+
+function hex2rgb(h){h=h.replace('#','');if(h.length===3)h=h.split('').map(x=>x+x).join('');return[parseInt(h.slice(0,2),16),parseInt(h.slice(2,4),16),parseInt(h.slice(4,6),16)]}
+function mixc(a,b,t){return[a[0]+(b[0]-a[0])*t,a[1]+(b[1]-a[1])*t,a[2]+(b[2]-a[2])*t]}
+function hsl(h,s,l){h=((h%1)+1)%1;const q=l<.5?l*(1+s):l+s-l*s,p=2*l-q,f=t=>{t=((t%1)+1)%1;return t<1/6?p+(q-p)*6*t:t<.5?q:t<2/3?p+(q-p)*(2/3-t)*6:p};return[255*f(h+1/3),255*f(h),255*f(h-1/3)]}
+/* complex numbers as [re, im] */
+const cx={add:(a,b)=>[a[0]+b[0],a[1]+b[1]],sub:(a,b)=>[a[0]-b[0],a[1]-b[1]],mul:(a,b)=>[a[0]*b[0]-a[1]*b[1],a[0]*b[1]+a[1]*b[0]],
+ div:(a,b)=>{const d=b[0]*b[0]+b[1]*b[1];return[(a[0]*b[0]+a[1]*b[1])/d,(a[1]*b[0]-a[0]*b[1])/d]},exp:a=>{const e=Math.exp(a[0]);return[e*Math.cos(a[1]),e*Math.sin(a[1])]},
+ abs:a=>Math.hypot(a[0],a[1]),arg:a=>Math.atan2(a[1],a[0]),log:a=>[Math.log(Math.hypot(a[0],a[1])),Math.atan2(a[1],a[0])],
+ sin:a=>[Math.sin(a[0])*Math.cosh(a[1]),Math.cos(a[0])*Math.sinh(a[1])],cos:a=>[Math.cos(a[0])*Math.cosh(a[1]),-Math.sin(a[0])*Math.sinh(a[1])],sc:(a,s)=>[a[0]*s,a[1]*s]};
+function cfmt(z,d){d=d||4;const re=F(z[0],d),im=F(Math.abs(z[1]),d);return re+(z[1]<0?' − ':' + ')+im+' i'}
+/* in-place radix-2 FFT on Float64Arrays re, im (length 2^k); inv = true for the inverse (scaled) */
+function fft(re,im,inv){const n=re.length;for(let i=1,j=0;i<n;i++){let b=n>>1;for(;j&b;b>>=1)j^=b;j^=b;if(i<j){[re[i],re[j]]=[re[j],re[i]];[im[i],im[j]]=[im[j],im[i]]}}
+ for(let len=2;len<=n;len<<=1){const a=(inv?2:-2)*Math.PI/len,wr=Math.cos(a),wi=Math.sin(a);for(let i=0;i<n;i+=len){let ur=1,ui=0;for(let k=0;k<len/2;k++){const p=i+k,q=p+len/2,tr=re[q]*ur-im[q]*ui,ti=re[q]*ui+im[q]*ur;re[q]=re[p]-tr;im[q]=im[p]-ti;re[p]+=tr;im[p]+=ti;const t=ur*wr-ui*wi;ui=ur*wi+ui*wr;ur=t}}}
+ if(inv)for(let i=0;i<n;i++){re[i]/=n;im[i]/=n}}
+/* symmetric tridiagonal eigenproblem (diagonal d, off-diagonal e): lowest K eigenvalues by Sturm bisection, vectors by inverse iteration */
+function triEig(d,e,K){const n=d.length;let lo=Infinity,hi=-Infinity;for(let i=0;i<n;i++){const r=(i>0?Math.abs(e[i-1]):0)+(i<n-1?Math.abs(e[i]):0);lo=Math.min(lo,d[i]-r);hi=Math.max(hi,d[i]+r)}
+ const cnt=x=>{let c=0,q=d[0]-x;if(q<0)c++;for(let i=1;i<n;i++){q=d[i]-x-e[i-1]*e[i-1]/(q===0?1e-300:q);if(q<0)c++}return c};
+ const vals=[],vecs=[];for(let k=0;k<K;k++){let a=lo,b=hi;for(let it=0;it<100;it++){const m=(a+b)/2;if(cnt(m)>k)b=m;else a=m}vals.push((a+b)/2)}
+ vals.forEach(lam=>{const s=lam+1e-10*(Math.abs(lam)+1);let v=new Float64Array(n).fill(1);for(let it=0;it<3;it++){const cc=new Float64Array(n),dd=new Float64Array(n),x=new Float64Array(n);
+   let bb=d[0]-s;cc[0]=(n>1?e[0]:0)/bb;dd[0]=v[0]/bb;for(let i=1;i<n;i++){bb=d[i]-s-e[i-1]*cc[i-1];if(bb===0)bb=1e-300;cc[i]=i<n-1?e[i]/bb:0;dd[i]=(v[i]-e[i-1]*dd[i-1])/bb}
+   x[n-1]=dd[n-1];for(let i=n-2;i>=0;i--)x[i]=dd[i]-cc[i]*x[i+1];let nm=0;for(let i=0;i<n;i++)nm+=x[i]*x[i];nm=Math.sqrt(nm);for(let i=0;i<n;i++)v[i]=x[i]/nm}vecs.push(v)});return{vals,vecs}}
+/* full symmetric eigenproblem (small matrices), cyclic Jacobi; returns sorted values and column vectors */
+function jacobiEig(A0){const n=A0.length,A=A0.map(r=>r.slice()),V=A0.map((r,i)=>r.map((_,j)=>i===j?1:0));for(let sw=0;sw<60;sw++){let off=0;for(let p=0;p<n;p++)for(let q=p+1;q<n;q++)off+=A[p][q]*A[p][q];if(off<1e-22)break;
+ for(let p=0;p<n;p++)for(let q=p+1;q<n;q++){if(Math.abs(A[p][q])<1e-300)continue;const th=(A[q][q]-A[p][p])/(2*A[p][q]),t=Math.sign(th||1)/(Math.abs(th)+Math.sqrt(th*th+1)),c=1/Math.sqrt(t*t+1),s=t*c;
+  for(let k=0;k<n;k++){const akp=A[k][p],akq=A[k][q];A[k][p]=c*akp-s*akq;A[k][q]=s*akp+c*akq}for(let k=0;k<n;k++){const apk=A[p][k],aqk=A[q][k];A[p][k]=c*apk-s*aqk;A[q][k]=s*apk+c*aqk}
+  for(let k=0;k<n;k++){const vkp=V[k][p],vkq=V[k][q];V[k][p]=c*vkp-s*vkq;V[k][q]=s*vkp+c*vkq}}}
+ const idx=[...Array(n).keys()].sort((a,b)=>A[a][a]-A[b][b]);return{vals:idx.map(i=>A[i][i]),vecs:idx.map(i=>V.map(r=>r[i]))}}
+
+/* ---------- 1. Discrete groups: the dihedral group D_n ---------- */
+(function(){
+const P=Plot('c1a',{left:20,title:'Symmetry operations of a regular polygon'});
+let cur=[0,0],word=[];
+const mul=(g,h,n)=>[((g[0]+(g[1]?-h[0]:h[0]))%n+n)%n,g[1]^h[1]];
+const name=g=>(g[0]===0&&!g[1])?'e':((g[0]?('r'+(g[0]>1?'^'+g[0]:'')):'')+(g[1]?'s':''));
+const act=(g,v,n)=>(((g[1]?-v:v)+g[0])%n+n)%n;
+function order(g,n){let h=g,k=1;while(!(h[0]===0&&!h[1])){h=mul(h,g,n);k++}return k}
+function inv(g,n){return g[1]?g:[(n-g[0])%n,0]}
+function draw(){const C=Cs(),n=+$('s1').value;if(cur[0]>=n)cur=[0,0];
+ P.axes(-1.9,1.9,-1.35,1.35);const pal=[C.a,C.t,C.p,C.r,'#8A6D3B','#3B7A57'];
+ const V=k=>{const t=Math.PI/2+2*Math.PI*k/n;return[Math.cos(t),Math.sin(t)]};
+ const pts=[...Array(n+1).keys()].map(k=>V(k%n));P.line(pts.map(p=>p[0]),pts.map(p=>p[1]),C.m,2,[5,5]);
+ /* where each original vertex label has gone */
+ const pos=[...Array(n).keys()].map(v=>act(cur,v,n));const q=pos.map(k=>V(k));const ord=[...Array(n).keys()].sort((a,b)=>pos[a]-pos[b]);
+ const poly=ord.concat([ord[0]]).map(v=>q[v]);P.c.fillStyle=C.fa;P.c.beginPath();poly.forEach((p,i)=>i?P.c.lineTo(P.X(p[0]),P.Y(p[1])):P.c.moveTo(P.X(p[0]),P.Y(p[1])));P.c.fill();P.line(poly.map(p=>p[0]),poly.map(p=>p[1]),C.a,3);
+ q.forEach((p,v)=>{P.dots([p[0]],[p[1]],pal[v%6],12);P.text(String(v+1),p[0]*1.22-0.04,p[1]*1.22-0.05,C.ink)});
+ P.line([0,0],[-1.25,1.25],C.t,1.5,[3,4]).text('s axis',0.05,1.2,C.t);
+ /* Cayley table */
+ const T=$('c1b'),g=T.getContext('2d'),N=2*n,W=T.width,cs=(W-60)/N;g.fillStyle=C.bg;g.fillRect(0,0,W,T.height);const els=[];for(let m=0;m<2;m++)for(let k=0;k<n;k++)els.push([k,m]);
+ g.font='bold 15px Calibri,Arial';g.textAlign='center';g.textBaseline='middle';const pc=k=>hsl(k/N,0.55,0.62);
+ els.forEach((a,i)=>{g.fillStyle=C.ink;g.fillText(name(a),45+cs*(i+0.5),20);g.fillText(name(a),20,45+cs*(i+0.5))});
+ els.forEach((a,i)=>els.forEach((b,j)=>{const pr=mul(a,b,n),idx=pr[1]*n+pr[0],col=pc(idx);g.fillStyle=`rgb(${col.map(Math.round).join(',')})`;g.fillRect(36+cs*j,36+cs*i,cs-2,cs-2);if(cs>26){g.fillStyle='#111';g.fillText(name(pr),36+cs*(j+0.5),36+cs*(i+0.5))}}));
+ const r=[1,0],s=[0,1],srs=mul(mul(s,r,n),s,n);
+ setv('r1a',name(cur));setv('r1b',word.length?word.slice(-14).join(' · '):'—');setv('r1c',2*n);setv('r1d',order(cur,n));setv('r1e',name(inv(cur,n)));setv('r1f',name(srs)+'  =  r^'+(n-1));
+ window.CHECK1={srs:name(srs)}}
+$('b1r').onclick=()=>{const n=+$('s1').value;cur=mul([1,0],cur,n);word.push('r');draw()};$('b1s').onclick=()=>{const n=+$('s1').value;cur=mul([0,1],cur,n);word.push('s');draw()};
+$('b1e').onclick=()=>{cur=[0,0];word=[];draw()};bind(['s1'],()=>{cur=[0,0];word=[];draw()});LABS.t1=draw;})();
+
+/* ---------- 2. Continuous groups: generators of SO(3) and orbital angular momentum ---------- */
+(function(){
+const P1=Plot('c2a',{ylog:true,xlab:'number of terms N in  Σ (θJ)^k / k!',ylab:'‖R_N − R‖',title:'R(θ) = exp(θ J): the generator rebuilds the finite rotation'});
+const P2=Plot('c2b',{xlab:'ε  (rad)',ylab:'angle of the commutator rotation',title:'R_x(ε)R_y(ε)R_x(−ε)R_y(−ε) ≈ R_z(ε²):  [J_x, J_y] = J_z'});
+const P3=Plot('c2c',{xlab:'azimuth  φ  (degrees)',ylab:'f',title:'Orbital generator: exp(−α ∂/∂φ) f(φ) = f(φ − α)'});
+const J={x:[[0,0,0],[0,0,-1],[0,1,0]],y:[[0,0,1],[0,0,0],[-1,0,0]],z:[[0,-1,0],[1,0,0],[0,0,0]]};
+const mm=(A,B)=>A.map((r,i)=>B[0].map((_,j)=>r.reduce((s,_,k)=>s+A[i][k]*B[k][j],0)));const add=(A,B,c)=>A.map((r,i)=>r.map((v,j)=>v+c*B[i][j]));const I3=[[1,0,0],[0,1,0],[0,0,1]];
+function Rex(ax,t){const c=Math.cos(t),s=Math.sin(t);return ax==='x'?[[1,0,0],[0,c,-s],[0,s,c]]:ax==='y'?[[c,0,s],[0,1,0],[-s,0,c]]:[[c,-s,0],[s,c,0],[0,0,1]]}
+function series(ax,t,N){let S=I3,T=I3;for(let k=1;k<=N;k++){T=mm(T,J[ax]).map(r=>r.map(v=>v*t/k));S=add(S,T,1)}return S}
+const nrm=A=>Math.sqrt(A.flat().reduce((s,v)=>s+v*v,0));
+function draw(){const C=Cs(),ax=$('s2').value,t=+$('i2t').value*Math.PI/180,al=+$('i2a').value*Math.PI/180,m=+$('i2m').value,N=+$('i2n').value;
+ setv('o2t',$('i2t').value+'°');setv('o2a',$('i2a').value+'°');setv('o2m',m);setv('o2n',N);
+ const R=Rex(ax,t),ns=[...Array(25).keys()].map(k=>k+1),er=ns.map(n=>Math.max(1e-16,nrm(add(series(ax,t,n),R,-1))));
+ P1.axes(1,25,1e-16,10).line(ns,er,C.a,3).dots(ns,er,C.a,4).vline(N,C.r).legend([['error of the truncated series',C.a]]);
+ const es=lin(0.01,1,100),ang=es.map(e=>{const M=mm(mm(Rex('x',e),Rex('y',e)),mm(Rex('x',-e),Rex('y',-e)));return Math.acos(Math.max(-1,Math.min(1,(M[0][0]+M[1][1]+M[2][2]-1)/2)))});
+ P2.axes(0,1,0,1.05).line(es,ang,C.a,3.5).line(es,es.map(e=>e*e),C.t,2.5,[8,5]).legend([['exact commutator angle',C.a],['ε² (from [J_x, J_y] = J_z)',C.t,[8,5]]],'left');
+ /* orbital part: f(φ) = cos(mφ) + 0.5 sin(2mφ), apply exp(−α d/dφ) as a power series with N terms */
+ const ph=lin(0,2*Math.PI,400),f=(p,d)=>{/* d-th derivative */const c1=Math.pow(m,d),c2=0.5*Math.pow(2*m,d);const k=d%4;const cosd=[Math.cos(m*p),-Math.sin(m*p),-Math.cos(m*p),Math.sin(m*p)][k],sind=[Math.sin(2*m*p),Math.cos(2*m*p),-Math.sin(2*m*p),-Math.cos(2*m*p)][k];return c1*cosd+c2*sind};
+ const ser=p=>{let s=0,c=1;for(let d=0;d<=N;d++){s+=c*f(p,d);c*=-al/(d+1)}return s};
+ const ex=ph.map(p=>f(p-al,0)),sr=ph.map(ser);P3.axes(0,360,-2,2).line(ph.map(p=>p*180/Math.PI),ph.map(p=>f(p,0)),C.m,2,[4,4]).line(ph.map(p=>p*180/Math.PI),ex,C.a,3.5).line(ph.map(p=>p*180/Math.PI),sr,C.t,2.5,[8,5])
+  .legend([['f(φ)',C.m,[4,4]],['f(φ − α)  exact',C.a],['series with N terms',C.t,[8,5]]]);
+ const e1=nrm(add(series(ax,t,N),R,-1));let mx=0;ph.forEach((p,i)=>mx=Math.max(mx,Math.abs(ex[i]-sr[i])));
+ setv('r2a',F(e1,3));setv('r2b',ang[99].toFixed(4)+'  /  1');setv('r2c',F(mx,3));setv('r2d','L_z = −iħ ∂/∂φ  generates rotations about z');window.CHECK2={e1,comm:ang[49],eps2:es[49]*es[49]}}
+bind(['s2','i2t','i2a','i2m','i2n'],draw);LABS.t2=draw;})();
+
+/* ---------- 3. The Lorentz group and covariance of Maxwell's equations ---------- */
+(function(){
+const P1=Plot('c3a',{left:70,xlab:'x',ylab:'ct',title:'Minkowski diagram: a boost is a hyperbolic rotation'});
+const P2=Plot('c3b',{xlab:'',ylab:'field component  (c = 1)',title:'Fields in S and in the boosted frame S′'});
+function draw(){const C=Cs(),e1=+$('i3e').value,e2=+$('i3f').value,ex=+$('i3x').value,et=+$('i3t').value,Ey=+$('i3Ey').value,Bz=+$('i3Bz').value,Ez=+$('i3Ez').value,By=+$('i3By').value;
+ ['e','f','x','t','Ey','Bz','Ez','By'].forEach(k=>setv('o3'+k,F(+$('i3'+k).value,3)));
+ const v=Math.tanh(e1),g=Math.cosh(e1);P1.axes(-2.4,2.4,-1.6,1.6);
+ P1.line([-1.6,1.6],[-1.6,1.6],C.m,1.5,[4,4]).line([-1.6,1.6],[1.6,-1.6],C.m,1.5,[4,4]);
+ const hs=lin(-1.5,1.5,200);[1,2].forEach(s=>{P1.line(hs.map(q=>s*Math.sinh(q)),hs.map(q=>s*Math.cosh(q)),C.p,1.3,[2,3]).line(hs.map(q=>s*Math.cosh(q)),hs.map(q=>s*Math.sinh(q)),C.p,1.3,[2,3])});
+ P1.line([-2.4,2.4],[0,0],C.ink,2).line([0,0],[-1.6,1.6],C.ink,2).line([-2.4,2.4],[-2.4*v,2.4*v],C.a,3).line([-1.6*v,1.6*v],[-1.6,1.6],C.a,3);
+ const xp=g*(ex-v*et),tp=g*(et-v*ex);P1.dots([ex],[et],C.r,8).legend([["S′ axes (x′, ct′)",C.a],['light cone',C.m,[4,4]],['hyperbolas s² = ±1, ±4',C.p,[2,3]],['event',C.r,null,'dot']],'left');
+ /* boost along x (c = 1) */
+ const Eyp=g*(Ey-v*Bz),Ezp=g*(Ez+v*By),Byp=g*(By+v*Ez),Bzp=g*(Bz-v*Ey);const lab=['E_y','E_z','B_y','B_z'],b0=[Ey,Ez,By,Bz],b1=[Eyp,Ezp,Byp,Bzp];const m=Math.max(1,...b0.map(Math.abs),...b1.map(Math.abs))*1.2;
+ P2.axes(-0.5,3.5,-m,m).bars([-0.15,0.85,1.85,2.85],b0,0.28,C.fa).bars([0.15,1.15,2.15,3.15],b1,0.28,C.ft).legend([['in S',C.fa,null,'bar'],['in S′',C.ft,null,'bar']]);
+ lab.forEach((l,i)=>P2.text(l,i-0.1,-m*0.88,C.ink));
+ const vc=(Math.tanh(e1)+Math.tanh(e2))/(1+Math.tanh(e1)*Math.tanh(e2));const I1=Ey*Ey+Ez*Ez-By*By-Bz*Bz,I1p=Eyp*Eyp+Ezp*Ezp-Byp*Byp-Bzp*Bzp,I2=Ey*By+Ez*Bz,I2p=Eyp*Byp+Ezp*Bzp;
+ setv('r3a',F(v,4)+'  /  '+F(g,4));setv('r3b',F(xp,4)+',  '+F(tp,4));setv('r3c',F(et*et-ex*ex,5)+'  /  '+F(tp*tp-xp*xp,5));setv('r3d',F(Math.tanh(e1+e2),5)+'  /  '+F(vc,5));
+ setv('r3e',F(I1,5)+'  /  '+F(I1p,5));setv('r3f',F(I2,5)+'  /  '+F(I2p,5));window.CHECK3={s1:et*et-ex*ex,s2:tp*tp-xp*xp,I1,I1p,I2,I2p}}
+bind(['i3e','i3f','i3x','i3t','i3Ey','i3Bz','i3Ez','i3By'],draw);LABS.t3=draw;})();
+
+initTabs();
+})();
+</script><script>(function(){document.documentElement.classList.add("vl-solo");function s(){try{parent.postMessage({__vlh:Math.ceil(document.body.getBoundingClientRect().height+24),id:"f2"},"*")}catch(e){}}addEventListener("load",s);addEventListener("click",function(){setTimeout(s,50);setTimeout(s,400)},true);if(window.ResizeObserver)new ResizeObserver(s).observe(document.body||document.documentElement);setInterval(s,1200);s();})()</script><script src="/assets/report.js" defer></script>
+</body></html>

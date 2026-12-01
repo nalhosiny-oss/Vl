@@ -1,0 +1,236 @@
+<!DOCTYPE html>
+<html lang="en" dir="ltr"><head><meta charset="utf-8"><script src="../../typo.js"></script>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Calculus of Variations · Advanced Mathematical Physics</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Arabic:wght@400;500;700&display=swap">
+<style>:root{--bg:#F5F4FA;--panel:#FFFFFF;--ink:#1B1838;--muted:#5C5A72;--line:#DCD9EA;--a:#4B3FA0;--t:#B7791F;--r:#C8322F;--p:#1E8E8A;--plot:#FCFCFE;--grid:#E8E6F2;--chip:#ECEAF7;--fa:rgba(75,63,160,.25);--ft:rgba(183,121,31,.28);--hd:#14112A;--hdk:#F5B841}
+@media (prefers-color-scheme: dark){:root{--bg:#121022;--panel:#1A1730;--ink:#ECEBF5;--muted:#A6A3BF;--line:#2D2948;--a:#9D8CFF;--t:#F5B841;--r:#FF7A7A;--p:#4FD1C5;--plot:#15122A;--grid:#25213D;--chip:#24203B;--fa:rgba(157,140,255,.30);--ft:rgba(245,184,65,.30);--hd:#0B0918}}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:Calibri,'Segoe UI',Arial,sans-serif;line-height:1.55}
+header.top{background:var(--hd);color:#F2F4F3;padding:14px 18px;border-bottom:3px solid var(--hdk)}
+header.top small{color:var(--hdk);font-weight:bold;letter-spacing:.5px}
+header.top h1{margin:4px 0 2px;font-family:Cambria,Georgia,serif;font-size:23px;font-weight:normal}
+header.top p{margin:0;color:#C9CED3;font-size:15px;max-width:80ch}
+.wrap{max-width:1120px;margin:0 auto;padding:14px 16px 26px}
+.tabs{display:flex;gap:6px;flex-wrap:wrap;margin:4px 0 12px}
+.tabs button{font:inherit;font-size:15px;border:1px solid var(--line);background:var(--panel);color:var(--ink);padding:7px 14px;border-radius:999px;cursor:pointer}
+.tabs button[aria-selected="true"]{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+button:focus-visible,input:focus-visible,select:focus-visible{outline:3px solid var(--t);outline-offset:2px}
+.lab{display:none}
+.lab.on{display:grid;grid-template-columns:minmax(0,1fr) 320px;gap:14px}
+@media (max-width:860px){.lab.on{grid-template-columns:1fr}}
+.plots canvas{width:100%;height:auto;display:block;border:1px solid var(--line);border-radius:10px;margin-bottom:10px;background:var(--plot)}
+.ctrl{background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:12px 14px;align-self:start}
+.ctrl label{display:flex;justify-content:space-between;gap:8px;font-size:14px;color:var(--muted);margin-top:10px}
+.ctrl label b{color:var(--ink);font-family:Cambria,Georgia,serif;font-weight:normal;font-size:16px;white-space:nowrap}
+input[type=range]{width:100%;accent-color:var(--a)}
+select{font:inherit;font-size:14px;padding:4px 6px;border:1px solid var(--line);border-radius:6px;background:var(--panel);color:var(--ink);max-width:100%}
+.btn{font:inherit;font-size:14px;border:1px solid var(--a);background:var(--panel);color:var(--a);border-radius:8px;padding:6px 12px;cursor:pointer;margin:10px 6px 0 0}
+.btn.main{background:var(--a);color:#fff}
+.eq{font-family:Cambria,'STIX Two Text',Georgia,serif;background:var(--chip);border-radius:8px;padding:8px 10px;text-align:center;line-height:1.7;font-size:16px}
+.ro{display:grid;grid-template-columns:1fr;gap:5px;margin-top:12px}
+.ro div{background:var(--chip);border-radius:8px;padding:5px 9px;display:flex;justify-content:space-between;gap:8px;align-items:baseline}
+.ro span{font-size:13px;color:var(--muted)}.ro b{font-family:Cambria,Georgia,serif;font-weight:normal;font-size:16px;text-align:right}
+.ar{direction:rtl;text-align:right;background:var(--chip);border-right:4px solid var(--t);border-radius:8px;padding:9px 11px;margin-top:12px;font-family:'IBM Plex Sans Arabic',Tahoma,Arial,sans-serif;font-size:14.5px;line-height:1.8}
+.task{font-size:14px;color:var(--muted);border-top:1px solid var(--line);margin-top:12px;padding-top:8px}.task b{color:var(--a)}
+footer{text-align:center;color:var(--muted);font-size:12.5px;padding:4px 0 14px}
+.plots canvas[width="600"]{max-width:520px;margin:0 auto 10px}
+.sq{width:100%;height:auto;border-radius:8px;display:block;margin-top:10px;border:1px solid var(--line)}</style><style id="vlMobCss">
+#vlFS{position:fixed;top:8px;right:8px;z-index:9999;background:#14284b;color:#fff;border:1px solid #fff6;
+  border-radius:8px;padding:5px 10px;font:600 13px system-ui,Tahoma,sans-serif;cursor:pointer;opacity:.9;box-shadow:0 2px 8px #0004}
+#vlFS:hover{opacity:1}
+html.vl-solo #vlFS,html.vl-solo #vlLaunch{display:none!important}
+#vlLaunch{display:none}
+@media (max-width:600px){
+  html.vl-framed #vlLaunch{display:block;margin:10px;padding:14px;border-radius:14px;text-align:center;
+    background:linear-gradient(135deg,#14284b,#1f4e8c);color:#fff;font-family:system-ui,Tahoma,sans-serif}
+  #vlLaunch b{display:block;font-size:17px;margin-bottom:4px}
+  #vlLaunch p{margin:0 0 10px;font-size:13px;color:#d3e0f2}
+  #vlLaunch button{width:100%;padding:12px;border:0;border-radius:10px;background:#e8742a;color:#fff;font:700 16px system-ui,Tahoma,sans-serif}
+  #vlLaunch small{display:block;margin-top:8px;color:#d3e0f2}
+  html.vl-framed #vlFS{display:none}
+  /* compact layout */
+  body{font-size:15px;line-height:1.6}
+  header{padding:12px 10px 8px!important}
+  h1{font-size:20px!important}
+  h2{font-size:18px} h3{font-size:16px}
+  .wrap,.container,main{padding:8px!important}
+  .card,section,.panel{padding:10px!important}
+  .grid,.row,.cols{grid-template-columns:1fr!important;flex-direction:column}
+  nav button{flex:1 1 45%!important;padding:7px 4px!important;font-size:13px!important}
+  canvas,svg,img,video{max-width:100%!important;height:auto!important}
+  table{display:block;overflow-x:auto;font-size:13px!important}
+  input,select,button{font-size:15px}
+  .eq.big{font-size:17px!important}
+}
+</style>
+<script id="vlGA" async src="https://www.googletagmanager.com/gtag/js?id=G-7Z27Z6GK0C"></script>
+<script id="vlGAcfg">window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments)}gtag("js",new Date());(function(){var t=(document.title||"lab").trim(),solo=!!window.__vlSolo;gtag("config","G-7Z27Z6GK0C",{page_title:"Lab: "+t,page_location:location.href.split("#")[0],cookie_flags:"SameSite=None;Secure"});document.addEventListener("click",function(e){var b=e.target&&e.target.closest&&e.target.closest("button,[role=tab]");if(b)gtag("event","lab_click",{lab:t,control:(b.textContent||"").trim().slice(0,40)})},true);})();</script>
+</head><body>
+<header class="top"><small>ADVANCED MATHEMATICAL PHYSICS 203522-3 · CHAPTER 7</small><h1>Interactive lab · Calculus of Variations</h1><p>One dependent and one independent variable · applications of the Euler equation · several dependent and independent variables · Lagrangian multipliers · variation with constraints · Rayleigh–Ritz variational technique.</p></header>
+<div class="wrap"><nav class="tabs" role="tablist" aria-label="Simulators"><button role="tab" aria-selected="true" data-t="t1">1. The brachistochrone</button><button role="tab" aria-selected="false" data-t="t2">2. Constraints and Lagrange multipliers: the hanging chain</button><button role="tab" aria-selected="false" data-t="t3">3. Rayleigh–Ritz variational method</button></nav>
+<section class="lab on" id="t1" role="tabpanel"><div class="plots"><canvas id="c1a" width="1000" height="560" aria-label="Four slides from A to B with beads racing"></canvas><canvas id="c1b" width="1000" height="340" aria-label="Progress along each slide against time"></canvas></div><div class="ctrl"><div class="eq">T[y] = ∫ √(1 + y′²) / √(2g|y|) dx<br>Euler–Lagrange ⇒ cycloid  x = R(θ − sin θ),  y = −R(1 − cos θ)</div><label><span>Horizontal distance to B</span> <b id="o1x"></b></label><input type="range" id="i1x" min="0.5" max="4" step="0.01" value="2" aria-label="Horizontal distance to B"><label><span>Drop to B</span> <b id="o1y"></b></label><input type="range" id="i1y" min="0.2" max="2" step="0.01" value="1" aria-label="Drop to B"><label><span>Shape of your curve c</span> <b id="o1c"></b></label><input type="range" id="i1c" min="-0.9" max="2" step="0.01" value="0.6" aria-label="Shape of your curve c"><button class="btn main" id="b1go">Race!</button><div class="ro"><div><span>cycloid parameter θ<sub>B</sub></span><b id="r1a">—</b></div><div><span>time on the cycloid: numerical / √(R/g) θ<sub>B</sub></span><b id="r1b">—</b></div><div><span>time on the line: numerical / formula</span><b id="r1c">—</b></div><div><span>time on your curve</span><b id="r1d">—</b></div></div><div class="ar">مسألة أقصر زمن (البراكستوكرون) من أشهر مسائل حساب التغيرات: المنحنى الذي يعطي أصغر زمن انزلاق ليس الخط المستقيم بل منحنى الدويري، وهو حل معادلة أويلر-لاغرانج. لا يمكن لأي منحنى آخر أن يسبقه.</div><div class="task"><b>Try:</b> (1) Change your curve c: can you ever beat the cycloid? (2) Make B far to the right of A: why does the cycloid dip below B? (3) Check the numerical cycloid time against √(R/g) θ<sub>B</sub>.</div></div></section><section class="lab" id="t2" role="tabpanel"><div class="plots"><canvas id="c2a" width="1000" height="620" aria-label="Hanging chain: catenary, parabola and numerical chain"></canvas></div><div class="ctrl"><div class="eq">minimise ∫ y ds  subject to  ∫ ds = L<br>δ∫ (y − λ) √(1 + y′²) dx = 0 ⇒ y = c cosh(x/c) + const</div><label><span>Span between supports</span> <b id="o2a"></b></label><input type="range" id="i2a" min="0.5" max="4" step="0.01" value="2" aria-label="Span between supports"><label><span>Chain length L</span> <b id="o2L"></b></label><input type="range" id="i2L" min="0.6" max="6" step="0.01" value="3" aria-label="Chain length L"><button class="btn main" id="b2go">Drop the chain</button><div class="ro"><div><span>catenary parameter c (from L = 2c sinh(a/c))</span><b id="r2a">—</b></div><div><span>sag: catenary / numerical chain</span><b id="r2b">—</b></div><div><span>mean height: catenary / parabola</span><b id="r2c">—</b></div><div><span>horizontal tension H/(λg) = c</span><b id="r2d">—</b></div><div><span>relaxation steps</span><b id="r2e">—</b></div></div><div class="ar">عند وجود قيد (طول السلسلة ثابت) نضيف القيد إلى الدالة المراد تقليلها مضروبًا في مضاعف لاغرانج. الحل منحنى جيب التمام الزائدي (الكاتيناري)، ويرتبط المضاعف بالشد في السلسلة. والقطع المكافئ بنفس الطول يعطي طاقة جهد أعلى.</div><div class="task"><b>Try:</b> (1) Drop the chain and watch it settle on the catenary. (2) Compare the mean heights: why is the catenary lower than the parabola? (3) Make L only slightly longer than the span: how does c change?</div></div></section><section class="lab" id="t3" role="tabpanel"><div class="plots"><canvas id="c3a" width="1000" height="380" aria-label="Variational energy against the trial parameter"></canvas><canvas id="c3b" width="1000" height="400" aria-label="Potential, exact ground state and best trial function"></canvas></div><div class="ctrl"><div class="eq">E[ψ] = ⟨ψ|H|ψ⟩/⟨ψ|ψ⟩ ≥ E<sub>0</sub> ,  H = −½ d²/dx² + V(x)<br>Ritz: H<sub>mn</sub> = ⟨φ<sub>m</sub>|H|φ<sub>n</sub>⟩ in M basis functions</div><label for="s3"><span>Potential</span></label><select id="s3"><option value="qu" selected>V = x⁴</option><option value="ho">V = x²/2</option><option value="ab">V = |x|</option><option value="an">V = x²/2 + 0.1x⁴</option></select><label><span>Ritz basis size M</span> <b id="o3m"></b></label><input type="range" id="i3m" min="1" max="12" step="1" value="4" aria-label="Ritz basis size M"><div class="ro"><div><span>best α</span><b id="r3a">—</b></div><div><span>E<sub>trial</sub>(α*)</span><b id="r3b">—</b></div><div><span>Ritz E<sub>0</sub>, E<sub>1</sub> (M functions)</span><b id="r3c">—</b></div><div><span>exact E<sub>0</sub>, E<sub>1</sub></span><b id="r3d">—</b></div><div><span>error of the Gaussian estimate</span><b id="r3e">—</b></div></div><div class="ar">الطريقة التغايرية تعطي دائمًا حدًا أعلى لطاقة الحالة الأرضية: نختار دالة تجريبية فيها بارامتر ونقلل الطاقة بالنسبة له. وطريقة رايلي-ريتز تعمم ذلك بتركيب خطي من دوال أساس، فتقترب القيم من الحل الدقيق كلما زاد عدد الدوال.</div><div class="task"><b>Try:</b> (1) For V = x²/2, why is the Gaussian estimate exact? (2) For V = x⁴, how far above E₀ is the best Gaussian? (3) Increase M: does the Ritz E₀ ever go below the exact value?</div></div></section></div>
+<footer>Built with AI under the supervision of Prof. Najm Al-Hosiny · Physics Department, Taif University</footer>
+<script>
+(function(){
+const $=id=>document.getElementById(id);
+const css=n=>getComputedStyle(document.documentElement).getPropertyValue(n).trim();
+const Cs=()=>({ink:css('--ink'),a:css('--a'),t:css('--t'),r:css('--r'),p:css('--p'),m:css('--muted'),g:css('--grid'),bg:css('--plot'),line:css('--line'),fa:css('--fa'),ft:css('--ft')});
+const K={kB:1.380649e-23,h:6.62607015e-34,c:299792458,e:1.602176634e-19,u:1.66053906660e-27,me:9.1093837015e-31,muB:9.2740100783e-24,mu0:1.25663706212e-6,NA:6.02214076e23,R:8.314462618};K.hb=K.h/2/Math.PI;
+const Z32=2.6123753486854883,Z52=1.3414872572509171,Z12=-1.4603545088095868,Zm12=-0.20788622497735457,Zm32=-0.025485201889833036,Zm52=0.008516928777551,Z3=1.2020569031595942;
+function niceStep(r){const p=Math.pow(10,Math.floor(Math.log10(r)));const f=r/p;return (f<1.5?1:f<3?2:f<7?5:10)*p}
+function tk(v){const a=Math.abs(v);if(v===0)return'0';if(a>=1e4||a<1e-3)return v.toExponential(0);return String(+v.toPrecision(4))}
+/* number for read-outs: plain, or a×10^n (typo.js draws the exponent) */
+function F(v,d){d=d||3;if(v===undefined||v===null||isNaN(v))return'—';if(!isFinite(v))return'∞';const a=Math.abs(v);if(v===0)return'0';if(a>=1e5||a<1e-3){const e=Math.floor(Math.log10(a));let m=v/Math.pow(10,e);m=+m.toPrecision(d);return(m===1?'':m===-1?'−':String(m).replace('-','−')+'×')+'10^'+e}return String(+v.toPrecision(d)).replace('-','−')}
+function Plot(id,o){const cv=$(id),c=cv.getContext('2d'),W=cv.width,H=cv.height,L=o.left||96,R=24,T=44,B=66;const P={c,W,H,o,L,R,T,B};
+ P.axes=function(x0,x1,y0,y1){const C=Cs();P.C=C;if(P.clipped){c.restore();P.clipped=false}Object.assign(P,{x0,x1,y0,y1});
+  c.clearRect(0,0,W,H);c.fillStyle=C.bg;c.fillRect(0,0,W,H);const lx=o.xlog,ly=o.ylog,f=(v,l)=>l?Math.log10(Math.max(v,1e-300)):v;
+  P.X=x=>L+(f(x,lx)-f(x0,lx))/(f(x1,lx)-f(x0,lx))*(W-L-R);P.Y=y=>H-B-(f(y,ly)-f(y0,ly))/(f(y1,ly)-f(y0,ly))*(H-B-T);
+  c.font='21px Calibri,Arial,sans-serif';c.lineWidth=1;
+  const ticks=(a,b,log)=>{const t=[];if(log){for(let e=Math.ceil(Math.log10(a)-1e-9);e<=Math.log10(b)+1e-9;e++)t.push(Math.pow(10,e));return t.length>7?t.filter((v,i)=>i%2==0):t}const s=niceStep((b-a)/6);for(let v=Math.ceil(a/s-1e-9)*s;v<=b+s*1e-6;v+=s)t.push(Math.abs(v)<s*1e-9?0:v);return t};
+  const lab=(v,log)=>log?'10^'+Math.round(Math.log10(v)):tk(v);
+  ticks(x0,x1,lx).forEach(v=>{const X=P.X(v);c.strokeStyle=C.g;c.beginPath();c.moveTo(X,T);c.lineTo(X,H-B);c.stroke();c.fillStyle=C.m;c.textAlign='center';c.fillText(lab(v,lx),X,H-B+26)});
+  ticks(y0,y1,ly).forEach(v=>{const Y=P.Y(v);c.strokeStyle=C.g;c.beginPath();c.moveTo(L,Y);c.lineTo(W-R,Y);c.stroke();c.fillStyle=C.m;c.textAlign='right';c.fillText(lab(v,ly),L-8,Y+7)});
+  c.strokeStyle=C.ink;c.lineWidth=1.5;c.beginPath();c.moveTo(L,T);c.lineTo(L,H-B);c.lineTo(W-R,H-B);c.stroke();
+  if(!ly&&y0<0&&y1>0){c.strokeStyle=C.m;c.beginPath();c.moveTo(L,P.Y(0));c.lineTo(W-R,P.Y(0));c.stroke()}
+  c.fillStyle=C.ink;c.textAlign='center';c.fillText(o.xlab||'',L+(W-L-R)/2,H-8);
+  c.save();c.translate(20,T+(H-B-T)/2);c.rotate(-Math.PI/2);c.fillText(o.ylab||'',0,0);c.restore();
+  if(o.title){c.textAlign='left';c.font='bold 21px Calibri,Arial,sans-serif';c.fillText(o.title,L,28);c.font='21px Calibri,Arial,sans-serif'}
+  c.save();c.beginPath();c.rect(L,T,W-L-R,H-B-T);c.clip();P.clipped=true;return P};
+ P.line=function(xs,ys,col,w,dash){c.strokeStyle=col;c.lineWidth=w||3;c.setLineDash(dash||[]);c.beginPath();let s=false;
+  for(let i=0;i<xs.length;i++){const y=ys[i],x=xs[i];if(!isFinite(y)||!isFinite(x)||(o.ylog&&y<=0)||(o.xlog&&x<=0)){s=false;continue}const X=P.X(x),Y=Math.max(-1e5,Math.min(1e5,P.Y(y)));s?c.lineTo(X,Y):c.moveTo(X,Y);s=true}c.stroke();c.setLineDash([]);return P};
+ P.fill=function(xs,ys,base,col){c.fillStyle=col;c.beginPath();c.moveTo(P.X(xs[0]),P.Y(base));for(let i=0;i<xs.length;i++)c.lineTo(P.X(xs[i]),P.Y(ys[i]));c.lineTo(P.X(xs[xs.length-1]),P.Y(base));c.closePath();c.fill();return P};
+ P.dots=function(xs,ys,col,r){c.fillStyle=col;r=r||4;for(let i=0;i<xs.length;i++){if(!isFinite(ys[i]))continue;c.beginPath();c.arc(P.X(xs[i]),P.Y(ys[i]),r,0,7);c.fill()}return P};
+ P.vline=function(x,col,dash,w){c.strokeStyle=col;c.lineWidth=w||2;c.setLineDash(dash===undefined?[7,6]:dash);c.beginPath();c.moveTo(P.X(x),T);c.lineTo(P.X(x),H-B);c.stroke();c.setLineDash([]);return P};
+ P.hline=function(y,col,dash,w){c.strokeStyle=col;c.lineWidth=w||2;c.setLineDash(dash===undefined?[7,6]:dash);c.beginPath();c.moveTo(L,P.Y(y));c.lineTo(W-R,P.Y(y));c.stroke();c.setLineDash([]);return P};
+ P.bars=function(xs,ys,w,col,base){c.fillStyle=col;const b0=base===undefined?(o.ylog?P.y0:0):base;for(let i=0;i<xs.length;i++){if(!isFinite(ys[i]))continue;const a=P.X(xs[i]-w/2),b=P.X(xs[i]+w/2);c.fillRect(a,P.Y(ys[i]),Math.max(1,b-a),P.Y(b0)-P.Y(ys[i]))}return P};
+ P.text=function(t,x,y,col,al){c.fillStyle=col||P.C.ink;c.textAlign=al||'left';c.fillText(t,P.X(x),P.Y(y));return P};
+ P.legend=function(items,pos){if(P.clipped){c.restore();P.clipped=false}c.font='20px Calibri,Arial,sans-serif';const w=Math.max(...items.map(it=>c.measureText(it[0]).width))+62,h=items.length*26+12;
+  const x=pos==='left'?L+12:W-R-w-10,y=T+8;c.fillStyle=P.C.bg;c.globalAlpha=.88;c.fillRect(x,y,w,h);c.globalAlpha=1;c.strokeStyle=P.C.line;c.lineWidth=1;c.strokeRect(x,y,w,h);
+  items.forEach((it,i)=>{const yy=y+22+i*26;c.strokeStyle=it[1];c.fillStyle=it[1];if(it[3]==='bar'){c.fillRect(x+10,yy-12,34,14)}else if(it[3]==='dot'){c.beginPath();c.arc(x+27,yy-5,6,0,7);c.fill()}else{c.lineWidth=3.5;c.setLineDash(it[2]||[]);c.beginPath();c.moveTo(x+10,yy-5);c.lineTo(x+44,yy-5);c.stroke();c.setLineDash([])}
+   c.fillStyle=P.C.ink;c.textAlign='left';c.fillText(it[0],x+52,yy)});return P};
+ P.image=function(f,nx,ny){const a=P.X(P.x0),b=P.X(P.x1),c0=P.Y(P.y1),d=P.Y(P.y0);const oc=document.createElement('canvas');oc.width=nx;oc.height=ny;const g=oc.getContext('2d'),im=g.createImageData(nx,ny);
+  for(let j=0;j<ny;j++){const y=P.y1-(j+0.5)/ny*(P.y1-P.y0);for(let i=0;i<nx;i++){const x=P.x0+(i+0.5)/nx*(P.x1-P.x0),v=f(x,y),k=4*(j*nx+i);im.data[k]=v[0];im.data[k+1]=v[1];im.data[k+2]=v[2];im.data[k+3]=v[3]===undefined?255:v[3]}}
+  g.putImageData(im,0,0);c.imageSmoothingEnabled=true;c.drawImage(oc,a,c0,b-a,d-c0);return P};
+ P.arrow=function(x,y,dx,dy,col,w){const X0=P.X(x),Y0=P.Y(y),X1=P.X(x+dx),Y1=P.Y(y+dy),L=Math.hypot(X1-X0,Y1-Y0);if(L<2)return P;c.strokeStyle=col;c.fillStyle=col;c.lineWidth=w||2;c.beginPath();c.moveTo(X0,Y0);c.lineTo(X1,Y1);c.stroke();
+  const a=Math.atan2(Y1-Y0,X1-X0),h=Math.min(12,L*0.45);c.beginPath();c.moveTo(X1,Y1);c.lineTo(X1-h*Math.cos(a-0.4),Y1-h*Math.sin(a-0.4));c.lineTo(X1-h*Math.cos(a+0.4),Y1-h*Math.sin(a+0.4));c.closePath();c.fill();return P};
+ P.circle=function(x,y,r,col,w,dash){c.strokeStyle=col;c.lineWidth=w||2;c.setLineDash(dash||[]);c.beginPath();for(let k=0;k<=200;k++){const t=2*Math.PI*k/200,X=P.X(x+r*Math.cos(t)),Y=P.Y(y+r*Math.sin(t));k?c.lineTo(X,Y):c.moveTo(X,Y)}c.stroke();c.setLineDash([]);return P};
+ return P}
+function lin(a,b,n){const r=new Array(n);for(let i=0;i<n;i++)r[i]=a+(b-a)*i/(n-1);return r}
+function logsp(a,b,n){return lin(Math.log10(a),Math.log10(b),n).map(v=>Math.pow(10,v))}
+function simp(f,a,b,n){n=n||400;if(n%2)n++;const h=(b-a)/n;let s=f(a)+f(b);for(let i=1;i<n;i++)s+=(i%2?4:2)*f(a+i*h);return s*h/3}
+function lgam(x){const g=7,p=[0.99999999999980993,676.5203681218851,-1259.1392167224028,771.32342877765313,-176.61502916214059,12.507343278686905,-0.13857109526572012,9.9843695780195716e-6,1.5056327351493116e-7];
+ if(x<0.5)return Math.log(Math.PI/Math.abs(Math.sin(Math.PI*x)))-lgam(1-x);x-=1;let a=p[0];const t=x+g+0.5;for(let i=1;i<9;i++)a+=p[i]/(x+i);return 0.5*Math.log(2*Math.PI)+(x+0.5)*Math.log(t)-t+Math.log(a)}
+function bisect(f,a,b,n){let fa=f(a);for(let i=0;i<(n||100);i++){const m=(a+b)/2,fm=f(m);if((fm>0)===(fa>0)){a=m;fa=fm}else b=m}return (a+b)/2}
+let _seed=1;function srand(s){_seed=s>>>0||1}function rnd(){_seed^=_seed<<13;_seed>>>=0;_seed^=_seed>>>17;_seed^=_seed<<5;_seed>>>=0;return (_seed+0.5)/4294967296}
+function gauss(){return Math.sqrt(-2*Math.log(rnd()))*Math.cos(2*Math.PI*rnd())}
+function hist(v,a,b,n){const h=new Array(n).fill(0),w=(b-a)/n;v.forEach(x=>{const k=Math.floor((x-a)/w);if(k>=0&&k<n)h[k]++});const c=lin(a+w/2,b-w/2,n);return{c,h,w}}
+function setv(id,t){const e=$(id);if(e)e.textContent=t}
+function bind(ids,f){ids.forEach(id=>{const e=$(id);if(e){e.addEventListener('input',f);if(e.tagName==='SELECT')e.addEventListener('change',f)}})}
+const LABS={};let active='t1';const ready={};
+function show(k){document.querySelectorAll('.tabs button').forEach(b=>b.setAttribute('aria-selected',b.dataset.t===k));document.querySelectorAll('.lab').forEach(s=>s.classList.toggle('on',s.id===k));active=k;if(LABS[k]){try{LABS[k]()}catch(e){console.error(e)}}}
+function initTabs(){document.querySelectorAll('.tabs button').forEach(b=>b.addEventListener('click',()=>show(b.dataset.t)));
+ try{matchMedia('(prefers-color-scheme: dark)').addEventListener('change',()=>show(active))}catch(e){}show('t1')}
+
+function hex2rgb(h){h=h.replace('#','');if(h.length===3)h=h.split('').map(x=>x+x).join('');return[parseInt(h.slice(0,2),16),parseInt(h.slice(2,4),16),parseInt(h.slice(4,6),16)]}
+function mixc(a,b,t){return[a[0]+(b[0]-a[0])*t,a[1]+(b[1]-a[1])*t,a[2]+(b[2]-a[2])*t]}
+function hsl(h,s,l){h=((h%1)+1)%1;const q=l<.5?l*(1+s):l+s-l*s,p=2*l-q,f=t=>{t=((t%1)+1)%1;return t<1/6?p+(q-p)*6*t:t<.5?q:t<2/3?p+(q-p)*(2/3-t)*6:p};return[255*f(h+1/3),255*f(h),255*f(h-1/3)]}
+/* complex numbers as [re, im] */
+const cx={add:(a,b)=>[a[0]+b[0],a[1]+b[1]],sub:(a,b)=>[a[0]-b[0],a[1]-b[1]],mul:(a,b)=>[a[0]*b[0]-a[1]*b[1],a[0]*b[1]+a[1]*b[0]],
+ div:(a,b)=>{const d=b[0]*b[0]+b[1]*b[1];return[(a[0]*b[0]+a[1]*b[1])/d,(a[1]*b[0]-a[0]*b[1])/d]},exp:a=>{const e=Math.exp(a[0]);return[e*Math.cos(a[1]),e*Math.sin(a[1])]},
+ abs:a=>Math.hypot(a[0],a[1]),arg:a=>Math.atan2(a[1],a[0]),log:a=>[Math.log(Math.hypot(a[0],a[1])),Math.atan2(a[1],a[0])],
+ sin:a=>[Math.sin(a[0])*Math.cosh(a[1]),Math.cos(a[0])*Math.sinh(a[1])],cos:a=>[Math.cos(a[0])*Math.cosh(a[1]),-Math.sin(a[0])*Math.sinh(a[1])],sc:(a,s)=>[a[0]*s,a[1]*s]};
+function cfmt(z,d){d=d||4;const re=F(z[0],d),im=F(Math.abs(z[1]),d);return re+(z[1]<0?' − ':' + ')+im+' i'}
+/* in-place radix-2 FFT on Float64Arrays re, im (length 2^k); inv = true for the inverse (scaled) */
+function fft(re,im,inv){const n=re.length;for(let i=1,j=0;i<n;i++){let b=n>>1;for(;j&b;b>>=1)j^=b;j^=b;if(i<j){[re[i],re[j]]=[re[j],re[i]];[im[i],im[j]]=[im[j],im[i]]}}
+ for(let len=2;len<=n;len<<=1){const a=(inv?2:-2)*Math.PI/len,wr=Math.cos(a),wi=Math.sin(a);for(let i=0;i<n;i+=len){let ur=1,ui=0;for(let k=0;k<len/2;k++){const p=i+k,q=p+len/2,tr=re[q]*ur-im[q]*ui,ti=re[q]*ui+im[q]*ur;re[q]=re[p]-tr;im[q]=im[p]-ti;re[p]+=tr;im[p]+=ti;const t=ur*wr-ui*wi;ui=ur*wi+ui*wr;ur=t}}}
+ if(inv)for(let i=0;i<n;i++){re[i]/=n;im[i]/=n}}
+/* symmetric tridiagonal eigenproblem (diagonal d, off-diagonal e): lowest K eigenvalues by Sturm bisection, vectors by inverse iteration */
+function triEig(d,e,K){const n=d.length;let lo=Infinity,hi=-Infinity;for(let i=0;i<n;i++){const r=(i>0?Math.abs(e[i-1]):0)+(i<n-1?Math.abs(e[i]):0);lo=Math.min(lo,d[i]-r);hi=Math.max(hi,d[i]+r)}
+ const cnt=x=>{let c=0,q=d[0]-x;if(q<0)c++;for(let i=1;i<n;i++){q=d[i]-x-e[i-1]*e[i-1]/(q===0?1e-300:q);if(q<0)c++}return c};
+ const vals=[],vecs=[];for(let k=0;k<K;k++){let a=lo,b=hi;for(let it=0;it<100;it++){const m=(a+b)/2;if(cnt(m)>k)b=m;else a=m}vals.push((a+b)/2)}
+ vals.forEach(lam=>{const s=lam+1e-10*(Math.abs(lam)+1);let v=new Float64Array(n).fill(1);for(let it=0;it<3;it++){const cc=new Float64Array(n),dd=new Float64Array(n),x=new Float64Array(n);
+   let bb=d[0]-s;cc[0]=(n>1?e[0]:0)/bb;dd[0]=v[0]/bb;for(let i=1;i<n;i++){bb=d[i]-s-e[i-1]*cc[i-1];if(bb===0)bb=1e-300;cc[i]=i<n-1?e[i]/bb:0;dd[i]=(v[i]-e[i-1]*dd[i-1])/bb}
+   x[n-1]=dd[n-1];for(let i=n-2;i>=0;i--)x[i]=dd[i]-cc[i]*x[i+1];let nm=0;for(let i=0;i<n;i++)nm+=x[i]*x[i];nm=Math.sqrt(nm);for(let i=0;i<n;i++)v[i]=x[i]/nm}vecs.push(v)});return{vals,vecs}}
+/* full symmetric eigenproblem (small matrices), cyclic Jacobi; returns sorted values and column vectors */
+function jacobiEig(A0){const n=A0.length,A=A0.map(r=>r.slice()),V=A0.map((r,i)=>r.map((_,j)=>i===j?1:0));for(let sw=0;sw<60;sw++){let off=0;for(let p=0;p<n;p++)for(let q=p+1;q<n;q++)off+=A[p][q]*A[p][q];if(off<1e-22)break;
+ for(let p=0;p<n;p++)for(let q=p+1;q<n;q++){if(Math.abs(A[p][q])<1e-300)continue;const th=(A[q][q]-A[p][p])/(2*A[p][q]),t=Math.sign(th||1)/(Math.abs(th)+Math.sqrt(th*th+1)),c=1/Math.sqrt(t*t+1),s=t*c;
+  for(let k=0;k<n;k++){const akp=A[k][p],akq=A[k][q];A[k][p]=c*akp-s*akq;A[k][q]=s*akp+c*akq}for(let k=0;k<n;k++){const apk=A[p][k],aqk=A[q][k];A[p][k]=c*apk-s*aqk;A[q][k]=s*apk+c*aqk}
+  for(let k=0;k<n;k++){const vkp=V[k][p],vkq=V[k][q];V[k][p]=c*vkp-s*vkq;V[k][q]=s*vkp+c*vkq}}}
+ const idx=[...Array(n).keys()].sort((a,b)=>A[a][a]-A[b][b]);return{vals:idx.map(i=>A[i][i]),vecs:idx.map(i=>V.map(r=>r[i]))}}
+
+/* ---------- 1. The brachistochrone ---------- */
+(function(){
+const P1=Plot('c1a',{left:70,xlab:'x  (m)',ylab:'y  (m)',title:'Which slide from A to B is fastest?  (no friction, g = 9.81 m/s²)'});
+const P2=Plot('c1b',{xlab:'time  (s)',ylab:'distance along the slide  (fraction)',title:'The race'});
+const g=9.81;let anim=null,t0=0;
+function cyc(xB,yB){const th=bisect(t=>(t-Math.sin(t))/(1-Math.cos(t))-xB/yB,1e-6,2*Math.PI-1e-6,200),R=yB/(1-Math.cos(th));return{th,R}}
+function paths(xB,yB,c){const C=cyc(xB,yB),n=4000,P={};
+ P.cyc=[...Array(n+1).keys()].map(i=>{const t=C.th*Math.pow(i/n,1);return[C.R*(t-Math.sin(t)),-C.R*(1-Math.cos(t))]});
+ P.line=[...Array(n+1).keys()].map(i=>[xB*i/n,-yB*i/n]);
+ P.par=[...Array(n+1).keys()].map(i=>{const s=i/n;return[xB*s*s,-yB*s]});/* x ∝ y² : vertical start */
+ P.user=[...Array(n+1).keys()].map(i=>{const s=i/n;return[xB*s,-yB*(s+c*s*(1-s))]});return{P,C}}
+function ttime(pts){/* t = Σ ds / v with v from energy conservation, midpoint rule; first segment treated analytically (uniform acceleration) */let T=0;const cum=[0];
+ for(let i=0;i<pts.length-1;i++){const a=pts[i],b=pts[i+1],ds=Math.hypot(b[0]-a[0],b[1]-a[1]);let dt;if(i===0){const acc=g*(a[1]-b[1])/ds;dt=acc>0?Math.sqrt(2*ds/acc):Infinity}else{const v=Math.sqrt(2*g*Math.max(1e-12,-(a[1]+b[1])/2));dt=ds/v}T+=dt;cum.push(T)}return{T,cum}}
+function draw(){const C=Cs(),xB=+$('i1x').value,yB=+$('i1y').value,c=+$('i1c').value;setv('o1x',F(xB,3)+' m');setv('o1y',F(yB,3)+' m');setv('o1c',F(c,3));
+ const {P,C:cy}=paths(xB,yB,c),cols={cyc:C.a,line:C.m,par:C.t,user:C.p},names={cyc:'cycloid (Euler–Lagrange)',line:'straight line',par:'parabola x ∝ y²',user:'your curve'};const tt={};Object.keys(P).forEach(k=>tt[k]=ttime(P[k]));
+ const ymin=Math.min(-yB,...P.cyc.map(p=>p[1]),...P.user.map(p=>p[1]))*1.15,xr=Math.max(xB*1.1,(-ymin)*906/(P1.H-110)*0.9);
+ const w=Math.max(xB*1.15,(0.15-ymin)*906/(P1.H-110)),hh=w*(P1.H-110)/906;P1.axes(-0.05*w,0.95*w,0.12*hh-hh,0.12*hh);
+ Object.keys(P).forEach(k=>P1.line(P[k].map(p=>p[0]),P[k].map(p=>p[1]),cols[k],k==='cyc'?4:2.5,k==='line'?[6,5]:[]));
+ const tnow=anim?(performance.now()-t0)/1000*0.5:0;Object.keys(P).forEach(k=>{const cum=tt[k].cum;let i=cum.findIndex(v=>v>tnow);if(i<0)i=cum.length-1;P1.dots([P[k][i][0]],[P[k][i][1]],cols[k],9)});
+ P1.dots([0,xB],[0,-yB],C.ink,6).text('A',0.02*w,0.03*hh).text('B',xB+0.02*w,-yB-0.06*hh).legend(Object.keys(P).map(k=>[names[k]+':  '+F(tt[k].T,4)+' s',cols[k],k==='line'?[6,5]:[]]),'left');
+ const Tm=Math.max(...Object.values(tt).map(o=>o.T));P2.axes(0,Tm*1.05,0,1.05);Object.keys(P).forEach(k=>{const cum=tt[k].cum,n=cum.length;P2.line(cum.filter((_,i)=>i%20==0),cum.map((_,i)=>i/(n-1)).filter((_,i)=>i%20==0),cols[k],3,k==='line'?[6,5]:[])});if(anim)P2.vline(tnow,C.r);
+ setv('r1a',F(cy.th*180/Math.PI,4)+'°  ,  R = '+F(cy.R,4)+' m');setv('r1b',F(tt.cyc.T,5)+'  /  '+F(Math.sqrt(cy.R/g)*cy.th,5)+' s');setv('r1c',F(tt.line.T,5)+'  /  '+F(Math.sqrt(2*(xB*xB+yB*yB)/(g*yB)),5)+' s');setv('r1d',F(tt.user.T,5)+' s');
+ window.CHECK1={cyc:tt.cyc.T,cycA:Math.sqrt(cy.R/g)*cy.th,line:tt.line.T,lineA:Math.sqrt(2*(xB*xB+yB*yB)/(g*yB))};
+ if(anim){if(tnow<Tm*1.1&&active==='t1')anim=requestAnimationFrame(draw);else anim=null}}
+$('b1go').onclick=()=>{if(anim)cancelAnimationFrame(anim);t0=performance.now();anim=requestAnimationFrame(draw)};bind(['i1x','i1y','i1c'],()=>{if(anim){cancelAnimationFrame(anim);anim=null}draw()});LABS.t1=draw;})();
+
+/* ---------- 2. Variation with a constraint: the hanging chain ---------- */
+(function(){
+const P=Plot('c2a',{left:70,xlab:'x  (m)',ylab:'y  (m)',title:'Minimum potential energy at fixed length: the catenary  (Lagrange multiplier = tension)'});
+let anim=null,chain=null;
+function cat(a,L){/* L = 2c sinh(a/c) → c */const c=bisect(c=>2*c*Math.sinh(a/c)-L,a/40,1e4,200);return c}
+function init(a,L,n){const d=Math.sqrt(Math.max(0,L*L/4-a*a)),pts=[];for(let i=0;i<=n;i++){const s=i/n;pts.push([-a+2*a*s,-d*(1-Math.abs(2*s-1))])}return{p:pts,old:pts.map(q=>q.slice()),seg:L/n,a,L,n,it:0}}
+function step(ch,k){const g=-9.81,dt=0.004;for(let r=0;r<k;r++){for(let i=1;i<ch.n;i++){const p=ch.p[i],o=ch.old[i],vx=(p[0]-o[0])*0.985,vy=(p[1]-o[1])*0.985;ch.old[i]=[p[0],p[1]];p[0]+=vx;p[1]+=vy+g*dt*dt}
+  for(let pass=0;pass<40;pass++)for(let i=0;i<ch.n;i++){const a=ch.p[i],b=ch.p[i+1],dx=b[0]-a[0],dy=b[1]-a[1],d=Math.hypot(dx,dy),df=(d-ch.seg)/d;const wa=i===0?0:0.5,wb=i+1===ch.n?0:0.5,s=wa+wb;if(!s)continue;
+   a[0]+=dx*df*wa/s;a[1]+=dy*df*wa/s;b[0]-=dx*df*wb/s;b[1]-=dy*df*wb/s}ch.it++}}
+function draw(){const C=Cs(),a=+$('i2a').value/2,L=+$('i2L').value;setv('o2a',F(2*a,3)+' m');setv('o2L',F(Math.max(L,2*a*1.01),3)+' m');const Lr=Math.max(L,2*a*1.01);
+ const c=cat(a,Lr),xs=lin(-a,a,300),yc=xs.map(x=>c*Math.cosh(x/c)-c*Math.cosh(a/c)),sag=c*(Math.cosh(a/c)-1);
+ const kp=bisect(k=>{/* parabola y = k(x² − a²) with the same length */return simp(x=>Math.sqrt(1+4*k*k*x*x),-a,a,400)-Lr},1e-9,50,100),yp=xs.map(x=>kp*(x*x-a*a));
+ if(!chain||chain.a!==a||chain.L!==Lr){chain=init(a,Lr,60);step(chain,8000)}
+ const w=2*a*1.3,hh=w*(P.H-110)/906,top=0.15*hh;P.axes(-w/2,w/2,top-hh,top);
+ P.line(xs,yp,C.t,2.5,[8,5]).line(xs,yc,C.a,4).line(chain.p.map(q=>q[0]),chain.p.map(q=>q[1]),C.ink,1.5).dots(chain.p.map(q=>q[0]),chain.p.map(q=>q[1]),C.ink,3.5).dots([-a,a],[0,0],C.r,7)
+  .legend([['catenary  y = c cosh(x/c) + const',C.a],['parabola with the same length',C.t,[8,5]],['numerical chain (60 links)',C.ink,null,'dot']],'left');
+ const ns=-Math.min(...chain.p.map(q=>q[1]));let Ech=0,Ec=0,Ep=0;for(let i=0;i<chain.n;i++)Ech+=(chain.p[i][1]+chain.p[i+1][1])/2*chain.seg;
+ Ec=simp(x=>(c*Math.cosh(x/c)-c*Math.cosh(a/c))*Math.cosh(x/c),-a,a,400);Ep=simp(x=>kp*(x*x-a*a)*Math.sqrt(1+4*kp*kp*x*x),-a,a,400);
+ setv('r2a',F(c,5)+' m');setv('r2b',F(sag,5)+'  /  '+F(ns,5)+' m');setv('r2c',F(Ec/Lr,5)+'  /  '+F(Ep/Lr,5)+' m');setv('r2d',F(c,4)+' (units of λg)');setv('r2e',chain.it);window.CHECK2={sag,ns,Ec,Ep}}
+$('b2go').onclick=()=>{if(anim)cancelAnimationFrame(anim);const a=+$('i2a').value/2,L=Math.max(+$('i2L').value,a*2*1.01);chain=init(a,L,60);
+ const fr=()=>{step(chain,60);draw();if(chain.it<12000&&active==='t2')anim=requestAnimationFrame(fr);else anim=null};fr()};
+bind(['i2a','i2L'],()=>{if(anim){cancelAnimationFrame(anim);anim=null}chain=null;draw()});LABS.t2=draw;})();
+
+/* ---------- 3. Rayleigh–Ritz variational method ---------- */
+(function(){
+const P1=Plot('c3a',{xlab:'trial parameter  α',ylab:'⟨H⟩(α)',title:'Gaussian trial function ψ = e^{−αx²}: the energy is an upper bound'});
+const P2=Plot('c3b',{xlab:'x',ylab:'energy / wave function',title:'Potential, exact ground state and the best trial function'});
+const V={ho:[x=>x*x/2,'V = x²/2'],qu:[x=>x*x*x*x,'V = x⁴'],ab:[x=>Math.abs(x),'V = |x|'],an:[x=>x*x/2+0.1*x*x*x*x,'V = x²/2 + 0.1x⁴']};
+const H={};/* exact (finite-difference) cache */
+function exact(k){if(H[k])return H[k];const n=1600,a=-8,b=8,h=(b-a)/(n+1),xs=lin(a+h,b-h,n),d=new Float64Array(n),e=new Float64Array(n-1);for(let i=0;i<n;i++){d[i]=1/(h*h)+V[k][0](xs[i]);if(i<n-1)e[i]=-0.5/(h*h)}const r=triEig(d,e,2);H[k]={xs,vals:r.vals,v:r.vecs[0],h};return H[k]}
+function Ea(k,al){const f=x=>Math.exp(-al*x*x),num=simp(x=>{const p=f(x),dp=-2*al*x*p;return 0.5*dp*dp+V[k][0](x)*p*p},-9,9,2000),den=simp(x=>f(x)*f(x),-9,9,2000);return num/den}
+function ritz(k,M){/* basis: harmonic-oscillator functions φ_n (ω = 1) */const xs=lin(-9,9,2401),h=xs[1]-xs[0];const phi=[];let p0=xs.map(x=>Math.pow(Math.PI,-0.25)*Math.exp(-x*x/2)),p1=xs.map((x,i)=>Math.SQRT2*x*p0[i]);phi.push(p0,p1);
+ for(let n=2;n<M;n++){const pn=xs.map((x,i)=>Math.sqrt(2/n)*x*phi[n-1][i]-Math.sqrt((n-1)/n)*phi[n-2][i]);phi.push(pn)}
+ const A=[];for(let m=0;m<M;m++){A.push([]);for(let n=0;n<M;n++){let s=0;for(let i=0;i<xs.length;i++)s+=phi[m][i]*(V[k][0](xs[i])-xs[i]*xs[i]/2)*phi[n][i];s*=h;if(m===n)s+=n+0.5;A[m].push(s)}}
+ return jacobiEig(A).vals}
+function draw(){const C=Cs(),k=$('s3').value,M=+$('i3m').value;setv('o3m',M);const X=exact(k),als=logsp(0.05,4,160),Es=als.map(a=>Ea(k,a));let ib=0;Es.forEach((e,i)=>{if(e<Es[ib])ib=i});
+ let lo=als[Math.max(0,ib-1)],hi=als[Math.min(als.length-1,ib+1)];for(let it=0;it<50;it++){const m1=lo+(hi-lo)/3,m2=hi-(hi-lo)/3;if(Ea(k,m1)<Ea(k,m2))hi=m2;else lo=m1}const ab=(lo+hi)/2,Eb=Ea(k,ab);
+ P1.axes(0,4,X.vals[0]*0.9,X.vals[0]*1.8).line(als,Es,C.a,3.5).hline(X.vals[0],C.t).dots([ab],[Eb],C.r,8).legend([['⟨H⟩(α)',C.a],['exact E₀ (finite differences)',C.t,[7,6]],['minimum',C.r,null,'dot']]);
+ const xs=lin(-4,4,400),nrm=Math.sqrt(simp(x=>Math.exp(-2*ab*x*x),-9,9,2000));const v=Array.from(X.v),s=Math.sign(v[Math.floor(v.length/2)]);const sc=1/Math.sqrt(X.h);
+ P2.axes(-4,4,0,Math.max(3,X.vals[1]*1.2)).line(xs,xs.map(V[k][0]),C.m,2.5).hline(X.vals[0],C.t,[3,4],1.5).line(X.xs,v.map(q=>X.vals[0]+s*q*sc),C.t,3.5).line(xs,xs.map(x=>X.vals[0]+Math.exp(-ab*x*x)/nrm),C.a,2.5,[8,5])
+  .legend([[V[k][1],C.m],['exact ψ₀ (offset by E₀)',C.t],['best Gaussian trial',C.a,[8,5]]]);
+ const R=ritz(k,M);setv('r3a',F(ab,5));setv('r3b',F(Eb,6));setv('r3c',F(R[0],6)+(M>1?',  '+F(R[1],6):''));setv('r3d',F(X.vals[0],6)+',  '+F(X.vals[1],6));setv('r3e',F(100*(Eb-X.vals[0])/X.vals[0],3)+' %');
+ window.CHECK3={Eb,E0:X.vals[0],R0:R[0]}}
+bind(['s3','i3m'],draw);LABS.t3=draw;})();
+
+initTabs();
+})();
+</script><script>(function(){document.documentElement.classList.add("vl-solo");function s(){try{parent.postMessage({__vlh:Math.ceil(document.body.getBoundingClientRect().height+24),id:"f2"},"*")}catch(e){}}addEventListener("load",s);addEventListener("click",function(){setTimeout(s,50);setTimeout(s,400)},true);if(window.ResizeObserver)new ResizeObserver(s).observe(document.body||document.documentElement);setInterval(s,1200);s();})()</script><script src="/assets/report.js" defer></script>
+</body></html>

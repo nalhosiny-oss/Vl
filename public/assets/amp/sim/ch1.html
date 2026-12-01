@@ -1,0 +1,243 @@
+<!DOCTYPE html>
+<html lang="en" dir="ltr"><head><meta charset="utf-8"><script src="../../typo.js"></script>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Vector Analysis · Advanced Mathematical Physics</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Arabic:wght@400;500;700&display=swap">
+<style>:root{--bg:#F5F4FA;--panel:#FFFFFF;--ink:#1B1838;--muted:#5C5A72;--line:#DCD9EA;--a:#4B3FA0;--t:#B7791F;--r:#C8322F;--p:#1E8E8A;--plot:#FCFCFE;--grid:#E8E6F2;--chip:#ECEAF7;--fa:rgba(75,63,160,.25);--ft:rgba(183,121,31,.28);--hd:#14112A;--hdk:#F5B841}
+@media (prefers-color-scheme: dark){:root{--bg:#121022;--panel:#1A1730;--ink:#ECEBF5;--muted:#A6A3BF;--line:#2D2948;--a:#9D8CFF;--t:#F5B841;--r:#FF7A7A;--p:#4FD1C5;--plot:#15122A;--grid:#25213D;--chip:#24203B;--fa:rgba(157,140,255,.30);--ft:rgba(245,184,65,.30);--hd:#0B0918}}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:Calibri,'Segoe UI',Arial,sans-serif;line-height:1.55}
+header.top{background:var(--hd);color:#F2F4F3;padding:14px 18px;border-bottom:3px solid var(--hdk)}
+header.top small{color:var(--hdk);font-weight:bold;letter-spacing:.5px}
+header.top h1{margin:4px 0 2px;font-family:Cambria,Georgia,serif;font-size:23px;font-weight:normal}
+header.top p{margin:0;color:#C9CED3;font-size:15px;max-width:80ch}
+.wrap{max-width:1120px;margin:0 auto;padding:14px 16px 26px}
+.tabs{display:flex;gap:6px;flex-wrap:wrap;margin:4px 0 12px}
+.tabs button{font:inherit;font-size:15px;border:1px solid var(--line);background:var(--panel);color:var(--ink);padding:7px 14px;border-radius:999px;cursor:pointer}
+.tabs button[aria-selected="true"]{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+button:focus-visible,input:focus-visible,select:focus-visible{outline:3px solid var(--t);outline-offset:2px}
+.lab{display:none}
+.lab.on{display:grid;grid-template-columns:minmax(0,1fr) 320px;gap:14px}
+@media (max-width:860px){.lab.on{grid-template-columns:1fr}}
+.plots canvas{width:100%;height:auto;display:block;border:1px solid var(--line);border-radius:10px;margin-bottom:10px;background:var(--plot)}
+.ctrl{background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:12px 14px;align-self:start}
+.ctrl label{display:flex;justify-content:space-between;gap:8px;font-size:14px;color:var(--muted);margin-top:10px}
+.ctrl label b{color:var(--ink);font-family:Cambria,Georgia,serif;font-weight:normal;font-size:16px;white-space:nowrap}
+input[type=range]{width:100%;accent-color:var(--a)}
+select{font:inherit;font-size:14px;padding:4px 6px;border:1px solid var(--line);border-radius:6px;background:var(--panel);color:var(--ink);max-width:100%}
+.btn{font:inherit;font-size:14px;border:1px solid var(--a);background:var(--panel);color:var(--a);border-radius:8px;padding:6px 12px;cursor:pointer;margin:10px 6px 0 0}
+.btn.main{background:var(--a);color:#fff}
+.eq{font-family:Cambria,'STIX Two Text',Georgia,serif;background:var(--chip);border-radius:8px;padding:8px 10px;text-align:center;line-height:1.7;font-size:16px}
+.ro{display:grid;grid-template-columns:1fr;gap:5px;margin-top:12px}
+.ro div{background:var(--chip);border-radius:8px;padding:5px 9px;display:flex;justify-content:space-between;gap:8px;align-items:baseline}
+.ro span{font-size:13px;color:var(--muted)}.ro b{font-family:Cambria,Georgia,serif;font-weight:normal;font-size:16px;text-align:right}
+.ar{direction:rtl;text-align:right;background:var(--chip);border-right:4px solid var(--t);border-radius:8px;padding:9px 11px;margin-top:12px;font-family:'IBM Plex Sans Arabic',Tahoma,Arial,sans-serif;font-size:14.5px;line-height:1.8}
+.task{font-size:14px;color:var(--muted);border-top:1px solid var(--line);margin-top:12px;padding-top:8px}.task b{color:var(--a)}
+footer{text-align:center;color:var(--muted);font-size:12.5px;padding:4px 0 14px}
+.plots canvas[width="600"]{max-width:520px;margin:0 auto 10px}
+.sq{width:100%;height:auto;border-radius:8px;display:block;margin-top:10px;border:1px solid var(--line)}</style><style id="vlMobCss">
+#vlFS{position:fixed;top:8px;right:8px;z-index:9999;background:#14284b;color:#fff;border:1px solid #fff6;
+  border-radius:8px;padding:5px 10px;font:600 13px system-ui,Tahoma,sans-serif;cursor:pointer;opacity:.9;box-shadow:0 2px 8px #0004}
+#vlFS:hover{opacity:1}
+html.vl-solo #vlFS,html.vl-solo #vlLaunch{display:none!important}
+#vlLaunch{display:none}
+@media (max-width:600px){
+  html.vl-framed #vlLaunch{display:block;margin:10px;padding:14px;border-radius:14px;text-align:center;
+    background:linear-gradient(135deg,#14284b,#1f4e8c);color:#fff;font-family:system-ui,Tahoma,sans-serif}
+  #vlLaunch b{display:block;font-size:17px;margin-bottom:4px}
+  #vlLaunch p{margin:0 0 10px;font-size:13px;color:#d3e0f2}
+  #vlLaunch button{width:100%;padding:12px;border:0;border-radius:10px;background:#e8742a;color:#fff;font:700 16px system-ui,Tahoma,sans-serif}
+  #vlLaunch small{display:block;margin-top:8px;color:#d3e0f2}
+  html.vl-framed #vlFS{display:none}
+  /* compact layout */
+  body{font-size:15px;line-height:1.6}
+  header{padding:12px 10px 8px!important}
+  h1{font-size:20px!important}
+  h2{font-size:18px} h3{font-size:16px}
+  .wrap,.container,main{padding:8px!important}
+  .card,section,.panel{padding:10px!important}
+  .grid,.row,.cols{grid-template-columns:1fr!important;flex-direction:column}
+  nav button{flex:1 1 45%!important;padding:7px 4px!important;font-size:13px!important}
+  canvas,svg,img,video{max-width:100%!important;height:auto!important}
+  table{display:block;overflow-x:auto;font-size:13px!important}
+  input,select,button{font-size:15px}
+  .eq.big{font-size:17px!important}
+}
+</style>
+<script id="vlGA" async src="https://www.googletagmanager.com/gtag/js?id=G-7Z27Z6GK0C"></script>
+<script id="vlGAcfg">window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments)}gtag("js",new Date());(function(){var t=(document.title||"lab").trim(),solo=!!window.__vlSolo;gtag("config","G-7Z27Z6GK0C",{page_title:"Lab: "+t,page_location:location.href.split("#")[0],cookie_flags:"SameSite=None;Secure"});document.addEventListener("click",function(e){var b=e.target&&e.target.closest&&e.target.closest("button,[role=tab]");if(b)gtag("event","lab_click",{lab:t,control:(b.textContent||"").trim().slice(0,40)})},true);})();</script>
+</head><body>
+<header class="top"><small>ADVANCED MATHEMATICAL PHYSICS 203522-3 · CHAPTER 1</small><h1>Interactive lab · Vector Analysis</h1><p>Scalar and vector products · curvilinear coordinates · differential operators · integral theorems · potential theory · Dirac delta function · Helmholtz’s theorem.</p></header>
+<div class="wrap"><nav class="tabs" role="tablist" aria-label="Simulators"><button role="tab" aria-selected="true" data-t="t1">1. Integral theorems and the Dirac delta</button><button role="tab" aria-selected="false" data-t="t2">2. Curvilinear coordinates and scale factors</button><button role="tab" aria-selected="false" data-t="t3">3. Helmholtz theorem: potentials from sources and vortices</button></nav>
+<section class="lab on" id="t1" role="tabpanel"><div class="plots"><canvas id="c1a" width="1000" height="714" aria-label="Vector field with a closed circular curve; background shows divergence or curl"></canvas></div><div class="ctrl"><div class="eq">∮<sub>C</sub> F·n̂ ds = ∬ ∇·F dA   (divergence)<br>∮<sub>C</sub> F·dl = ∬ (∇×F)·ẑ dA   (Stokes)<br>∇·(r̂/2πr) = δ<sup>2</sup>(r)</div><label for="s1"><span>Vector field</span></label><select id="s1"><option value="poly" selected>F = (x²y, x − y³)</option><option value="src">point source r̂/(2πr)</option><option value="vort">point vortex θ̂/(2πr)</option><option value="lin">F = (x, y)</option><option value="rot">F = (−y, x)</option><option value="mix">source + vortex</option></select><label for="s1b"><span>Background colour</span></label><select id="s1b"><option value="div" selected>∇·F (sources)</option><option value="curl">(∇×F)_z (circulation)</option></select><label><span>Centre x of C</span> <b id="o1x"></b></label><input type="range" id="i1x" min="-1.6" max="1.6" step="0.01" value="0.3" aria-label="Centre x of C"><label><span>Centre y of C</span> <b id="o1y"></b></label><input type="range" id="i1y" min="-1" max="1" step="0.01" value="0.2" aria-label="Centre y of C"><label><span>Radius of C</span> <b id="o1r"></b></label><input type="range" id="i1r" min="0.1" max="1.4" step="0.01" value="0.8" aria-label="Radius of C"><div class="ro"><div><span>outward flux ∮F·n̂ ds</span><b id="r1a">—</b></div><div><span>∬ ∇·F dA (incl. δ terms)</span><b id="r1b">—</b></div><div><span>circulation ∮F·dl</span><b id="r1c">—</b></div><div><span>∬ (∇×F)<sub>z</sub> dA (incl. δ terms)</span><b id="r1d">—</b></div><div><span>singular points inside C</span><b id="r1e">—</b></div></div><div class="ar">تربط نظريتا التباعد وستوكس التكامل على المنحنى المغلق بالتكامل على المساحة التي يحيط بها. مجال المصدر النقطي تباعده صفر في كل مكان عدا نقطة واحدة، ومع ذلك فإن تدفقه عبر أي منحنى يحيط بها يساوي 1: هذا هو معنى دالة ديراك <bdi dir="ltr">δ<sup>2</sup>(r)</bdi>.</div><div class="task"><b>Try:</b> (1) With the point source, move C so that it does or does not enclose the origin: the flux jumps between 1 and 0. (2) For F = (x²y, x − y³), check both theorems for any circle. (3) Why is the vortex flux zero while its circulation is 1?</div></div></section><section class="lab" id="t2" role="tabpanel"><div class="plots"><canvas id="c2a" width="1000" height="720" aria-label="Coordinate lines, unit vectors and scale factors"></canvas></div><div class="ctrl"><div class="eq">dr = h<sub>u</sub> du ê<sub>u</sub> + h<sub>v</sub> dv ê<sub>v</sub> ,  h<sub>u</sub> = |∂r/∂u|<br>∇²f = (1/h<sub>u</sub>h<sub>v</sub>)[∂<sub>u</sub>(h<sub>v</sub>/h<sub>u</sub> ∂<sub>u</sub>f) + ∂<sub>v</sub>(h<sub>u</sub>/h<sub>v</sub> ∂<sub>v</sub>f)]</div><label for="s2"><span>Coordinate system</span></label><select id="s2"><option value="pol" selected>plane polar (r, θ)</option><option value="ell">elliptic (μ, ν)</option><option value="par">parabolic (u, v)</option></select><label><span>First coordinate</span> <b id="o2u"></b></label><input type="range" id="i2u" min="0" max="1" step="0.002" value="0.5" aria-label="First coordinate"><label><span>Second coordinate</span> <b id="o2v"></b></label><input type="range" id="i2v" min="0" max="1" step="0.002" value="0.15" aria-label="Second coordinate"><div class="ro"><div><span>point (x, y)</span><b id="r2a">—</b></div><div><span>h<sub>1</sub>: numerical / formula</span><b id="r2b">—</b></div><div><span>h<sub>2</sub>: numerical / formula</span><b id="r2c">—</b></div><div><span>ê<sub>1</sub>·ê<sub>2</sub> (orthogonality)</span><b id="r2d">—</b></div><div><span>area element h<sub>1</sub>h<sub>2</sub></span><b id="r2e">—</b></div><div><span>∇²(x² + y²) in these coordinates</span><b id="r2f">—</b></div></div><div class="ar">في الإحداثيات المنحنية تتغير أطوال الخطوات واتجاهات متجهات الوحدة من نقطة إلى أخرى، وتصف معاملات القياس <bdi dir="ltr">h</bdi> هذا التغير. لاحظ أن متجهي الوحدة متعامدان في كل الأنظمة الثلاثة، وأن مؤثر لابلاس المكتوب بمعاملات القياس يعطي القيمة نفسها 4 للدالة <bdi dir="ltr">x² + y²</bdi> في أي نقطة.</div><div class="task"><b>Try:</b> (1) In polar coordinates, why does h<sub>θ</sub> grow with r? (2) In elliptic coordinates find a point where h<sub>μ</sub> is smallest. (3) Check that ∇²(x² + y²) = 4 everywhere.</div></div></section><section class="lab" id="t3" role="tabpanel"><div class="plots"><canvas id="c3a" width="1000" height="714" aria-label="Field of two sources and two vortices with equipotentials or stream lines"></canvas></div><div class="ctrl"><div class="eq">F = −∇φ + ∇×(ψ ẑ)<br>∇<sup>2</sup>φ = −∇·F ,  ∇<sup>2</sup>ψ = −(∇×F)<sub>z</sub><br>φ = −(q/2π) ln r ,  ψ = −(Γ/2π) ln r</div><label><span>Source q<sub>1</sub></span> <b id="o3q1"></b></label><input type="range" id="i3q1" min="-2" max="2" step="0.05" value="1" aria-label="Source q1"><label><span>Source q<sub>2</sub></span> <b id="o3q2"></b></label><input type="range" id="i3q2" min="-2" max="2" step="0.05" value="-1" aria-label="Source q2"><label><span>Vortex Γ<sub>1</sub></span> <b id="o3g1"></b></label><input type="range" id="i3g1" min="-2" max="2" step="0.05" value="1" aria-label="Vortex Γ1"><label><span>Vortex Γ<sub>2</sub></span> <b id="o3g2"></b></label><input type="range" id="i3g2" min="-2" max="2" step="0.05" value="0" aria-label="Vortex Γ2"><label for="s3"><span>Show</span></label><select id="s3"><option value="all" selected>total field</option><option value="div">irrotational part only (−∇φ)</option><option value="rot">solenoidal part only (∇×ψẑ)</option></select><label><span>Probe x</span> <b id="o3px"></b></label><input type="range" id="i3px" min="-2.2" max="2.2" step="0.01" value="0.5" aria-label="Probe x"><label><span>Probe y</span> <b id="o3py"></b></label><input type="range" id="i3py" min="-1.4" max="1.4" step="0.01" value="0.1" aria-label="Probe y"><div class="ro"><div><span>φ at the probe</span><b id="r3a">—</b></div><div><span>ψ at the probe</span><b id="r3b">—</b></div><div><span>F from the sources and vortices</span><b id="r3c">—</b></div><div><span>−∇φ + ∇×(ψẑ) (finite differences)</span><b id="r3d">—</b></div><div><span>∇·F at the probe</span><b id="r3e">—</b></div><div><span>total source / total circulation</span><b id="r3f">—</b></div></div><div class="ar">تنص نظرية هلمهولتز على أن المجال المتجه الذي يتلاشى عند اللانهاية يتحدد تمامًا بمصادره (التباعد) ودواماته (الدوران)، ويُكتب مجموعًا لجزء غير دوراني <bdi dir="ltr">−∇φ</bdi> وجزء لولبي <bdi dir="ltr">∇×(ψẑ)</bdi>. خطوط تساوي الجهد للجزء الأول تتعامد مع خطوط المجال.</div><div class="task"><b>Try:</b> (1) Set Γ₁ = Γ₂ = 0 and q₁ = −q₂: recognise the dipole pattern. (2) Show only the solenoidal part: why do the stream lines close on themselves? (3) Check at the probe that −∇φ + ∇×(ψẑ) reproduces F.</div></div></section></div>
+<footer>Built with AI under the supervision of Prof. Najm Al-Hosiny · Physics Department, Taif University</footer>
+<script>
+(function(){
+const $=id=>document.getElementById(id);
+const css=n=>getComputedStyle(document.documentElement).getPropertyValue(n).trim();
+const Cs=()=>({ink:css('--ink'),a:css('--a'),t:css('--t'),r:css('--r'),p:css('--p'),m:css('--muted'),g:css('--grid'),bg:css('--plot'),line:css('--line'),fa:css('--fa'),ft:css('--ft')});
+const K={kB:1.380649e-23,h:6.62607015e-34,c:299792458,e:1.602176634e-19,u:1.66053906660e-27,me:9.1093837015e-31,muB:9.2740100783e-24,mu0:1.25663706212e-6,NA:6.02214076e23,R:8.314462618};K.hb=K.h/2/Math.PI;
+const Z32=2.6123753486854883,Z52=1.3414872572509171,Z12=-1.4603545088095868,Zm12=-0.20788622497735457,Zm32=-0.025485201889833036,Zm52=0.008516928777551,Z3=1.2020569031595942;
+function niceStep(r){const p=Math.pow(10,Math.floor(Math.log10(r)));const f=r/p;return (f<1.5?1:f<3?2:f<7?5:10)*p}
+function tk(v){const a=Math.abs(v);if(v===0)return'0';if(a>=1e4||a<1e-3)return v.toExponential(0);return String(+v.toPrecision(4))}
+/* number for read-outs: plain, or a×10^n (typo.js draws the exponent) */
+function F(v,d){d=d||3;if(v===undefined||v===null||isNaN(v))return'—';if(!isFinite(v))return'∞';const a=Math.abs(v);if(v===0)return'0';if(a>=1e5||a<1e-3){const e=Math.floor(Math.log10(a));let m=v/Math.pow(10,e);m=+m.toPrecision(d);return(m===1?'':m===-1?'−':String(m).replace('-','−')+'×')+'10^'+e}return String(+v.toPrecision(d)).replace('-','−')}
+function Plot(id,o){const cv=$(id),c=cv.getContext('2d'),W=cv.width,H=cv.height,L=o.left||96,R=24,T=44,B=66;const P={c,W,H,o,L,R,T,B};
+ P.axes=function(x0,x1,y0,y1){const C=Cs();P.C=C;if(P.clipped){c.restore();P.clipped=false}Object.assign(P,{x0,x1,y0,y1});
+  c.clearRect(0,0,W,H);c.fillStyle=C.bg;c.fillRect(0,0,W,H);const lx=o.xlog,ly=o.ylog,f=(v,l)=>l?Math.log10(Math.max(v,1e-300)):v;
+  P.X=x=>L+(f(x,lx)-f(x0,lx))/(f(x1,lx)-f(x0,lx))*(W-L-R);P.Y=y=>H-B-(f(y,ly)-f(y0,ly))/(f(y1,ly)-f(y0,ly))*(H-B-T);
+  c.font='21px Calibri,Arial,sans-serif';c.lineWidth=1;
+  const ticks=(a,b,log)=>{const t=[];if(log){for(let e=Math.ceil(Math.log10(a)-1e-9);e<=Math.log10(b)+1e-9;e++)t.push(Math.pow(10,e));return t.length>7?t.filter((v,i)=>i%2==0):t}const s=niceStep((b-a)/6);for(let v=Math.ceil(a/s-1e-9)*s;v<=b+s*1e-6;v+=s)t.push(Math.abs(v)<s*1e-9?0:v);return t};
+  const lab=(v,log)=>log?'10^'+Math.round(Math.log10(v)):tk(v);
+  ticks(x0,x1,lx).forEach(v=>{const X=P.X(v);c.strokeStyle=C.g;c.beginPath();c.moveTo(X,T);c.lineTo(X,H-B);c.stroke();c.fillStyle=C.m;c.textAlign='center';c.fillText(lab(v,lx),X,H-B+26)});
+  ticks(y0,y1,ly).forEach(v=>{const Y=P.Y(v);c.strokeStyle=C.g;c.beginPath();c.moveTo(L,Y);c.lineTo(W-R,Y);c.stroke();c.fillStyle=C.m;c.textAlign='right';c.fillText(lab(v,ly),L-8,Y+7)});
+  c.strokeStyle=C.ink;c.lineWidth=1.5;c.beginPath();c.moveTo(L,T);c.lineTo(L,H-B);c.lineTo(W-R,H-B);c.stroke();
+  if(!ly&&y0<0&&y1>0){c.strokeStyle=C.m;c.beginPath();c.moveTo(L,P.Y(0));c.lineTo(W-R,P.Y(0));c.stroke()}
+  c.fillStyle=C.ink;c.textAlign='center';c.fillText(o.xlab||'',L+(W-L-R)/2,H-8);
+  c.save();c.translate(20,T+(H-B-T)/2);c.rotate(-Math.PI/2);c.fillText(o.ylab||'',0,0);c.restore();
+  if(o.title){c.textAlign='left';c.font='bold 21px Calibri,Arial,sans-serif';c.fillText(o.title,L,28);c.font='21px Calibri,Arial,sans-serif'}
+  c.save();c.beginPath();c.rect(L,T,W-L-R,H-B-T);c.clip();P.clipped=true;return P};
+ P.line=function(xs,ys,col,w,dash){c.strokeStyle=col;c.lineWidth=w||3;c.setLineDash(dash||[]);c.beginPath();let s=false;
+  for(let i=0;i<xs.length;i++){const y=ys[i],x=xs[i];if(!isFinite(y)||!isFinite(x)||(o.ylog&&y<=0)||(o.xlog&&x<=0)){s=false;continue}const X=P.X(x),Y=Math.max(-1e5,Math.min(1e5,P.Y(y)));s?c.lineTo(X,Y):c.moveTo(X,Y);s=true}c.stroke();c.setLineDash([]);return P};
+ P.fill=function(xs,ys,base,col){c.fillStyle=col;c.beginPath();c.moveTo(P.X(xs[0]),P.Y(base));for(let i=0;i<xs.length;i++)c.lineTo(P.X(xs[i]),P.Y(ys[i]));c.lineTo(P.X(xs[xs.length-1]),P.Y(base));c.closePath();c.fill();return P};
+ P.dots=function(xs,ys,col,r){c.fillStyle=col;r=r||4;for(let i=0;i<xs.length;i++){if(!isFinite(ys[i]))continue;c.beginPath();c.arc(P.X(xs[i]),P.Y(ys[i]),r,0,7);c.fill()}return P};
+ P.vline=function(x,col,dash,w){c.strokeStyle=col;c.lineWidth=w||2;c.setLineDash(dash===undefined?[7,6]:dash);c.beginPath();c.moveTo(P.X(x),T);c.lineTo(P.X(x),H-B);c.stroke();c.setLineDash([]);return P};
+ P.hline=function(y,col,dash,w){c.strokeStyle=col;c.lineWidth=w||2;c.setLineDash(dash===undefined?[7,6]:dash);c.beginPath();c.moveTo(L,P.Y(y));c.lineTo(W-R,P.Y(y));c.stroke();c.setLineDash([]);return P};
+ P.bars=function(xs,ys,w,col,base){c.fillStyle=col;const b0=base===undefined?(o.ylog?P.y0:0):base;for(let i=0;i<xs.length;i++){if(!isFinite(ys[i]))continue;const a=P.X(xs[i]-w/2),b=P.X(xs[i]+w/2);c.fillRect(a,P.Y(ys[i]),Math.max(1,b-a),P.Y(b0)-P.Y(ys[i]))}return P};
+ P.text=function(t,x,y,col,al){c.fillStyle=col||P.C.ink;c.textAlign=al||'left';c.fillText(t,P.X(x),P.Y(y));return P};
+ P.legend=function(items,pos){if(P.clipped){c.restore();P.clipped=false}c.font='20px Calibri,Arial,sans-serif';const w=Math.max(...items.map(it=>c.measureText(it[0]).width))+62,h=items.length*26+12;
+  const x=pos==='left'?L+12:W-R-w-10,y=T+8;c.fillStyle=P.C.bg;c.globalAlpha=.88;c.fillRect(x,y,w,h);c.globalAlpha=1;c.strokeStyle=P.C.line;c.lineWidth=1;c.strokeRect(x,y,w,h);
+  items.forEach((it,i)=>{const yy=y+22+i*26;c.strokeStyle=it[1];c.fillStyle=it[1];if(it[3]==='bar'){c.fillRect(x+10,yy-12,34,14)}else if(it[3]==='dot'){c.beginPath();c.arc(x+27,yy-5,6,0,7);c.fill()}else{c.lineWidth=3.5;c.setLineDash(it[2]||[]);c.beginPath();c.moveTo(x+10,yy-5);c.lineTo(x+44,yy-5);c.stroke();c.setLineDash([])}
+   c.fillStyle=P.C.ink;c.textAlign='left';c.fillText(it[0],x+52,yy)});return P};
+ P.image=function(f,nx,ny){const a=P.X(P.x0),b=P.X(P.x1),c0=P.Y(P.y1),d=P.Y(P.y0);const oc=document.createElement('canvas');oc.width=nx;oc.height=ny;const g=oc.getContext('2d'),im=g.createImageData(nx,ny);
+  for(let j=0;j<ny;j++){const y=P.y1-(j+0.5)/ny*(P.y1-P.y0);for(let i=0;i<nx;i++){const x=P.x0+(i+0.5)/nx*(P.x1-P.x0),v=f(x,y),k=4*(j*nx+i);im.data[k]=v[0];im.data[k+1]=v[1];im.data[k+2]=v[2];im.data[k+3]=v[3]===undefined?255:v[3]}}
+  g.putImageData(im,0,0);c.imageSmoothingEnabled=true;c.drawImage(oc,a,c0,b-a,d-c0);return P};
+ P.arrow=function(x,y,dx,dy,col,w){const X0=P.X(x),Y0=P.Y(y),X1=P.X(x+dx),Y1=P.Y(y+dy),L=Math.hypot(X1-X0,Y1-Y0);if(L<2)return P;c.strokeStyle=col;c.fillStyle=col;c.lineWidth=w||2;c.beginPath();c.moveTo(X0,Y0);c.lineTo(X1,Y1);c.stroke();
+  const a=Math.atan2(Y1-Y0,X1-X0),h=Math.min(12,L*0.45);c.beginPath();c.moveTo(X1,Y1);c.lineTo(X1-h*Math.cos(a-0.4),Y1-h*Math.sin(a-0.4));c.lineTo(X1-h*Math.cos(a+0.4),Y1-h*Math.sin(a+0.4));c.closePath();c.fill();return P};
+ P.circle=function(x,y,r,col,w,dash){c.strokeStyle=col;c.lineWidth=w||2;c.setLineDash(dash||[]);c.beginPath();for(let k=0;k<=200;k++){const t=2*Math.PI*k/200,X=P.X(x+r*Math.cos(t)),Y=P.Y(y+r*Math.sin(t));k?c.lineTo(X,Y):c.moveTo(X,Y)}c.stroke();c.setLineDash([]);return P};
+ return P}
+function lin(a,b,n){const r=new Array(n);for(let i=0;i<n;i++)r[i]=a+(b-a)*i/(n-1);return r}
+function logsp(a,b,n){return lin(Math.log10(a),Math.log10(b),n).map(v=>Math.pow(10,v))}
+function simp(f,a,b,n){n=n||400;if(n%2)n++;const h=(b-a)/n;let s=f(a)+f(b);for(let i=1;i<n;i++)s+=(i%2?4:2)*f(a+i*h);return s*h/3}
+function lgam(x){const g=7,p=[0.99999999999980993,676.5203681218851,-1259.1392167224028,771.32342877765313,-176.61502916214059,12.507343278686905,-0.13857109526572012,9.9843695780195716e-6,1.5056327351493116e-7];
+ if(x<0.5)return Math.log(Math.PI/Math.abs(Math.sin(Math.PI*x)))-lgam(1-x);x-=1;let a=p[0];const t=x+g+0.5;for(let i=1;i<9;i++)a+=p[i]/(x+i);return 0.5*Math.log(2*Math.PI)+(x+0.5)*Math.log(t)-t+Math.log(a)}
+function bisect(f,a,b,n){let fa=f(a);for(let i=0;i<(n||100);i++){const m=(a+b)/2,fm=f(m);if((fm>0)===(fa>0)){a=m;fa=fm}else b=m}return (a+b)/2}
+let _seed=1;function srand(s){_seed=s>>>0||1}function rnd(){_seed^=_seed<<13;_seed>>>=0;_seed^=_seed>>>17;_seed^=_seed<<5;_seed>>>=0;return (_seed+0.5)/4294967296}
+function gauss(){return Math.sqrt(-2*Math.log(rnd()))*Math.cos(2*Math.PI*rnd())}
+function hist(v,a,b,n){const h=new Array(n).fill(0),w=(b-a)/n;v.forEach(x=>{const k=Math.floor((x-a)/w);if(k>=0&&k<n)h[k]++});const c=lin(a+w/2,b-w/2,n);return{c,h,w}}
+function setv(id,t){const e=$(id);if(e)e.textContent=t}
+function bind(ids,f){ids.forEach(id=>{const e=$(id);if(e){e.addEventListener('input',f);if(e.tagName==='SELECT')e.addEventListener('change',f)}})}
+const LABS={};let active='t1';const ready={};
+function show(k){document.querySelectorAll('.tabs button').forEach(b=>b.setAttribute('aria-selected',b.dataset.t===k));document.querySelectorAll('.lab').forEach(s=>s.classList.toggle('on',s.id===k));active=k;if(LABS[k]){try{LABS[k]()}catch(e){console.error(e)}}}
+function initTabs(){document.querySelectorAll('.tabs button').forEach(b=>b.addEventListener('click',()=>show(b.dataset.t)));
+ try{matchMedia('(prefers-color-scheme: dark)').addEventListener('change',()=>show(active))}catch(e){}show('t1')}
+
+function hex2rgb(h){h=h.replace('#','');if(h.length===3)h=h.split('').map(x=>x+x).join('');return[parseInt(h.slice(0,2),16),parseInt(h.slice(2,4),16),parseInt(h.slice(4,6),16)]}
+function mixc(a,b,t){return[a[0]+(b[0]-a[0])*t,a[1]+(b[1]-a[1])*t,a[2]+(b[2]-a[2])*t]}
+function hsl(h,s,l){h=((h%1)+1)%1;const q=l<.5?l*(1+s):l+s-l*s,p=2*l-q,f=t=>{t=((t%1)+1)%1;return t<1/6?p+(q-p)*6*t:t<.5?q:t<2/3?p+(q-p)*(2/3-t)*6:p};return[255*f(h+1/3),255*f(h),255*f(h-1/3)]}
+/* complex numbers as [re, im] */
+const cx={add:(a,b)=>[a[0]+b[0],a[1]+b[1]],sub:(a,b)=>[a[0]-b[0],a[1]-b[1]],mul:(a,b)=>[a[0]*b[0]-a[1]*b[1],a[0]*b[1]+a[1]*b[0]],
+ div:(a,b)=>{const d=b[0]*b[0]+b[1]*b[1];return[(a[0]*b[0]+a[1]*b[1])/d,(a[1]*b[0]-a[0]*b[1])/d]},exp:a=>{const e=Math.exp(a[0]);return[e*Math.cos(a[1]),e*Math.sin(a[1])]},
+ abs:a=>Math.hypot(a[0],a[1]),arg:a=>Math.atan2(a[1],a[0]),log:a=>[Math.log(Math.hypot(a[0],a[1])),Math.atan2(a[1],a[0])],
+ sin:a=>[Math.sin(a[0])*Math.cosh(a[1]),Math.cos(a[0])*Math.sinh(a[1])],cos:a=>[Math.cos(a[0])*Math.cosh(a[1]),-Math.sin(a[0])*Math.sinh(a[1])],sc:(a,s)=>[a[0]*s,a[1]*s]};
+function cfmt(z,d){d=d||4;const re=F(z[0],d),im=F(Math.abs(z[1]),d);return re+(z[1]<0?' − ':' + ')+im+' i'}
+/* in-place radix-2 FFT on Float64Arrays re, im (length 2^k); inv = true for the inverse (scaled) */
+function fft(re,im,inv){const n=re.length;for(let i=1,j=0;i<n;i++){let b=n>>1;for(;j&b;b>>=1)j^=b;j^=b;if(i<j){[re[i],re[j]]=[re[j],re[i]];[im[i],im[j]]=[im[j],im[i]]}}
+ for(let len=2;len<=n;len<<=1){const a=(inv?2:-2)*Math.PI/len,wr=Math.cos(a),wi=Math.sin(a);for(let i=0;i<n;i+=len){let ur=1,ui=0;for(let k=0;k<len/2;k++){const p=i+k,q=p+len/2,tr=re[q]*ur-im[q]*ui,ti=re[q]*ui+im[q]*ur;re[q]=re[p]-tr;im[q]=im[p]-ti;re[p]+=tr;im[p]+=ti;const t=ur*wr-ui*wi;ui=ur*wi+ui*wr;ur=t}}}
+ if(inv)for(let i=0;i<n;i++){re[i]/=n;im[i]/=n}}
+/* symmetric tridiagonal eigenproblem (diagonal d, off-diagonal e): lowest K eigenvalues by Sturm bisection, vectors by inverse iteration */
+function triEig(d,e,K){const n=d.length;let lo=Infinity,hi=-Infinity;for(let i=0;i<n;i++){const r=(i>0?Math.abs(e[i-1]):0)+(i<n-1?Math.abs(e[i]):0);lo=Math.min(lo,d[i]-r);hi=Math.max(hi,d[i]+r)}
+ const cnt=x=>{let c=0,q=d[0]-x;if(q<0)c++;for(let i=1;i<n;i++){q=d[i]-x-e[i-1]*e[i-1]/(q===0?1e-300:q);if(q<0)c++}return c};
+ const vals=[],vecs=[];for(let k=0;k<K;k++){let a=lo,b=hi;for(let it=0;it<100;it++){const m=(a+b)/2;if(cnt(m)>k)b=m;else a=m}vals.push((a+b)/2)}
+ vals.forEach(lam=>{const s=lam+1e-10*(Math.abs(lam)+1);let v=new Float64Array(n).fill(1);for(let it=0;it<3;it++){const cc=new Float64Array(n),dd=new Float64Array(n),x=new Float64Array(n);
+   let bb=d[0]-s;cc[0]=(n>1?e[0]:0)/bb;dd[0]=v[0]/bb;for(let i=1;i<n;i++){bb=d[i]-s-e[i-1]*cc[i-1];if(bb===0)bb=1e-300;cc[i]=i<n-1?e[i]/bb:0;dd[i]=(v[i]-e[i-1]*dd[i-1])/bb}
+   x[n-1]=dd[n-1];for(let i=n-2;i>=0;i--)x[i]=dd[i]-cc[i]*x[i+1];let nm=0;for(let i=0;i<n;i++)nm+=x[i]*x[i];nm=Math.sqrt(nm);for(let i=0;i<n;i++)v[i]=x[i]/nm}vecs.push(v)});return{vals,vecs}}
+/* full symmetric eigenproblem (small matrices), cyclic Jacobi; returns sorted values and column vectors */
+function jacobiEig(A0){const n=A0.length,A=A0.map(r=>r.slice()),V=A0.map((r,i)=>r.map((_,j)=>i===j?1:0));for(let sw=0;sw<60;sw++){let off=0;for(let p=0;p<n;p++)for(let q=p+1;q<n;q++)off+=A[p][q]*A[p][q];if(off<1e-22)break;
+ for(let p=0;p<n;p++)for(let q=p+1;q<n;q++){if(Math.abs(A[p][q])<1e-300)continue;const th=(A[q][q]-A[p][p])/(2*A[p][q]),t=Math.sign(th||1)/(Math.abs(th)+Math.sqrt(th*th+1)),c=1/Math.sqrt(t*t+1),s=t*c;
+  for(let k=0;k<n;k++){const akp=A[k][p],akq=A[k][q];A[k][p]=c*akp-s*akq;A[k][q]=s*akp+c*akq}for(let k=0;k<n;k++){const apk=A[p][k],aqk=A[q][k];A[p][k]=c*apk-s*aqk;A[q][k]=s*apk+c*aqk}
+  for(let k=0;k<n;k++){const vkp=V[k][p],vkq=V[k][q];V[k][p]=c*vkp-s*vkq;V[k][q]=s*vkp+c*vkq}}}
+ const idx=[...Array(n).keys()].sort((a,b)=>A[a][a]-A[b][b]);return{vals:idx.map(i=>A[i][i]),vecs:idx.map(i=>V.map(r=>r[i]))}}
+
+/* ---------- 1. Divergence and Stokes theorems (with Dirac deltas) ---------- */
+(function(){
+const P=Plot('c1a',{left:70,xlab:'x',ylab:'y',title:'Vector field, its sources and the closed curve C'});
+const TP=1/(2*Math.PI);
+const FLD={
+ src:{F:(x,y)=>{const r2=x*x+y*y;return[TP*x/r2,TP*y/r2]},div:()=>0,curl:()=>0,d:[[0,0,1,0]],lab:'point source  F = r̂/(2πr):  ∇·F = δ²(r)'},
+ vort:{F:(x,y)=>{const r2=x*x+y*y;return[-TP*y/r2,TP*x/r2]},div:()=>0,curl:()=>0,d:[[0,0,0,1]],lab:'point vortex  F = θ̂/(2πr):  ∇×F = δ²(r) ẑ'},
+ lin:{F:(x,y)=>[x,y],div:()=>2,curl:()=>0,d:[],lab:'F = (x, y):  ∇·F = 2'},
+ rot:{F:(x,y)=>[-y,x],div:()=>0,curl:()=>2,d:[],lab:'F = (−y, x):  (∇×F)_z = 2'},
+ poly:{F:(x,y)=>[x*x*y,x-y*y*y],div:(x,y)=>2*x*y-3*y*y,curl:(x,y)=>1-x*x,d:[],lab:'F = (x²y, x − y³)'},
+ mix:{F:(x,y)=>{const a=x-0.8,b=y,r1=a*a+b*b,c=x+0.8,r2=c*c+b*b;return[TP*a/r1-TP*b/r2,TP*b/r1+TP*c/r2]},div:()=>0,curl:()=>0,d:[[0.8,0,1,0],[-0.8,0,0,1]],lab:'source at (0.8, 0) + vortex at (−0.8, 0)'}};
+function draw(){const C=Cs(),k=$('s1').value,f=FLD[k],cx=+$('i1x').value,cy=+$('i1y').value,R=+$('i1r').value,bg=$('s1b').value;
+ setv('o1x',F(cx,3));setv('o1y',F(cy,3));setv('o1r',F(R,3));
+ P.axes(-2.4,2.4,-1.6,1.6);const A=hex2rgb(C.a),T=hex2rgb(C.t),B=hex2rgb(C.bg);
+ const g=bg==='div'?f.div:f.curl;let gm=0;for(let i=0;i<30;i++)for(let j=0;j<20;j++)gm=Math.max(gm,Math.abs(g(-2.4+i*0.165,-1.6+j*0.165)));
+ if(gm>0)P.image((x,y)=>{const v=g(x,y)/gm;return mixc(B,v>0?A:T,Math.min(1,Math.abs(v))*0.45)},120,80);
+ for(let i=0;i<=24;i++)for(let j=0;j<=16;j++){const x=-2.4+i*0.2,y=-1.6+j*0.2,v=f.F(x,y),m=Math.hypot(v[0],v[1]);if(!isFinite(m)||m<1e-9||(f.d.length&&f.d.some(d=>Math.hypot(x-d[0],y-d[1])<0.12)))continue;
+  const L=0.16*Math.min(1,0.35+0.65*Math.tanh(m/ (k==='poly'?3:k==='lin'||k==='rot'?2:0.4)));P.arrow(x-v[0]/m*L/2,y-v[1]/m*L/2,v[0]/m*L,v[1]/m*L,C.ink,1.6)}
+ f.d.forEach(d=>{P.dots([d[0]],[d[1]],d[2]?C.a:C.t,9)});
+ P.circle(cx,cy,R,C.r,3.5);
+ /* line integrals along C */
+ const N=4000;let flux=0,circ=0;for(let i=0;i<N;i++){const t=2*Math.PI*(i+0.5)/N,x=cx+R*Math.cos(t),y=cy+R*Math.sin(t),v=f.F(x,y),ds=2*Math.PI*R/N;flux+=(v[0]*Math.cos(t)+v[1]*Math.sin(t))*ds;circ+=(-v[0]*Math.sin(t)+v[1]*Math.cos(t))*ds}
+ /* area integrals over the disc (smooth part, polar grid) + enclosed deltas */
+ let Id=0,Ic=0;const nr=120,nt=180;for(let a=0;a<nr;a++)for(let b=0;b<nt;b++){const r=R*(a+0.5)/nr,t=2*Math.PI*(b+0.5)/nt,x=cx+r*Math.cos(t),y=cy+r*Math.sin(t),dA=r*(R/nr)*(2*Math.PI/nt);Id+=f.div(x,y)*dA;Ic+=f.curl(x,y)*dA}
+ let ins=[];f.d.forEach(d=>{if(Math.hypot(d[0]-cx,d[1]-cy)<R){Id+=d[2];Ic+=d[3];ins.push(d[2]?'source':'vortex')}});
+ P.legend([[f.lab,C.ink],['curve C',C.r]].concat(f.d.length?[['source (δ in ∇·F)',C.a,null,'dot'],['vortex (δ in ∇×F)',C.t,null,'dot']]:[]),'left');
+ setv('r1a',F(flux,5));setv('r1b',F(Id,5));setv('r1c',F(circ,5));setv('r1d',F(Ic,5));setv('r1e',ins.length?ins.join(', '):'none');window.CHECK1={flux,Id,circ,Ic}}
+bind(['s1','s1b','i1x','i1y','i1r'],draw);LABS.t1=draw;})();
+
+/* ---------- 2. Curvilinear coordinates ---------- */
+(function(){
+const P=Plot('c2a',{left:70,xlab:'x',ylab:'y',title:'Coordinate lines, unit vectors and scale factors'});
+const SYS={
+ pol:{r:(u,v)=>[u*Math.cos(v),u*Math.sin(v)],h:(u,v)=>[1,u],U:[0.05,2.2],V:[0,2*Math.PI],nm:['r','θ'],u0:[0.2,2.2],v0:[0,2*Math.PI]},
+ ell:{r:(u,v)=>[Math.cosh(u)*Math.cos(v),Math.sinh(u)*Math.sin(v)],h:(u,v)=>{const s=Math.sqrt(Math.sinh(u)**2+Math.sin(v)**2);return[s,s]},U:[0,1.5],V:[0,2*Math.PI],nm:['μ','ν'],u0:[0.05,1.5],v0:[0,2*Math.PI]},
+ par:{r:(u,v)=>[(u*u-v*v)/2,u*v],h:(u,v)=>{const s=Math.sqrt(u*u+v*v);return[s,s]},U:[0,2],V:[-2,2],nm:['u','v'],u0:[0.05,2],v0:[-2,2]}};
+function draw(){const C=Cs(),k=$('s2').value,S=SYS[k];const fu=+$('i2u').value,fv=+$('i2v').value,u=S.u0[0]+fu*(S.u0[1]-S.u0[0]),v=S.v0[0]+fv*(S.v0[1]-S.v0[0]);
+ setv('o2u',S.nm[0]+' = '+F(u,3));setv('o2v',S.nm[1]+' = '+F(v,3));
+ P.axes(-2.6,2.6,-1.75,1.75);
+ for(let i=0;i<=12;i++){const uu=S.U[0]+(S.U[1]-S.U[0])*i/12;const vs=lin(S.V[0],S.V[1],240),pts=vs.map(vv=>S.r(uu,vv));P.line(pts.map(p=>p[0]),pts.map(p=>p[1]),C.a,1.6)}
+ for(let i=0;i<=16;i++){const vv=S.V[0]+(S.V[1]-S.V[0])*i/16;const us=lin(S.U[0],S.U[1],240),pts=us.map(uu=>S.r(uu,vv));P.line(pts.map(p=>p[0]),pts.map(p=>p[1]),C.t,1.6)}
+ const h=1e-5,p=S.r(u,v),du=S.r(u+h,v),dv=S.r(u,v+h),au=[(du[0]-p[0])/h,(du[1]-p[1])/h],av=[(dv[0]-p[0])/h,(dv[1]-p[1])/h],hu=Math.hypot(...au),hv=Math.hypot(...av);
+ const eu=au.map(x=>x/hu),ev=av.map(x=>x/hv);P.arrow(p[0],p[1],eu[0]*0.5,eu[1]*0.5,C.a,4).arrow(p[0],p[1],ev[0]*0.5,ev[1]*0.5,C.t,4).dots([p[0]],[p[1]],C.r,8)
+  .legend([[S.nm[0]+' = const',C.a],[S.nm[1]+' = const',C.t],['ê_'+S.nm[0]+',  ê_'+S.nm[1],C.ink]],'left');
+ /* Laplacian of f = x² + y² in these coordinates (finite differences) */
+ const fr=(a,b)=>{const q=S.r(a,b);return q[0]*q[0]+q[1]*q[1]},H=S.h,d=1e-3;
+ const term=(a,b,which)=>{const hh=H(a,b);return which?hh[0]/hh[1]:hh[1]/hh[0]};
+ const dfu=(a,b)=>(fr(a+d,b)-fr(a-d,b))/(2*d),dfv=(a,b)=>(fr(a,b+d)-fr(a,b-d))/(2*d);
+ const lap=((term(u+d,v,0)*dfu(u+d,v)-term(u-d,v,0)*dfu(u-d,v))/(2*d)+(term(u,v+d,1)*dfv(u,v+d)-term(u,v-d,1)*dfv(u,v-d))/(2*d))/(H(u,v)[0]*H(u,v)[1]);
+ const ha=S.h(u,v);setv('r2a',F(p[0],4)+',  '+F(p[1],4));setv('r2b',F(hu,5)+'  /  '+F(ha[0],5));setv('r2c',F(hv,5)+'  /  '+F(ha[1],5));setv('r2d',F(eu[0]*ev[0]+eu[1]*ev[1],2));setv('r2e',F(hu*hv,4));setv('r2f',F(lap,5)+'  (exact 4)');
+ window.CHECK2={hu,ha0:ha[0],hv,ha1:ha[1],lap}}
+bind(['s2','i2u','i2v'],draw);LABS.t2=draw;})();
+
+/* ---------- 3. Helmholtz theorem: potentials of sources and vortices ---------- */
+(function(){
+const P=Plot('c3a',{left:70,xlab:'x',ylab:'y',title:'F = −∇φ + ∇×(ψ ẑ): sources build φ, vortices build ψ'});
+const SRC=[[-1,0.45],[1,-0.45]],VOR=[[0,0.7],[0,-0.8]];
+function parts(x,y,q1,q2,g1,g2){let ex=0,ey=0,bx=0,by=0,phi=0,psi=0;[[SRC[0],q1],[SRC[1],q2]].forEach(([p,q])=>{const a=x-p[0],b=y-p[1],r2=a*a+b*b;ex+=q*a/(2*Math.PI*r2);ey+=q*b/(2*Math.PI*r2);phi+=-q*Math.log(Math.sqrt(r2))/(2*Math.PI)});
+ [[VOR[0],g1],[VOR[1],g2]].forEach(([p,g])=>{const a=x-p[0],b=y-p[1],r2=a*a+b*b;bx+=-g*b/(2*Math.PI*r2);by+=g*a/(2*Math.PI*r2);psi+=-g*Math.log(Math.sqrt(r2))/(2*Math.PI)});return{ex,ey,bx,by,phi,psi}}
+function draw(){const C=Cs(),q1=+$('i3q1').value,q2=+$('i3q2').value,g1=+$('i3g1').value,g2=+$('i3g2').value,show=$('s3').value,px=+$('i3px').value,py=+$('i3py').value;
+ setv('o3q1',F(q1,3));setv('o3q2',F(q2,3));setv('o3g1',F(g1,3));setv('o3g2',F(g2,3));setv('o3px',F(px,3));setv('o3py',F(py,3));
+ P.axes(-2.4,2.4,-1.6,1.6);const A=hex2rgb(C.a),T=hex2rgb(C.t),B=hex2rgb(C.bg);
+ P.image((x,y)=>{const s=parts(x,y,q1,q2,g1,g2);let w=0,cl=A;if(show!=='rot'){w=s.phi}else{w=s.psi;cl=T}if(show==='all'){w=s.phi;}
+  const band=Math.abs(((w*8)%1+1)%1-0.5)<0.035?0.6:0.1;return mixc(B,show==='rot'?T:A,band)},240,160);
+ if(show==='all'){P.image((x,y)=>{const s=parts(x,y,q1,q2,g1,g2);const band=Math.abs(((s.psi*8)%1+1)%1-0.5)<0.035;return band?[...T,140]:[0,0,0,0]},240,160)}
+ for(let i=0;i<=24;i++)for(let j=0;j<=16;j++){const x=-2.4+i*0.2,y=-1.6+j*0.2;if([...SRC,...VOR].some(p=>Math.hypot(x-p[0],y-p[1])<0.15))continue;const s=parts(x,y,q1,q2,g1,g2);
+  const vx=(show!=='rot'?s.ex:0)+(show!=='div'?s.bx:0),vy=(show!=='rot'?s.ey:0)+(show!=='div'?s.by:0),m=Math.hypot(vx,vy);if(m<1e-9)continue;const L=0.16*(0.35+0.65*Math.tanh(m/0.3));P.arrow(x-vx/m*L/2,y-vy/m*L/2,vx/m*L,vy/m*L,C.ink,1.5)}
+ SRC.forEach((p,i)=>P.dots([p[0]],[p[1]],C.a,9));VOR.forEach(p=>P.dots([p[0]],[p[1]],C.t,9));P.dots([px],[py],C.r,8);
+ P.legend([['sources q₁, q₂ (∇·F)',C.a,null,'dot'],['vortices Γ₁, Γ₂ (∇×F)',C.t,null,'dot'],[show==='rot'?'stream lines ψ = const':'equipotentials φ = const',show==='rot'?C.t:C.a],['probe point',C.r,null,'dot']],'left');
+ /* checks at the probe */
+ const s=parts(px,py,q1,q2,g1,g2),h=1e-4,sp=(x,y)=>parts(x,y,q1,q2,g1,g2);
+ const gx=-(sp(px+h,py).phi-sp(px-h,py).phi)/(2*h),gy=-(sp(px,py+h).phi-sp(px,py-h).phi)/(2*h),cx=(sp(px,py+h).psi-sp(px,py-h).psi)/(2*h),cy=-(sp(px+h,py).psi-sp(px-h,py).psi)/(2*h);
+ const Fx=s.ex+s.bx,Fy=s.ey+s.by,Rx=gx+cx,Ry=gy+cy;
+ const dv=((sp(px+h,py).ex+sp(px+h,py).bx)-(sp(px-h,py).ex+sp(px-h,py).bx)+(sp(px,py+h).ey+sp(px,py+h).by)-(sp(px,py-h).ey+sp(px,py-h).by))/(2*h);
+ setv('r3a',F(s.phi,4));setv('r3b',F(s.psi,4));setv('r3c','('+F(Fx,4)+', '+F(Fy,4)+')');setv('r3d','('+F(Rx,4)+', '+F(Ry,4)+')');setv('r3e',F(Math.abs(dv)<1e-6?0:dv,3));setv('r3f',F(q1+q2,3)+'  /  '+F(g1+g2,3));
+ window.CHECK3={Fx,Rx,Fy,Ry}}
+bind(['i3q1','i3q2','i3g1','i3g2','s3','i3px','i3py'],draw);LABS.t3=draw;})();
+
+initTabs();
+})();
+</script><script>(function(){document.documentElement.classList.add("vl-solo");function s(){try{parent.postMessage({__vlh:Math.ceil(document.body.getBoundingClientRect().height+24),id:"f2"},"*")}catch(e){}}addEventListener("load",s);addEventListener("click",function(){setTimeout(s,50);setTimeout(s,400)},true);if(window.ResizeObserver)new ResizeObserver(s).observe(document.body||document.documentElement);setInterval(s,1200);s();})()</script><script src="/assets/report.js" defer></script>
+</body></html>

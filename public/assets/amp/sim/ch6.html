@@ -1,0 +1,231 @@
+<!DOCTYPE html>
+<html lang="en" dir="ltr"><head><meta charset="utf-8"><script src="../../typo.js"></script>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Integral Transforms · Advanced Mathematical Physics</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Arabic:wght@400;500;700&display=swap">
+<style>:root{--bg:#F5F4FA;--panel:#FFFFFF;--ink:#1B1838;--muted:#5C5A72;--line:#DCD9EA;--a:#4B3FA0;--t:#B7791F;--r:#C8322F;--p:#1E8E8A;--plot:#FCFCFE;--grid:#E8E6F2;--chip:#ECEAF7;--fa:rgba(75,63,160,.25);--ft:rgba(183,121,31,.28);--hd:#14112A;--hdk:#F5B841}
+@media (prefers-color-scheme: dark){:root{--bg:#121022;--panel:#1A1730;--ink:#ECEBF5;--muted:#A6A3BF;--line:#2D2948;--a:#9D8CFF;--t:#F5B841;--r:#FF7A7A;--p:#4FD1C5;--plot:#15122A;--grid:#25213D;--chip:#24203B;--fa:rgba(157,140,255,.30);--ft:rgba(245,184,65,.30);--hd:#0B0918}}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:Calibri,'Segoe UI',Arial,sans-serif;line-height:1.55}
+header.top{background:var(--hd);color:#F2F4F3;padding:14px 18px;border-bottom:3px solid var(--hdk)}
+header.top small{color:var(--hdk);font-weight:bold;letter-spacing:.5px}
+header.top h1{margin:4px 0 2px;font-family:Cambria,Georgia,serif;font-size:23px;font-weight:normal}
+header.top p{margin:0;color:#C9CED3;font-size:15px;max-width:80ch}
+.wrap{max-width:1120px;margin:0 auto;padding:14px 16px 26px}
+.tabs{display:flex;gap:6px;flex-wrap:wrap;margin:4px 0 12px}
+.tabs button{font:inherit;font-size:15px;border:1px solid var(--line);background:var(--panel);color:var(--ink);padding:7px 14px;border-radius:999px;cursor:pointer}
+.tabs button[aria-selected="true"]{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+button:focus-visible,input:focus-visible,select:focus-visible{outline:3px solid var(--t);outline-offset:2px}
+.lab{display:none}
+.lab.on{display:grid;grid-template-columns:minmax(0,1fr) 320px;gap:14px}
+@media (max-width:860px){.lab.on{grid-template-columns:1fr}}
+.plots canvas{width:100%;height:auto;display:block;border:1px solid var(--line);border-radius:10px;margin-bottom:10px;background:var(--plot)}
+.ctrl{background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:12px 14px;align-self:start}
+.ctrl label{display:flex;justify-content:space-between;gap:8px;font-size:14px;color:var(--muted);margin-top:10px}
+.ctrl label b{color:var(--ink);font-family:Cambria,Georgia,serif;font-weight:normal;font-size:16px;white-space:nowrap}
+input[type=range]{width:100%;accent-color:var(--a)}
+select{font:inherit;font-size:14px;padding:4px 6px;border:1px solid var(--line);border-radius:6px;background:var(--panel);color:var(--ink);max-width:100%}
+.btn{font:inherit;font-size:14px;border:1px solid var(--a);background:var(--panel);color:var(--a);border-radius:8px;padding:6px 12px;cursor:pointer;margin:10px 6px 0 0}
+.btn.main{background:var(--a);color:#fff}
+.eq{font-family:Cambria,'STIX Two Text',Georgia,serif;background:var(--chip);border-radius:8px;padding:8px 10px;text-align:center;line-height:1.7;font-size:16px}
+.ro{display:grid;grid-template-columns:1fr;gap:5px;margin-top:12px}
+.ro div{background:var(--chip);border-radius:8px;padding:5px 9px;display:flex;justify-content:space-between;gap:8px;align-items:baseline}
+.ro span{font-size:13px;color:var(--muted)}.ro b{font-family:Cambria,Georgia,serif;font-weight:normal;font-size:16px;text-align:right}
+.ar{direction:rtl;text-align:right;background:var(--chip);border-right:4px solid var(--t);border-radius:8px;padding:9px 11px;margin-top:12px;font-family:'IBM Plex Sans Arabic',Tahoma,Arial,sans-serif;font-size:14.5px;line-height:1.8}
+.task{font-size:14px;color:var(--muted);border-top:1px solid var(--line);margin-top:12px;padding-top:8px}.task b{color:var(--a)}
+footer{text-align:center;color:var(--muted);font-size:12.5px;padding:4px 0 14px}
+.plots canvas[width="600"]{max-width:520px;margin:0 auto 10px}
+.sq{width:100%;height:auto;border-radius:8px;display:block;margin-top:10px;border:1px solid var(--line)}</style><style id="vlMobCss">
+#vlFS{position:fixed;top:8px;right:8px;z-index:9999;background:#14284b;color:#fff;border:1px solid #fff6;
+  border-radius:8px;padding:5px 10px;font:600 13px system-ui,Tahoma,sans-serif;cursor:pointer;opacity:.9;box-shadow:0 2px 8px #0004}
+#vlFS:hover{opacity:1}
+html.vl-solo #vlFS,html.vl-solo #vlLaunch{display:none!important}
+#vlLaunch{display:none}
+@media (max-width:600px){
+  html.vl-framed #vlLaunch{display:block;margin:10px;padding:14px;border-radius:14px;text-align:center;
+    background:linear-gradient(135deg,#14284b,#1f4e8c);color:#fff;font-family:system-ui,Tahoma,sans-serif}
+  #vlLaunch b{display:block;font-size:17px;margin-bottom:4px}
+  #vlLaunch p{margin:0 0 10px;font-size:13px;color:#d3e0f2}
+  #vlLaunch button{width:100%;padding:12px;border:0;border-radius:10px;background:#e8742a;color:#fff;font:700 16px system-ui,Tahoma,sans-serif}
+  #vlLaunch small{display:block;margin-top:8px;color:#d3e0f2}
+  html.vl-framed #vlFS{display:none}
+  /* compact layout */
+  body{font-size:15px;line-height:1.6}
+  header{padding:12px 10px 8px!important}
+  h1{font-size:20px!important}
+  h2{font-size:18px} h3{font-size:16px}
+  .wrap,.container,main{padding:8px!important}
+  .card,section,.panel{padding:10px!important}
+  .grid,.row,.cols{grid-template-columns:1fr!important;flex-direction:column}
+  nav button{flex:1 1 45%!important;padding:7px 4px!important;font-size:13px!important}
+  canvas,svg,img,video{max-width:100%!important;height:auto!important}
+  table{display:block;overflow-x:auto;font-size:13px!important}
+  input,select,button{font-size:15px}
+  .eq.big{font-size:17px!important}
+}
+</style>
+<script id="vlGA" async src="https://www.googletagmanager.com/gtag/js?id=G-7Z27Z6GK0C"></script>
+<script id="vlGAcfg">window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments)}gtag("js",new Date());(function(){var t=(document.title||"lab").trim(),solo=!!window.__vlSolo;gtag("config","G-7Z27Z6GK0C",{page_title:"Lab: "+t,page_location:location.href.split("#")[0],cookie_flags:"SameSite=None;Secure"});document.addEventListener("click",function(e){var b=e.target&&e.target.closest&&e.target.closest("button,[role=tab]");if(b)gtag("event","lab_click",{lab:t,control:(b.textContent||"").trim().slice(0,40)})},true);})();</script>
+</head><body>
+<header class="top"><small>ADVANCED MATHEMATICAL PHYSICS 203522-3 · CHAPTER 6</small><h1>Interactive lab · Integral Transforms</h1><p>Laplace transform and its properties · solving differential equations with the Laplace transform · Fourier transform and its properties · solving differential equations with the Fourier transform · convolution theorem.</p></header>
+<div class="wrap"><nav class="tabs" role="tablist" aria-label="Simulators"><button role="tab" aria-selected="true" data-t="t1">1. Fourier transform and the convolution theorem</button><button role="tab" aria-selected="false" data-t="t2">2. Laplace transform: solving an ODE</button><button role="tab" aria-selected="false" data-t="t3">3. Fourier transform solution of the heat equation</button></nav>
+<section class="lab on" id="t1" role="tabpanel"><div class="plots"><canvas id="c1a" width="1000" height="380" aria-label="Signal and its convolution with a Gaussian kernel"></canvas><canvas id="c1b" width="1000" height="380" aria-label="Magnitude of the Fourier transform"></canvas></div><div class="ctrl"><div class="eq">F(ω) = ∫ f(t) e<sup>−iωt</sup> dt<br>(f ∗ g)(t) = ∫ f(τ) g(t − τ) dτ ⇔ F(ω) G(ω)<br>Δt Δω ≥ 1/2</div><label for="s1"><span>Signal</span></label><select id="s1"><option value="g" selected>Gaussian</option><option value="r">rectangle</option><option value="d">damped cosine</option></select><label><span>Width parameter</span> <b id="o1p"></b></label><input type="range" id="i1p" min="0.3" max="5" step="0.01" value="1" aria-label="Width parameter"><label><span>Kernel width σ<sub>g</sub></span> <b id="o1w"></b></label><input type="range" id="i1w" min="0.05" max="2" step="0.01" value="0.4" aria-label="Kernel width σg"><div class="ro"><div><span>max |FFT − analytic F|</span><b id="r1a">—</b></div><div><span>max |convolution: FFT − direct|</span><b id="r1b">—</b></div><div><span>Δt × Δω</span><b id="r1c">—</b></div><div><span>expected</span><b id="r1d">—</b></div></div><div class="ar">تحويل فورييه يحلل الإشارة إلى تردداتها. الإشارة الضيقة في الزمن عريضة في التردد، ولا يصغر حاصل ضرب العرضين عن النصف، والجاوسية تحقق الحد الأدنى. ونظرية الالتفاف تجعل الالتفاف المعقد مجرد ضرب في فضاء التردد.</div><div class="task"><b>Try:</b> (1) Make the Gaussian narrower: what happens to |F(ω)|? (2) Read Δt Δω for the Gaussian (= 1/2). (3) Check that the convolution computed by FFT matches the direct sum.</div></div></section><section class="lab" id="t2" role="tabpanel"><div class="plots"><canvas id="c2a" width="1000" height="400" aria-label="Response of the damped oscillator"></canvas><canvas id="c2b" width="1000" height="360" aria-label="Poles in the complex s-plane"></canvas></div><div class="ctrl"><div class="eq">ℒ{y″} = s<sup>2</sup>Y − s y(0) − y′(0)<br>Y(s) = F(s)/(s<sup>2</sup> + 2ζω₀s + ω₀<sup>2</sup>)<br>y(t) = Σ Res[Y(s) e<sup>st</sup>]</div><label><span>Damping ratio ζ</span> <b id="o2z"></b></label><input type="range" id="i2z" min="0.05" max="2" step="0.01" value="0.25" aria-label="Damping ratio ζ"><label><span>Natural frequency ω₀</span> <b id="o2w"></b></label><input type="range" id="i2w" min="0.5" max="3" step="0.01" value="1.5" aria-label="Natural frequency ω₀"><label for="s2"><span>Forcing f(t)</span></label><select id="s2"><option value="step" selected>unit step</option><option value="imp">impulse δ(t)</option><option value="sin">sin ω_f t</option></select><label><span>Forcing frequency ω<sub>f</sub></span> <b id="o2f"></b></label><input type="range" id="i2f" min="0.2" max="3" step="0.01" value="1" aria-label="Forcing frequency ωf"><div class="ro"><div><span>system poles</span><b id="r2a">—</b></div><div><span>type</span><b id="r2b">—</b></div><div><span>max |Laplace − RK4|</span><b id="r2c">—</b></div><div><span>final value (step): y(∞) / 1/ω₀²</span><b id="r2d">—</b></div><div><span>overshoot: measured / e<sup>−πζ/√(1−ζ²)</sup></span><b id="r2e">—</b></div></div><div class="ar">يحوّل تحويل لابلاس المعادلة التفاضلية مع شروطها الابتدائية إلى معادلة جبرية. أقطاب الدالة <bdi dir="ltr">Y(s)</bdi> تحدد شكل الحل: الجزء الحقيقي السالب يعطي التخامد، والجزء التخيلي يعطي التذبذب، ويُسترجع الحل بجمع البواقي.</div><div class="task"><b>Try:</b> (1) Increase ζ through 1: watch the two complex poles meet and split on the real axis. (2) Check the final-value theorem for the step. (3) Set ω<sub>f</sub> = ω₀ with small ζ: what is resonance in the pole picture?</div></div></section><section class="lab" id="t3" role="tabpanel"><div class="plots"><canvas id="c3a" width="1000" height="400" aria-label="Temperature profile at time t"></canvas><canvas id="c3b" width="1000" height="360" aria-label="Fourier amplitudes at t = 0 and at t"></canvas></div><div class="ctrl"><div class="eq">u<sub>t</sub> = D u<sub>xx</sub> ⇒ û(k, t) = û(k, 0) e<sup>−Dk²t</sup><br>u(x, t) = ∫ u(x′, 0) e<sup>−(x−x′)²/4Dt</sup>/√(4πDt) dx′</div><label for="s3"><span>Initial profile</span></label><select id="s3"><option value="rect" selected>rectangle</option><option value="two">two Gaussians</option><option value="gau">single Gaussian (σ = 0.5)</option></select><label><span>Time t (log scale)</span> <b id="o3t"></b></label><input type="range" id="i3t" min="-3" max="1" step="0.01" value="-1" aria-label="Time t (log scale)"><div class="ro"><div><span>total heat ∫u dx: t = 0 / t</span><b id="r3a">—</b></div><div><span>max |FFT solution − heat kernel|</span><b id="r3b">—</b></div><div><span>peak value</span><b id="r3c">—</b></div><div><span>width: measured / √(σ² + 2Dt)</span><b id="r3d">—</b></div></div><div class="ar">في فضاء فورييه تتحول معادلة الحرارة إلى معادلات عادية مستقلة لكل عدد موجي، فيضمحل كل نمط بمعدل <bdi dir="ltr">Dk²</bdi>: تختفي التفاصيل الدقيقة أولًا. والحل نفسه هو التفاف الشرط الابتدائي مع النواة الحرارية (دالة غرين).</div><div class="task"><b>Try:</b> (1) Start with the rectangle: which features disappear first? (2) Check that the total heat stays constant. (3) For the Gaussian, check that the width grows as √(σ² + 2Dt).</div></div></section></div>
+<footer>Built with AI under the supervision of Prof. Najm Al-Hosiny · Physics Department, Taif University</footer>
+<script>
+(function(){
+const $=id=>document.getElementById(id);
+const css=n=>getComputedStyle(document.documentElement).getPropertyValue(n).trim();
+const Cs=()=>({ink:css('--ink'),a:css('--a'),t:css('--t'),r:css('--r'),p:css('--p'),m:css('--muted'),g:css('--grid'),bg:css('--plot'),line:css('--line'),fa:css('--fa'),ft:css('--ft')});
+const K={kB:1.380649e-23,h:6.62607015e-34,c:299792458,e:1.602176634e-19,u:1.66053906660e-27,me:9.1093837015e-31,muB:9.2740100783e-24,mu0:1.25663706212e-6,NA:6.02214076e23,R:8.314462618};K.hb=K.h/2/Math.PI;
+const Z32=2.6123753486854883,Z52=1.3414872572509171,Z12=-1.4603545088095868,Zm12=-0.20788622497735457,Zm32=-0.025485201889833036,Zm52=0.008516928777551,Z3=1.2020569031595942;
+function niceStep(r){const p=Math.pow(10,Math.floor(Math.log10(r)));const f=r/p;return (f<1.5?1:f<3?2:f<7?5:10)*p}
+function tk(v){const a=Math.abs(v);if(v===0)return'0';if(a>=1e4||a<1e-3)return v.toExponential(0);return String(+v.toPrecision(4))}
+/* number for read-outs: plain, or a×10^n (typo.js draws the exponent) */
+function F(v,d){d=d||3;if(v===undefined||v===null||isNaN(v))return'—';if(!isFinite(v))return'∞';const a=Math.abs(v);if(v===0)return'0';if(a>=1e5||a<1e-3){const e=Math.floor(Math.log10(a));let m=v/Math.pow(10,e);m=+m.toPrecision(d);return(m===1?'':m===-1?'−':String(m).replace('-','−')+'×')+'10^'+e}return String(+v.toPrecision(d)).replace('-','−')}
+function Plot(id,o){const cv=$(id),c=cv.getContext('2d'),W=cv.width,H=cv.height,L=o.left||96,R=24,T=44,B=66;const P={c,W,H,o,L,R,T,B};
+ P.axes=function(x0,x1,y0,y1){const C=Cs();P.C=C;if(P.clipped){c.restore();P.clipped=false}Object.assign(P,{x0,x1,y0,y1});
+  c.clearRect(0,0,W,H);c.fillStyle=C.bg;c.fillRect(0,0,W,H);const lx=o.xlog,ly=o.ylog,f=(v,l)=>l?Math.log10(Math.max(v,1e-300)):v;
+  P.X=x=>L+(f(x,lx)-f(x0,lx))/(f(x1,lx)-f(x0,lx))*(W-L-R);P.Y=y=>H-B-(f(y,ly)-f(y0,ly))/(f(y1,ly)-f(y0,ly))*(H-B-T);
+  c.font='21px Calibri,Arial,sans-serif';c.lineWidth=1;
+  const ticks=(a,b,log)=>{const t=[];if(log){for(let e=Math.ceil(Math.log10(a)-1e-9);e<=Math.log10(b)+1e-9;e++)t.push(Math.pow(10,e));return t.length>7?t.filter((v,i)=>i%2==0):t}const s=niceStep((b-a)/6);for(let v=Math.ceil(a/s-1e-9)*s;v<=b+s*1e-6;v+=s)t.push(Math.abs(v)<s*1e-9?0:v);return t};
+  const lab=(v,log)=>log?'10^'+Math.round(Math.log10(v)):tk(v);
+  ticks(x0,x1,lx).forEach(v=>{const X=P.X(v);c.strokeStyle=C.g;c.beginPath();c.moveTo(X,T);c.lineTo(X,H-B);c.stroke();c.fillStyle=C.m;c.textAlign='center';c.fillText(lab(v,lx),X,H-B+26)});
+  ticks(y0,y1,ly).forEach(v=>{const Y=P.Y(v);c.strokeStyle=C.g;c.beginPath();c.moveTo(L,Y);c.lineTo(W-R,Y);c.stroke();c.fillStyle=C.m;c.textAlign='right';c.fillText(lab(v,ly),L-8,Y+7)});
+  c.strokeStyle=C.ink;c.lineWidth=1.5;c.beginPath();c.moveTo(L,T);c.lineTo(L,H-B);c.lineTo(W-R,H-B);c.stroke();
+  if(!ly&&y0<0&&y1>0){c.strokeStyle=C.m;c.beginPath();c.moveTo(L,P.Y(0));c.lineTo(W-R,P.Y(0));c.stroke()}
+  c.fillStyle=C.ink;c.textAlign='center';c.fillText(o.xlab||'',L+(W-L-R)/2,H-8);
+  c.save();c.translate(20,T+(H-B-T)/2);c.rotate(-Math.PI/2);c.fillText(o.ylab||'',0,0);c.restore();
+  if(o.title){c.textAlign='left';c.font='bold 21px Calibri,Arial,sans-serif';c.fillText(o.title,L,28);c.font='21px Calibri,Arial,sans-serif'}
+  c.save();c.beginPath();c.rect(L,T,W-L-R,H-B-T);c.clip();P.clipped=true;return P};
+ P.line=function(xs,ys,col,w,dash){c.strokeStyle=col;c.lineWidth=w||3;c.setLineDash(dash||[]);c.beginPath();let s=false;
+  for(let i=0;i<xs.length;i++){const y=ys[i],x=xs[i];if(!isFinite(y)||!isFinite(x)||(o.ylog&&y<=0)||(o.xlog&&x<=0)){s=false;continue}const X=P.X(x),Y=Math.max(-1e5,Math.min(1e5,P.Y(y)));s?c.lineTo(X,Y):c.moveTo(X,Y);s=true}c.stroke();c.setLineDash([]);return P};
+ P.fill=function(xs,ys,base,col){c.fillStyle=col;c.beginPath();c.moveTo(P.X(xs[0]),P.Y(base));for(let i=0;i<xs.length;i++)c.lineTo(P.X(xs[i]),P.Y(ys[i]));c.lineTo(P.X(xs[xs.length-1]),P.Y(base));c.closePath();c.fill();return P};
+ P.dots=function(xs,ys,col,r){c.fillStyle=col;r=r||4;for(let i=0;i<xs.length;i++){if(!isFinite(ys[i]))continue;c.beginPath();c.arc(P.X(xs[i]),P.Y(ys[i]),r,0,7);c.fill()}return P};
+ P.vline=function(x,col,dash,w){c.strokeStyle=col;c.lineWidth=w||2;c.setLineDash(dash===undefined?[7,6]:dash);c.beginPath();c.moveTo(P.X(x),T);c.lineTo(P.X(x),H-B);c.stroke();c.setLineDash([]);return P};
+ P.hline=function(y,col,dash,w){c.strokeStyle=col;c.lineWidth=w||2;c.setLineDash(dash===undefined?[7,6]:dash);c.beginPath();c.moveTo(L,P.Y(y));c.lineTo(W-R,P.Y(y));c.stroke();c.setLineDash([]);return P};
+ P.bars=function(xs,ys,w,col,base){c.fillStyle=col;const b0=base===undefined?(o.ylog?P.y0:0):base;for(let i=0;i<xs.length;i++){if(!isFinite(ys[i]))continue;const a=P.X(xs[i]-w/2),b=P.X(xs[i]+w/2);c.fillRect(a,P.Y(ys[i]),Math.max(1,b-a),P.Y(b0)-P.Y(ys[i]))}return P};
+ P.text=function(t,x,y,col,al){c.fillStyle=col||P.C.ink;c.textAlign=al||'left';c.fillText(t,P.X(x),P.Y(y));return P};
+ P.legend=function(items,pos){if(P.clipped){c.restore();P.clipped=false}c.font='20px Calibri,Arial,sans-serif';const w=Math.max(...items.map(it=>c.measureText(it[0]).width))+62,h=items.length*26+12;
+  const x=pos==='left'?L+12:W-R-w-10,y=T+8;c.fillStyle=P.C.bg;c.globalAlpha=.88;c.fillRect(x,y,w,h);c.globalAlpha=1;c.strokeStyle=P.C.line;c.lineWidth=1;c.strokeRect(x,y,w,h);
+  items.forEach((it,i)=>{const yy=y+22+i*26;c.strokeStyle=it[1];c.fillStyle=it[1];if(it[3]==='bar'){c.fillRect(x+10,yy-12,34,14)}else if(it[3]==='dot'){c.beginPath();c.arc(x+27,yy-5,6,0,7);c.fill()}else{c.lineWidth=3.5;c.setLineDash(it[2]||[]);c.beginPath();c.moveTo(x+10,yy-5);c.lineTo(x+44,yy-5);c.stroke();c.setLineDash([])}
+   c.fillStyle=P.C.ink;c.textAlign='left';c.fillText(it[0],x+52,yy)});return P};
+ P.image=function(f,nx,ny){const a=P.X(P.x0),b=P.X(P.x1),c0=P.Y(P.y1),d=P.Y(P.y0);const oc=document.createElement('canvas');oc.width=nx;oc.height=ny;const g=oc.getContext('2d'),im=g.createImageData(nx,ny);
+  for(let j=0;j<ny;j++){const y=P.y1-(j+0.5)/ny*(P.y1-P.y0);for(let i=0;i<nx;i++){const x=P.x0+(i+0.5)/nx*(P.x1-P.x0),v=f(x,y),k=4*(j*nx+i);im.data[k]=v[0];im.data[k+1]=v[1];im.data[k+2]=v[2];im.data[k+3]=v[3]===undefined?255:v[3]}}
+  g.putImageData(im,0,0);c.imageSmoothingEnabled=true;c.drawImage(oc,a,c0,b-a,d-c0);return P};
+ P.arrow=function(x,y,dx,dy,col,w){const X0=P.X(x),Y0=P.Y(y),X1=P.X(x+dx),Y1=P.Y(y+dy),L=Math.hypot(X1-X0,Y1-Y0);if(L<2)return P;c.strokeStyle=col;c.fillStyle=col;c.lineWidth=w||2;c.beginPath();c.moveTo(X0,Y0);c.lineTo(X1,Y1);c.stroke();
+  const a=Math.atan2(Y1-Y0,X1-X0),h=Math.min(12,L*0.45);c.beginPath();c.moveTo(X1,Y1);c.lineTo(X1-h*Math.cos(a-0.4),Y1-h*Math.sin(a-0.4));c.lineTo(X1-h*Math.cos(a+0.4),Y1-h*Math.sin(a+0.4));c.closePath();c.fill();return P};
+ P.circle=function(x,y,r,col,w,dash){c.strokeStyle=col;c.lineWidth=w||2;c.setLineDash(dash||[]);c.beginPath();for(let k=0;k<=200;k++){const t=2*Math.PI*k/200,X=P.X(x+r*Math.cos(t)),Y=P.Y(y+r*Math.sin(t));k?c.lineTo(X,Y):c.moveTo(X,Y)}c.stroke();c.setLineDash([]);return P};
+ return P}
+function lin(a,b,n){const r=new Array(n);for(let i=0;i<n;i++)r[i]=a+(b-a)*i/(n-1);return r}
+function logsp(a,b,n){return lin(Math.log10(a),Math.log10(b),n).map(v=>Math.pow(10,v))}
+function simp(f,a,b,n){n=n||400;if(n%2)n++;const h=(b-a)/n;let s=f(a)+f(b);for(let i=1;i<n;i++)s+=(i%2?4:2)*f(a+i*h);return s*h/3}
+function lgam(x){const g=7,p=[0.99999999999980993,676.5203681218851,-1259.1392167224028,771.32342877765313,-176.61502916214059,12.507343278686905,-0.13857109526572012,9.9843695780195716e-6,1.5056327351493116e-7];
+ if(x<0.5)return Math.log(Math.PI/Math.abs(Math.sin(Math.PI*x)))-lgam(1-x);x-=1;let a=p[0];const t=x+g+0.5;for(let i=1;i<9;i++)a+=p[i]/(x+i);return 0.5*Math.log(2*Math.PI)+(x+0.5)*Math.log(t)-t+Math.log(a)}
+function bisect(f,a,b,n){let fa=f(a);for(let i=0;i<(n||100);i++){const m=(a+b)/2,fm=f(m);if((fm>0)===(fa>0)){a=m;fa=fm}else b=m}return (a+b)/2}
+let _seed=1;function srand(s){_seed=s>>>0||1}function rnd(){_seed^=_seed<<13;_seed>>>=0;_seed^=_seed>>>17;_seed^=_seed<<5;_seed>>>=0;return (_seed+0.5)/4294967296}
+function gauss(){return Math.sqrt(-2*Math.log(rnd()))*Math.cos(2*Math.PI*rnd())}
+function hist(v,a,b,n){const h=new Array(n).fill(0),w=(b-a)/n;v.forEach(x=>{const k=Math.floor((x-a)/w);if(k>=0&&k<n)h[k]++});const c=lin(a+w/2,b-w/2,n);return{c,h,w}}
+function setv(id,t){const e=$(id);if(e)e.textContent=t}
+function bind(ids,f){ids.forEach(id=>{const e=$(id);if(e){e.addEventListener('input',f);if(e.tagName==='SELECT')e.addEventListener('change',f)}})}
+const LABS={};let active='t1';const ready={};
+function show(k){document.querySelectorAll('.tabs button').forEach(b=>b.setAttribute('aria-selected',b.dataset.t===k));document.querySelectorAll('.lab').forEach(s=>s.classList.toggle('on',s.id===k));active=k;if(LABS[k]){try{LABS[k]()}catch(e){console.error(e)}}}
+function initTabs(){document.querySelectorAll('.tabs button').forEach(b=>b.addEventListener('click',()=>show(b.dataset.t)));
+ try{matchMedia('(prefers-color-scheme: dark)').addEventListener('change',()=>show(active))}catch(e){}show('t1')}
+
+function hex2rgb(h){h=h.replace('#','');if(h.length===3)h=h.split('').map(x=>x+x).join('');return[parseInt(h.slice(0,2),16),parseInt(h.slice(2,4),16),parseInt(h.slice(4,6),16)]}
+function mixc(a,b,t){return[a[0]+(b[0]-a[0])*t,a[1]+(b[1]-a[1])*t,a[2]+(b[2]-a[2])*t]}
+function hsl(h,s,l){h=((h%1)+1)%1;const q=l<.5?l*(1+s):l+s-l*s,p=2*l-q,f=t=>{t=((t%1)+1)%1;return t<1/6?p+(q-p)*6*t:t<.5?q:t<2/3?p+(q-p)*(2/3-t)*6:p};return[255*f(h+1/3),255*f(h),255*f(h-1/3)]}
+/* complex numbers as [re, im] */
+const cx={add:(a,b)=>[a[0]+b[0],a[1]+b[1]],sub:(a,b)=>[a[0]-b[0],a[1]-b[1]],mul:(a,b)=>[a[0]*b[0]-a[1]*b[1],a[0]*b[1]+a[1]*b[0]],
+ div:(a,b)=>{const d=b[0]*b[0]+b[1]*b[1];return[(a[0]*b[0]+a[1]*b[1])/d,(a[1]*b[0]-a[0]*b[1])/d]},exp:a=>{const e=Math.exp(a[0]);return[e*Math.cos(a[1]),e*Math.sin(a[1])]},
+ abs:a=>Math.hypot(a[0],a[1]),arg:a=>Math.atan2(a[1],a[0]),log:a=>[Math.log(Math.hypot(a[0],a[1])),Math.atan2(a[1],a[0])],
+ sin:a=>[Math.sin(a[0])*Math.cosh(a[1]),Math.cos(a[0])*Math.sinh(a[1])],cos:a=>[Math.cos(a[0])*Math.cosh(a[1]),-Math.sin(a[0])*Math.sinh(a[1])],sc:(a,s)=>[a[0]*s,a[1]*s]};
+function cfmt(z,d){d=d||4;const re=F(z[0],d),im=F(Math.abs(z[1]),d);return re+(z[1]<0?' − ':' + ')+im+' i'}
+/* in-place radix-2 FFT on Float64Arrays re, im (length 2^k); inv = true for the inverse (scaled) */
+function fft(re,im,inv){const n=re.length;for(let i=1,j=0;i<n;i++){let b=n>>1;for(;j&b;b>>=1)j^=b;j^=b;if(i<j){[re[i],re[j]]=[re[j],re[i]];[im[i],im[j]]=[im[j],im[i]]}}
+ for(let len=2;len<=n;len<<=1){const a=(inv?2:-2)*Math.PI/len,wr=Math.cos(a),wi=Math.sin(a);for(let i=0;i<n;i+=len){let ur=1,ui=0;for(let k=0;k<len/2;k++){const p=i+k,q=p+len/2,tr=re[q]*ur-im[q]*ui,ti=re[q]*ui+im[q]*ur;re[q]=re[p]-tr;im[q]=im[p]-ti;re[p]+=tr;im[p]+=ti;const t=ur*wr-ui*wi;ui=ur*wi+ui*wr;ur=t}}}
+ if(inv)for(let i=0;i<n;i++){re[i]/=n;im[i]/=n}}
+/* symmetric tridiagonal eigenproblem (diagonal d, off-diagonal e): lowest K eigenvalues by Sturm bisection, vectors by inverse iteration */
+function triEig(d,e,K){const n=d.length;let lo=Infinity,hi=-Infinity;for(let i=0;i<n;i++){const r=(i>0?Math.abs(e[i-1]):0)+(i<n-1?Math.abs(e[i]):0);lo=Math.min(lo,d[i]-r);hi=Math.max(hi,d[i]+r)}
+ const cnt=x=>{let c=0,q=d[0]-x;if(q<0)c++;for(let i=1;i<n;i++){q=d[i]-x-e[i-1]*e[i-1]/(q===0?1e-300:q);if(q<0)c++}return c};
+ const vals=[],vecs=[];for(let k=0;k<K;k++){let a=lo,b=hi;for(let it=0;it<100;it++){const m=(a+b)/2;if(cnt(m)>k)b=m;else a=m}vals.push((a+b)/2)}
+ vals.forEach(lam=>{const s=lam+1e-10*(Math.abs(lam)+1);let v=new Float64Array(n).fill(1);for(let it=0;it<3;it++){const cc=new Float64Array(n),dd=new Float64Array(n),x=new Float64Array(n);
+   let bb=d[0]-s;cc[0]=(n>1?e[0]:0)/bb;dd[0]=v[0]/bb;for(let i=1;i<n;i++){bb=d[i]-s-e[i-1]*cc[i-1];if(bb===0)bb=1e-300;cc[i]=i<n-1?e[i]/bb:0;dd[i]=(v[i]-e[i-1]*dd[i-1])/bb}
+   x[n-1]=dd[n-1];for(let i=n-2;i>=0;i--)x[i]=dd[i]-cc[i]*x[i+1];let nm=0;for(let i=0;i<n;i++)nm+=x[i]*x[i];nm=Math.sqrt(nm);for(let i=0;i<n;i++)v[i]=x[i]/nm}vecs.push(v)});return{vals,vecs}}
+/* full symmetric eigenproblem (small matrices), cyclic Jacobi; returns sorted values and column vectors */
+function jacobiEig(A0){const n=A0.length,A=A0.map(r=>r.slice()),V=A0.map((r,i)=>r.map((_,j)=>i===j?1:0));for(let sw=0;sw<60;sw++){let off=0;for(let p=0;p<n;p++)for(let q=p+1;q<n;q++)off+=A[p][q]*A[p][q];if(off<1e-22)break;
+ for(let p=0;p<n;p++)for(let q=p+1;q<n;q++){if(Math.abs(A[p][q])<1e-300)continue;const th=(A[q][q]-A[p][p])/(2*A[p][q]),t=Math.sign(th||1)/(Math.abs(th)+Math.sqrt(th*th+1)),c=1/Math.sqrt(t*t+1),s=t*c;
+  for(let k=0;k<n;k++){const akp=A[k][p],akq=A[k][q];A[k][p]=c*akp-s*akq;A[k][q]=s*akp+c*akq}for(let k=0;k<n;k++){const apk=A[p][k],aqk=A[q][k];A[p][k]=c*apk-s*aqk;A[q][k]=s*apk+c*aqk}
+  for(let k=0;k<n;k++){const vkp=V[k][p],vkq=V[k][q];V[k][p]=c*vkp-s*vkq;V[k][q]=s*vkp+c*vkq}}}
+ const idx=[...Array(n).keys()].sort((a,b)=>A[a][a]-A[b][b]);return{vals:idx.map(i=>A[i][i]),vecs:idx.map(i=>V.map(r=>r[i]))}}
+
+/* ---------- 1. Fourier transform and the convolution theorem ---------- */
+(function(){
+const P1=Plot('c1a',{xlab:'t',ylab:'signal',title:'f(t) and its convolution with a Gaussian kernel g(t)'});
+const P2=Plot('c1b',{xlab:'angular frequency  ω',ylab:'|F(ω)|',title:'Fourier transform  F(ω) = ∫ f(t) e^{−iωt} dt:  FFT against the analytic result'});
+const N=2048,Tt=80,dt=Tt/N,ts=[...Array(N).keys()].map(i=>(i-N/2)*dt);
+function sig(k,p){if(k==='g')return{f:t=>Math.exp(-t*t/(2*p*p)),F:w=>p*Math.sqrt(2*Math.PI)*Math.exp(-p*p*w*w/2),lab:'Gaussian, σ = '+F(p,3)};
+ if(k==='r')return{f:t=>Math.abs(t)<p/2?1:(Math.abs(Math.abs(t)-p/2)<1e-12?0.5:0),F:w=>Math.abs(w)<1e-9?p:Math.abs(2*Math.sin(w*p/2)/w),lab:'rectangle, width a = '+F(p,3)};
+ const g=1/p,w0=4;return{f:t=>Math.exp(-g*Math.abs(t))*Math.cos(w0*t),F:w=>g/(g*g+(w-w0)*(w-w0))+g/(g*g+(w+w0)*(w+w0)),lab:'damped cosine, γ = '+F(g,3)+', ω₀ = 4'}}
+function draw(){const C=Cs(),k=$('s1').value,p=+$('i1p').value,s=+$('i1w').value;setv('o1p',F(p,3));setv('o1w',F(s,3));const S=sig(k,p);
+ const fr=new Float64Array(N),fi=new Float64Array(N);ts.forEach((t,i)=>fr[i]=S.f(t));
+ /* FFT of the centred samples: F(ω_k) ≈ dt Σ f(t_n) e^{−iω t_n} */
+ const re=new Float64Array(N),im=new Float64Array(N);for(let i=0;i<N;i++){re[i]=fr[(i+N/2)%N]}fft(re,im);const dw=2*Math.PI/Tt,ws=[],mag=[];for(let k2=-N/2;k2<N/2;k2++){const i=(k2+N)%N;ws.push(k2*dw);mag.push(Math.hypot(re[i],im[i])*dt)}
+ const wmax=k==='g'?Math.min(12,6/p):k==='r'?Math.min(40,30/p):10;const wsel=ws.map((w,i)=>[w,mag[i]]).filter(q=>Math.abs(q[0])<=wmax);const wa=lin(-wmax,wmax,800);
+ P2.axes(-wmax,wmax,0,Math.max(...wa.map(S.F))*1.15).line(wa,wa.map(S.F),C.a,3.5).dots(wsel.map(q=>q[0]),wsel.map(q=>q[1]),C.ink,3).legend([['analytic |F(ω)|',C.a],['FFT (2048 samples)',C.ink,null,'dot']]);
+ /* convolution: direct sum and via FFT products */
+ const gk=t=>Math.exp(-t*t/(2*s*s))/(s*Math.sqrt(2*Math.PI));const gr=new Float64Array(N),gi=new Float64Array(N);for(let i=0;i<N;i++)gr[i]=gk(ts[(i+N/2)%N]);fft(gr,gi);
+ const fr2=Float64Array.from(re),fi2=Float64Array.from(im),hr=new Float64Array(N),hi=new Float64Array(N);for(let i=0;i<N;i++){hr[i]=(fr2[i]*gr[i]-fi2[i]*gi[i])*dt;hi[i]=(fr2[i]*gi[i]+fi2[i]*gr[i])*dt}fft(hr,hi,true);
+ const conv=ts.map((_,i)=>hr[(i+N/2)%N]);const show=ts.map((t,i)=>[t,i]).filter(q=>Math.abs(q[0])<=12&&q[1]%8===0);
+ const direct=show.map(([t])=>{let a=0;for(let j=0;j<N;j++)a+=fr[j]*gk(t-ts[j]);return a*dt});
+ const tv=lin(-12,12,1200);P1.axes(-12,12,Math.min(-0.2,...conv),1.15).line(tv,tv.map(S.f),C.m,2,[5,4]).line(ts,conv,C.a,3).dots(show.map(q=>q[0]),direct,C.ink,4).legend([[S.lab,C.m,[5,4]],['f ∗ g via FFT product',C.a],['f ∗ g by direct summation',C.ink,null,'dot']]);
+ let e=0;show.forEach(([t,i],q)=>e=Math.max(e,Math.abs(conv[i]-direct[q])));
+ /* widths for the uncertainty product (|f|² and |F|² as distributions) */
+ let a0=0,a2=0;ts.forEach((t,i)=>{a0+=fr[i]*fr[i];a2+=t*t*fr[i]*fr[i]});let b0=0,b2=0;ws.forEach((w,i)=>{b0+=mag[i]*mag[i];b2+=w*w*mag[i]*mag[i]});const DT=Math.sqrt(a2/a0),DW=Math.sqrt(b2/b0);
+ let fe=0;wsel.forEach(q=>fe=Math.max(fe,Math.abs(q[1]-S.F(q[0]))));
+ setv('r1a',F(fe,2));setv('r1b',F(e,2));setv('r1c',F(DT,4)+' × '+F(DW,4)+' = '+F(DT*DW,4));setv('r1d',k==='g'?'1/2 (minimum, Gaussian)':'≥ 1/2');window.CHECK1={fe,e,prod:DT*DW}}
+bind(['s1','i1p','i1w'],draw);LABS.t1=draw;})();
+
+/* ---------- 2. Laplace transform: solving an ODE ---------- */
+(function(){
+const P1=Plot('c2a',{xlab:'t',ylab:'y(t)',title:'y″ + 2ζω₀y′ + ω₀²y = f(t),  y(0) = y′(0) = 0'});
+const P2=Plot('c2b',{left:70,xlab:'Re s',ylab:'Im s',title:'Poles of Y(s) = F(s)/(s² + 2ζω₀s + ω₀²)'});
+function draw(){const C=Cs(),z=+$('i2z').value,w0=+$('i2w').value,k=$('s2').value,wf=+$('i2f').value;setv('o2z',F(z,3));setv('o2w',F(w0,3));setv('o2f',F(wf,3));
+ const zz=Math.abs(z-1)<1e-4?1+1e-4:z,disc=[zz*zz-1,0],sq=disc[0]>=0?[Math.sqrt(disc[0]),0]:[0,Math.sqrt(-disc[0])];
+ const p1=[-zz*w0+w0*sq[0],w0*sq[1]],p2=[-zz*w0-w0*sq[0],-w0*sq[1]];let poles=[p1,p2],K=[1,0],lab;
+ if(k==='step'){poles.push([0,0]);lab='unit step f = 1,  F(s) = 1/s'}else if(k==='imp'){lab='impulse f = δ(t),  F(s) = 1'}else{poles.push([0,wf],[0,-wf]);K=[wf,0];lab='f = sin ω_f t,  F(s) = ω_f/(s² + ω_f²)'}
+ /* inverse Laplace by the residue sum: y(t) = Σ K e^{p_j t} / Π_{k≠j}(p_j − p_k) */
+ const y=t=>{let s=[0,0];poles.forEach((p,j)=>{let d=[1,0];poles.forEach((q,m)=>{if(m!==j)d=cx.mul(d,cx.sub(p,q))});s=cx.add(s,cx.div(cx.mul(K,cx.exp(cx.sc(p,t))),d))});return s[0]};
+ const fF=t=>k==='step'?1:k==='imp'?0:Math.sin(wf*t);const Tm=Math.max(12,8/Math.max(0.05,zz*w0)),n=4000,h=Tm/n;let Y=[0,k==='imp'?1:0];const tn=[0],yn=[0];
+ const der=(t,u)=>[u[1],fF(t)-2*zz*w0*u[1]-w0*w0*u[0]];for(let i=0;i<n;i++){const t=i*h,k1=der(t,Y),k2=der(t+h/2,Y.map((v,j)=>v+h/2*k1[j])),k3=der(t+h/2,Y.map((v,j)=>v+h/2*k2[j])),k4=der(t+h,Y.map((v,j)=>v+h*k3[j]));Y=Y.map((v,j)=>v+h/6*(k1[j]+2*k2[j]+2*k3[j]+k4[j]));tn.push(t+h);yn.push(Y[0])}
+ const tl=lin(0,Tm,800),yl=tl.map(y);const ymax=Math.max(...yl.map(Math.abs),1e-9)*1.25;P1.axes(0,Tm,Math.min(0,...yl)*1.25,ymax).line(tl,yl,C.a,3.5).dots(tn.filter((_,i)=>i%100==0),yn.filter((_,i)=>i%100==0),C.ink,4);
+ if(k==='step')P1.hline(1/(w0*w0),C.t);P1.legend([[lab,C.m],['inverse Laplace (residues)',C.a],['RK4 numerical integration',C.ink,null,'dot']].concat(k==='step'?[['final value 1/ω₀²',C.t,[7,6]]]:[]));
+ P2.axes(-4.2,1.2,-3.2,3.2).hline(0,C.m,[],1.5).vline(0,C.m,[],1.5);poles.forEach((p,i)=>P2.dots([p[0]],[p[1]],i<2?C.r:C.t,9));P2.legend([['system poles (from the ODE)',C.r,null,'dot'],['poles of F(s) (forcing)',C.t,null,'dot']],'left');
+ let e=0;tn.forEach((t,i)=>{if(i%20==0)e=Math.max(e,Math.abs(y(t)-yn[i]))});const pk=Math.max(...yl);
+ setv('r2a',cfmt(p1,3)+',  '+cfmt(p2,3));setv('r2b',zz<1?'under-damped (complex poles)':zz>1?'over-damped (real poles)':'critically damped');setv('r2c',F(e,2));setv('r2d',k==='step'?F(yl[yl.length-1],4)+'  /  '+F(1/(w0*w0),4):'—');setv('r2e',k==='step'&&zz<1?F(100*(pk*w0*w0-1),3)+' %  /  '+F(100*Math.exp(-Math.PI*zz/Math.sqrt(1-zz*zz)),3)+' %':'—');
+ window.CHECK2={e}}
+bind(['i2z','i2w','s2','i2f'],draw);LABS.t2=draw;})();
+
+/* ---------- 3. Solving the heat equation with the Fourier transform ---------- */
+(function(){
+const P1=Plot('c3a',{xlab:'x',ylab:'u(x, t)',title:'u_t = D u_xx on the whole line:  û(k, t) = û(k, 0) e^{−Dk²t}'});
+const P2=Plot('c3b',{ylog:true,xlab:'wavenumber  k',ylab:'|û(k, t)|',title:'Each Fourier mode decays at its own rate'});
+const N=1024,Lx=64,dx=Lx/N,xs=[...Array(N).keys()].map(i=>(i-N/2)*dx);
+const U0={rect:x=>Math.abs(x)<1-1e-9?1:(Math.abs(Math.abs(x)-1)<1e-9?0.5:0),two:x=>Math.exp(-(x+2)*(x+2)/0.18)+0.7*Math.exp(-(x-2.5)*(x-2.5)/0.5),gau:x=>Math.exp(-x*x/(2*0.5*0.5))};
+function draw(){const C=Cs(),k=$('s3').value,t=Math.pow(10,+$('i3t').value),D=1;setv('o3t',F(t,3));const f=U0[k];
+ const re=new Float64Array(N),im=new Float64Array(N);for(let i=0;i<N;i++)re[i]=f(xs[(i+N/2)%N]);const r0=Float64Array.from(re);fft(re,im);const r00=Float64Array.from(re),i00=Float64Array.from(im);
+ const kk=i=>2*Math.PI*((i<N/2)?i:i-N)/Lx;for(let i=0;i<N;i++){const d=Math.exp(-D*kk(i)*kk(i)*t);re[i]*=d;im[i]*=d}const ar=Float64Array.from(re),ai=Float64Array.from(im);fft(re,im,true);const u=xs.map((_,i)=>re[(i+N/2)%N]);
+ /* Green's function (heat kernel) convolution, directly */
+ const sel=xs.map((x,i)=>[x,i]).filter(q=>Math.abs(q[0])<=8&&q[1]%6===0);const gr=sel.map(([x])=>{let s=0;for(let j=0;j<N;j++){const d=x-xs[j];s+=f(xs[j])*Math.exp(-d*d/(4*D*t))}return s*dx/Math.sqrt(4*Math.PI*D*t)});
+ P1.axes(-8,8,0,1.15).line(xs,xs.map(f),C.m,2,[5,4]).line(xs,u,C.a,3.5).dots(sel.map(q=>q[0]),gr,C.ink,4).legend([['u(x, 0)',C.m,[5,4]],['inverse FFT of û(k, t)',C.a],['heat-kernel convolution',C.ink,null,'dot']]);
+ const ks=[],m0=[],mt=[];for(let i=0;i<N/2;i+=2){ks.push(kk(i));m0.push(Math.hypot(r00[i],i00[i])*dx);mt.push(Math.hypot(ar[i],ai[i])*dx)}
+ P2.axes(0,20,1e-8,10).line(ks,m0,C.m,2,[5,4]).line(ks,mt,C.a,3).legend([['|û(k, 0)|',C.m,[5,4]],['|û(k, t)|',C.a]]);
+ let Q0=0,Q=0,e=0;r0.forEach(v=>Q0+=v*dx);u.forEach(v=>Q+=v*dx);sel.forEach(([x,i],q)=>e=Math.max(e,Math.abs(u[i]-gr[q])));
+ let m2=0;u.forEach((v,i)=>m2+=v*xs[i]*xs[i]*dx);
+ setv('r3a',F(Q0,6)+'  /  '+F(Q,6));setv('r3b',F(e,2));setv('r3c',F(Math.max(...u),4));setv('r3d',k==='gau'?F(Math.sqrt(m2/Q),4)+'  /  '+F(Math.sqrt(0.25+2*D*t),4):F(Math.sqrt(m2/Q),4));window.CHECK3={Q0,Q,e}}
+bind(['s3','i3t'],draw);LABS.t3=draw;})();
+
+initTabs();
+})();
+</script><script>(function(){document.documentElement.classList.add("vl-solo");function s(){try{parent.postMessage({__vlh:Math.ceil(document.body.getBoundingClientRect().height+24),id:"f2"},"*")}catch(e){}}addEventListener("load",s);addEventListener("click",function(){setTimeout(s,50);setTimeout(s,400)},true);if(window.ResizeObserver)new ResizeObserver(s).observe(document.body||document.documentElement);setInterval(s,1200);s();})()</script><script src="/assets/report.js" defer></script>
+</body></html>
