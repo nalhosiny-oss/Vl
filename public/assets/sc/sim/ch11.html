@@ -1,7 +1,7 @@
 <!DOCTYPE html>
 <html lang="en" dir="ltr"><head><meta charset="utf-8"><script src="../../typo.js"></script>
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Basics of High-T_c Superconductivity · Superconductivity</title>
+<title>Basics of High-Tc Superconductivity · Superconductivity</title>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Arabic:wght@400;500;700&display=swap">
 <style>:root{--bg:#F6F4F9;--panel:#FFFFFF;--ink:#151026;--muted:#5D5670;--line:#DDD7E8;--a:#5B3A9E;--t:#2F6690;--r:#E4572E;--p:#C9861A;--plot:#FCFBFE;--grid:#ECE8F3;--chip:#EFEAF7;--fa:rgba(91,58,158,.20);--ft:rgba(47,102,144,.22);--hd:#151026;--hdk:#F9A03F}.py{margin-top:12px;border:1px solid var(--line);border-radius:10px;background:var(--chip)}.py summary{cursor:pointer;padding:7px 10px;font-size:14px;color:var(--ink);font-weight:bold}.py pre{margin:0;padding:10px 12px;background:#151026;color:#F3ECFA;font:12.5px/1.45 Consolas,"Courier New",monospace;border-radius:0 0 10px 10px;overflow-x:auto;white-space:pre;direction:ltr;text-align:left;max-height:420px}
 @media (prefers-color-scheme: dark){:root{--bg:#120E1F;--panel:#1B1530;--ink:#F1ECFA;--muted:#AFA6C4;--line:#33294A;--a:#B9A0F0;--t:#8FB8E8;--r:#FF8A5B;--p:#F9C27B;--plot:#17122A;--grid:#272038;--chip:#241C38;--fa:rgba(185,160,240,.25);--ft:rgba(143,184,232,.25);--hd:#0D0A17}}
@@ -89,24 +89,25 @@ function Plot(id,o){const cv=$(id),c=cv.getContext('2d'),W=cv.width,H=cv.height,
   c.font='21px Calibri,Arial,sans-serif';c.lineWidth=1;
   const ticks=(a,b,log)=>{const t=[];if(log){for(let e=Math.ceil(Math.log10(a)-1e-9);e<=Math.log10(b)+1e-9;e++)t.push(Math.pow(10,e));return t.length>7?t.filter((v,i)=>i%2==0):t}const s=niceStep((b-a)/6);for(let v=Math.ceil(a/s-1e-9)*s;v<=b+s*1e-6;v+=s)t.push(Math.abs(v)<s*1e-9?0:v);return t};
   const lab=(v,log)=>log?'10^'+Math.round(Math.log10(v)):tk(v);
-  ticks(x0,x1,lx).forEach(v=>{const X=P.X(v);c.strokeStyle=C.g;c.beginPath();c.moveTo(X,T);c.lineTo(X,H-B);c.stroke();c.fillStyle=C.m;c.textAlign='center';c.fillText(lab(v,lx),X,H-B+26)});
+  if(!o.cat)ticks(x0,x1,lx).forEach(v=>{const X=P.X(v);c.strokeStyle=C.g;c.beginPath();c.moveTo(X,T);c.lineTo(X,H-B);c.stroke();c.fillStyle=C.m;c.textAlign='center';c.fillText(lab(v,lx),X,H-B+26)});
   ticks(y0,y1,ly).forEach(v=>{const Y=P.Y(v);c.strokeStyle=C.g;c.beginPath();c.moveTo(L,Y);c.lineTo(W-R,Y);c.stroke();c.fillStyle=C.m;c.textAlign='right';c.fillText(lab(v,ly),L-8,Y+7)});
   c.strokeStyle=C.ink;c.lineWidth=1.5;c.beginPath();c.moveTo(L,T);c.lineTo(L,H-B);c.lineTo(W-R,H-B);c.stroke();
   if(!ly&&y0<0&&y1>0){c.strokeStyle=C.m;c.beginPath();c.moveTo(L,P.Y(0));c.lineTo(W-R,P.Y(0));c.stroke()}
   c.fillStyle=C.ink;c.textAlign='center';c.fillText(o.xlab||'',L+(W-L-R)/2,H-8);
   c.save();c.translate(20,T+(H-B-T)/2);c.rotate(-Math.PI/2);c.fillText(o.ylab||'',0,0);c.restore();
   if(o.title){c.textAlign='left';c.font='bold 21px Calibri,Arial,sans-serif';c.fillText(o.title,L,28);c.font='21px Calibri,Arial,sans-serif'}
-  c.save();c.beginPath();c.rect(L,T,W-L-R,H-B-T);c.clip();P.clipped=true;return P};
+  c.save();c.beginPath();c.rect(L,T,W-L-R,H-B-T);c.clip();P.clipped=true;P.pts=[];return P};
+ P.rec=function(X,Y){if(P.pts&&X>=L&&X<=W-R&&Y>=T&&Y<=H-B)P.pts.push([X,Y])};
  P.line=function(xs,ys,col,w,dash){c.strokeStyle=col;c.lineWidth=w||3;c.setLineDash(dash||[]);c.beginPath();let s=false;
-  for(let i=0;i<xs.length;i++){const y=ys[i],x=xs[i];if(!isFinite(y)||!isFinite(x)||(o.ylog&&y<=0)||(o.xlog&&x<=0)){s=false;continue}const X=P.X(x),Y=Math.max(-1e5,Math.min(1e5,P.Y(y)));s?c.lineTo(X,Y):c.moveTo(X,Y);s=true}c.stroke();c.setLineDash([]);return P};
+  for(let i=0;i<xs.length;i++){const y=ys[i],x=xs[i];if(!isFinite(y)||!isFinite(x)||(o.ylog&&y<=0)||(o.xlog&&x<=0)){s=false;continue}const X=P.X(x),Y=Math.max(-1e5,Math.min(1e5,P.Y(y)));if(s&&P.pts){const px=P.px,py=P.py,n=Math.min(20,Math.ceil(Math.hypot(X-px,Y-py)/8));for(let k=1;k<=n;k++)P.rec(px+(X-px)*k/n,py+(Y-py)*k/n)}P.rec(X,Y);P.px=X;P.py=Y;s?c.lineTo(X,Y):c.moveTo(X,Y);s=true}c.stroke();c.setLineDash([]);return P};
  P.fill=function(xs,ys,base,col){c.fillStyle=col;c.beginPath();c.moveTo(P.X(xs[0]),P.Y(base));for(let i=0;i<xs.length;i++)c.lineTo(P.X(xs[i]),P.Y(ys[i]));c.lineTo(P.X(xs[xs.length-1]),P.Y(base));c.closePath();c.fill();return P};
- P.dots=function(xs,ys,col,r){c.fillStyle=col;r=r||4;for(let i=0;i<xs.length;i++){if(!isFinite(ys[i]))continue;c.beginPath();c.arc(P.X(xs[i]),P.Y(ys[i]),r,0,7);c.fill()}return P};
+ P.dots=function(xs,ys,col,r){c.fillStyle=col;r=r||4;for(let i=0;i<xs.length;i++){if(!isFinite(ys[i]))continue;P.rec(P.X(xs[i]),P.Y(ys[i]));c.beginPath();c.arc(P.X(xs[i]),P.Y(ys[i]),r,0,7);c.fill()}return P};
  P.vline=function(x,col,dash,w){c.strokeStyle=col;c.lineWidth=w||2;c.setLineDash(dash===undefined?[7,6]:dash);c.beginPath();c.moveTo(P.X(x),T);c.lineTo(P.X(x),H-B);c.stroke();c.setLineDash([]);return P};
  P.hline=function(y,col,dash,w){c.strokeStyle=col;c.lineWidth=w||2;c.setLineDash(dash===undefined?[7,6]:dash);c.beginPath();c.moveTo(L,P.Y(y));c.lineTo(W-R,P.Y(y));c.stroke();c.setLineDash([]);return P};
- P.bars=function(xs,ys,w,col,base){c.fillStyle=col;const b0=base===undefined?(o.ylog?P.y0:0):base;for(let i=0;i<xs.length;i++){if(!isFinite(ys[i]))continue;const a=P.X(xs[i]-w/2),b=P.X(xs[i]+w/2);c.fillRect(a,P.Y(ys[i]),Math.max(1,b-a),P.Y(b0)-P.Y(ys[i]))}return P};
- P.text=function(t,x,y,col,al){c.fillStyle=col||P.C.ink;c.textAlign=al||'left';c.fillText(t,P.X(x),P.Y(y));return P};
+ P.bars=function(xs,ys,w,col,base){c.fillStyle=col;const b0=base===undefined?(o.ylog?P.y0:0):base;for(let i=0;i<xs.length;i++){if(!isFinite(ys[i]))continue;const a=P.X(xs[i]-w/2),b=P.X(xs[i]+w/2);c.fillRect(a,P.Y(ys[i]),Math.max(1,b-a),P.Y(b0)-P.Y(ys[i]));const y0=Math.min(P.Y(ys[i]),P.Y(b0)),y1=Math.max(P.Y(ys[i]),P.Y(b0));for(let yy=y0;yy<=y1;yy+=10)for(let xx=a;xx<=b;xx+=10)P.rec(xx,yy)}return P};
+ P.text=function(t,x,y,col,al){c.fillStyle=col||P.C.ink;c.textAlign=al||'left';c.fillText(t,P.X(x),P.Y(y));const w=c.measureText(String(t)).width,X0=P.X(x)-(al==='center'?w/2:al==='right'?w:0);for(let xx=X0;xx<=X0+w;xx+=8){P.rec(xx,P.Y(y)-6)}return P};
  P.legend=function(items,pos){if(P.clipped){c.restore();P.clipped=false}c.font='20px Calibri,Arial,sans-serif';const w=Math.max(...items.map(it=>c.measureText(it[0]).width))+62,h=items.length*26+12;
-  const x=pos==='left'?L+12:W-R-w-10,y=T+8;c.fillStyle=P.C.bg;c.globalAlpha=.88;c.fillRect(x,y,w,h);c.globalAlpha=1;c.strokeStyle=P.C.line;c.lineWidth=1;c.strokeRect(x,y,w,h);
+  let x=pos==='left'?L+12:W-R-w-10,y=T+8;if(P.pts&&P.pts.length){const cand=[[x,T+8],[pos==='left'?W-R-w-10:L+12,T+8],[x,H-B-h-8],[pos==='left'?W-R-w-10:L+12,H-B-h-8]];let best=1e9;cand.forEach((q,k)=>{const n=P.pts.filter(p=>p[0]>=q[0]-4&&p[0]<=q[0]+w+4&&p[1]>=q[1]-4&&p[1]<=q[1]+h+4).length+k*0.5;if(n<best){best=n;x=q[0];y=q[1]}})}c.fillStyle=P.C.bg;c.globalAlpha=.88;c.fillRect(x,y,w,h);c.globalAlpha=1;c.strokeStyle=P.C.line;c.lineWidth=1;c.strokeRect(x,y,w,h);
   items.forEach((it,i)=>{const yy=y+22+i*26;c.strokeStyle=it[1];c.fillStyle=it[1];if(it[3]==='bar'){c.fillRect(x+10,yy-12,34,14)}else if(it[3]==='dot'){c.beginPath();c.arc(x+27,yy-5,6,0,7);c.fill()}else{c.lineWidth=3.5;c.setLineDash(it[2]||[]);c.beginPath();c.moveTo(x+10,yy-5);c.lineTo(x+44,yy-5);c.stroke();c.setLineDash([])}
    c.fillStyle=P.C.ink;c.textAlign='left';c.fillText(it[0],x+52,yy)});return P};
  P.image=function(f,nx,ny){const a=P.X(P.x0),b=P.X(P.x1),c0=P.Y(P.y1),d=P.Y(P.y0);const oc=document.createElement('canvas');oc.width=nx;oc.height=ny;const g=oc.getContext('2d'),im=g.createImageData(nx,ny);
@@ -186,7 +187,7 @@ bind(['s1','i1p'],draw);LABS.t1=draw;})();
 /* ---------- 2. Short coherence length and extreme type II behaviour ---------- */
 (function(){
 const P1=Plot('c2a',{xlog:true,ylog:true,xlab:'upper critical field  μ₀H_c2  (T)',ylab:'coherence length  ξ  (nm)',title:'ξ = √(Φ₀ / 2π μ₀H_c2): high-T_c materials have very short ξ'});
-const P2=Plot('c2b',{xlab:'material',ylab:'κ = λ/ξ  (log scale)',ylog:true,title:'GL parameter: conventional against high-T_c (typical values)'});
+const P2=Plot('c2b',{cat:true,xlab:'material',ylab:'κ = λ/ξ  (log scale)',ylog:true,title:'GL parameter: conventional against high-T_c (typical values)'});
 const Phi0=2.067833848e-15;
 /* Al is type I: no Hc2; its κ uses literature ξ₀ ≈ 1600 nm and λ_L ≈ 16 nm */const DAT=[['Al (type I)',1.2,null,16,'conv',1600],['Nb',9.2,0.4,40,'conv'],['Nb₃Sn',18,30,80,'conv'],['MgB₂ (H∥c)',39,3.5,100,'mg'],['Ba(Fe,Co)₂As₂',23,50,200,'fe'],['YBa₂Cu₃O₇ (H∥c)',93,120,150,'cu'],['Bi-2212 (H∥c)',90,100,250,'cu']];
 function draw(){const C=Cs(),H=+$('i2H').value,lam=+$('i2l').value;setv('o2H',F(H,3)+' T');setv('o2l',F(lam,3)+' nm');

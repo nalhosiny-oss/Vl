@@ -89,24 +89,25 @@ function Plot(id,o){const cv=$(id),c=cv.getContext('2d'),W=cv.width,H=cv.height,
   c.font='21px Calibri,Arial,sans-serif';c.lineWidth=1;
   const ticks=(a,b,log)=>{const t=[];if(log){for(let e=Math.ceil(Math.log10(a)-1e-9);e<=Math.log10(b)+1e-9;e++)t.push(Math.pow(10,e));return t.length>7?t.filter((v,i)=>i%2==0):t}const s=niceStep((b-a)/6);for(let v=Math.ceil(a/s-1e-9)*s;v<=b+s*1e-6;v+=s)t.push(Math.abs(v)<s*1e-9?0:v);return t};
   const lab=(v,log)=>log?'10^'+Math.round(Math.log10(v)):tk(v);
-  ticks(x0,x1,lx).forEach(v=>{const X=P.X(v);c.strokeStyle=C.g;c.beginPath();c.moveTo(X,T);c.lineTo(X,H-B);c.stroke();c.fillStyle=C.m;c.textAlign='center';c.fillText(lab(v,lx),X,H-B+26)});
+  if(!o.cat)ticks(x0,x1,lx).forEach(v=>{const X=P.X(v);c.strokeStyle=C.g;c.beginPath();c.moveTo(X,T);c.lineTo(X,H-B);c.stroke();c.fillStyle=C.m;c.textAlign='center';c.fillText(lab(v,lx),X,H-B+26)});
   ticks(y0,y1,ly).forEach(v=>{const Y=P.Y(v);c.strokeStyle=C.g;c.beginPath();c.moveTo(L,Y);c.lineTo(W-R,Y);c.stroke();c.fillStyle=C.m;c.textAlign='right';c.fillText(lab(v,ly),L-8,Y+7)});
   c.strokeStyle=C.ink;c.lineWidth=1.5;c.beginPath();c.moveTo(L,T);c.lineTo(L,H-B);c.lineTo(W-R,H-B);c.stroke();
   if(!ly&&y0<0&&y1>0){c.strokeStyle=C.m;c.beginPath();c.moveTo(L,P.Y(0));c.lineTo(W-R,P.Y(0));c.stroke()}
   c.fillStyle=C.ink;c.textAlign='center';c.fillText(o.xlab||'',L+(W-L-R)/2,H-8);
   c.save();c.translate(20,T+(H-B-T)/2);c.rotate(-Math.PI/2);c.fillText(o.ylab||'',0,0);c.restore();
   if(o.title){c.textAlign='left';c.font='bold 21px Calibri,Arial,sans-serif';c.fillText(o.title,L,28);c.font='21px Calibri,Arial,sans-serif'}
-  c.save();c.beginPath();c.rect(L,T,W-L-R,H-B-T);c.clip();P.clipped=true;return P};
+  c.save();c.beginPath();c.rect(L,T,W-L-R,H-B-T);c.clip();P.clipped=true;P.pts=[];return P};
+ P.rec=function(X,Y){if(P.pts&&X>=L&&X<=W-R&&Y>=T&&Y<=H-B)P.pts.push([X,Y])};
  P.line=function(xs,ys,col,w,dash){c.strokeStyle=col;c.lineWidth=w||3;c.setLineDash(dash||[]);c.beginPath();let s=false;
-  for(let i=0;i<xs.length;i++){const y=ys[i],x=xs[i];if(!isFinite(y)||!isFinite(x)||(o.ylog&&y<=0)||(o.xlog&&x<=0)){s=false;continue}const X=P.X(x),Y=Math.max(-1e5,Math.min(1e5,P.Y(y)));s?c.lineTo(X,Y):c.moveTo(X,Y);s=true}c.stroke();c.setLineDash([]);return P};
+  for(let i=0;i<xs.length;i++){const y=ys[i],x=xs[i];if(!isFinite(y)||!isFinite(x)||(o.ylog&&y<=0)||(o.xlog&&x<=0)){s=false;continue}const X=P.X(x),Y=Math.max(-1e5,Math.min(1e5,P.Y(y)));if(s&&P.pts){const px=P.px,py=P.py,n=Math.min(20,Math.ceil(Math.hypot(X-px,Y-py)/8));for(let k=1;k<=n;k++)P.rec(px+(X-px)*k/n,py+(Y-py)*k/n)}P.rec(X,Y);P.px=X;P.py=Y;s?c.lineTo(X,Y):c.moveTo(X,Y);s=true}c.stroke();c.setLineDash([]);return P};
  P.fill=function(xs,ys,base,col){c.fillStyle=col;c.beginPath();c.moveTo(P.X(xs[0]),P.Y(base));for(let i=0;i<xs.length;i++)c.lineTo(P.X(xs[i]),P.Y(ys[i]));c.lineTo(P.X(xs[xs.length-1]),P.Y(base));c.closePath();c.fill();return P};
- P.dots=function(xs,ys,col,r){c.fillStyle=col;r=r||4;for(let i=0;i<xs.length;i++){if(!isFinite(ys[i]))continue;c.beginPath();c.arc(P.X(xs[i]),P.Y(ys[i]),r,0,7);c.fill()}return P};
+ P.dots=function(xs,ys,col,r){c.fillStyle=col;r=r||4;for(let i=0;i<xs.length;i++){if(!isFinite(ys[i]))continue;P.rec(P.X(xs[i]),P.Y(ys[i]));c.beginPath();c.arc(P.X(xs[i]),P.Y(ys[i]),r,0,7);c.fill()}return P};
  P.vline=function(x,col,dash,w){c.strokeStyle=col;c.lineWidth=w||2;c.setLineDash(dash===undefined?[7,6]:dash);c.beginPath();c.moveTo(P.X(x),T);c.lineTo(P.X(x),H-B);c.stroke();c.setLineDash([]);return P};
  P.hline=function(y,col,dash,w){c.strokeStyle=col;c.lineWidth=w||2;c.setLineDash(dash===undefined?[7,6]:dash);c.beginPath();c.moveTo(L,P.Y(y));c.lineTo(W-R,P.Y(y));c.stroke();c.setLineDash([]);return P};
- P.bars=function(xs,ys,w,col,base){c.fillStyle=col;const b0=base===undefined?(o.ylog?P.y0:0):base;for(let i=0;i<xs.length;i++){if(!isFinite(ys[i]))continue;const a=P.X(xs[i]-w/2),b=P.X(xs[i]+w/2);c.fillRect(a,P.Y(ys[i]),Math.max(1,b-a),P.Y(b0)-P.Y(ys[i]))}return P};
- P.text=function(t,x,y,col,al){c.fillStyle=col||P.C.ink;c.textAlign=al||'left';c.fillText(t,P.X(x),P.Y(y));return P};
+ P.bars=function(xs,ys,w,col,base){c.fillStyle=col;const b0=base===undefined?(o.ylog?P.y0:0):base;for(let i=0;i<xs.length;i++){if(!isFinite(ys[i]))continue;const a=P.X(xs[i]-w/2),b=P.X(xs[i]+w/2);c.fillRect(a,P.Y(ys[i]),Math.max(1,b-a),P.Y(b0)-P.Y(ys[i]));const y0=Math.min(P.Y(ys[i]),P.Y(b0)),y1=Math.max(P.Y(ys[i]),P.Y(b0));for(let yy=y0;yy<=y1;yy+=10)for(let xx=a;xx<=b;xx+=10)P.rec(xx,yy)}return P};
+ P.text=function(t,x,y,col,al){c.fillStyle=col||P.C.ink;c.textAlign=al||'left';c.fillText(t,P.X(x),P.Y(y));const w=c.measureText(String(t)).width,X0=P.X(x)-(al==='center'?w/2:al==='right'?w:0);for(let xx=X0;xx<=X0+w;xx+=8){P.rec(xx,P.Y(y)-6)}return P};
  P.legend=function(items,pos){if(P.clipped){c.restore();P.clipped=false}c.font='20px Calibri,Arial,sans-serif';const w=Math.max(...items.map(it=>c.measureText(it[0]).width))+62,h=items.length*26+12;
-  const x=pos==='left'?L+12:W-R-w-10,y=T+8;c.fillStyle=P.C.bg;c.globalAlpha=.88;c.fillRect(x,y,w,h);c.globalAlpha=1;c.strokeStyle=P.C.line;c.lineWidth=1;c.strokeRect(x,y,w,h);
+  let x=pos==='left'?L+12:W-R-w-10,y=T+8;if(P.pts&&P.pts.length){const cand=[[x,T+8],[pos==='left'?W-R-w-10:L+12,T+8],[x,H-B-h-8],[pos==='left'?W-R-w-10:L+12,H-B-h-8]];let best=1e9;cand.forEach((q,k)=>{const n=P.pts.filter(p=>p[0]>=q[0]-4&&p[0]<=q[0]+w+4&&p[1]>=q[1]-4&&p[1]<=q[1]+h+4).length+k*0.5;if(n<best){best=n;x=q[0];y=q[1]}})}c.fillStyle=P.C.bg;c.globalAlpha=.88;c.fillRect(x,y,w,h);c.globalAlpha=1;c.strokeStyle=P.C.line;c.lineWidth=1;c.strokeRect(x,y,w,h);
   items.forEach((it,i)=>{const yy=y+22+i*26;c.strokeStyle=it[1];c.fillStyle=it[1];if(it[3]==='bar'){c.fillRect(x+10,yy-12,34,14)}else if(it[3]==='dot'){c.beginPath();c.arc(x+27,yy-5,6,0,7);c.fill()}else{c.lineWidth=3.5;c.setLineDash(it[2]||[]);c.beginPath();c.moveTo(x+10,yy-5);c.lineTo(x+44,yy-5);c.stroke();c.setLineDash([])}
    c.fillStyle=P.C.ink;c.textAlign='left';c.fillText(it[0],x+52,yy)});return P};
  P.image=function(f,nx,ny){const a=P.X(P.x0),b=P.X(P.x1),c0=P.Y(P.y1),d=P.Y(P.y0);const oc=document.createElement('canvas');oc.width=nx;oc.height=ny;const g=oc.getContext('2d'),im=g.createImageData(nx,ny);
@@ -163,7 +164,7 @@ function jacobiEig(A0){const n=A0.length,A=A0.map(r=>r.slice()),V=A0.map((r,i)=>
 /* ---------- 1. Bare reactor: critical size ---------- */
 (function(){
 const P1=Plot('c1a',{xlab:'size  (cm):  cube side s,  sphere radius R,  cylinder radius R (H = 1.847R)',ylab:'k_eff',title:'One-group critical equation  k = k∞ / (1 + M²B²)'});
-const P2=Plot('c1b',{xlab:'geometry',ylab:'critical volume  (m³)',title:'Minimum critical volume for the same material (B² fixed)'});
+const P2=Plot('c1b',{cat:true,xlab:'geometry',ylab:'critical volume  (m³)',title:'Minimum critical volume for the same material (B² fixed)'});
 function draw(){const C=Cs(),kinf=+$('i1k').value,M2=+$('i1M').value;setv('o1k',F(kinf,4));setv('o1M',M2+' cm²');
  const Bc2=(kinf-1)/M2,Bc=Math.sqrt(Bc2),ss=lin(5,400,300),kk=B2=>kinf/(1+M2*B2);
  P1.axes(0,400,0,Math.max(kinf,1.1)*1.05).line(ss,ss.map(a=>kk(3*Math.pow(Math.PI/a,2))),C.t,3).line(ss,ss.map(R=>kk(Math.pow(Math.PI/R,2))),C.a,3).line(ss,ss.map(R=>kk(Math.pow(2.405/R,2)+Math.pow(Math.PI/(1.847*R),2))),C.p,3).hline(1,C.r,[6,5]).hline(kinf,C.m,[3,4]).legend([['cube',C.t],['sphere',C.a],['cylinder',C.p],['k = 1',C.r,[6,5]]],'right');
@@ -185,7 +186,7 @@ bind(['i1k','i1M'],draw);LABS.t1=draw;})();
 /* ---------- 2. Flux shapes and peak-to-average ratio ---------- */
 (function(){
 const P1=Plot('c2a',{xlab:'normalized position  r/R  or  x/(a/2)',ylab:'φ / φ_max',title:'Fundamental-mode flux shapes of bare reactors'});
-const P2=Plot('c2b',{xlab:'geometry',ylab:'Ω = φ_max / φ_avg',title:'Peak-to-average flux ratio (numerical integration)'});
+const P2=Plot('c2b',{cat:true,xlab:'geometry',ylab:'Ω = φ_max / φ_avg',title:'Peak-to-average flux ratio (numerical integration)'});
 function J0(x){let s=0,t=1;for(let k=0;k<40;k++){if(k>0)t*=-(x*x/4)/(k*k);s+=t}return s}
 function draw(){const C=Cs(),sel=$('s2').value,u=lin(0,1,300);
  const slab=x=>Math.cos(Math.PI*x/2),sph=r=>r<1e-9?1:Math.sin(Math.PI*r)/(Math.PI*r),cyl=r=>J0(2.405*r);
