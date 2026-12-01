@@ -181,6 +181,17 @@ footer .wrap{padding-top:18px;padding-bottom:24px;font-size:13px;color:var(--mut
 <script>
 const UNITS = ['الكهربية والمغناطيسية','الفيزياء الحديثة','الميكانيكا الكلاسيكية (1)','تطبيقات المعادلات التفاضلية للفيزياء','الميكانيكا الكلاسيكية (2)','فيزياء الحالة الصلبة (1)','الفيزياء الرياضية (1)','فيزياء الكم (1)','الإلكترونيات','الفيزياء الإحصائية','النظرية الكهرومغناطيسية','الفيزياء الرياضية (2)','فيزياء الحالة الصلبة (2)','الفيزياء النووية','الفيزياء الإشعاعية','فيزياء الكم (2)'];
 const LABS = [
+{"c":"Thin Films (ماجستير)","n":1,"t":"Chapter 1: The Nature of Thin Films","u":"tf/1.html","d":"2026-12-01","x":"2 محاكيات تفاعلية · Interference colours of a thin film · Preparing a film from solution: spin coating"},
+{"c":"Thin Films (ماجستير)","n":2,"t":"Chapter 2: Vacuum-Based Deposition Techniques","u":"tf/2.html","d":"2026-12-01","x":"2 محاكيات تفاعلية · Thermal evaporation: rate and uniformity · Why vacuum: mean free path and contamination"},
+{"c":"Thin Films (ماجستير)","n":3,"t":"Chapter 3: Oxide, Inorganic and Organic Thin Films","u":"tf/3.html","d":"2026-12-01","x":"3 محاكيات تفاعلية · Oxide films: thermal oxidation of silicon · Inorganic films: transparent conducting oxides · Organic films: self-assembled monolayers"},
+{"c":"Thin Films (ماجستير)","n":4,"t":"Chapter 4: Nanostructures","u":"tf/4.html","d":"2026-12-01","x":"2 محاكيات تفاعلية · Quantum size effect in a thin film · Multilayers and superlattices"},
+{"c":"Thin Films (ماجستير)","n":5,"t":"Chapter 5: Effect of the Substrate on Film Growth and Surface Modification","u":"tf/5.html","d":"2026-12-01","x":"3 محاكيات تفاعلية · Lattice mismatch and critical thickness · Thermal stress and wafer curvature · Surface modification: wetting and surface energy"},
+{"c":"Thin Films (ماجستير)","n":6,"t":"Chapter 6: Models for Nucleation and Film Growth","u":"tf/6.html","d":"2026-12-01","x":"3 محاكيات تفاعلية · Classical nucleation theory and growth modes · Island density: rate equations · Kinetic roughening of the surface"},
+{"c":"Thin Films (ماجستير)","n":7,"t":"Chapter 7: Structure Properties","u":"tf/7.html","d":"2026-12-01","x":"2 محاكيات تفاعلية · Structure zone model · Porosity and refractive index"},
+{"c":"Thin Films (ماجستير)","n":8,"t":"Chapter 8: Characterization Methods for Thin Films","u":"tf/8.html","d":"2026-12-01","x":"3 محاكيات تفاعلية · X-ray reflectivity · Ellipsometry · Optical constants from transmission (envelope method)"},
+{"c":"Thin Films (ماجستير)","n":9,"t":"Chapter 9: Electrical Properties of Thin Films","u":"tf/9.html","d":"2026-12-01","x":"2 محاكيات تفاعلية · Four-point probe and sheet resistance · Size effects on resistivity"},
+{"c":"Thin Films (ماجستير)","n":10,"t":"Chapter 10: Applications of Thin-Film Materials and Deposition Technologies","u":"tf/10.html","d":"2026-12-01","x":"2 محاكيات تفاعلية · Antireflection coatings · Dielectric mirrors (Bragg reflectors)"},
+{"c":"Thin Films (ماجستير)","n":11,"t":"Chapter 11: Semiconductor Thin Films for Optoelectronic Applications","u":"tf/11.html","d":"2026-12-01","x":"2 محاكيات تفاعلية · Absorption in a thin-film solar absorber · The detailed-balance efficiency limit"},
 {"c":"Superconductivity (ماجستير)","n":1,"t":"Chapter 1: A Historical Overview","u":"sc/1.html","d":"2026-12-01","x":"2 محاكيات تفاعلية · Timeline of the transition temperature · Why a higher T_c matters: the cost of cooling"},
 {"c":"Superconductivity (ماجستير)","n":2,"t":"Chapter 2: Basic Properties of Metals in the Normal State","u":"sc/2.html","d":"2026-12-01","x":"3 محاكيات تفاعلية · Resistivity and thermal conductivity · Electronic and phonon specific heat · Free electrons: Fermi energy, susceptibility and Hall coefficient"},
 {"c":"Superconductivity (ماجستير)","n":3,"t":"Chapter 3: The Phenomenon of Superconductivity","u":"sc/3.html","d":"2026-12-01","x":"2 محاكيات تفاعلية · Meissner effect and penetration depth · Critical field and the isotope effect"},
@@ -240,6 +251,7 @@ PLANREF["Advanced Quantum Mechanics (ماجستير)"]={k:"Advanced Quantum Mech
 PLANREF["Computational Physics (ماجستير)"]={k:"Computational Physics (ماجستير)",name:"Computational Physics",col:"#1A1423",en:true};
 PLANREF["Advanced Solid State Physics (ماجستير)"]={k:"Advanced Solid State Physics (ماجستير)",name:"Advanced Solid State Physics",col:"#14201A",en:true};
 PLANREF["Superconductivity (ماجستير)"]={k:"Superconductivity (ماجستير)",name:"Superconductivity",col:"#151026",en:true};
+PLANREF["Thin Films (ماجستير)"]={k:"Thin Films (ماجستير)",name:"Thin Films",col:"#121A24",en:true};
 Object.assign(byKey, PLANREF);
 
 const $ = s => document.querySelector(s);
@@ -249,7 +261,7 @@ const norm = s => String(s).toLowerCase()
   .replace(/[أإآ]/g,'ا').replace(/ى/g,'ي').replace(/ة/g,'ه');
 
 /* stats: all computed from the data; NEXP (simulated experiments = tabs in all lab pages) is written by tools/update_counts.py */
-const NEXP = 978;
+const NEXP = 1004;
 const NCRS = new Set([...COURSES.map(c=>c.k),...LABS.map(l=>l.c)]).size, NPRAC = COURSES.reduce((s,c)=>s+c.lab,0);
 $('#tagline').textContent = 'أكثر من '+Math.floor(NEXP/100)*100+' تجربة تفاعلية في '+LABS.length+' معملًا عبر '+NCRS+' مقررًا، من الفيزياء العامة إلى الماجستير. جرّبها بيدك من أي جهاز.';
 $('#stats').innerHTML =
@@ -384,7 +396,7 @@ const PLAN = [
   {lv:"m2", ms:true, k:"Computational Physics (ماجستير)", name:"Computational Physics", code:"203626-3", href:"cp/index.html", col:"#1A1423", acc:"#F7768E"},
   {lv:"m2", ms:true, k:"Advanced Solid State Physics (ماجستير)", name:"Advanced Solid State Physics", code:"203628-3", href:"assp/index.html", col:"#14201A", acc:"#7BD389"},
   {lv:"m2", ms:true, k:"Superconductivity (ماجستير)", name:"Superconductivity", code:"203655-3", href:"sc/index.html", col:"#151026", acc:"#F9A03F"},
-  {lv:"m2", ms:true, k:"Thin Films (ماجستير)", name:"Thin Films", code:"203629-3"},
+  {lv:"m2", ms:true, k:"Thin Films (ماجستير)", name:"Thin Films", code:"203629-3", href:"tf/index.html", col:"#121A24", acc:"#F6AD55"},
   {lv:"m2", ms:true, k:"Advanced Radiation Physics (ماجستير)", name:"Advanced Radiation Physics", code:"203630-3"},
   {lv:"m2", ms:true, k:"Reactor Physics (ماجستير)", name:"Reactor Physics", code:"203627-3"},
   {lv:"m2", ms:true, k:"Particle Physics (ماجستير)", name:"Particle Physics", code:"203676-3"}

@@ -1,0 +1,271 @@
+<!DOCTYPE html>
+<html lang="en" dir="ltr"><head><meta charset="utf-8"><script src="../../typo.js"></script>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Characterization Methods for Thin Films · Thin Films</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Arabic:wght@400;500;700&display=swap">
+<style>:root{--bg:#F6F7F9;--panel:#FFFFFF;--ink:#121A24;--muted:#5A6573;--line:#DCE1E8;--a:#2B6CB0;--t:#C05621;--r:#C53030;--p:#2F855A;--plot:#FCFCFD;--grid:#E8ECF1;--chip:#EDF2F7;--fa:rgba(43,108,176,.20);--ft:rgba(192,86,33,.22);--hd:#121A24;--hdk:#F6AD55}.py{margin-top:12px;border:1px solid var(--line);border-radius:10px;background:var(--chip)}.py summary{cursor:pointer;padding:7px 10px;font-size:14px;color:var(--ink);font-weight:bold}.py pre{margin:0;padding:10px 12px;background:#121A24;color:#EDF2F7;font:12.5px/1.45 Consolas,"Courier New",monospace;border-radius:0 0 10px 10px;overflow-x:auto;white-space:pre;direction:ltr;text-align:left;max-height:420px}
+@media (prefers-color-scheme: dark){:root{--bg:#0E141C;--panel:#16202B;--ink:#EDF2F7;--muted:#A0AEC0;--line:#2A3646;--a:#63B3ED;--t:#F6AD55;--r:#FC8181;--p:#68D391;--plot:#121A24;--grid:#1F2A37;--chip:#1E2A38;--fa:rgba(99,179,237,.25);--ft:rgba(246,173,85,.25);--hd:#0A0F15}}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:Calibri,'Segoe UI',Arial,sans-serif;line-height:1.55}
+header.top{background:var(--hd);color:#F2F4F3;padding:14px 18px;border-bottom:3px solid var(--hdk)}
+header.top small{color:var(--hdk);font-weight:bold;letter-spacing:.5px}
+header.top h1{margin:4px 0 2px;font-family:Cambria,Georgia,serif;font-size:23px;font-weight:normal}
+header.top p{margin:0;color:#C9CED3;font-size:15px;max-width:80ch}
+.wrap{max-width:1120px;margin:0 auto;padding:14px 16px 26px}
+.tabs{display:flex;gap:6px;flex-wrap:wrap;margin:4px 0 12px}
+.tabs button{font:inherit;font-size:15px;border:1px solid var(--line);background:var(--panel);color:var(--ink);padding:7px 14px;border-radius:999px;cursor:pointer}
+.tabs button[aria-selected="true"]{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+button:focus-visible,input:focus-visible,select:focus-visible{outline:3px solid var(--t);outline-offset:2px}
+.lab{display:none}
+.lab.on{display:grid;grid-template-columns:minmax(0,1fr) 320px;gap:14px}
+@media (max-width:860px){.lab.on{grid-template-columns:1fr}}
+.plots canvas{width:100%;height:auto;display:block;border:1px solid var(--line);border-radius:10px;margin-bottom:10px;background:var(--plot)}
+.ctrl{background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:12px 14px;align-self:start}
+.ctrl label{display:flex;justify-content:space-between;gap:8px;font-size:14px;color:var(--muted);margin-top:10px}
+.ctrl label b{color:var(--ink);font-family:Cambria,Georgia,serif;font-weight:normal;font-size:16px;white-space:nowrap}
+input[type=range]{width:100%;accent-color:var(--a)}
+select{font:inherit;font-size:14px;padding:4px 6px;border:1px solid var(--line);border-radius:6px;background:var(--panel);color:var(--ink);max-width:100%}
+.btn{font:inherit;font-size:14px;border:1px solid var(--a);background:var(--panel);color:var(--a);border-radius:8px;padding:6px 12px;cursor:pointer;margin:10px 6px 0 0}
+.btn.main{background:var(--a);color:#fff}
+.eq{font-family:Cambria,'STIX Two Text',Georgia,serif;background:var(--chip);border-radius:8px;padding:8px 10px;text-align:center;line-height:1.7;font-size:16px}
+.ro{display:grid;grid-template-columns:1fr;gap:5px;margin-top:12px}
+.ro div{background:var(--chip);border-radius:8px;padding:5px 9px;display:flex;justify-content:space-between;gap:8px;align-items:baseline}
+.ro span{font-size:13px;color:var(--muted)}.ro b{font-family:Cambria,Georgia,serif;font-weight:normal;font-size:16px;text-align:right}
+.ar{direction:rtl;text-align:right;background:var(--chip);border-right:4px solid var(--t);border-radius:8px;padding:9px 11px;margin-top:12px;font-family:'IBM Plex Sans Arabic',Tahoma,Arial,sans-serif;font-size:14.5px;line-height:1.8}
+.task{font-size:14px;color:var(--muted);border-top:1px solid var(--line);margin-top:12px;padding-top:8px}.task b{color:var(--a)}
+footer{text-align:center;color:var(--muted);font-size:12.5px;padding:4px 0 14px}
+.plots canvas[width="600"]{max-width:520px;margin:0 auto 10px}
+.sq{width:100%;height:auto;border-radius:8px;display:block;margin-top:10px;border:1px solid var(--line)}</style><style id="vlMobCss">
+#vlFS{position:fixed;top:8px;right:8px;z-index:9999;background:#14284b;color:#fff;border:1px solid #fff6;
+  border-radius:8px;padding:5px 10px;font:600 13px system-ui,Tahoma,sans-serif;cursor:pointer;opacity:.9;box-shadow:0 2px 8px #0004}
+#vlFS:hover{opacity:1}
+html.vl-solo #vlFS,html.vl-solo #vlLaunch{display:none!important}
+#vlLaunch{display:none}
+@media (max-width:600px){
+  html.vl-framed #vlLaunch{display:block;margin:10px;padding:14px;border-radius:14px;text-align:center;
+    background:linear-gradient(135deg,#14284b,#1f4e8c);color:#fff;font-family:system-ui,Tahoma,sans-serif}
+  #vlLaunch b{display:block;font-size:17px;margin-bottom:4px}
+  #vlLaunch p{margin:0 0 10px;font-size:13px;color:#d3e0f2}
+  #vlLaunch button{width:100%;padding:12px;border:0;border-radius:10px;background:#e8742a;color:#fff;font:700 16px system-ui,Tahoma,sans-serif}
+  #vlLaunch small{display:block;margin-top:8px;color:#d3e0f2}
+  html.vl-framed #vlFS{display:none}
+  /* compact layout */
+  body{font-size:15px;line-height:1.6}
+  header{padding:12px 10px 8px!important}
+  h1{font-size:20px!important}
+  h2{font-size:18px} h3{font-size:16px}
+  .wrap,.container,main{padding:8px!important}
+  .card,section,.panel{padding:10px!important}
+  .grid,.row,.cols{grid-template-columns:1fr!important;flex-direction:column}
+  nav button{flex:1 1 45%!important;padding:7px 4px!important;font-size:13px!important}
+  canvas,svg,img,video{max-width:100%!important;height:auto!important}
+  table{display:block;overflow-x:auto;font-size:13px!important}
+  input,select,button{font-size:15px}
+  .eq.big{font-size:17px!important}
+}
+</style>
+<script id="vlGA" async src="https://www.googletagmanager.com/gtag/js?id=G-7Z27Z6GK0C"></script>
+<script id="vlGAcfg">window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments)}gtag("js",new Date());(function(){var t=(document.title||"lab").trim(),solo=!!window.__vlSolo;gtag("config","G-7Z27Z6GK0C",{page_title:"Lab: "+t,page_location:location.href.split("#")[0],cookie_flags:"SameSite=None;Secure"});document.addEventListener("click",function(e){var b=e.target&&e.target.closest&&e.target.closest("button,[role=tab]");if(b)gtag("event","lab_click",{lab:t,control:(b.textContent||"").trim().slice(0,40)})},true);})();</script>
+</head><body>
+<header class="top"><small>THIN FILMS 203629-3 · CHAPTER 8</small><h1>Interactive lab · Characterization Methods for Thin Films</h1><p>Thickness, density and roughness from X-ray reflectivity · thickness and optical constants from ellipsometry and from transmission spectra.</p></header>
+<div class="wrap"><nav class="tabs" role="tablist" aria-label="Simulators"><button role="tab" aria-selected="true" data-t="t1">1. X-ray reflectivity</button><button role="tab" aria-selected="false" data-t="t2">2. Ellipsometry</button><button role="tab" aria-selected="false" data-t="t3">3. Optical constants from transmission (envelope method)</button></nav>
+<section class="lab on" id="t1" role="tabpanel"><div class="plots"><canvas id="c1a" width="1000" height="400" aria-label="Reflectivity curve"></canvas><canvas id="c1b" width="1000" height="320" aria-label="Kiessig fringes"></canvas></div><div class="ctrl"><div class="eq">n = 1 − δ + iβ ,  critical angle θ<sub>c</sub> ≈ √(2δ) (density)<br>fringe spacing Δq<sub>z</sub> = 2π/d, with q<sub>z</sub> = (4π/λ)√(sin²θ − θ<sub>c</sub>²) (thickness) ,  damping ∝ e<sup>−q<sub>z</sub>²σ²</sup> (roughness)</div><label for="s1"><span>Film on Si</span></label><select id="s1"><option value="au" selected>gold</option><option value="ni">nickel</option><option value="sio2">SiO₂</option></select><label><span>Thickness (nm)</span> <b id="o1d"></b></label><input type="range" id="i1d" min="5" max="80" step="0.5" value="25" aria-label="Thickness (nm)"><label><span>Density (relative to bulk)</span> <b id="o1r"></b></label><input type="range" id="i1r" min="0.6" max="1.1" step="0.01" value="1" aria-label="Density (relative to bulk)"><label><span>Surface roughness σ (nm)</span> <b id="o1s"></b></label><input type="range" id="i1s" min="0" max="2" step="0.05" value="0.4" aria-label="Surface roughness σ (nm)"><details class="py"><summary>Python code for this simulator</summary><pre id="py1"></pre></details><div class="ro"><div><span>critical angle</span><b id="r1a">—</b></div><div><span>fringes found</span><b id="r1b">—</b></div><div><span>thickness from the fringes</span><b id="r1c">—</b></div><div><span>roughness</span><b id="r1d">—</b></div></div><div class="ar">تنعكس الأشعة السينية انعكاسًا كليًا تحت زاوية حرجة تعتمد على كثافة الغشاء، وفوقها تظهر أهداب تداخل يعطي تباعدها سُمك الغشاء بدقة عالية، ويخمد خشونة السطح الانعكاس. ولذلك يقيس هذا الأسلوب السُّمك والكثافة والخشونة معًا.</div><div class="task"><b>Try:</b> (1) Does the thickness from the fringes match the true value? (2) Lower the density: where does θ<sub>c</sub> move? (3) Increase σ: what disappears first?</div></div></section><section class="lab" id="t2" role="tabpanel"><div class="plots"><canvas id="c2a" width="1000" height="360" aria-label="Ψ and Δ against thickness"></canvas><canvas id="c2b" width="1000" height="380" aria-label="Ψ–Δ trajectory"></canvas></div><div class="ctrl"><div class="eq">ρ = r<sub>p</sub>/r<sub>s</sub> = tan Ψ e<sup>iΔ</sup><br>period in thickness: λ / (2√(n₁² − sin²φ))</div><label><span>SiO₂ thickness (nm)</span> <b id="o2d"></b></label><input type="range" id="i2d" min="0" max="600" step="0.5" value="100" aria-label="SiO₂ thickness (nm)"><label><span>Angle of incidence φ (degrees)</span> <b id="o2a"></b></label><input type="range" id="i2a" min="45" max="80" step="0.5" value="70" aria-label="Angle of incidence φ (degrees)"><details class="py"><summary>Python code for this simulator</summary><pre id="py2"></pre></details><div class="ro"><div><span>Ψ</span><b id="r2a">—</b></div><div><span>Δ</span><b id="r2b">—</b></div><div><span>thickness period</span><b id="r2c">—</b></div><div><span>bare substrate</span><b id="r2d">—</b></div></div><div class="ar">يقيس جهاز الإليبسومتر تغير حالة استقطاب الضوء عند انعكاسه من الغشاء عبر زاويتين Ψ وΔ. وهما حساستان جدًا لسُمك الغشاء حتى لطبقة بسُمك ذري، لكن القيم تتكرر دوريًا مع السُّمك، فنحتاج تقديرًا أوليًا أو قياسًا عند عدة أطوال موجية.</div><div class="task"><b>Try:</b> (1) How much do Ψ and Δ change for 1 nm of oxide? (2) Find the thickness period at 70°. (3) Why are two different thicknesses hard to tell apart?</div></div></section><section class="lab" id="t3" role="tabpanel"><div class="plots"><canvas id="c3a" width="1000" height="360" aria-label="Transmission spectrum"></canvas><canvas id="c3b" width="1000" height="340" aria-label="Recovered index"></canvas></div><div class="ctrl"><div class="eq">N = 2s(T<sub>M</sub> − T<sub>m</sub>)/(T<sub>M</sub>T<sub>m</sub>) + (s² + 1)/2 ,  n = √(N + √(N² − s²))<br>d = λ₁λ₂ / [4|λ₁n₂ − λ₂n₁|]  (adjacent extrema)</div><label><span>Cauchy A</span> <b id="o3A"></b></label><input type="range" id="i3A" min="1.6" max="2.6" step="0.01" value="2.1" aria-label="Cauchy A"><label><span>Cauchy B (nm²)</span> <b id="o3B"></b></label><input type="range" id="i3B" min="0" max="40000" step="100" value="15000" aria-label="Cauchy B (nm²)"><label><span>Thickness (nm)</span> <b id="o3d"></b></label><input type="range" id="i3d" min="300" max="2000" step="5" value="800" aria-label="Thickness (nm)"><details class="py"><summary>Python code for this simulator</summary><pre id="py3"></pre></details><div class="ro"><div><span>extrema used</span><b id="r3a">—</b></div><div><span>max error in n</span><b id="r3b">—</b></div><div><span>thickness recovered</span><b id="r3c">—</b></div><div><span>condition</span><b id="r3d">—</b></div></div><div class="ar">من طيف نفاذية غشاء شفاف على زجاج نرسم منحنيين يمران بالقمم والقيعان، ومن الفرق بينهما نحسب معامل الانكسار عند كل طول موجي، ثم نحسب السُّمك من قمتين متجاورتين. وهي طريقة شائعة لقياس الخواص الضوئية بجهاز مطياف فقط.</div><div class="task"><b>Try:</b> (1) Compare the recovered n with the true curve. (2) Make the film thinner: why does the method get worse? (3) Is the recovered thickness accurate?</div></div></section></div>
+<footer>Built with AI under the supervision of Prof. Najm Al-Hosiny · Physics Department, Taif University</footer>
+<script>
+(function(){
+const $=id=>document.getElementById(id);
+const css=n=>getComputedStyle(document.documentElement).getPropertyValue(n).trim();
+const Cs=()=>({ink:css('--ink'),a:css('--a'),t:css('--t'),r:css('--r'),p:css('--p'),m:css('--muted'),g:css('--grid'),bg:css('--plot'),line:css('--line'),fa:css('--fa'),ft:css('--ft')});
+const K={kB:1.380649e-23,h:6.62607015e-34,c:299792458,e:1.602176634e-19,u:1.66053906660e-27,me:9.1093837015e-31,muB:9.2740100783e-24,mu0:1.25663706212e-6,NA:6.02214076e23,R:8.314462618};K.hb=K.h/2/Math.PI;
+const Z32=2.6123753486854883,Z52=1.3414872572509171,Z12=-1.4603545088095868,Zm12=-0.20788622497735457,Zm32=-0.025485201889833036,Zm52=0.008516928777551,Z3=1.2020569031595942;
+function niceStep(r){const p=Math.pow(10,Math.floor(Math.log10(r)));const f=r/p;return (f<1.5?1:f<3?2:f<7?5:10)*p}
+function tk(v){const a=Math.abs(v);if(v===0)return'0';if(a>=1e4||a<1e-3)return v.toExponential(0);return String(+v.toPrecision(4))}
+/* number for read-outs: plain, or a×10^n (typo.js draws the exponent) */
+function F(v,d){d=d||3;if(v===undefined||v===null||isNaN(v))return'—';if(!isFinite(v))return'∞';const a=Math.abs(v);if(v===0)return'0';if(a>=1e5||a<1e-3){const e=Math.floor(Math.log10(a));let m=v/Math.pow(10,e);m=+m.toPrecision(d);return(m===1?'':m===-1?'−':String(m).replace('-','−')+'×')+'10^'+e}return String(+v.toPrecision(d)).replace('-','−')}
+function Plot(id,o){const cv=$(id),c=cv.getContext('2d'),W=cv.width,H=cv.height,L=o.left||96,R=24,T=44,B=66;const P={c,W,H,o,L,R,T,B};
+ P.axes=function(x0,x1,y0,y1){const C=Cs();P.C=C;if(P.clipped){c.restore();P.clipped=false}Object.assign(P,{x0,x1,y0,y1});
+  c.clearRect(0,0,W,H);c.fillStyle=C.bg;c.fillRect(0,0,W,H);const lx=o.xlog,ly=o.ylog,f=(v,l)=>l?Math.log10(Math.max(v,1e-300)):v;
+  P.X=x=>L+(f(x,lx)-f(x0,lx))/(f(x1,lx)-f(x0,lx))*(W-L-R);P.Y=y=>H-B-(f(y,ly)-f(y0,ly))/(f(y1,ly)-f(y0,ly))*(H-B-T);
+  c.font='21px Calibri,Arial,sans-serif';c.lineWidth=1;
+  const ticks=(a,b,log)=>{const t=[];if(log){for(let e=Math.ceil(Math.log10(a)-1e-9);e<=Math.log10(b)+1e-9;e++)t.push(Math.pow(10,e));return t.length>7?t.filter((v,i)=>i%2==0):t}const s=niceStep((b-a)/6);for(let v=Math.ceil(a/s-1e-9)*s;v<=b+s*1e-6;v+=s)t.push(Math.abs(v)<s*1e-9?0:v);return t};
+  const lab=(v,log)=>log?'10^'+Math.round(Math.log10(v)):tk(v);
+  ticks(x0,x1,lx).forEach(v=>{const X=P.X(v);c.strokeStyle=C.g;c.beginPath();c.moveTo(X,T);c.lineTo(X,H-B);c.stroke();c.fillStyle=C.m;c.textAlign='center';c.fillText(lab(v,lx),X,H-B+26)});
+  ticks(y0,y1,ly).forEach(v=>{const Y=P.Y(v);c.strokeStyle=C.g;c.beginPath();c.moveTo(L,Y);c.lineTo(W-R,Y);c.stroke();c.fillStyle=C.m;c.textAlign='right';c.fillText(lab(v,ly),L-8,Y+7)});
+  c.strokeStyle=C.ink;c.lineWidth=1.5;c.beginPath();c.moveTo(L,T);c.lineTo(L,H-B);c.lineTo(W-R,H-B);c.stroke();
+  if(!ly&&y0<0&&y1>0){c.strokeStyle=C.m;c.beginPath();c.moveTo(L,P.Y(0));c.lineTo(W-R,P.Y(0));c.stroke()}
+  c.fillStyle=C.ink;c.textAlign='center';c.fillText(o.xlab||'',L+(W-L-R)/2,H-8);
+  c.save();c.translate(20,T+(H-B-T)/2);c.rotate(-Math.PI/2);c.fillText(o.ylab||'',0,0);c.restore();
+  if(o.title){c.textAlign='left';c.font='bold 21px Calibri,Arial,sans-serif';c.fillText(o.title,L,28);c.font='21px Calibri,Arial,sans-serif'}
+  c.save();c.beginPath();c.rect(L,T,W-L-R,H-B-T);c.clip();P.clipped=true;return P};
+ P.line=function(xs,ys,col,w,dash){c.strokeStyle=col;c.lineWidth=w||3;c.setLineDash(dash||[]);c.beginPath();let s=false;
+  for(let i=0;i<xs.length;i++){const y=ys[i],x=xs[i];if(!isFinite(y)||!isFinite(x)||(o.ylog&&y<=0)||(o.xlog&&x<=0)){s=false;continue}const X=P.X(x),Y=Math.max(-1e5,Math.min(1e5,P.Y(y)));s?c.lineTo(X,Y):c.moveTo(X,Y);s=true}c.stroke();c.setLineDash([]);return P};
+ P.fill=function(xs,ys,base,col){c.fillStyle=col;c.beginPath();c.moveTo(P.X(xs[0]),P.Y(base));for(let i=0;i<xs.length;i++)c.lineTo(P.X(xs[i]),P.Y(ys[i]));c.lineTo(P.X(xs[xs.length-1]),P.Y(base));c.closePath();c.fill();return P};
+ P.dots=function(xs,ys,col,r){c.fillStyle=col;r=r||4;for(let i=0;i<xs.length;i++){if(!isFinite(ys[i]))continue;c.beginPath();c.arc(P.X(xs[i]),P.Y(ys[i]),r,0,7);c.fill()}return P};
+ P.vline=function(x,col,dash,w){c.strokeStyle=col;c.lineWidth=w||2;c.setLineDash(dash===undefined?[7,6]:dash);c.beginPath();c.moveTo(P.X(x),T);c.lineTo(P.X(x),H-B);c.stroke();c.setLineDash([]);return P};
+ P.hline=function(y,col,dash,w){c.strokeStyle=col;c.lineWidth=w||2;c.setLineDash(dash===undefined?[7,6]:dash);c.beginPath();c.moveTo(L,P.Y(y));c.lineTo(W-R,P.Y(y));c.stroke();c.setLineDash([]);return P};
+ P.bars=function(xs,ys,w,col,base){c.fillStyle=col;const b0=base===undefined?(o.ylog?P.y0:0):base;for(let i=0;i<xs.length;i++){if(!isFinite(ys[i]))continue;const a=P.X(xs[i]-w/2),b=P.X(xs[i]+w/2);c.fillRect(a,P.Y(ys[i]),Math.max(1,b-a),P.Y(b0)-P.Y(ys[i]))}return P};
+ P.text=function(t,x,y,col,al){c.fillStyle=col||P.C.ink;c.textAlign=al||'left';c.fillText(t,P.X(x),P.Y(y));return P};
+ P.legend=function(items,pos){if(P.clipped){c.restore();P.clipped=false}c.font='20px Calibri,Arial,sans-serif';const w=Math.max(...items.map(it=>c.measureText(it[0]).width))+62,h=items.length*26+12;
+  const x=pos==='left'?L+12:W-R-w-10,y=T+8;c.fillStyle=P.C.bg;c.globalAlpha=.88;c.fillRect(x,y,w,h);c.globalAlpha=1;c.strokeStyle=P.C.line;c.lineWidth=1;c.strokeRect(x,y,w,h);
+  items.forEach((it,i)=>{const yy=y+22+i*26;c.strokeStyle=it[1];c.fillStyle=it[1];if(it[3]==='bar'){c.fillRect(x+10,yy-12,34,14)}else if(it[3]==='dot'){c.beginPath();c.arc(x+27,yy-5,6,0,7);c.fill()}else{c.lineWidth=3.5;c.setLineDash(it[2]||[]);c.beginPath();c.moveTo(x+10,yy-5);c.lineTo(x+44,yy-5);c.stroke();c.setLineDash([])}
+   c.fillStyle=P.C.ink;c.textAlign='left';c.fillText(it[0],x+52,yy)});return P};
+ P.image=function(f,nx,ny){const a=P.X(P.x0),b=P.X(P.x1),c0=P.Y(P.y1),d=P.Y(P.y0);const oc=document.createElement('canvas');oc.width=nx;oc.height=ny;const g=oc.getContext('2d'),im=g.createImageData(nx,ny);
+  for(let j=0;j<ny;j++){const y=P.y1-(j+0.5)/ny*(P.y1-P.y0);for(let i=0;i<nx;i++){const x=P.x0+(i+0.5)/nx*(P.x1-P.x0),v=f(x,y),k=4*(j*nx+i);im.data[k]=v[0];im.data[k+1]=v[1];im.data[k+2]=v[2];im.data[k+3]=v[3]===undefined?255:v[3]}}
+  g.putImageData(im,0,0);c.imageSmoothingEnabled=true;c.drawImage(oc,a,c0,b-a,d-c0);return P};
+ P.arrow=function(x,y,dx,dy,col,w){const X0=P.X(x),Y0=P.Y(y),X1=P.X(x+dx),Y1=P.Y(y+dy),L=Math.hypot(X1-X0,Y1-Y0);if(L<2)return P;c.strokeStyle=col;c.fillStyle=col;c.lineWidth=w||2;c.beginPath();c.moveTo(X0,Y0);c.lineTo(X1,Y1);c.stroke();
+  const a=Math.atan2(Y1-Y0,X1-X0),h=Math.min(12,L*0.45);c.beginPath();c.moveTo(X1,Y1);c.lineTo(X1-h*Math.cos(a-0.4),Y1-h*Math.sin(a-0.4));c.lineTo(X1-h*Math.cos(a+0.4),Y1-h*Math.sin(a+0.4));c.closePath();c.fill();return P};
+ P.circle=function(x,y,r,col,w,dash){c.strokeStyle=col;c.lineWidth=w||2;c.setLineDash(dash||[]);c.beginPath();for(let k=0;k<=200;k++){const t=2*Math.PI*k/200,X=P.X(x+r*Math.cos(t)),Y=P.Y(y+r*Math.sin(t));k?c.lineTo(X,Y):c.moveTo(X,Y)}c.stroke();c.setLineDash([]);return P};
+ return P}
+function lin(a,b,n){const r=new Array(n);for(let i=0;i<n;i++)r[i]=a+(b-a)*i/(n-1);return r}
+function logsp(a,b,n){return lin(Math.log10(a),Math.log10(b),n).map(v=>Math.pow(10,v))}
+function simp(f,a,b,n){n=n||400;if(n%2)n++;const h=(b-a)/n;let s=f(a)+f(b);for(let i=1;i<n;i++)s+=(i%2?4:2)*f(a+i*h);return s*h/3}
+function lgam(x){const g=7,p=[0.99999999999980993,676.5203681218851,-1259.1392167224028,771.32342877765313,-176.61502916214059,12.507343278686905,-0.13857109526572012,9.9843695780195716e-6,1.5056327351493116e-7];
+ if(x<0.5)return Math.log(Math.PI/Math.abs(Math.sin(Math.PI*x)))-lgam(1-x);x-=1;let a=p[0];const t=x+g+0.5;for(let i=1;i<9;i++)a+=p[i]/(x+i);return 0.5*Math.log(2*Math.PI)+(x+0.5)*Math.log(t)-t+Math.log(a)}
+function bisect(f,a,b,n){let fa=f(a);for(let i=0;i<(n||100);i++){const m=(a+b)/2,fm=f(m);if((fm>0)===(fa>0)){a=m;fa=fm}else b=m}return (a+b)/2}
+let _seed=1;function srand(s){_seed=s>>>0||1}function rnd(){_seed^=_seed<<13;_seed>>>=0;_seed^=_seed>>>17;_seed^=_seed<<5;_seed>>>=0;return (_seed+0.5)/4294967296}
+function gauss(){return Math.sqrt(-2*Math.log(rnd()))*Math.cos(2*Math.PI*rnd())}
+function hist(v,a,b,n){const h=new Array(n).fill(0),w=(b-a)/n;v.forEach(x=>{const k=Math.floor((x-a)/w);if(k>=0&&k<n)h[k]++});const c=lin(a+w/2,b-w/2,n);return{c,h,w}}
+function setv(id,t){const e=$(id);if(e)e.textContent=t}
+function bind(ids,f){ids.forEach(id=>{const e=$(id);if(e){e.addEventListener('input',f);if(e.tagName==='SELECT')e.addEventListener('change',f)}})}
+const LABS={};let active='t1';const ready={};
+function show(k){document.querySelectorAll('.tabs button').forEach(b=>b.setAttribute('aria-selected',b.dataset.t===k));document.querySelectorAll('.lab').forEach(s=>s.classList.toggle('on',s.id===k));active=k;if(LABS[k]){try{LABS[k]()}catch(e){console.error(e)}}}
+function initTabs(){document.querySelectorAll('.tabs button').forEach(b=>b.addEventListener('click',()=>show(b.dataset.t)));
+ try{matchMedia('(prefers-color-scheme: dark)').addEventListener('change',()=>show(active))}catch(e){}show('t1')}
+
+function hex2rgb(h){h=h.replace('#','');if(h.length===3)h=h.split('').map(x=>x+x).join('');return[parseInt(h.slice(0,2),16),parseInt(h.slice(2,4),16),parseInt(h.slice(4,6),16)]}
+function mixc(a,b,t){return[a[0]+(b[0]-a[0])*t,a[1]+(b[1]-a[1])*t,a[2]+(b[2]-a[2])*t]}
+function hsl(h,s,l){h=((h%1)+1)%1;const q=l<.5?l*(1+s):l+s-l*s,p=2*l-q,f=t=>{t=((t%1)+1)%1;return t<1/6?p+(q-p)*6*t:t<.5?q:t<2/3?p+(q-p)*(2/3-t)*6:p};return[255*f(h+1/3),255*f(h),255*f(h-1/3)]}
+/* complex numbers as [re, im] */
+const cx={add:(a,b)=>[a[0]+b[0],a[1]+b[1]],sub:(a,b)=>[a[0]-b[0],a[1]-b[1]],mul:(a,b)=>[a[0]*b[0]-a[1]*b[1],a[0]*b[1]+a[1]*b[0]],
+ div:(a,b)=>{const d=b[0]*b[0]+b[1]*b[1];return[(a[0]*b[0]+a[1]*b[1])/d,(a[1]*b[0]-a[0]*b[1])/d]},exp:a=>{const e=Math.exp(a[0]);return[e*Math.cos(a[1]),e*Math.sin(a[1])]},
+ abs:a=>Math.hypot(a[0],a[1]),arg:a=>Math.atan2(a[1],a[0]),log:a=>[Math.log(Math.hypot(a[0],a[1])),Math.atan2(a[1],a[0])],
+ sin:a=>[Math.sin(a[0])*Math.cosh(a[1]),Math.cos(a[0])*Math.sinh(a[1])],cos:a=>[Math.cos(a[0])*Math.cosh(a[1]),-Math.sin(a[0])*Math.sinh(a[1])],sc:(a,s)=>[a[0]*s,a[1]*s]};
+function cfmt(z,d){d=d||4;const re=F(z[0],d),im=F(Math.abs(z[1]),d);return re+(z[1]<0?' − ':' + ')+im+' i'}
+/* in-place radix-2 FFT on Float64Arrays re, im (length 2^k); inv = true for the inverse (scaled) */
+function fft(re,im,inv){const n=re.length;for(let i=1,j=0;i<n;i++){let b=n>>1;for(;j&b;b>>=1)j^=b;j^=b;if(i<j){[re[i],re[j]]=[re[j],re[i]];[im[i],im[j]]=[im[j],im[i]]}}
+ for(let len=2;len<=n;len<<=1){const a=(inv?2:-2)*Math.PI/len,wr=Math.cos(a),wi=Math.sin(a);for(let i=0;i<n;i+=len){let ur=1,ui=0;for(let k=0;k<len/2;k++){const p=i+k,q=p+len/2,tr=re[q]*ur-im[q]*ui,ti=re[q]*ui+im[q]*ur;re[q]=re[p]-tr;im[q]=im[p]-ti;re[p]+=tr;im[p]+=ti;const t=ur*wr-ui*wi;ui=ur*wi+ui*wr;ur=t}}}
+ if(inv)for(let i=0;i<n;i++){re[i]/=n;im[i]/=n}}
+/* symmetric tridiagonal eigenproblem (diagonal d, off-diagonal e): lowest K eigenvalues by Sturm bisection, vectors by inverse iteration */
+function triEig(d,e,K){const n=d.length;let lo=Infinity,hi=-Infinity;for(let i=0;i<n;i++){const r=(i>0?Math.abs(e[i-1]):0)+(i<n-1?Math.abs(e[i]):0);lo=Math.min(lo,d[i]-r);hi=Math.max(hi,d[i]+r)}
+ const cnt=x=>{let c=0,q=d[0]-x;if(q<0)c++;for(let i=1;i<n;i++){q=d[i]-x-e[i-1]*e[i-1]/(q===0?1e-300:q);if(q<0)c++}return c};
+ const vals=[],vecs=[];for(let k=0;k<K;k++){let a=lo,b=hi;for(let it=0;it<100;it++){const m=(a+b)/2;if(cnt(m)>k)b=m;else a=m}vals.push((a+b)/2)}
+ vals.forEach(lam=>{const s=lam+1e-10*(Math.abs(lam)+1);let v=new Float64Array(n).fill(1);for(let it=0;it<3;it++){const cc=new Float64Array(n),dd=new Float64Array(n),x=new Float64Array(n);
+   let bb=d[0]-s;cc[0]=(n>1?e[0]:0)/bb;dd[0]=v[0]/bb;for(let i=1;i<n;i++){bb=d[i]-s-e[i-1]*cc[i-1];if(bb===0)bb=1e-300;cc[i]=i<n-1?e[i]/bb:0;dd[i]=(v[i]-e[i-1]*dd[i-1])/bb}
+   x[n-1]=dd[n-1];for(let i=n-2;i>=0;i--)x[i]=dd[i]-cc[i]*x[i+1];let nm=0;for(let i=0;i<n;i++)nm+=x[i]*x[i];nm=Math.sqrt(nm);for(let i=0;i<n;i++)v[i]=x[i]/nm}vecs.push(v)});return{vals,vecs}}
+/* full symmetric eigenproblem (small matrices), cyclic Jacobi; returns sorted values and column vectors */
+function jacobiEig(A0){const n=A0.length,A=A0.map(r=>r.slice()),V=A0.map((r,i)=>r.map((_,j)=>i===j?1:0));for(let sw=0;sw<60;sw++){let off=0;for(let p=0;p<n;p++)for(let q=p+1;q<n;q++)off+=A[p][q]*A[p][q];if(off<1e-22)break;
+ for(let p=0;p<n;p++)for(let q=p+1;q<n;q++){if(Math.abs(A[p][q])<1e-300)continue;const th=(A[q][q]-A[p][p])/(2*A[p][q]),t=Math.sign(th||1)/(Math.abs(th)+Math.sqrt(th*th+1)),c=1/Math.sqrt(t*t+1),s=t*c;
+  for(let k=0;k<n;k++){const akp=A[k][p],akq=A[k][q];A[k][p]=c*akp-s*akq;A[k][q]=s*akp+c*akq}for(let k=0;k<n;k++){const apk=A[p][k],aqk=A[q][k];A[p][k]=c*apk-s*aqk;A[q][k]=s*apk+c*aqk}
+  for(let k=0;k<n;k++){const vkp=V[k][p],vkq=V[k][q];V[k][p]=c*vkp-s*vkq;V[k][q]=s*vkp+c*vkq}}}
+ const idx=[...Array(n).keys()].sort((a,b)=>A[a][a]-A[b][b]);return{vals:idx.map(i=>A[i][i]),vecs:idx.map(i=>V.map(r=>r[i]))}}
+
+/* Thin Films · Chapter 8 · Characterization methods */
+/* thin-film optics: characteristic-matrix method (complex numbers as [re, im]) */
+const csq=z=>{const r=Math.hypot(z[0],z[1]),a=Math.sqrt(Math.max(0,(r+z[0])/2)),b=Math.sqrt(Math.max(0,(r-z[0])/2));return[a,z[1]<0?-b:b]};
+const cxe=z=>[z[0],z[1]];
+/* layers: [{n:[re,im] (n + ik written as [n, k]), d (nm)}], n0, ns complex; th0 in rad; pol 's' or 'p' */
+function stack(layers,lam,n0,ns,th0,pol){th0=th0||0;pol=pol||'s';const s0=n0[0]*Math.sin(th0);
+ const cosT=n=>{const q=cx.div([s0,0],n);return csq(cx.sub([1,0],cx.mul(q,q)))};
+ const eta=n=>{const c=cosT(n);return pol==='s'?cx.mul(n,c):cx.div(n,c)};
+ let M=[[1,0],[0,0],[0,0],[1,0]];/* m11 m12 m21 m22 */
+ layers.forEach(L=>{const n=L.n,c=cosT(n),e=eta(n),dl=cx.sc(cx.mul(n,c),2*Math.PI*L.d/lam),cs=cx.cos(dl),sn=cx.sin(dl),i=[0,1];
+  const a=[cs,cx.mul(i,cx.div(sn,e)),cx.mul(i,cx.mul(e,sn)),cs];
+  M=[cx.add(cx.mul(M[0],a[0]),cx.mul(M[1],a[2])),cx.add(cx.mul(M[0],a[1]),cx.mul(M[1],a[3])),cx.add(cx.mul(M[2],a[0]),cx.mul(M[3],a[2])),cx.add(cx.mul(M[2],a[1]),cx.mul(M[3],a[3]))]});
+ const e0=eta(n0),es=eta(ns),B=cx.add(M[0],cx.mul(M[1],es)),Cc=cx.add(M[2],cx.mul(M[3],es)),den=cx.add(cx.mul(e0,B),Cc);
+ const r=cx.div(cx.sub(cx.mul(e0,B),Cc),den),R=r[0]*r[0]+r[1]*r[1],T=4*e0[0]*es[0]/(den[0]*den[0]+den[1]*den[1]);return{r,R,T}}
+
+/* ---------- 1. X-ray reflectivity (thickness, density, roughness) ---------- */
+(function(){
+const P1=Plot('c1a',{ylog:true,xlab:'incidence angle  θ  (degrees)',ylab:'reflectivity  R',title:'X-ray reflectivity (Cu Kα, Parratt recursion with Névot–Croce roughness)'});
+const P2=Plot('c1b',{xlab:'fringe order  m',ylab:'q_z inside the film  (nm⁻¹)',title:'Kiessig fringes: spacing Δq_z = 2π/d gives the thickness'});
+const FM={au:{d:4.66e-5,b:4.9e-6,lab:'gold'},ni:{d:2.47e-5,b:3.5e-6,lab:'nickel'},sio2:{d:7.1e-6,b:9e-8,lab:'SiO₂'}},SI={d:7.6e-6,b:1.75e-7},lam=0.15406;
+function xrr(th,film,dd,dens,s1,s2){/* layers: air / film / Si */const k=2*Math.PI/lam,sn=Math.sin(th*Math.PI/180);const L=[{d:0,b:0},{d:film.d*dens,b:film.b*dens},SI];
+ const kz=L.map(l=>cx.sc(csq([sn*sn-2*l.d,2*l.b]),k)),sig=[s1,s2];let X=[0,0];
+ for(let j=1;j>=0;j--){const num=cx.sub(kz[j],kz[j+1]),den=cx.add(kz[j],kz[j+1]);let r=cx.div(num,den);r=cx.mul(r,cx.exp(cx.sc(cx.mul(kz[j],kz[j+1]),-2*sig[j]*sig[j])));
+  const ph=j+1<2?cx.exp(cx.mul([0,2*dd],kz[j+1])):[1,0],Xp=cx.mul(X,ph);X=cx.div(cx.add(r,Xp),cx.add([1,0],cx.mul(r,Xp)))}return X[0]*X[0]+X[1]*X[1]}
+function draw(){const C=Cs(),key=$('s1').value,dd=+$('i1d').value,dens=+$('i1r').value,s=+$('i1s').value,M=FM[key];setv('o1d',F(dd,3)+' nm');setv('o1r',F(dens,3));setv('o1s',F(s,3)+' nm');
+ const ths=lin(0.05,4,1600),R=ths.map(t=>xrr(t,M,dd,dens,s,0.3));P1.axes(0,4,1e-9,1.5).line(ths,R.map(v=>Math.max(v,1e-12)),C.a,2.5).line(ths,ths.map(t=>xrr(t,M,dd,dens,0,0.3)),C.m,1,[4,4]);const tc=Math.sqrt(2*M.d*dens)*180/Math.PI;P1.vline(tc,C.r,[3,4]).legend([['roughness σ = '+F(s,3)+' nm',C.a],['smooth surface',C.m,[4,4]],['critical angle θ_c = √(2δ)',C.r,[3,4]]],'right');
+ /* minima beyond 1.5 θc */const qs=[];for(let i=2;i<ths.length-2;i++)if(ths[i]>1.5*tc&&R[i]<R[i-1]&&R[i]<R[i+1]&&R[i]<R[i-2]&&R[i]<R[i+2])qs.push(4*Math.PI*Math.sqrt(Math.pow(Math.sin(ths[i]*Math.PI/180),2)-2*M.d*dens)/lam);
+ const ms=qs.map((_,i)=>i+1),n=qs.length;let dfit=NaN;if(n>2){const sx=ms.reduce((a,b)=>a+b,0),sy=qs.reduce((a,b)=>a+b,0),sxx=ms.reduce((a,b)=>a+b*b,0),sxy=ms.reduce((a,b,i)=>a+b*qs[i],0),b=(n*sxy-sx*sy)/(n*sxx-sx*sx);dfit=2*Math.PI/b;P2.axes(0,n+1,Math.min(...qs)*0.9,Math.max(...qs)*1.05).dots(ms,qs,C.a,6).line([0,n+1],[sy/n-b*sx/n,sy/n+b*(n+1-sx/n)],C.r,2,[8,5])}else P2.axes(0,5,0,1);
+ setv('r1a',F(tc,4)+'°');setv('r1b',n+' minima');setv('r1c',F(dfit,4)+' nm  (true '+dd+' nm)');setv('r1d','roughness damps the fringes and the high-angle tail');
+ setv('py1',`import numpy as np
+
+lam = 0.15406                                # nm, Cu K-alpha
+layers = [(0, 0, 0),                          # (delta, beta, thickness) : air
+          (${(M.d*dens).toExponential(3)}, ${(M.b*dens).toExponential(3)}, ${dd}),  # ${M.lab} film
+          (7.6e-6, 1.75e-7, None)]            # Si substrate
+sigma = [${s}, 0.3]                             # interface roughness (nm)
+def parratt(theta):
+    k = 2*np.pi/lam; s = np.sin(np.radians(theta))
+    kz = [k*np.sqrt(s**2 - 2*d + 2j*b + 0j) for d, b, _ in layers]
+    X = 0
+    for j in (1, 0):
+        r = (kz[j] - kz[j+1])/(kz[j] + kz[j+1])*np.exp(-2*kz[j]*kz[j+1]*sigma[j]**2)
+        ph = np.exp(2j*kz[j+1]*layers[j+1][2]) if layers[j+1][2] else 1
+        X = (r + X*ph)/(1 + r*X*ph)
+    return abs(X)**2
+theta = np.linspace(0.05, 4, 1600); R = [parratt(t) for t in theta]`);
+ window.CHECK1={dfit,tc}}
+bind(['s1','i1d','i1r','i1s'],draw);LABS.t1=draw;})();
+
+/* ---------- 2. Spectroscopic ellipsometry ---------- */
+(function(){
+const P1=Plot('c2a',{xlab:'SiO₂ thickness  d  (nm)',ylab:'angle  (degrees)',title:'Ψ and Δ of SiO₂ on Si (λ = 632.8 nm): tan Ψ e^{iΔ} = r_p / r_s'});
+const P2=Plot('c2b',{xlab:'Δ  (degrees)',ylab:'Ψ  (degrees)',title:'Ψ–Δ trajectory: one loop per thickness period'});
+const lam=632.8,nSi=[3.882,-0.019],nOx=[1.457,0];
+function PD(d,phi){const t=phi*Math.PI/180,rs=stack([{n:nOx,d}],lam,[1,0],nSi,t,'s').r,rp=stack([{n:nOx,d}],lam,[1,0],nSi,t,'p').r,rho=cx.div(rp,rs);/* sign so that a bare substrate has Δ near 180° (common convention) */const psi=Math.atan(cx.abs(rho))*180/Math.PI;let D=cx.arg(rho)*180/Math.PI+180;/* admittance convention for r_p differs by π from the Fresnel convention used in ellipsometry */D=(D+360)%360;return[psi,D]}
+function draw(){const C=Cs(),d=+$('i2d').value,phi=+$('i2a').value;setv('o2d',F(d,3)+' nm');setv('o2a',F(phi,3)+'°');
+ const ds=lin(0,600,600),V=ds.map(x=>PD(x,phi));P1.axes(0,600,0,360).line(ds,V.map(v=>v[0]),C.a,3).dots(ds,V.map(v=>v[1]),C.t,1.4).vline(d,C.r).legend([['Ψ',C.a],['Δ',C.t,null,'dot']],'right');
+ const per=lam/(2*Math.sqrt(nOx[0]*nOx[0]-Math.pow(Math.sin(phi*Math.PI/180),2))),dp=lin(0,per,300).map(x=>PD(x,phi)),cur=PD(d,phi);P2.axes(0,360,0,90).dots(dp.map(v=>v[1]),dp.map(v=>v[0]),C.a,2).dots([cur[1]],[cur[0]],C.r,9);
+ setv('r2a',F(cur[0],5)+'°');setv('r2b',F(cur[1],5)+'°');setv('r2c',F(per,4)+' nm');setv('r2d','bare Si at '+F(phi,3)+'°: Ψ = '+F(PD(0,phi)[0],4)+'°, Δ = '+F(PD(0,phi)[1],4)+'°');
+ setv('py2',`import numpy as np
+
+lam, phi = 632.8, np.radians(${phi})
+n0, n1, n2 = 1.0, 1.457, 3.882 - 0.019j     # air, SiO2, Si
+def r_pair(na, nb, pol):
+    ca = np.sqrt(1 - (n0*np.sin(phi)/na)**2 + 0j); cb = np.sqrt(1 - (n0*np.sin(phi)/nb)**2 + 0j)
+    if pol == "s": return (na*ca - nb*cb)/(na*ca + nb*cb)
+    return (nb*ca - na*cb)/(nb*ca + na*cb)
+def rho(d):
+    c1 = np.sqrt(1 - (n0*np.sin(phi)/n1)**2 + 0j); beta = 2*np.pi*d*n1*c1/lam
+    r = {}
+    for p in "sp":
+        a, b = r_pair(n0, n1, p), r_pair(n1, n2, p)
+        r[p] = (a + b*np.exp(-2j*beta))/(1 + a*b*np.exp(-2j*beta))
+    return r["p"]/r["s"]
+z = rho(${d})
+print("Psi =", np.degrees(np.arctan(abs(z))), " Delta =", np.degrees(np.angle(z)) % 360)`);
+ window.CHECK2={psi:cur[0],D:cur[1],bare:PD(0,phi)}}
+bind(['i2d','i2a'],draw);LABS.t2=draw;})();
+
+/* ---------- 3. Optical constants and thickness from transmission (Swanepoel) ---------- */
+(function(){
+const P1=Plot('c3a',{xlab:'wavelength  λ  (nm)',ylab:'transmittance  T',title:'Transmission of a film on glass, with the envelopes T_M and T_m'});
+const P2=Plot('c3b',{xlab:'wavelength  λ  (nm)',ylab:'refractive index  n',title:'Refractive index recovered by the envelope method against the true n(λ)'});
+const s=1.52;
+function draw(){const C=Cs(),A=+$('i3A').value,Bc=+$('i3B').value,d=+$('i3d').value;setv('o3A',F(A,3));setv('o3B',F(Bc,4)+' nm²');setv('o3d',F(d,3)+' nm');
+ const nf=l=>A+Bc/(l*l),ls=lin(400,1500,2200),T=ls.map(l=>stack([{n:[nf(l),0],d}],l,[1,0],[s,0]).T);
+ /* extrema */const ext=[];for(let i=1;i<ls.length-1;i++){if((T[i]>T[i-1]&&T[i]>T[i+1])||(T[i]<T[i-1]&&T[i]<T[i+1]))ext.push({l:ls[i],T:T[i],max:T[i]>T[i-1]})}
+ const mx=ext.filter(e=>e.max),mn=ext.filter(e=>!e.max),env=(arr,l)=>{if(arr.length<2)return NaN;let i=0;while(i<arr.length-2&&arr[i+1].l<l)i++;const a=arr[i],b=arr[i+1];return a.T+(b.T-a.T)*(l-a.l)/(b.l-a.l)};
+ P1.axes(400,1500,0.5,1).line(ls,T,C.a,2.5).line(ls,ls.map(l=>env(mx,l)),C.t,1.5,[6,5]).line(ls,ls.map(l=>env(mn,l)),C.p,1.5,[6,5]).legend([['T(λ)',C.a],['T_M',C.t,[6,5]],['T_m',C.p,[6,5]]],'right');
+ const nr=ext.map(e=>{const TM=e.max?e.T:env(mx,e.l),Tm=e.max?env(mn,e.l):e.T,N=2*s*(TM-Tm)/(TM*Tm)+(s*s+1)/2;return{l:e.l,n:Math.sqrt(N+Math.sqrt(N*N-s*s))}}).filter(o=>isFinite(o.n));
+ const dd=[];for(let i=0;i+1<nr.length;i++){const a=nr[i],b=nr[i+1];dd.push(a.l*b.l/(4*Math.abs(a.l*b.n-b.l*a.n)))}const dav=dd.length?dd.reduce((x,y)=>x+Math.abs(y),0)/dd.length:NaN;
+ P2.axes(400,1500,Math.min(...ls.map(nf))*0.95,Math.max(...ls.map(nf))*1.05).line(ls,ls.map(nf),C.m,2,[6,5]).dots(nr.map(o=>o.l),nr.map(o=>o.n),C.a,6).legend([['true n(λ) = A + B/λ²',C.m,[6,5]],['envelope method',C.a,null,'dot']],'right');
+ const err=Math.max(...nr.map(o=>Math.abs(o.n-nf(o.l))));setv('r3a',nr.length+' extrema');setv('r3b',F(err,3));setv('r3c',F(dav,4)+' nm  (true '+d+' nm)');setv('r3d','needs a transparent film with enough fringes (d ≳ 300 nm)');
+ setv('py3',`import numpy as np
+
+s = 1.52                                     # glass substrate
+def n_from_envelopes(TM, Tm):                # Swanepoel, transparent region
+    N = 2*s*(TM - Tm)/(TM*Tm) + (s**2 + 1)/2
+    return np.sqrt(N + np.sqrt(N**2 - s**2))
+def thickness(l1, n1, l2, n2):               # a maximum and the next minimum
+    return l1*l2/(4*abs(l1*n2 - l2*n1))
+# with extrema (lambda_i, T_i) read from a measured spectrum and envelopes interpolated:
+print(n_from_envelopes(${(mx[0]?mx[0].T:0.9).toFixed(4)}, ${(mn[0]?env(mn,mx[0]?mx[0].l:600):0.8).toFixed(4)}))`);
+ window.CHECK3={err,dav}}
+bind(['i3A','i3B','i3d'],draw);LABS.t3=draw;})();
+
+initTabs();
+})();
+</script><script>(function(){document.documentElement.classList.add("vl-solo");function s(){try{parent.postMessage({__vlh:Math.ceil(document.body.getBoundingClientRect().height+24),id:"f2"},"*")}catch(e){}}addEventListener("load",s);addEventListener("click",function(){setTimeout(s,50);setTimeout(s,400)},true);if(window.ResizeObserver)new ResizeObserver(s).observe(document.body||document.documentElement);setInterval(s,1200);s();})()</script><script src="/assets/report.js" defer></script>
+</body></html>

@@ -177,10 +177,10 @@ const NPH=24;
 function Y(t,sym){if(t>=1)return 1;const phs=sym==='d'?Array.from({length:NPH},(_,k)=>(k+0.5)*Math.PI/(2*NPH)):[0];let tot=0;phs.forEach(ph=>{const d=Math.abs(gapAt(t,ph,sym));const n=400,X=40*t;let s=0;for(let i=0;i<n;i++){const xi=(i+0.5)*X/n,E=Math.hypot(xi,d);s+=1/Math.pow(Math.cosh(Math.min(350,E/(2*t))),2)}tot+=s*X/n/(2*t)});return tot/phs.length}
 function R1(t,sym,G){if(t>=1)return 1;const phs=sym==='d'?Array.from({length:NPH},(_,k)=>(k+0.5)*Math.PI/(2*NPH)):[0];const n=1500,Emax=30*t,h=Emax/n;let s=0;
  for(let i=0;i<n;i++){const E=(i+0.5)*h;const f=1/(Math.exp(Math.min(700,E/t))+1);let ns=0,ms=0;phs.forEach(ph=>{const d=gapAt(t,ph,sym),z2=[E*E-G*G-d*d,2*E*G],r=Math.hypot(z2[0],z2[1]),sq=[Math.sqrt((r+z2[0])/2),Math.sqrt(Math.max(0,(r-z2[0])/2))],den=sq[0]*sq[0]+sq[1]*sq[1];ns+=(E*sq[0]+G*sq[1])/den;ms+=d*sq[0]/den});ns/=phs.length;ms/=phs.length;s+=(ns*ns+ms*ms)*f*(1-f)}return 2/t*s*h}
-function draw(){const C=Cs(),sym=$('s1').value,G=+$('i1G').value,t=+$('i1t').value;setv('o1G',F(G,3)+' k_BT_c');setv('o1t',F(t,3));
+function draw(){const C=Cs(),sym=$('s1').value,G=+$('i1G').value,t=+$('i1t').value;setv('o1G',F(G,3)+' k_B T_c');setv('o1t',F(t,3));
  const ts=lin(0.06,1.2,40),Ys=ts.map(x=>Y(x,sym));P1.axes(0,1.2,0,1.1).line(ts,Ys,C.a,3).hline(1,C.t,[6,5]).vline(t,C.r).legend([['spin singlet ('+(sym==='d'?'d-wave: ∝ T at low T':'s-wave: activated')+')',C.a],['spin triplet (parallel field): unchanged',C.t,[6,5]]],'left');
  const Rs=ts.map(x=>R1(x,sym,G)),Rt=Rs.map((r,i)=>r*ts[i]);P2.axes(0,1.2,0,Math.max(1.3,...Rt)*1.1).line(ts,Rt,C.a,3).line([0,1.2],[0,1.2],C.m,1.5,[4,4]).vline(t,C.r).legend([['superconducting state',C.a],['normal metal: Korringa 1/T₁ ∝ T',C.m,[4,4]]],'left');
- const pk=Math.max(...Rs);setv('r1a',F(Y(t,sym),4));setv('r1b',F(R1(t,sym,G),4));setv('r1c',F(pk,4)+(sym==='s'?' (coherence peak)':' (no peak)'));setv('r1d',sym==='s'?'1/T₁ ∝ e^{−Δ/k_BT} at low T':'1/T₁ ∝ T³ at low T (line nodes)');
+ const pk=Math.max(...Rs);setv('r1a',F(Y(t,sym),4));setv('r1b',F(R1(t,sym,G),4));setv('r1c',F(pk,4)+(sym==='s'?' (coherence peak)':' (no peak)'));setv('r1d',sym==='s'?'1/T₁ ∝ exp(−Δ/k_B T) at low T':'1/T₁ ∝ T³ at low T (line nodes)');
  setv('py1',`import numpy as np
 
 t, G = ${t}, ${G}                          # T/Tc, broadening (units k Tc); k = 1

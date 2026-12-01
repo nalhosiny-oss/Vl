@@ -207,7 +207,7 @@ function draw(){const C=Cs(),t=+$('i2t').value,G=+$('i2G').value,lam=+$('i2l').v
  const es=lin(0,4,800),N=es.map(e=>{const z=[e,G],z2=cx.sub(cx.mul(z,z),[d*d,0]),r=Math.hypot(z2[0],z2[1]),sq=[Math.sqrt((r+z2[0])/2),Math.sign(z2[1]||1)*Math.sqrt((r-z2[0])/2)];return d<1e-9?1:cx.div(z,sq)[0]});
  P2.axes(0,4,0,Math.min(Math.max(...N)*1.05,8)).line(es,N.map(v=>Math.min(v,8)),C.a,3).hline(1,C.m,[4,4]).vline(d,C.r,[3,4]).legend([['N_s(E) (Dynes broadening Γ)',C.a],['normal metal',C.m,[4,4]],['Δ(T)',C.r,[3,4]]],'right');
  const Eb=2/(Math.exp(2/lam)-1);
- setv('r2a',F(d,4)+' Δ₀');setv('r2b',F(Eb,4)+' ħω_D  (one Cooper pair, N(0)V = '+F(lam,3)+')');setv('r2c',F(1/(Math.PI*1.764),4)+' ħv_F/k_BT_c  (ξ₀ = ħv_F/πΔ₀)');setv('r2d','v_k² is smeared over ~Δ around k_F: pairs form from states near the Fermi surface');
+ setv('r2a',F(d,4)+' Δ₀');setv('r2b',F(Eb,4)+' ħω_D  (one Cooper pair, N(0)V = '+F(lam,3)+')');setv('r2c',F(1/(Math.PI*1.764),4)+' ħv_F/k_B T_c  (ξ₀ = ħv_F/πΔ₀)');setv('r2d','v_k² is smeared over ~Δ around k_F: pairs form from states near the Fermi surface');
  setv('py2',`import numpy as np
 
 d, G = ${d.toFixed(4)}, ${G}               # Delta(T)/Delta0, Dynes broadening
