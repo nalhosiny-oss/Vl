@@ -154,6 +154,15 @@ footer .wrap{padding-top:18px;padding-bottom:24px;font-size:13px;color:var(--mut
   <div class="panel" id="panel"></div>
   </div>
   <div id="sec-plan" hidden>
+  <div class="sec">
+    <h2>مقررات الخطة</h2>
+    <div class="chips" id="pchips">
+      <button class="chip on" data-p="all">الكل</button>
+      <button class="chip" data-p="bsc">البكالوريوس</button>
+      <button class="chip" data-p="msc">الماجستير</button>
+      <button class="chip" data-p="lab">لها معمل</button>
+    </div>
+  </div>
     <p class="plan-intro">بقية مقررات خطتي البكالوريوس والماجستير في الفيزياء، مرتبة حسب المستوى الدراسي.</p>
     <div id="plan"></div>
   </div>
@@ -280,8 +289,8 @@ function drawCards(){
     </button>`).join('');
   document.querySelectorAll('.card').forEach(b => b.onclick = () => { const c = byKey[b.dataset.k]; if (c.href) location.href = c.href; else openCourse(b.dataset.k); });
 }
-document.querySelectorAll('.chip').forEach(ch => ch.onclick = () => {
-  document.querySelectorAll('.chip').forEach(x=>x.classList.remove('on'));
+document.querySelectorAll('#chips .chip').forEach(ch => ch.onclick = () => {
+  document.querySelectorAll('#chips .chip').forEach(x=>x.classList.remove('on'));
   ch.classList.add('on'); filter = ch.dataset.f; drawCards(); $('#panel').classList.remove('open');
 });
 
@@ -381,10 +390,12 @@ const PLAN = [
   {lv:"m2", ms:true, k:"Particle Physics (ماجستير)", name:"Particle Physics", code:"203676-3"}
 ];
 const LVN = {3:"المستوى الثالث",4:"المستوى الرابع",5:"المستوى الخامس",6:"المستوى السادس",7:"المستوى السابع",8:"المستوى الثامن",m1:"الماجستير: المقررات الإجبارية",m2:"الماجستير: مقررات اختيارية مختارة"};
+let PF='all';
 function drawPlan(){
-  const lv = [...new Set(PLAN.map(p=>p.lv))];
+  const sel = PLAN.filter(p => PF==='all' || (PF==='msc'?p.ms:PF==='bsc'?!p.ms:!!p.href));
+  const lv = [...new Set(sel.map(p=>p.lv))];
   $('#plan').innerHTML = lv.map(v => `<h3 class="lvl">${LVN[v]}</h3><div class="grid">` +
-    PLAN.filter(p=>p.lv===v).map(p => {
+    sel.filter(p=>p.lv===v).map(p => {
       const ready = !!p.href;
       return `<${ready?'a href="'+esc(p.href)+'"':'div'} class="card${ready?'':' soon-c'}">
         <div class="band" style="background:${p.acc?`linear-gradient(90deg,${p.acc} 0 22%,${p.col} 22%)`:(p.col||'#c9cfdd')}"></div>
@@ -395,6 +406,7 @@ function drawPlan(){
       </${ready?'a':'div'}>`; }).join('') + `</div>`).join('');
 }
 drawPlan();
+document.querySelectorAll('#pchips .chip').forEach(b => b.onclick = () => { PF=b.dataset.p; document.querySelectorAll('#pchips .chip').forEach(x=>x.classList.toggle('on',x===b)); drawPlan(); });
 function showSec(k){
   document.querySelectorAll('.sg').forEach(b=>{ const on=b.dataset.s===k; b.classList.toggle('on',on); b.setAttribute('aria-selected',on); });
   $('#sec-mine').hidden = k!=='mine'; $('#sec-plan').hidden = k!=='plan';
