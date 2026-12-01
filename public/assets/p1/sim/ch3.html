@@ -95,10 +95,10 @@ html.vl-solo #vlFS,html.vl-solo #vlLaunch{display:none!important}
 <div class="task"><h3>Question</h3>Make the two forces equal and opposite. What happens to the acceleration, and which of Newton's laws describes this case?</div></div></section>
 
 <section class="lab" id="t5" role="tabpanel"><canvas id="c2" width="1200" height="600" aria-label="A hanging traffic light in equilibrium"></canvas><div class="ctrl">
-<label><span>Weight F<sub>g</sub> (N)</span> <b id="o2w">125</b></label><input id="i2w" type="range" min="10" max="300" step="1" value="125">
+<label><span>Weight F<sub>g</sub> (N)</span> <b id="o2w">122</b></label><input id="i2w" type="range" min="10" max="300" step="1" value="122">
 <label><span>Left cable angle θ₁</span> <b id="o2a">37°</b></label><input id="i2a" type="range" min="5" max="85" step="1" value="37">
 <label><span>Right cable angle θ₂</span> <b id="o2b">53°</b></label><input id="i2b" type="range" min="5" max="85" step="1" value="53">
-<div class="row"><button class="btn" type="button" id="p2">Example: 125 N traffic light</button></div>
+<div class="row"><button class="btn" type="button" id="p2">Example: 122 N traffic light</button></div>
 <div class="readout"><span class="eq" id="r2a"></span><span class="eq" id="r2b"></span></div>
 <div class="task"><h3>Question</h3>What happens to the two tensions as both angles approach zero (nearly horizontal cables)? Why can a cable never be perfectly horizontal under a load?</div></div></section>
 
@@ -149,7 +149,7 @@ function lab1(){const g=ctx('c1'),m=sl('i1m','o1m',v=>v.toFixed(2)),F1=sl('i1a',
  const cx=600,cy=300,sc=Math.min(28,240/Math.max(F1+F2,1e-9)),gs=[0.5,1,2,5,10,20,50,100,200].find(v=>v*sc>=35)||200;grid(g,cx,cy,gs*sc,Math.floor(560/(gs*sc)),Math.floor(270/(gs*sc)));text(g,'Grid: 1 square = '+gs+' N',30,585,css('--muted'),'left',16);/* grid tied to the force scale *//* scale so the largest force fits */const e1=[cx+F1*Math.cos(t1*deg)*sc,cy-F1*Math.sin(t1*deg)*sc];arrow(g,cx,cy,e1[0],e1[1],css('--o'),4);arrow(g,cx,cy,cx+F2*Math.cos(t2*deg)*sc,cy-F2*Math.sin(t2*deg)*sc,css('--b'),4);
  seg(g,e1[0],e1[1],e1[0]+F2*Math.cos(t2*deg)*sc,e1[1]-F2*Math.sin(t2*deg)*sc,css('--b'),2,[6,6]);arrow(g,cx,cy,cx+fx*sc,cy-fy*sc,css('--ink'),5);const am=F/m;if(F>1e-6){const ux=fx/F,uy=fy/F,L=Math.min(240,am*240/Math.max(1e-9,(F1+F2)/m));arrow(g,cx,cy+60,cx+ux*L,cy+60-uy*L,'#2E9E5B',4);text(g,'a = ΣF/m',cx+ux*L+10,cy+60-uy*L,'#2E9E5B','left',18);}g.fillStyle=css('--ink');g.beginPath();g.ellipse(cx,cy,22,14,0,0,7);g.fill();
  text(g,'F₁',e1[0]+10,e1[1]+20,css('--o'));text(g,'F₂',cx+F2*Math.cos(t2*deg)*sc+10,cy-F2*Math.sin(t2*deg)*sc,css('--b'));text(g,'ΣF',cx+fx*sc+10,cy-fy*sc-10,css('--ink'));}
-$('p2').onclick=()=>{$('i2w').value=125;$('i2a').value=37;$('i2b').value=53;};
+$('p2').onclick=()=>{$('i2w').value=122;$('i2a').value=37;$('i2b').value=53;};
 function lab2(){const g=ctx('c2'),w=sl('i2w','o2w'),a=sl('i2a','o2a',v=>v+'°')*deg,b=sl('i2b','o2b',v=>v+'°')*deg,T1=w*Math.cos(b)/Math.sin(a+b),T2=w*Math.cos(a)/Math.sin(a+b);
  $('r2a').textContent='T₁ = '+T1.toFixed(1)+' N,  T₂ = '+T2.toFixed(1)+' N,  T₃ = '+w+' N';$('r2b').textContent='Horizontal: T₁cosθ₁ = T₂cosθ₂ = '+(T1*Math.cos(a)).toFixed(1)+' N';
  const k=[330,260];seg(g,40,40,640,40,css('--muted'),5);{const xa=Math.max(40,k[0]-(k[1]-40)/Math.tan(a)),xb=Math.min(640,k[0]+(k[1]-40)/Math.tan(b));seg(g,k[0],k[1],xa,k[1]-(k[0]-xa)*Math.tan(a),css('--ink'),2.5);seg(g,k[0],k[1],xb,k[1]-(xb-k[0])*Math.tan(b),css('--ink'),2.5);}seg(g,k[0],k[1],k[0],k[1]+90,css('--ink'),2.5);box(g,k[0]-35,k[1]+90,70,140);

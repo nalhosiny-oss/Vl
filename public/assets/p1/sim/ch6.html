@@ -217,14 +217,24 @@ const TX={"rule1": "Lines leave positive charges, end on negative charges, and n
 let K5c=3,C5=null,K5='';Npick('[data-c5]',b=>{K5c=+b.dataset.c5;});
 function charges5(d){const h=d*120,c=600,y=300;return [[[c,y,1]],[[c,y,-1]],[[c-h/2,y,1],[c+h/2,y,1]],[[c-h/2,y,1],[c+h/2,y,-1]],[[c-h/2,y,2],[c+h/2,y,-1]]][K5c];}
 function lines5(Q){const E=(x,y)=>{let ex=0,ey=0;for(const q of Q){const dx=x-q[0],dy=y-q[1],r2=dx*dx+dy*dy,r=Math.sqrt(r2);ex+=q[2]*dx/(r2*r);ey+=q[2]*dy/(r2*r);}return [ex,ey];};
- const pos=Q.some(q=>q[2]>0),src=Q.filter(q=>pos?q[2]>0:q[2]<0),sg=pos?1:-1,L=[];
- for(const q of src){const n=8*Math.abs(q[2]);for(let k=0;k<n;k++){const a=2*Math.PI*(k+0.5)/n;let x=q[0]+14*Math.cos(a),y=q[1]+14*Math.sin(a);const pts=[[x,y]];
-  for(let s=0;s<1400;s++){let [ex,ey]=E(x,y);const m=Math.hypot(ex,ey);if(!m)break;x+=sg*3*ex/m;y+=sg*3*ey/m;pts.push([x,y]);if(x<-50||x>1250||y<-50||y>650)break;if(Q.some(c=>c!==q&&Math.hypot(x-c[0],y-c[1])<12))break;}L.push(pts);}}return L;}
+ /* trace from charge q along (sg=1) or against (sg=-1) the field, beyond the visible area so lines that loop out and come back are not cut;
+    the step grows with distance from the charges; returns the points and the charge the line ends on (or null) */
+ const trace=(q,a,sg)=>{let x=q[0]+14*Math.cos(a),y=q[1]+14*Math.sin(a),end=null,vis=0,out=false;const pts=[[x,y]];
+  for(let s=0;s<3000;s++){let [ex,ey]=E(x,y);const m=Math.hypot(ex,ey);if(!m)break;const rm=Math.min(...Q.map(c=>Math.hypot(x-c[0],y-c[1]))),st=Math.min(40,Math.max(3,0.03*rm));
+   const xm=x+sg*st*ex/m/2,ym=y+sg*st*ey/m/2,[fx,fy]=E(xm,ym),fm=Math.hypot(fx,fy)||1;x+=sg*st*fx/fm;y+=sg*st*fy/fm;pts.push([x,y]);if(!out&&(x<0||x>1200||y<0||y>600))out=true;if(!out)vis=pts.length-1;
+   if(Math.abs(x-600)>12000||Math.abs(y-300)>12000)break;const c=Q.find(c=>c!==q&&Math.hypot(x-c[0],y-c[1])<12);if(c){end=c;const r=Math.hypot(x-c[0],y-c[1])||1;pts[pts.length-1]=[c[0]+14*(x-c[0])/r,c[1]+14*(y-c[1])/r];break;}}
+  pts.rev=sg<0;pts.ai=Math.max(3,Math.min(pts.length-2,Math.floor(vis*0.35)));return {pts,end};};
+ const L=[];
+ /* lines leaving each positive charge */
+ for(const q of Q.filter(q=>q[2]>0)){const n=8*q[2];for(let k=0;k<n;k++)L.push(trace(q,2*Math.PI*(k+0.5)/n,1).pts);}
+ /* lines entering each negative charge, traced backwards; only those that do not start on a positive charge (otherwise already drawn) */
+ for(const q of Q.filter(q=>q[2]<0)){const n=-8*q[2];for(let k=0;k<n;k++){const t=trace(q,Math.PI-2*Math.PI*(k+0.5)/n,-1);if(!(t.end&&t.end[2]>0))L.push(t.pts);}}
+ return L;}
 function lab5(){const g=Ng('c5'),d=Nv('i5d','o5d',v=>v.toFixed(1)),Q=charges5(d),key=K5c+'_'+d;if(key!==K5){C5=lines5(Q);K5=key;}
  Nro('r5a',TX.rule1);Nro('r5b',TX.rule2);Nro('r5c',Q.map(q=>(q[2]>0?'+':'−')+(Math.abs(q[2])>1?Math.abs(q[2]):'')+'q: '+8*Math.abs(q[2])+' '+TX.lines).join(' ، '));
- const sg=Q.some(q=>q[2]>0)?1:-1;g.save();g.beginPath();g.rect(0,0,1200,600);g.clip();
+ g.save();g.beginPath();g.rect(0,0,1200,600);g.clip();
  C5.forEach(p=>{g.beginPath();p.forEach((q,i)=>i?g.lineTo(q[0],q[1]):g.moveTo(q[0],q[1]));g.strokeStyle=Nc('--b');g.lineWidth=1.8;g.stroke();
-  const i=Math.min(p.length-2,Math.floor(p.length*0.35));if(i>2){const [x0,y0]=p[i],[x1,y1]=p[i+1];const a=Math.atan2(y1-y0,x1-x0)+(sg<0?Math.PI:0);g.fillStyle=Nc('--b');g.beginPath();g.moveTo(x0+9*Math.cos(a),y0+9*Math.sin(a));g.lineTo(x0-7*Math.cos(a-0.6),y0-7*Math.sin(a-0.6));g.lineTo(x0-7*Math.cos(a+0.6),y0-7*Math.sin(a+0.6));g.closePath();g.fill();}});
+  const i=p.ai;if(i>2){const [x0,y0]=p[i],[x1,y1]=p[i+1];const a=Math.atan2(y1-y0,x1-x0)+(p.rev?Math.PI:0);g.fillStyle=Nc('--b');g.beginPath();g.moveTo(x0+9*Math.cos(a),y0+9*Math.sin(a));g.lineTo(x0-7*Math.cos(a-0.6),y0-7*Math.sin(a-0.6));g.lineTo(x0-7*Math.cos(a+0.6),y0-7*Math.sin(a+0.6));g.closePath();g.fill();}});
  g.restore();Q.forEach(q=>{Ndot(g,q[0],q[1],16+3*Math.abs(q[2]),q[2]>0?Nc('--r'):Nc('--b'));Ntx(g,(q[2]>0?'+':'−')+(Math.abs(q[2])>1?Math.abs(q[2]):''),q[0],q[1]+8,'#fff','center',22);});}
 
 /* 6 خصائص الشحنة والشحن بالحث / Charge properties and charging by induction */
