@@ -1,0 +1,213 @@
+<!DOCTYPE html>
+<html lang="en" dir="ltr"><head><meta charset="utf-8"><script src="../../typo.js"></script>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Problems in Three Dimensions · Advanced Quantum Mechanics</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Arabic:wght@400;500;700&display=swap">
+<style>:root{--bg:#F4F6F8;--panel:#FFFFFF;--ink:#1B2430;--muted:#58636F;--line:#D7DDE4;--a:#3F7D2E;--t:#2F5D8C;--r:#C8322F;--p:#8A5A1E;--plot:#FBFCFD;--grid:#E6EAEF;--chip:#EAF2E4;--fa:rgba(63,125,46,.24);--ft:rgba(47,93,140,.24);--hd:#1B2430;--hdk:#B6F09C}
+@media (prefers-color-scheme: dark){:root{--bg:#141B24;--panel:#1B2430;--ink:#E9EEF2;--muted:#A2ADB8;--line:#2C3846;--a:#B6F09C;--t:#8FB8E8;--r:#FF7A7A;--p:#F2C27B;--plot:#17202A;--grid:#242F3C;--chip:#22303C;--fa:rgba(182,240,156,.26);--ft:rgba(143,184,232,.26);--hd:#10161E}}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:Calibri,'Segoe UI',Arial,sans-serif;line-height:1.55}
+header.top{background:var(--hd);color:#F2F4F3;padding:14px 18px;border-bottom:3px solid var(--hdk)}
+header.top small{color:var(--hdk);font-weight:bold;letter-spacing:.5px}
+header.top h1{margin:4px 0 2px;font-family:Cambria,Georgia,serif;font-size:23px;font-weight:normal}
+header.top p{margin:0;color:#C9CED3;font-size:15px;max-width:80ch}
+.wrap{max-width:1120px;margin:0 auto;padding:14px 16px 26px}
+.tabs{display:flex;gap:6px;flex-wrap:wrap;margin:4px 0 12px}
+.tabs button{font:inherit;font-size:15px;border:1px solid var(--line);background:var(--panel);color:var(--ink);padding:7px 14px;border-radius:999px;cursor:pointer}
+.tabs button[aria-selected="true"]{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+button:focus-visible,input:focus-visible,select:focus-visible{outline:3px solid var(--t);outline-offset:2px}
+.lab{display:none}
+.lab.on{display:grid;grid-template-columns:minmax(0,1fr) 320px;gap:14px}
+@media (max-width:860px){.lab.on{grid-template-columns:1fr}}
+.plots canvas{width:100%;height:auto;display:block;border:1px solid var(--line);border-radius:10px;margin-bottom:10px;background:var(--plot)}
+.ctrl{background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:12px 14px;align-self:start}
+.ctrl label{display:flex;justify-content:space-between;gap:8px;font-size:14px;color:var(--muted);margin-top:10px}
+.ctrl label b{color:var(--ink);font-family:Cambria,Georgia,serif;font-weight:normal;font-size:16px;white-space:nowrap}
+input[type=range]{width:100%;accent-color:var(--a)}
+select{font:inherit;font-size:14px;padding:4px 6px;border:1px solid var(--line);border-radius:6px;background:var(--panel);color:var(--ink);max-width:100%}
+.btn{font:inherit;font-size:14px;border:1px solid var(--a);background:var(--panel);color:var(--a);border-radius:8px;padding:6px 12px;cursor:pointer;margin:10px 6px 0 0}
+.btn.main{background:var(--a);color:#fff}
+.eq{font-family:Cambria,'STIX Two Text',Georgia,serif;background:var(--chip);border-radius:8px;padding:8px 10px;text-align:center;line-height:1.7;font-size:16px}
+.ro{display:grid;grid-template-columns:1fr;gap:5px;margin-top:12px}
+.ro div{background:var(--chip);border-radius:8px;padding:5px 9px;display:flex;justify-content:space-between;gap:8px;align-items:baseline}
+.ro span{font-size:13px;color:var(--muted)}.ro b{font-family:Cambria,Georgia,serif;font-weight:normal;font-size:16px;text-align:right}
+.ar{direction:rtl;text-align:right;background:var(--chip);border-right:4px solid var(--t);border-radius:8px;padding:9px 11px;margin-top:12px;font-family:'IBM Plex Sans Arabic',Tahoma,Arial,sans-serif;font-size:14.5px;line-height:1.8}
+.task{font-size:14px;color:var(--muted);border-top:1px solid var(--line);margin-top:12px;padding-top:8px}.task b{color:var(--a)}
+footer{text-align:center;color:var(--muted);font-size:12.5px;padding:4px 0 14px}
+.plots canvas[width="600"]{max-width:520px;margin:0 auto 10px}
+.sq{width:100%;height:auto;border-radius:8px;display:block;margin-top:10px;border:1px solid var(--line)}</style><style id="vlMobCss">
+#vlFS{position:fixed;top:8px;right:8px;z-index:9999;background:#14284b;color:#fff;border:1px solid #fff6;
+  border-radius:8px;padding:5px 10px;font:600 13px system-ui,Tahoma,sans-serif;cursor:pointer;opacity:.9;box-shadow:0 2px 8px #0004}
+#vlFS:hover{opacity:1}
+html.vl-solo #vlFS,html.vl-solo #vlLaunch{display:none!important}
+#vlLaunch{display:none}
+@media (max-width:600px){
+  html.vl-framed #vlLaunch{display:block;margin:10px;padding:14px;border-radius:14px;text-align:center;
+    background:linear-gradient(135deg,#14284b,#1f4e8c);color:#fff;font-family:system-ui,Tahoma,sans-serif}
+  #vlLaunch b{display:block;font-size:17px;margin-bottom:4px}
+  #vlLaunch p{margin:0 0 10px;font-size:13px;color:#d3e0f2}
+  #vlLaunch button{width:100%;padding:12px;border:0;border-radius:10px;background:#e8742a;color:#fff;font:700 16px system-ui,Tahoma,sans-serif}
+  #vlLaunch small{display:block;margin-top:8px;color:#d3e0f2}
+  html.vl-framed #vlFS{display:none}
+  /* compact layout */
+  body{font-size:15px;line-height:1.6}
+  header{padding:12px 10px 8px!important}
+  h1{font-size:20px!important}
+  h2{font-size:18px} h3{font-size:16px}
+  .wrap,.container,main{padding:8px!important}
+  .card,section,.panel{padding:10px!important}
+  .grid,.row,.cols{grid-template-columns:1fr!important;flex-direction:column}
+  nav button{flex:1 1 45%!important;padding:7px 4px!important;font-size:13px!important}
+  canvas,svg,img,video{max-width:100%!important;height:auto!important}
+  table{display:block;overflow-x:auto;font-size:13px!important}
+  input,select,button{font-size:15px}
+  .eq.big{font-size:17px!important}
+}
+</style>
+<script id="vlGA" async src="https://www.googletagmanager.com/gtag/js?id=G-7Z27Z6GK0C"></script>
+<script id="vlGAcfg">window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments)}gtag("js",new Date());(function(){var t=(document.title||"lab").trim(),solo=!!window.__vlSolo;gtag("config","G-7Z27Z6GK0C",{page_title:"Lab: "+t,page_location:location.href.split("#")[0],cookie_flags:"SameSite=None;Secure"});document.addEventListener("click",function(e){var b=e.target&&e.target.closest&&e.target.closest("button,[role=tab]");if(b)gtag("event","lab_click",{lab:t,control:(b.textContent||"").trim().slice(0,40)})},true);})();</script>
+</head><body>
+<header class="top"><small>ADVANCED QUANTUM MECHANICS 203521-3 · CHAPTER 3</small><h1>Interactive lab · Problems in Three Dimensions</h1><p>The free particle in Cartesian and spherical coordinates · the free-particle radial wavefunction · a charged particle in a magnetic field · the two-particle problem · the hydrogen atom.</p></header>
+<div class="wrap"><nav class="tabs" role="tablist" aria-label="Simulators"><button role="tab" aria-selected="true" data-t="t1">1. The hydrogen atom and the two-particle problem</button><button role="tab" aria-selected="false" data-t="t2">2. The free particle: spherical Bessel functions and partial waves</button><button role="tab" aria-selected="false" data-t="t3">3. Charged particle in a magnetic field: Landau levels</button></nav>
+<section class="lab on" id="t1" role="tabpanel"><div class="plots"><canvas id="c1a" width="1000" height="380" aria-label="Radial probability density"></canvas><canvas id="c1b" width="1000" height="340" aria-label="Energy levels"></canvas></div><div class="ctrl"><div class="eq">−(ħ²/2μ)u″ + [l(l+1)ħ²/2μr² − Ze²/4πε₀r] u = E u<br>E<sub>n</sub> = −μZ²(13.6 eV)/n² ,  μ = m₁m₂/(m₁ + m₂)</div><label for="s1"><span>System</span></label><select id="s1"><option value="H" selected>hydrogen</option><option value="D">deuterium</option><option value="Ps">positronium</option><option value="mu">muonic hydrogen</option><option value="He">He⁺ (Z = 2)</option></select><label><span>n</span> <b id="o1n"></b></label><input type="range" id="i1n" min="1" max="6" step="1" value="2" aria-label="n"><label><span>l</span> <b id="o1l"></b></label><input type="range" id="i1l" min="0" max="5" step="1" value="1" aria-label="l"><div class="ro"><div><span>reduced mass μ</span><b id="r1a">—</b></div><div><span>E<sub>n</sub>: numerical / formula</span><b id="r1b">—</b></div><div><span>⟨r⟩: numerical / (3n² − l(l+1))/(2μZ)</span><b id="r1c">—</b></div><div><span>radial nodes n − l − 1</span><b id="r1d">—</b></div></div><div class="ar">مسألة جسيمين يتفاعلان بقوة مركزية تُختزل إلى جسيم واحد بالكتلة المختزلة. لذلك تختلف مستويات الطاقة قليلًا بين الهيدروجين والديوتيريوم، وتكون نصف قيمتها في البوزيترونيوم، وأكبر بنحو 186 مرة في الهيدروجين الميوني.</div><div class="task"><b>Try:</b> (1) Compare hydrogen and deuterium energies (the isotope shift). (2) For positronium, why are all energies halved? (3) Count the radial nodes for n = 3, l = 0.</div></div></section><section class="lab" id="t2" role="tabpanel"><div class="plots"><canvas id="c2a" width="1000" height="380" aria-label="Plane wave rebuilt from partial waves"></canvas><canvas id="c2b" width="1000" height="360" aria-label="Spherical Bessel functions"></canvas></div><div class="ctrl"><div class="eq">e<sup>ikz</sup> = Σ<sub>l</sub> (2l + 1) iˡ j<sub>l</sub>(kr) P<sub>l</sub>(cos θ)<br>j<sub>0</sub>(x) = sin x/x</div><label><span>Direction θ</span> <b id="o2t"></b></label><input type="range" id="i2t" min="0" max="180" step="1" value="30" aria-label="Direction θ"><label><span>Highest l</span> <b id="o2L"></b></label><input type="range" id="i2L" min="0" max="40" step="1" value="12" aria-label="Highest l"><div class="ro"><div><span>expansion accurate up to kr ≈</span><b id="r2a">—</b></div><div><span>rule</span><b id="r2b">—</b></div><div><span>j₀(3): numerical / sin 3/3</span><b id="r2c">—</b></div></div><div class="ar">الموجة المستوية يمكن كتابتها مجموعًا لموجات كروية لكل منها زخم زاوي محدد. الموجة الجزئية ذات الرقم l لا تصل عمليًا إلى مسافات أقل من <bdi dir="ltr">l/k</bdi>، ولذلك نحتاج حدودًا أكثر كلما ابتعدنا عن المركز. وهذا أساس طريقة الموجات الجزئية في التشتت.</div><div class="task"><b>Try:</b> (1) With l<sub>max</sub> = 12, up to what kr is the expansion accurate? (2) Why is j<sub>l</sub>(kr) very small for kr < l? (3) Double l<sub>max</sub>: how far does the agreement extend?</div></div></section><section class="lab" id="t3" role="tabpanel"><div class="plots"><canvas id="c3a" width="1000" height="400" aria-label="Landau levels and the Fermi energy against field"></canvas><canvas id="c3b" width="1000" height="340" aria-label="Filling factor against field"></canvas></div><div class="ctrl"><div class="eq">E<sub>n</sub> = (n + ½)ħω<sub>c</sub> ,  ω<sub>c</sub> = eB/m*<br>degeneracy per area eB/h (per spin) ,  ν = nh/(eB)</div><label><span>Effective mass m*/mₑ</span> <b id="o3m"></b></label><input type="range" id="i3m" min="0.02" max="1" step="0.005" value="0.067" aria-label="Effective mass m*/mₑ"><label><span>Electron density (log, m⁻²)</span> <b id="o3n"></b></label><input type="range" id="i3n" min="14" max="16.5" step="0.01" value="15.5" aria-label="Electron density (log, m⁻²)"><label><span>Magnetic field B</span> <b id="o3B"></b></label><input type="range" id="i3B" min="0.1" max="12" step="0.01" value="4" aria-label="Magnetic field B"><div class="ro"><div><span>ħω<sub>c</sub></span><b id="r3a">—</b></div><div><span>degeneracy</span><b id="r3b">—</b></div><div><span>filling factor ν</span><b id="r3c">—</b></div><div><span>magnetic length √(ħ/eB)</span><b id="r3d">—</b></div><div><span>zero-field Fermi energy</span><b id="r3e">—</b></div></div><div class="ar">في المجال المغناطيسي تتكمم الحركة الدائرية للإلكترون في مستويات لانداو المتساوية التباعد، ولكل مستوى تحلل كبير يتناسب مع المجال. ومع زيادة المجال تفرغ المستويات واحدًا بعد الآخر، فتتذبذب طاقة فيرمي، وهذا أساس أثر هول الكمي.</div><div class="task"><b>Try:</b> (1) For GaAs (m* = 0.067), what is ħω<sub>c</sub> at 10 T? (2) At what fields is ν an even integer? (3) Why does the Fermi energy jump?</div></div></section></div>
+<footer>Built with AI under the supervision of Prof. Najm Al-Hosiny · Physics Department, Taif University</footer>
+<script>
+(function(){
+const $=id=>document.getElementById(id);
+const css=n=>getComputedStyle(document.documentElement).getPropertyValue(n).trim();
+const Cs=()=>({ink:css('--ink'),a:css('--a'),t:css('--t'),r:css('--r'),p:css('--p'),m:css('--muted'),g:css('--grid'),bg:css('--plot'),line:css('--line'),fa:css('--fa'),ft:css('--ft')});
+const K={kB:1.380649e-23,h:6.62607015e-34,c:299792458,e:1.602176634e-19,u:1.66053906660e-27,me:9.1093837015e-31,muB:9.2740100783e-24,mu0:1.25663706212e-6,NA:6.02214076e23,R:8.314462618};K.hb=K.h/2/Math.PI;
+const Z32=2.6123753486854883,Z52=1.3414872572509171,Z12=-1.4603545088095868,Zm12=-0.20788622497735457,Zm32=-0.025485201889833036,Zm52=0.008516928777551,Z3=1.2020569031595942;
+function niceStep(r){const p=Math.pow(10,Math.floor(Math.log10(r)));const f=r/p;return (f<1.5?1:f<3?2:f<7?5:10)*p}
+function tk(v){const a=Math.abs(v);if(v===0)return'0';if(a>=1e4||a<1e-3)return v.toExponential(0);return String(+v.toPrecision(4))}
+/* number for read-outs: plain, or a×10^n (typo.js draws the exponent) */
+function F(v,d){d=d||3;if(v===undefined||v===null||isNaN(v))return'—';if(!isFinite(v))return'∞';const a=Math.abs(v);if(v===0)return'0';if(a>=1e5||a<1e-3){const e=Math.floor(Math.log10(a));let m=v/Math.pow(10,e);m=+m.toPrecision(d);return(m===1?'':m===-1?'−':String(m).replace('-','−')+'×')+'10^'+e}return String(+v.toPrecision(d)).replace('-','−')}
+function Plot(id,o){const cv=$(id),c=cv.getContext('2d'),W=cv.width,H=cv.height,L=o.left||96,R=24,T=44,B=66;const P={c,W,H,o,L,R,T,B};
+ P.axes=function(x0,x1,y0,y1){const C=Cs();P.C=C;if(P.clipped){c.restore();P.clipped=false}Object.assign(P,{x0,x1,y0,y1});
+  c.clearRect(0,0,W,H);c.fillStyle=C.bg;c.fillRect(0,0,W,H);const lx=o.xlog,ly=o.ylog,f=(v,l)=>l?Math.log10(Math.max(v,1e-300)):v;
+  P.X=x=>L+(f(x,lx)-f(x0,lx))/(f(x1,lx)-f(x0,lx))*(W-L-R);P.Y=y=>H-B-(f(y,ly)-f(y0,ly))/(f(y1,ly)-f(y0,ly))*(H-B-T);
+  c.font='21px Calibri,Arial,sans-serif';c.lineWidth=1;
+  const ticks=(a,b,log)=>{const t=[];if(log){for(let e=Math.ceil(Math.log10(a)-1e-9);e<=Math.log10(b)+1e-9;e++)t.push(Math.pow(10,e));return t.length>7?t.filter((v,i)=>i%2==0):t}const s=niceStep((b-a)/6);for(let v=Math.ceil(a/s-1e-9)*s;v<=b+s*1e-6;v+=s)t.push(Math.abs(v)<s*1e-9?0:v);return t};
+  const lab=(v,log)=>log?'10^'+Math.round(Math.log10(v)):tk(v);
+  ticks(x0,x1,lx).forEach(v=>{const X=P.X(v);c.strokeStyle=C.g;c.beginPath();c.moveTo(X,T);c.lineTo(X,H-B);c.stroke();c.fillStyle=C.m;c.textAlign='center';c.fillText(lab(v,lx),X,H-B+26)});
+  ticks(y0,y1,ly).forEach(v=>{const Y=P.Y(v);c.strokeStyle=C.g;c.beginPath();c.moveTo(L,Y);c.lineTo(W-R,Y);c.stroke();c.fillStyle=C.m;c.textAlign='right';c.fillText(lab(v,ly),L-8,Y+7)});
+  c.strokeStyle=C.ink;c.lineWidth=1.5;c.beginPath();c.moveTo(L,T);c.lineTo(L,H-B);c.lineTo(W-R,H-B);c.stroke();
+  if(!ly&&y0<0&&y1>0){c.strokeStyle=C.m;c.beginPath();c.moveTo(L,P.Y(0));c.lineTo(W-R,P.Y(0));c.stroke()}
+  c.fillStyle=C.ink;c.textAlign='center';c.fillText(o.xlab||'',L+(W-L-R)/2,H-8);
+  c.save();c.translate(20,T+(H-B-T)/2);c.rotate(-Math.PI/2);c.fillText(o.ylab||'',0,0);c.restore();
+  if(o.title){c.textAlign='left';c.font='bold 21px Calibri,Arial,sans-serif';c.fillText(o.title,L,28);c.font='21px Calibri,Arial,sans-serif'}
+  c.save();c.beginPath();c.rect(L,T,W-L-R,H-B-T);c.clip();P.clipped=true;return P};
+ P.line=function(xs,ys,col,w,dash){c.strokeStyle=col;c.lineWidth=w||3;c.setLineDash(dash||[]);c.beginPath();let s=false;
+  for(let i=0;i<xs.length;i++){const y=ys[i],x=xs[i];if(!isFinite(y)||!isFinite(x)||(o.ylog&&y<=0)||(o.xlog&&x<=0)){s=false;continue}const X=P.X(x),Y=Math.max(-1e5,Math.min(1e5,P.Y(y)));s?c.lineTo(X,Y):c.moveTo(X,Y);s=true}c.stroke();c.setLineDash([]);return P};
+ P.fill=function(xs,ys,base,col){c.fillStyle=col;c.beginPath();c.moveTo(P.X(xs[0]),P.Y(base));for(let i=0;i<xs.length;i++)c.lineTo(P.X(xs[i]),P.Y(ys[i]));c.lineTo(P.X(xs[xs.length-1]),P.Y(base));c.closePath();c.fill();return P};
+ P.dots=function(xs,ys,col,r){c.fillStyle=col;r=r||4;for(let i=0;i<xs.length;i++){if(!isFinite(ys[i]))continue;c.beginPath();c.arc(P.X(xs[i]),P.Y(ys[i]),r,0,7);c.fill()}return P};
+ P.vline=function(x,col,dash,w){c.strokeStyle=col;c.lineWidth=w||2;c.setLineDash(dash===undefined?[7,6]:dash);c.beginPath();c.moveTo(P.X(x),T);c.lineTo(P.X(x),H-B);c.stroke();c.setLineDash([]);return P};
+ P.hline=function(y,col,dash,w){c.strokeStyle=col;c.lineWidth=w||2;c.setLineDash(dash===undefined?[7,6]:dash);c.beginPath();c.moveTo(L,P.Y(y));c.lineTo(W-R,P.Y(y));c.stroke();c.setLineDash([]);return P};
+ P.bars=function(xs,ys,w,col,base){c.fillStyle=col;const b0=base===undefined?(o.ylog?P.y0:0):base;for(let i=0;i<xs.length;i++){if(!isFinite(ys[i]))continue;const a=P.X(xs[i]-w/2),b=P.X(xs[i]+w/2);c.fillRect(a,P.Y(ys[i]),Math.max(1,b-a),P.Y(b0)-P.Y(ys[i]))}return P};
+ P.text=function(t,x,y,col,al){c.fillStyle=col||P.C.ink;c.textAlign=al||'left';c.fillText(t,P.X(x),P.Y(y));return P};
+ P.legend=function(items,pos){if(P.clipped){c.restore();P.clipped=false}c.font='20px Calibri,Arial,sans-serif';const w=Math.max(...items.map(it=>c.measureText(it[0]).width))+62,h=items.length*26+12;
+  const x=pos==='left'?L+12:W-R-w-10,y=T+8;c.fillStyle=P.C.bg;c.globalAlpha=.88;c.fillRect(x,y,w,h);c.globalAlpha=1;c.strokeStyle=P.C.line;c.lineWidth=1;c.strokeRect(x,y,w,h);
+  items.forEach((it,i)=>{const yy=y+22+i*26;c.strokeStyle=it[1];c.fillStyle=it[1];if(it[3]==='bar'){c.fillRect(x+10,yy-12,34,14)}else if(it[3]==='dot'){c.beginPath();c.arc(x+27,yy-5,6,0,7);c.fill()}else{c.lineWidth=3.5;c.setLineDash(it[2]||[]);c.beginPath();c.moveTo(x+10,yy-5);c.lineTo(x+44,yy-5);c.stroke();c.setLineDash([])}
+   c.fillStyle=P.C.ink;c.textAlign='left';c.fillText(it[0],x+52,yy)});return P};
+ P.image=function(f,nx,ny){const a=P.X(P.x0),b=P.X(P.x1),c0=P.Y(P.y1),d=P.Y(P.y0);const oc=document.createElement('canvas');oc.width=nx;oc.height=ny;const g=oc.getContext('2d'),im=g.createImageData(nx,ny);
+  for(let j=0;j<ny;j++){const y=P.y1-(j+0.5)/ny*(P.y1-P.y0);for(let i=0;i<nx;i++){const x=P.x0+(i+0.5)/nx*(P.x1-P.x0),v=f(x,y),k=4*(j*nx+i);im.data[k]=v[0];im.data[k+1]=v[1];im.data[k+2]=v[2];im.data[k+3]=v[3]===undefined?255:v[3]}}
+  g.putImageData(im,0,0);c.imageSmoothingEnabled=true;c.drawImage(oc,a,c0,b-a,d-c0);return P};
+ P.arrow=function(x,y,dx,dy,col,w){const X0=P.X(x),Y0=P.Y(y),X1=P.X(x+dx),Y1=P.Y(y+dy),L=Math.hypot(X1-X0,Y1-Y0);if(L<2)return P;c.strokeStyle=col;c.fillStyle=col;c.lineWidth=w||2;c.beginPath();c.moveTo(X0,Y0);c.lineTo(X1,Y1);c.stroke();
+  const a=Math.atan2(Y1-Y0,X1-X0),h=Math.min(12,L*0.45);c.beginPath();c.moveTo(X1,Y1);c.lineTo(X1-h*Math.cos(a-0.4),Y1-h*Math.sin(a-0.4));c.lineTo(X1-h*Math.cos(a+0.4),Y1-h*Math.sin(a+0.4));c.closePath();c.fill();return P};
+ P.circle=function(x,y,r,col,w,dash){c.strokeStyle=col;c.lineWidth=w||2;c.setLineDash(dash||[]);c.beginPath();for(let k=0;k<=200;k++){const t=2*Math.PI*k/200,X=P.X(x+r*Math.cos(t)),Y=P.Y(y+r*Math.sin(t));k?c.lineTo(X,Y):c.moveTo(X,Y)}c.stroke();c.setLineDash([]);return P};
+ return P}
+function lin(a,b,n){const r=new Array(n);for(let i=0;i<n;i++)r[i]=a+(b-a)*i/(n-1);return r}
+function logsp(a,b,n){return lin(Math.log10(a),Math.log10(b),n).map(v=>Math.pow(10,v))}
+function simp(f,a,b,n){n=n||400;if(n%2)n++;const h=(b-a)/n;let s=f(a)+f(b);for(let i=1;i<n;i++)s+=(i%2?4:2)*f(a+i*h);return s*h/3}
+function lgam(x){const g=7,p=[0.99999999999980993,676.5203681218851,-1259.1392167224028,771.32342877765313,-176.61502916214059,12.507343278686905,-0.13857109526572012,9.9843695780195716e-6,1.5056327351493116e-7];
+ if(x<0.5)return Math.log(Math.PI/Math.abs(Math.sin(Math.PI*x)))-lgam(1-x);x-=1;let a=p[0];const t=x+g+0.5;for(let i=1;i<9;i++)a+=p[i]/(x+i);return 0.5*Math.log(2*Math.PI)+(x+0.5)*Math.log(t)-t+Math.log(a)}
+function bisect(f,a,b,n){let fa=f(a);for(let i=0;i<(n||100);i++){const m=(a+b)/2,fm=f(m);if((fm>0)===(fa>0)){a=m;fa=fm}else b=m}return (a+b)/2}
+let _seed=1;function srand(s){_seed=s>>>0||1}function rnd(){_seed^=_seed<<13;_seed>>>=0;_seed^=_seed>>>17;_seed^=_seed<<5;_seed>>>=0;return (_seed+0.5)/4294967296}
+function gauss(){return Math.sqrt(-2*Math.log(rnd()))*Math.cos(2*Math.PI*rnd())}
+function hist(v,a,b,n){const h=new Array(n).fill(0),w=(b-a)/n;v.forEach(x=>{const k=Math.floor((x-a)/w);if(k>=0&&k<n)h[k]++});const c=lin(a+w/2,b-w/2,n);return{c,h,w}}
+function setv(id,t){const e=$(id);if(e)e.textContent=t}
+function bind(ids,f){ids.forEach(id=>{const e=$(id);if(e){e.addEventListener('input',f);if(e.tagName==='SELECT')e.addEventListener('change',f)}})}
+const LABS={};let active='t1';const ready={};
+function show(k){document.querySelectorAll('.tabs button').forEach(b=>b.setAttribute('aria-selected',b.dataset.t===k));document.querySelectorAll('.lab').forEach(s=>s.classList.toggle('on',s.id===k));active=k;if(LABS[k]){try{LABS[k]()}catch(e){console.error(e)}}}
+function initTabs(){document.querySelectorAll('.tabs button').forEach(b=>b.addEventListener('click',()=>show(b.dataset.t)));
+ try{matchMedia('(prefers-color-scheme: dark)').addEventListener('change',()=>show(active))}catch(e){}show('t1')}
+
+function hex2rgb(h){h=h.replace('#','');if(h.length===3)h=h.split('').map(x=>x+x).join('');return[parseInt(h.slice(0,2),16),parseInt(h.slice(2,4),16),parseInt(h.slice(4,6),16)]}
+function mixc(a,b,t){return[a[0]+(b[0]-a[0])*t,a[1]+(b[1]-a[1])*t,a[2]+(b[2]-a[2])*t]}
+function hsl(h,s,l){h=((h%1)+1)%1;const q=l<.5?l*(1+s):l+s-l*s,p=2*l-q,f=t=>{t=((t%1)+1)%1;return t<1/6?p+(q-p)*6*t:t<.5?q:t<2/3?p+(q-p)*(2/3-t)*6:p};return[255*f(h+1/3),255*f(h),255*f(h-1/3)]}
+/* complex numbers as [re, im] */
+const cx={add:(a,b)=>[a[0]+b[0],a[1]+b[1]],sub:(a,b)=>[a[0]-b[0],a[1]-b[1]],mul:(a,b)=>[a[0]*b[0]-a[1]*b[1],a[0]*b[1]+a[1]*b[0]],
+ div:(a,b)=>{const d=b[0]*b[0]+b[1]*b[1];return[(a[0]*b[0]+a[1]*b[1])/d,(a[1]*b[0]-a[0]*b[1])/d]},exp:a=>{const e=Math.exp(a[0]);return[e*Math.cos(a[1]),e*Math.sin(a[1])]},
+ abs:a=>Math.hypot(a[0],a[1]),arg:a=>Math.atan2(a[1],a[0]),log:a=>[Math.log(Math.hypot(a[0],a[1])),Math.atan2(a[1],a[0])],
+ sin:a=>[Math.sin(a[0])*Math.cosh(a[1]),Math.cos(a[0])*Math.sinh(a[1])],cos:a=>[Math.cos(a[0])*Math.cosh(a[1]),-Math.sin(a[0])*Math.sinh(a[1])],sc:(a,s)=>[a[0]*s,a[1]*s]};
+function cfmt(z,d){d=d||4;const re=F(z[0],d),im=F(Math.abs(z[1]),d);return re+(z[1]<0?' − ':' + ')+im+' i'}
+/* in-place radix-2 FFT on Float64Arrays re, im (length 2^k); inv = true for the inverse (scaled) */
+function fft(re,im,inv){const n=re.length;for(let i=1,j=0;i<n;i++){let b=n>>1;for(;j&b;b>>=1)j^=b;j^=b;if(i<j){[re[i],re[j]]=[re[j],re[i]];[im[i],im[j]]=[im[j],im[i]]}}
+ for(let len=2;len<=n;len<<=1){const a=(inv?2:-2)*Math.PI/len,wr=Math.cos(a),wi=Math.sin(a);for(let i=0;i<n;i+=len){let ur=1,ui=0;for(let k=0;k<len/2;k++){const p=i+k,q=p+len/2,tr=re[q]*ur-im[q]*ui,ti=re[q]*ui+im[q]*ur;re[q]=re[p]-tr;im[q]=im[p]-ti;re[p]+=tr;im[p]+=ti;const t=ur*wr-ui*wi;ui=ur*wi+ui*wr;ur=t}}}
+ if(inv)for(let i=0;i<n;i++){re[i]/=n;im[i]/=n}}
+/* symmetric tridiagonal eigenproblem (diagonal d, off-diagonal e): lowest K eigenvalues by Sturm bisection, vectors by inverse iteration */
+function triEig(d,e,K){const n=d.length;let lo=Infinity,hi=-Infinity;for(let i=0;i<n;i++){const r=(i>0?Math.abs(e[i-1]):0)+(i<n-1?Math.abs(e[i]):0);lo=Math.min(lo,d[i]-r);hi=Math.max(hi,d[i]+r)}
+ const cnt=x=>{let c=0,q=d[0]-x;if(q<0)c++;for(let i=1;i<n;i++){q=d[i]-x-e[i-1]*e[i-1]/(q===0?1e-300:q);if(q<0)c++}return c};
+ const vals=[],vecs=[];for(let k=0;k<K;k++){let a=lo,b=hi;for(let it=0;it<100;it++){const m=(a+b)/2;if(cnt(m)>k)b=m;else a=m}vals.push((a+b)/2)}
+ vals.forEach(lam=>{const s=lam+1e-10*(Math.abs(lam)+1);let v=new Float64Array(n).fill(1);for(let it=0;it<3;it++){const cc=new Float64Array(n),dd=new Float64Array(n),x=new Float64Array(n);
+   let bb=d[0]-s;cc[0]=(n>1?e[0]:0)/bb;dd[0]=v[0]/bb;for(let i=1;i<n;i++){bb=d[i]-s-e[i-1]*cc[i-1];if(bb===0)bb=1e-300;cc[i]=i<n-1?e[i]/bb:0;dd[i]=(v[i]-e[i-1]*dd[i-1])/bb}
+   x[n-1]=dd[n-1];for(let i=n-2;i>=0;i--)x[i]=dd[i]-cc[i]*x[i+1];let nm=0;for(let i=0;i<n;i++)nm+=x[i]*x[i];nm=Math.sqrt(nm);for(let i=0;i<n;i++)v[i]=x[i]/nm}vecs.push(v)});return{vals,vecs}}
+/* full symmetric eigenproblem (small matrices), cyclic Jacobi; returns sorted values and column vectors */
+function jacobiEig(A0){const n=A0.length,A=A0.map(r=>r.slice()),V=A0.map((r,i)=>r.map((_,j)=>i===j?1:0));for(let sw=0;sw<60;sw++){let off=0;for(let p=0;p<n;p++)for(let q=p+1;q<n;q++)off+=A[p][q]*A[p][q];if(off<1e-22)break;
+ for(let p=0;p<n;p++)for(let q=p+1;q<n;q++){if(Math.abs(A[p][q])<1e-300)continue;const th=(A[q][q]-A[p][p])/(2*A[p][q]),t=Math.sign(th||1)/(Math.abs(th)+Math.sqrt(th*th+1)),c=1/Math.sqrt(t*t+1),s=t*c;
+  for(let k=0;k<n;k++){const akp=A[k][p],akq=A[k][q];A[k][p]=c*akp-s*akq;A[k][q]=s*akp+c*akq}for(let k=0;k<n;k++){const apk=A[p][k],aqk=A[q][k];A[p][k]=c*apk-s*aqk;A[q][k]=s*apk+c*aqk}
+  for(let k=0;k<n;k++){const vkp=V[k][p],vkq=V[k][q];V[k][p]=c*vkp-s*vkq;V[k][q]=s*vkp+c*vkq}}}
+ const idx=[...Array(n).keys()].sort((a,b)=>A[a][a]-A[b][b]);return{vals:idx.map(i=>A[i][i]),vecs:idx.map(i=>V.map(r=>r[i]))}}
+
+function sbj(L,x){/* spherical Bessel j_0..j_L by downward recurrence (Miller), stable for all x > 0 */const out=new Array(L+1).fill(0);if(x<1e-8){out[0]=1;return out}const N=Math.max(L,Math.ceil(x))+30;let jp=0,j=1e-30;const tmp=new Array(N+2).fill(0);tmp[N+1]=0;tmp[N]=1e-30;
+ for(let l=N;l>0;l--){tmp[l-1]=(2*l+1)/x*tmp[l]-tmp[l+1];if(Math.abs(tmp[l-1])>1e200){for(let k=l-1;k<=N+1;k++)tmp[k]*=1e-200}}const s=Math.sin(x)/x/tmp[0];for(let l=0;l<=L;l++)out[l]=tmp[l]*s;return out}
+function sby(L,x){const out=new Array(L+1).fill(0);out[0]=-Math.cos(x)/x;if(L>0)out[1]=-Math.cos(x)/(x*x)-Math.sin(x)/x;for(let l=1;l<L;l++)out[l+1]=(2*l+1)/x*out[l]-out[l-1];return out}
+function legP(l,x){if(l===0)return 1;let p0=1,p1=x;for(let k=1;k<l;k++){const p2=((2*k+1)*x*p1-k*p0)/(k+1);p0=p1;p1=p2}return p1}
+/* ---------- 1. The hydrogen atom and the two-particle problem ---------- */
+(function(){
+const P1=Plot('c1a',{xlab:'r / a₀',ylab:'P(r) = r²|R_nl|²  (per a₀)',title:'Radial probability: finite-difference solution against the analytic function'});
+const P2=Plot('c1b',{xlab:'n',ylab:'energy  (eV)',title:'Energy levels: numerical eigenvalues against −μZ²/(2n²) Hartree'});
+const SYS={H:[1/(1+1/1836.15267),1,'hydrogen'],D:[1/(1+1/3670.48),1,'deuterium'],Ps:[0.5,1,'positronium'],mu:[206.768/(1+206.768/1836.15),1,'muonic hydrogen'],He:[1/(1+1/7294.3),2,'He⁺']};
+const Ha=27.211386;
+function lag(n,a,x){if(n===0)return 1;let l0=1,l1=1+a-x;for(let k=1;k<n;k++){const l2=((2*k+1+a-x)*l1-(k+a)*l0)/(k+1);l0=l1;l1=l2}return l1}
+function draw(){const C=Cs(),s=SYS[$('s1').value],mu=s[0],Z=s[1],l=+$('i1l').value;let n=+$('i1n').value;if(n<=l){n=l+1;$('i1n').value=n}setv('o1n',n);setv('o1l',l);
+ /* solve in scaled units ρ = μZ r (energies E = μZ² ε, ε in Hartree) */const rmax=Math.max(40,6*n*n+20),N=3000,h=rmax/(N+1),rs=lin(h,rmax-h,N);const d=new Float64Array(N),e=new Float64Array(N-1).fill(-0.5/(h*h));
+ for(let i=0;i<N;i++)d[i]=1/(h*h)+l*(l+1)/(2*rs[i]*rs[i])-1/rs[i];const R=triEig(d,e,Math.min(6,7-l));const k=n-l-1,u=Array.from(R.vecs[k]);let nm=0;u.forEach(v=>nm+=v*v*h);const sg=Math.sign(u[Math.floor(N*0.02)]||1);
+ const P=u.map(v=>v*v/nm),an=rs.map(r=>{const x=2*r/n,f=Math.pow(x,l)*Math.exp(-x/2)*lag(n-l-1,2*l+1,x);return r*r*f*f});let na=0;an.forEach(v=>na+=v*h);
+ const sc=1/(mu*Z),xs=rs.map(r=>r*sc),xmax=Math.min(rmax,(2.5*n*n+5*n+10))*sc;P1.axes(0,xmax,0,Math.max(...P)/sc*1.15).line(xs,an.map(v=>v/na/sc),C.a,3.5).dots(xs.filter((_,i)=>i%Math.max(1,Math.floor(N*(xmax/sc/rmax)/60))==0),P.filter((_,i)=>i%Math.max(1,Math.floor(N*(xmax/sc/rmax)/60))==0).map(v=>v/sc),C.ink,4)
+  .legend([['analytic  r²R_nl²',C.a],['finite differences',C.ink,null,'dot']]);
+ let rm=0;P.forEach((v,i)=>rm+=v*rs[i]*h);
+ const ns=R.vals.map((_,i)=>i+l+1),En=R.vals.map(v=>v*mu*Z*Z*Ha),Ea=ns.map(q=>-mu*Z*Z*Ha/(2*q*q));P2.axes(0.5,ns[ns.length-1]+0.5,Math.min(...Ea)*1.15,0).dots(ns,En,C.a,8).line(ns,Ea,C.t,2,[6,5]).dots(ns,Ea,C.t,4).legend([['finite differences',C.a,null,'dot'],['−μZ²/(2n²) Ha',C.t,[6,5]]],'left');
+ setv('r1a',F(mu,6)+' mₑ');setv('r1b',F(En[k],6)+'  /  '+F(Ea[k],6)+' eV');setv('r1c',F(rm*sc,5)+'  /  '+F((3*n*n-l*(l+1))/(2*mu*Z),5)+' a₀');setv('r1d',(n-l-1));window.CHECK1={E:En[k],Ea:Ea[k],r:rm*sc,ra:(3*n*n-l*(l+1))/(2*mu*Z)}}
+bind(['s1','i1n','i1l'],draw);LABS.t1=draw;})();
+
+/* ---------- 2. The free particle in spherical coordinates ---------- */
+(function(){
+const P1=Plot('c2a',{xlab:'kr',ylab:'Re e^{ikz}',title:'Plane wave e^{ikr cos θ} rebuilt from partial waves  Σ (2l+1) iˡ j_l(kr) P_l(cos θ)'});
+const P2=Plot('c2b',{xlab:'kr',ylab:'j_l(kr)',title:'Free radial functions: spherical Bessel functions'});
+function draw(){const C=Cs(),th=+$('i2t').value*Math.PI/180,L=+$('i2L').value;setv('o2t',$('i2t').value+'°');setv('o2L',L);
+ const xs=lin(0.01,30,700),ex=xs.map(x=>Math.cos(x*Math.cos(th))),ps=xs.map(x=>{const j=sbj(L,x);let s=0;for(let l=0;l<=L;l++){const il=[1,0,-1,0][l%4];/* Re(iˡ) */s+=(2*l+1)*il*j[l]*legP(l,Math.cos(th))}return s});
+ P1.axes(0,30,-2,2).line(xs,ex,C.a,3.5).line(xs,ps,C.t,2.5,[8,5]).vline(L,C.r,[3,4]).legend([['exact cos(kr cos θ)',C.a],['partial waves l ≤ '+L,C.t,[8,5]],['kr ≈ l_max',C.r,[3,4]]]);
+ const cols=[C.a,C.t,C.p,C.r,C.ink];P2.axes(0,30,-0.35,1.05);for(let l=0;l<5;l++)P2.line(xs,xs.map(x=>sbj(l,x)[l]),cols[l],2.5);P2.legend([0,1,2,3,4].map(l=>['j_'+l,cols[l]]));
+ let kok=0;for(let i=0;i<xs.length;i++){if(Math.abs(ex[i]-ps[i])<0.01)kok=xs[i];else break}
+ setv('r2a',F(kok,4));setv('r2b','≈ l_max: partial wave l reaches r only if kr ≳ l');setv('r2c',F(sbj(0,3)[0],6)+'  /  '+F(Math.sin(3)/3,6));window.CHECK2={j0:sbj(0,3)[0],ex:Math.sin(3)/3,j3:sbj(3,2)[3]}}
+bind(['i2t','i2L'],draw);LABS.t2=draw;})();
+
+/* ---------- 3. A charged particle in a magnetic field: Landau levels ---------- */
+(function(){
+const P1=Plot('c3a',{xlab:'magnetic field  B  (T)',ylab:'energy  (meV)',title:'Landau levels E = (n + ½)ħω_c of a 2D electron gas, with the Fermi energy'});
+const P2=Plot('c3b',{xlab:'magnetic field  B  (T)',ylab:'filling factor  ν',title:'Filling factor ν = n h/(eB): levels empty one by one'});
+const hbar=1.054571817e-34,e=1.602176634e-19,me=9.1093837015e-31,h=6.62607015e-34;
+function draw(){const C=Cs(),ms=+$('i3m').value,n2=Math.pow(10,+$('i3n').value),B=+$('i3B').value;setv('o3m',F(ms,3)+' mₑ');setv('o3n',F(n2,3)+' m⁻²');setv('o3B',F(B,3)+' T');
+ const m=ms*me,wc=b=>e*b/m,Bs=lin(0.05,12,500);const EF0=Math.PI*hbar*hbar*n2/m;/* zero-field Fermi energy (spin degenerate) */
+ /* Fermi energy at finite B (T = 0): fill levels of degeneracy 2eB/h per area (spin degenerate) */const EF=b=>{const g=2*e*b/h;let left=n2,k=0;while(left>g){left-=g;k++}return(k+0.5)*hbar*wc(b)};
+ const top=Math.max(EF0*2.2,hbar*wc(12)*0.6)/e*1e3;P1.axes(0,12,0,top);for(let k=0;k<40;k++)P1.line(Bs,Bs.map(b=>(k+0.5)*hbar*wc(b)/e*1e3),C.a,1.6);P1.line(Bs,Bs.map(b=>EF(b)/e*1e3),C.r,3).hline(EF0/e*1e3,C.t,[6,5]).vline(B,C.m,[3,4])
+  .legend([['Landau levels',C.a],['Fermi energy (T = 0)',C.r],['zero-field E_F',C.t,[6,5]]],'left');
+ const nu=Bs.map(b=>n2*h/(e*b));P2.axes(0,12,0,Math.min(20,Math.max(...nu.slice(20))*1.1)).line(Bs,nu,C.a,3).vline(B,C.m,[3,4]);for(let k=1;k<=10;k++)P2.hline(2*k,C.g,[2,4],1);P2.legend([['ν = nh/(eB)',C.a]]);
+ setv('r3a',F(hbar*wc(B)/e*1e3,4)+' meV');setv('r3b',F(e*B/h,4)+' m⁻² per level per spin');setv('r3c',F(n2*h/(e*B),4));setv('r3d',F(Math.sqrt(hbar/(e*B))*1e9,4)+' nm');setv('r3e',F(EF0/e*1e3,4)+' meV');window.CHECK3={nu:n2*h/(e*B)}}
+bind(['i3m','i3n','i3B'],draw);LABS.t3=draw;})();
+
+initTabs();
+})();
+</script><script>(function(){document.documentElement.classList.add("vl-solo");function s(){try{parent.postMessage({__vlh:Math.ceil(document.body.getBoundingClientRect().height+24),id:"f2"},"*")}catch(e){}}addEventListener("load",s);addEventListener("click",function(){setTimeout(s,50);setTimeout(s,400)},true);if(window.ResizeObserver)new ResizeObserver(s).observe(document.body||document.documentElement);setInterval(s,1200);s();})()</script><script src="/assets/report.js" defer></script>
+</body></html>
