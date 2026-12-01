@@ -181,6 +181,19 @@ footer .wrap{padding-top:18px;padding-bottom:24px;font-size:13px;color:var(--mut
 <script>
 const UNITS = ['الكهربية والمغناطيسية','الفيزياء الحديثة','الميكانيكا الكلاسيكية (1)','تطبيقات المعادلات التفاضلية للفيزياء','الميكانيكا الكلاسيكية (2)','فيزياء الحالة الصلبة (1)','الفيزياء الرياضية (1)','فيزياء الكم (1)','الإلكترونيات','الفيزياء الإحصائية','النظرية الكهرومغناطيسية','الفيزياء الرياضية (2)','فيزياء الحالة الصلبة (2)','الفيزياء النووية','الفيزياء الإشعاعية','فيزياء الكم (2)'];
 const LABS = [
+{"c":"Advanced Radiation Physics (ماجستير)","n":1,"t":"Chapter 1: Review of Radiation Sources and Radiation Interactions","u":"rp/1.html","d":"2026-12-01","x":"2 محاكيات تفاعلية · Radioactive decay chains and equilibrium · Attenuation of gamma rays"},
+{"c":"Advanced Radiation Physics (ماجستير)","n":2,"t":"Chapter 2: General Properties of Radiation Detectors","u":"rp/2.html","d":"2026-12-01","x":"2 محاكيات تفاعلية · Counting statistics · Dead time"},
+{"c":"Advanced Radiation Physics (ماجستير)","n":3,"t":"Chapter 3: Ionization Chambers","u":"rp/3.html","d":"2026-12-01","x":"2 محاكيات تفاعلية · Saturation curve and recombination · Pulse shape and the Frisch grid"},
+{"c":"Advanced Radiation Physics (ماجستير)","n":4,"t":"Chapter 4: Proportional Counters","u":"rp/4.html","d":"2026-12-01","x":"2 محاكيات تفاعلية · Gas multiplication · Pulse shape and energy resolution"},
+{"c":"Advanced Radiation Physics (ماجستير)","n":5,"t":"Chapter 5: Geiger–Mueller Counters","u":"rp/5.html","d":"2026-12-01","x":"2 محاكيات تفاعلية · The counting plateau · Dead time by the two-source method"},
+{"c":"Advanced Radiation Physics (ماجستير)","n":6,"t":"Chapter 6: Scintillation Detector Principles","u":"rp/6.html","d":"2026-12-01","x":"2 محاكيات تفاعلية · Light output and decay time · Detection efficiency: geometry and absorption"},
+{"c":"Advanced Radiation Physics (ماجستير)","n":7,"t":"Chapter 7: Photomultiplier Tubes and Photodiodes","u":"rp/7.html","d":"2026-12-01","x":"2 محاكيات تفاعلية · PMT gain and the single-photoelectron spectrum · Resolution: PMT against photodiodes"},
+{"c":"Advanced Radiation Physics (ماجستير)","n":8,"t":"Chapter 8: Radiation Spectroscopy with Scintillators","u":"rp/8.html","d":"2026-12-01","x":"2 محاكيات تفاعلية · A gamma-ray spectrum from a NaI(Tl) detector · Compton scattering: the Klein–Nishina continuum"},
+{"c":"Advanced Radiation Physics (ماجستير)","n":9,"t":"Chapter 9: Semiconductor Diode Detectors","u":"rp/9.html","d":"2026-12-01","x":"2 محاكيات تفاعلية · Depletion depth and capacitance · Alpha-particle spectroscopy"},
+{"c":"Advanced Radiation Physics (ماجستير)","n":10,"t":"Chapter 10: Germanium Gamma-Ray Detectors","u":"rp/10.html","d":"2026-12-01","x":"2 محاكيات تفاعلية · HPGe against NaI(Tl): the ¹⁵²Eu spectrum · Why germanium must be cooled"},
+{"c":"Advanced Radiation Physics (ماجستير)","n":11,"t":"Chapter 11: Slow and Fast Neutron Detection Methods","u":"rp/11.html","d":"2026-12-01","x":"2 محاكيات تفاعلية · Slow neutrons: 1/v absorbers and gas counters · Fast neutrons: moderation by elastic scattering"},
+{"c":"Advanced Radiation Physics (ماجستير)","n":12,"t":"Chapter 12: Pulse Processing, Shaping, Linear and Logic Pulse Functions","u":"rp/12.html","d":"2026-12-01","x":"2 محاكيات تفاعلية · CR–RC shaping and noise · Pulse pile-up"},
+{"c":"Advanced Radiation Physics (ماجستير)","n":13,"t":"Chapter 13: Detection Shielding","u":"rp/13.html","d":"2026-12-01","x":"2 محاكيات تفاعلية · Shielding a gamma source · Time, distance and shielding"},
 {"c":"Thin Films (ماجستير)","n":1,"t":"Chapter 1: The Nature of Thin Films","u":"tf/1.html","d":"2026-12-01","x":"2 محاكيات تفاعلية · Interference colours of a thin film · Preparing a film from solution: spin coating"},
 {"c":"Thin Films (ماجستير)","n":2,"t":"Chapter 2: Vacuum-Based Deposition Techniques","u":"tf/2.html","d":"2026-12-01","x":"2 محاكيات تفاعلية · Thermal evaporation: rate and uniformity · Why vacuum: mean free path and contamination"},
 {"c":"Thin Films (ماجستير)","n":3,"t":"Chapter 3: Oxide, Inorganic and Organic Thin Films","u":"tf/3.html","d":"2026-12-01","x":"3 محاكيات تفاعلية · Oxide films: thermal oxidation of silicon · Inorganic films: transparent conducting oxides · Organic films: self-assembled monolayers"},
@@ -252,6 +265,7 @@ PLANREF["Computational Physics (ماجستير)"]={k:"Computational Physics (م�
 PLANREF["Advanced Solid State Physics (ماجستير)"]={k:"Advanced Solid State Physics (ماجستير)",name:"Advanced Solid State Physics",col:"#14201A",en:true};
 PLANREF["Superconductivity (ماجستير)"]={k:"Superconductivity (ماجستير)",name:"Superconductivity",col:"#151026",en:true};
 PLANREF["Thin Films (ماجستير)"]={k:"Thin Films (ماجستير)",name:"Thin Films",col:"#121A24",en:true};
+PLANREF["Advanced Radiation Physics (ماجستير)"]={k:"Advanced Radiation Physics (ماجستير)",name:"Advanced Radiation Physics",col:"#101820",en:true};
 Object.assign(byKey, PLANREF);
 
 const $ = s => document.querySelector(s);
@@ -261,7 +275,7 @@ const norm = s => String(s).toLowerCase()
   .replace(/[أإآ]/g,'ا').replace(/ى/g,'ي').replace(/ة/g,'ه');
 
 /* stats: all computed from the data; NEXP (simulated experiments = tabs in all lab pages) is written by tools/update_counts.py */
-const NEXP = 1004;
+const NEXP = 1030;
 const NCRS = new Set([...COURSES.map(c=>c.k),...LABS.map(l=>l.c)]).size, NPRAC = COURSES.reduce((s,c)=>s+c.lab,0);
 $('#tagline').textContent = 'أكثر من '+Math.floor(NEXP/100)*100+' تجربة تفاعلية في '+LABS.length+' معملًا عبر '+NCRS+' مقررًا، من الفيزياء العامة إلى الماجستير. جرّبها بيدك من أي جهاز.';
 $('#stats').innerHTML =
@@ -397,7 +411,7 @@ const PLAN = [
   {lv:"m2", ms:true, k:"Advanced Solid State Physics (ماجستير)", name:"Advanced Solid State Physics", code:"203628-3", href:"assp/index.html", col:"#14201A", acc:"#7BD389"},
   {lv:"m2", ms:true, k:"Superconductivity (ماجستير)", name:"Superconductivity", code:"203655-3", href:"sc/index.html", col:"#151026", acc:"#F9A03F"},
   {lv:"m2", ms:true, k:"Thin Films (ماجستير)", name:"Thin Films", code:"203629-3", href:"tf/index.html", col:"#121A24", acc:"#F6AD55"},
-  {lv:"m2", ms:true, k:"Advanced Radiation Physics (ماجستير)", name:"Advanced Radiation Physics", code:"203630-3"},
+  {lv:"m2", ms:true, k:"Advanced Radiation Physics (ماجستير)", name:"Advanced Radiation Physics", code:"203630-3", href:"rp/index.html", col:"#101820", acc:"#FF9F1C"},
   {lv:"m2", ms:true, k:"Reactor Physics (ماجستير)", name:"Reactor Physics", code:"203627-3"},
   {lv:"m2", ms:true, k:"Particle Physics (ماجستير)", name:"Particle Physics", code:"203676-3"}
 ];
