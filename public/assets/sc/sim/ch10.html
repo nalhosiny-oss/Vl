@@ -68,8 +68,8 @@ html.vl-solo #vlFS,html.vl-solo #vlLaunch{display:none!important}
 <script id="vlGAcfg">window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments)}gtag("js",new Date());(function(){var t=(document.title||"lab").trim(),solo=!!window.__vlSolo;gtag("config","G-7Z27Z6GK0C",{page_title:"Lab: "+t,page_location:location.href.split("#")[0],cookie_flags:"SameSite=None;Secure"});document.addEventListener("click",function(e){var b=e.target&&e.target.closest&&e.target.closest("button,[role=tab]");if(b)gtag("event","lab_click",{lab:t,control:(b.textContent||"").trim().slice(0,40)})},true);})();</script>
 </head><body>
 <header class="top"><small>SUPERCONDUCTIVITY 203655-3 · CHAPTER 10</small><h1>Interactive lab · Unconventional Superconductors</h1><p>Heavy-fermion superconductors · metal-oxide superconductors · organic superconductors · magnesium diboride · iron pnictides.</p></header>
-<div class="wrap"><nav class="tabs" role="tablist" aria-label="Simulators"><button role="tab" aria-selected="true" data-t="t1">1. Magnesium diboride: two gaps</button><button role="tab" aria-selected="false" data-t="t2">2. Gap symmetry: s-wave, anisotropic and d-wave</button></nav>
-<section class="lab on" id="t1" role="tabpanel"><div class="plots"><canvas id="c1a" width="1000" height="360" aria-label="Two gaps"></canvas><canvas id="c1b" width="1000" height="380" aria-label="Specific heat"></canvas></div><div class="ctrl"><div class="eq">α model: Δ<sub>i</sub>(T) = (α<sub>i</sub>/1.764) Δ<sub>BCS</sub>(T) ,  α<sub>i</sub> = Δ<sub>i</sub>(0)/k<sub>B</sub>T<sub>c</sub><br>C = (1 − w)C<sub>σ</sub> + w C<sub>π</sub></div><label><span>σ-band gap ratio α<sub>σ</sub></span> <b id="o1s"></b></label><input type="range" id="i1s" min="1.2" max="2.8" step="0.01" value="2.1" aria-label="σ-band gap ratio ασ"><label><span>π-band gap ratio α<sub>π</sub></span> <b id="o1p"></b></label><input type="range" id="i1p" min="0.3" max="1.8" step="0.01" value="0.8" aria-label="π-band gap ratio απ"><label><span>π-band weight w</span> <b id="o1w"></b></label><input type="range" id="i1w" min="0" max="1" step="0.01" value="0.55" aria-label="π-band weight w"><details class="py"><summary>Python code for this simulator</summary><pre id="py1"></pre></details><div class="ro"><div><span>gaps at T = 0</span><b id="r1a">—</b></div><div><span>2Δ/k<sub>B</sub>T<sub>c</sub></span><b id="r1b">—</b></div><div><span>jump ΔC/γT<sub>c</sub></span><b id="r1c">—</b></div><div><span>measured</span><b id="r1d">—</b></div></div><div class="ar">في <bdi dir="ltr">MgB₂</bdi> نطاقان مختلفان من الإلكترونات لكل منهما فجوة، كبيرة في نطاق σ وصغيرة في نطاق π، وتنغلقان عند درجة الحرارة الحرجة نفسها. وتظهر الفجوة الصغيرة كتحدّب في الحرارة النوعية عند درجات الحرارة المنخفضة.</div><div class="task"><b>Try:</b> (1) Set w = 0: do you recover a one-gap curve? (2) Where does the π gap show up in C/γT? (3) Why is the jump smaller than 1.43?</div></div></section><section class="lab" id="t2" role="tabpanel"><div class="plots"><canvas id="c2a" width="1000" height="460" aria-label="Gap on the Fermi surface"></canvas><canvas id="c2b" width="1000" height="360" aria-label="Density of states"></canvas></div><div class="ctrl"><div class="eq">s: Δ(φ) = Δ ,  anisotropic s: Δ(1 + a cos 4φ)/(1 + a) ,  d: Δ cos 2φ<br>N<sub>s</sub>(E) = ⟨Re E/√(E² − Δ(φ)²)⟩<sub>φ</sub></div><label for="s2"><span>Symmetry</span></label><select id="s2"><option value="d" selected>d-wave (cuprates)</option><option value="s">s-wave (conventional)</option><option value="a">anisotropic s-wave</option></select><label><span>Anisotropy a</span> <b id="o2a"></b></label><input type="range" id="i2a" min="0" max="0.9" step="0.01" value="0.5" aria-label="Anisotropy a"><label><span>Broadening Γ</span> <b id="o2G"></b></label><input type="range" id="i2G" min="0.001" max="0.1" step="0.001" value="0.01" aria-label="Broadening Γ"><details class="py"><summary>Python code for this simulator</summary><pre id="py2"></pre></details><div class="ro"><div><span>smallest gap</span><b id="r2a">—</b></div><div><span>low-energy DOS</span><b id="r2b">—</b></div><div><span>shape</span><b id="r2c">—</b></div><div><span>examples</span><b id="r2d">—</b></div></div><div class="ar">لا تكون الفجوة دائمًا متساوية في كل الاتجاهات. ففي الموجة d تتغير إشارتها وتنعدم في اتجاهات معينة (عقد)، فتبقى حالات منخفضة الطاقة وتتغير القوانين الحرارية من أسية إلى قوى. وهذا ما نجده في أكاسيد النحاس وبعض موصلات الفرميونات الثقيلة.</div><div class="task"><b>Try:</b> (1) Compare the DOS of s- and d-wave near E = 0. (2) In the anisotropic case, where is the gap smallest? (3) How does a node change the low-T specific heat?</div></div></section></div>
+<div class="wrap"><nav class="tabs" role="tablist" aria-label="Simulators"><button role="tab" aria-selected="true" data-t="t1">1. Heavy-fermion, metal-oxide, organic and iron-based superconductors</button><button role="tab" aria-selected="false" data-t="t2">2. Magnesium diboride: two gaps</button><button role="tab" aria-selected="false" data-t="t3">3. Gap symmetry: s-wave, anisotropic and d-wave</button></nav>
+<section class="lab on" id="t1" role="tabpanel"><div class="plots"><canvas id="c1a" width="1000" height="380" aria-label="T_c against year"></canvas><canvas id="c1b" width="1000" height="330" aria-label="Sommerfeld coefficient"></canvas></div><div class="ctrl"><div class="eq">heavy fermions: m* ≈ 100–1000 m<sub>e</sub> ,  γ = π²k<sub>B</sub>²N(E<sub>F</sub>)/3 ∝ m*<br>cuprates: CuO₂ planes, d-wave ;  organics: quasi-1D and 2D molecular salts ;  iron based: FeAs or FeSe layers, s±</div><label for="s1"><span>Family</span></label><select id="s1"><option value="all" selected>all families</option><option value="hf">heavy fermion</option><option value="cu">metal oxide (cuprate)</option><option value="org">organic</option><option value="mg">MgB₂</option><option value="fe">iron based</option><option value="conv">conventional metals and alloys</option></select><details class="py"><summary>Python code for this simulator</summary><pre id="py1"></pre></details><div class="ro"><div><span>family</span><b id="r1a">—</b></div><div><span>highest T<sub>c</sub></span><b id="r1b">—</b></div><div><span>effective mass</span><b id="r1c">—</b></div><div><span>pairing</span><b id="r1d">—</b></div></div><div class="ar">تضم الموصلات غير التقليدية مركبات الفرميونات الثقيلة التي تبلغ فيها الكتلة الفعالة للإلكترونات مئات أضعاف كتلتها الحرة، والأكاسيد النحاسية ذات درجات الحرارة الحرجة العالية، والموصلات العضوية، ومركبات الحديد المكتشفة عام 2008. وفي معظمها لا يكفي تبادل الفونونات لتفسير الازدواج.</div><div class="task"><b>Try:</b> (1) Which family first passed 77 K? (2) Why is γ so large in heavy-fermion compounds? (3) Compare the highest T<sub>c</sub> of the iron-based and cuprate families.</div></div></section><section class="lab" id="t2" role="tabpanel"><div class="plots"><canvas id="c2a" width="1000" height="360" aria-label="Two gaps"></canvas><canvas id="c2b" width="1000" height="380" aria-label="Specific heat"></canvas></div><div class="ctrl"><div class="eq">α model: Δ<sub>i</sub>(T) = (α<sub>i</sub>/1.764) Δ<sub>BCS</sub>(T) ,  α<sub>i</sub> = Δ<sub>i</sub>(0)/k<sub>B</sub>T<sub>c</sub><br>C = (1 − w)C<sub>σ</sub> + w C<sub>π</sub></div><label><span>σ-band gap ratio α<sub>σ</sub></span> <b id="o2s"></b></label><input type="range" id="i2s" min="1.2" max="2.8" step="0.01" value="2.1" aria-label="σ-band gap ratio ασ"><label><span>π-band gap ratio α<sub>π</sub></span> <b id="o2p"></b></label><input type="range" id="i2p" min="0.3" max="1.8" step="0.01" value="0.8" aria-label="π-band gap ratio απ"><label><span>π-band weight w</span> <b id="o2w"></b></label><input type="range" id="i2w" min="0" max="1" step="0.01" value="0.55" aria-label="π-band weight w"><details class="py"><summary>Python code for this simulator</summary><pre id="py2"></pre></details><div class="ro"><div><span>gaps at T = 0</span><b id="r2a">—</b></div><div><span>2Δ/k<sub>B</sub>T<sub>c</sub></span><b id="r2b">—</b></div><div><span>jump ΔC/γT<sub>c</sub></span><b id="r2c">—</b></div><div><span>measured</span><b id="r2d">—</b></div></div><div class="ar">في <bdi dir="ltr">MgB₂</bdi> نطاقان مختلفان من الإلكترونات لكل منهما فجوة، كبيرة في نطاق σ وصغيرة في نطاق π، وتنغلقان عند درجة الحرارة الحرجة نفسها. وتظهر الفجوة الصغيرة كتحدّب في الحرارة النوعية عند درجات الحرارة المنخفضة.</div><div class="task"><b>Try:</b> (1) Set w = 0: do you recover a one-gap curve? (2) Where does the π gap show up in C/γT? (3) Why is the jump smaller than 1.43?</div></div></section><section class="lab" id="t3" role="tabpanel"><div class="plots"><canvas id="c3a" width="1000" height="460" aria-label="Gap on the Fermi surface"></canvas><canvas id="c3b" width="1000" height="360" aria-label="Density of states"></canvas></div><div class="ctrl"><div class="eq">s: Δ(φ) = Δ ,  anisotropic s: Δ(1 + a cos 4φ)/(1 + a) ,  d: Δ cos 2φ<br>N<sub>s</sub>(E) = ⟨Re E/√(E² − Δ(φ)²)⟩<sub>φ</sub></div><label for="s3"><span>Symmetry</span></label><select id="s3"><option value="d" selected>d-wave (cuprates)</option><option value="s">s-wave (conventional)</option><option value="a">anisotropic s-wave</option></select><label><span>Anisotropy a</span> <b id="o3a"></b></label><input type="range" id="i3a" min="0" max="0.9" step="0.01" value="0.5" aria-label="Anisotropy a"><label><span>Broadening Γ</span> <b id="o3G"></b></label><input type="range" id="i3G" min="0.001" max="0.1" step="0.001" value="0.01" aria-label="Broadening Γ"><details class="py"><summary>Python code for this simulator</summary><pre id="py3"></pre></details><div class="ro"><div><span>smallest gap</span><b id="r3a">—</b></div><div><span>low-energy DOS</span><b id="r3b">—</b></div><div><span>shape</span><b id="r3c">—</b></div><div><span>examples</span><b id="r3d">—</b></div></div><div class="ar">لا تكون الفجوة دائمًا متساوية في كل الاتجاهات. ففي الموجة d تتغير إشارتها وتنعدم في اتجاهات معينة (عقد)، فتبقى حالات منخفضة الطاقة وتتغير القوانين الحرارية من أسية إلى قوى. وهذا ما نجده في أكاسيد النحاس وبعض موصلات الفرميونات الثقيلة.</div><div class="task"><b>Try:</b> (1) Compare the DOS of s- and d-wave near E = 0. (2) In the anisotropic case, where is the gap smallest? (3) How does a node change the low-T specific heat?</div></div></section></div>
 <footer>Built with AI under the supervision of Prof. Najm Al-Hosiny · Physics Department, Taif University</footer>
 <script>
 (function(){
@@ -167,19 +167,44 @@ function bcsGap(t){if(t>=1)return 0;if(t<0.02)return D0;const I=d=>{let s=0;cons
 /* entropy per γT_c of one band with gap Δ (units T_c): S/γ = (6/π²) ∫₀^∞ dξ [ln(1+e^{−x}) + x/(e^x+1)], x = E/T */
 function bcsS(t,d){if(t<=0)return 0;const n=600,X=Math.sqrt(Math.pow(40*t,2)+0);let s=0;for(let i=0;i<n;i++){const xi=(i+0.5)*X/n,x=Math.sqrt(xi*xi+d*d)/t;s+=Math.log1p(Math.exp(-x))+x/(Math.exp(x)+1)}return 6/(Math.PI*Math.PI)*s*X/n}
 
-/* ---------- 1. Magnesium diboride: two gaps (α model) ---------- */
+/* ---------- 1. Heavy-fermion, metal-oxide, organic and iron-based superconductors ---------- */
 (function(){
-const P1=Plot('c1a',{xlab:'temperature  T  (K)',ylab:'gap  Δ  (meV)',title:'MgB₂: σ-band and π-band gaps closing at the same T_c'});
-const P2=Plot('c1b',{xlab:'temperature  T / T_c',ylab:'C_e / γT',title:'Electronic specific heat: two-gap α model against single-gap BCS'});
+const P1=Plot('c1a',{ylog:true,xlab:'year of discovery',ylab:'T_c  (K)',title:'Families of superconductors: T_c against year of discovery (ambient pressure unless noted)'});
+const P2=Plot('c1b',{ylog:true,xlab:'material',ylab:'Sommerfeld coefficient γ  (mJ mol⁻¹ K⁻²)',title:'Heavy fermions: γ is 100–1000 times that of ordinary metals (approximate values)'});
+const FAM={conv:'conventional metals and alloys',hf:'heavy fermion',cu:'metal oxide (cuprate)',org:'organic',mg:'MgB₂',fe:'iron based'};
+const D=[['Hg',1911,4.15,'conv'],['Pb',1913,7.2,'conv'],['Nb',1930,9.25,'conv'],['NbN',1941,16,'conv'],['Nb₃Sn',1954,18.3,'conv'],['Nb₃Ge',1973,23.2,'conv'],
+ ['CeCu₂Si₂',1979,0.6,'hf'],['UBe₁₃',1983,0.9,'hf'],['UPt₃',1984,0.5,'hf'],['CeCoIn₅',2001,2.3,'hf'],['PuCoGa₅',2002,18.5,'hf'],
+ ['(TMTSF)₂PF₆ (pressure)',1980,0.9,'org'],['κ-(BEDT-TTF)₂Cu[N(CN)₂]Br',1990,11.6,'org'],
+ ['(La,Ba)₂CuO₄',1986,35,'cu'],['YBa₂Cu₃O₇',1987,93,'cu'],['Bi-2223',1988,110,'cu'],['Tl-2223',1988,125,'cu'],['Hg-1223',1993,133,'cu'],
+ ['MgB₂',2001,39,'mg'],['LaFeAsO₁₋ₓFₓ',2008,26,'fe'],['SmFeAsO₁₋ₓFₓ',2008,55,'fe'],['(Ba,K)Fe₂As₂',2008,38,'fe'],['FeSe',2008,8,'fe']];
+const G=[['Al',1.35,'conv'],['Pb',3.0,'conv'],['Nb',7.8,'conv'],['UPt₃',430,'hf'],['CeCoIn₅',290,'hf'],['CeCu₂Si₂',1000,'hf'],['UBe₁₃',1100,'hf']];
+function draw(){const C=Cs(),fam=$('s1').value,col={conv:C.m,hf:C.r,cu:C.a,org:C.t,mg:C.p,fe:'#D4A017'};
+ P1.axes(1905,2015,0.3,1e4).hline(77,C.m,[4,4],1).text('77 K (liquid nitrogen)',1948,85,C.m);D.forEach(d=>{const on=fam==='all'||d[3]===fam;P1.dots([d[1]],[d[2]],on?col[d[3]]:C.line,on?8:5);if(on&&fam!=='all')P1.text(d[0],d[1]+1,d[2]*1.15,C.ink)});
+ P1.legend(Object.keys(FAM).map(k=>[FAM[k],col[k],null,'dot']),'left');
+ P2.axes(0.4,G.length+0.6,0.5,3000);G.forEach((g,i)=>P2.bars([i+1],[g[1]],0.6,col[g[2]],0.5).text(g[0],i+1,g[1]*1.3,C.ink,'center'));
+ const sel=D.filter(d=>fam==='all'||d[3]===fam),mx=sel.reduce((a,b)=>b[2]>a[2]?b:a);setv('r1a',fam==='all'?'all families':FAM[fam]);setv('r1b',mx[0]+':  T_c = '+mx[2]+' K ('+mx[1]+')');setv('r1c','heavy fermions: γ ≈ '+F(1000/1.35,3)+' × that of Al  ⇒  m* ≈ 100–1000 mₑ');setv('r1d','unconventional: pairing not (only) by phonons; nodes or sign changes in the gap are common');
+ setv('py1',`families = {
+${Object.keys(FAM).map(k=>'    "'+FAM[k]+'": ['+D.filter(d=>d[3]===k).map(d=>'("'+d[0].replace(/"/g,'')+'", '+d[1]+', '+d[2]+')').join(', ')+'],').join('\n')}
+}
+for fam, mats in families.items():
+    best = max(mats, key=lambda m: m[2])
+    print(f"{fam:32s} highest Tc: {best[0]} {best[2]} K ({best[1]})")`);
+ window.CHECK1={n:sel.length,mx:mx[2]}}
+bind(['s1'],draw);LABS.t1=draw;})();
+
+/* ---------- 2. Magnesium diboride: two gaps (α model) ---------- */
+(function(){
+const P1=Plot('c2a',{xlab:'temperature  T  (K)',ylab:'gap  Δ  (meV)',title:'MgB₂: σ-band and π-band gaps closing at the same T_c'});
+const P2=Plot('c2b',{xlab:'temperature  T / T_c',ylab:'C_e / γT',title:'Electronic specific heat: two-gap α model against single-gap BCS'});
 const Tc=39,kTc=Tc*0.08617333;/* meV */
 let base=null;function tab(){if(base)return base;const ts=lin(0.05,1.2,116);base={ts,g:ts.map(bcsGap)};return base}
 function Cband(al){const B=tab(),S=B.ts.map((t,i)=>bcsS(t,B.g[i]*al/1.7639));return B.ts.map((t,i)=>{if(t<=1.0001)return i>0?(S[i]-S[i-1])/(B.ts[i]-B.ts[i-1]):NaN;return 1})}
-function draw(){const C=Cs(),as=+$('i1s').value,ap=+$('i1p').value,w=+$('i1w').value;setv('o1s',F(as,3));setv('o1p',F(ap,3));setv('o1w',F(w,3));
+function draw(){const C=Cs(),as=+$('i2s').value,ap=+$('i2p').value,w=+$('i2w').value;setv('o2s',F(as,3));setv('o2p',F(ap,3));setv('o2w',F(w,3));
  const B=tab(),Ts=B.ts.map(t=>t*Tc);P1.axes(0,45,0,Math.max(as,ap)*kTc*1.15).line(Ts.filter(T=>T<=Tc),B.g.filter((_,i)=>B.ts[i]<=1).map(g=>g*as/1.7639*kTc),C.a,3).line(Ts.filter(T=>T<=Tc),B.g.filter((_,i)=>B.ts[i]<=1).map(g=>g*ap/1.7639*kTc),C.t,3).legend([['Δ_σ(0) = '+F(as*kTc,3)+' meV',C.a],['Δ_π(0) = '+F(ap*kTc,3)+' meV',C.t]],'right');
  const cs=Cband(as),cp=Cband(ap),cb=Cband(1.7639),tot=cs.map((v,i)=>(1-w)*v+w*cp[i]);const ok=B.ts.map((_,i)=>isFinite(tot[i]));const X=B.ts.filter((_,i)=>ok[i]);
  P2.axes(0,1.2,0,3).line(X.filter(x=>x<=1.0001),tot.filter((_,i)=>ok[i]).filter((_,i)=>X[i]<=1.0001),C.a,3.5).line(X.filter(x=>x<=1.0001),cb.filter((_,i)=>ok[i]).filter((_,i)=>X[i]<=1.0001),C.m,2,[6,5]).line(X.filter(x=>x<=1.0001),cp.filter((_,i)=>ok[i]).filter((_,i)=>X[i]<=1.0001).map(v=>w*v),C.t,2,[3,4]).line([1,1.2],[1,1],C.a,3.5).legend([['two-gap total',C.a],['single BCS gap',C.m,[6,5]],['π-band part (shoulder at low T)',C.t,[3,4]]],'left');
- const i1=B.ts.findIndex(t=>t>0.9999);setv('r1a',F(as*kTc,3)+'  /  '+F(ap*kTc,3)+' meV');setv('r1b',F(2*as,3)+'  /  '+F(2*ap,3)+'  (BCS 3.53)');setv('r1c',F(tot[i1]-1,3)+'  (single gap '+F(cb[i1]-1,3)+')');setv('r1d','measured: Δ_σ ≈ 7.1 meV, Δ_π ≈ 2.7 meV, T_c = 39 K');
- setv('py1',`import numpy as np
+ const i1=B.ts.findIndex(t=>t>0.9999);setv('r2a',F(as*kTc,3)+'  /  '+F(ap*kTc,3)+' meV');setv('r2b',F(2*as,3)+'  /  '+F(2*ap,3)+'  (BCS 3.53)');setv('r2c',F(tot[i1]-1,3)+'  (single gap '+F(cb[i1]-1,3)+')');setv('r2d','measured: Δ_σ ≈ 7.1 meV, Δ_π ≈ 2.7 meV, T_c = 39 K');
+ setv('py2',`import numpy as np
 from scipy.optimize import brentq
 from scipy.integrate import quad
 
@@ -196,22 +221,22 @@ def S(t, alpha):                              # entropy of one band, alpha model
 a_s, a_p, w = ${as}, ${ap}, ${w}            # gap ratios and pi-band weight
 C_over_T = lambda t, h=1e-3: ((1 - w)*(S(t+h, a_s) - S(t-h, a_s)) + w*(S(t+h, a_p) - S(t-h, a_p)))/(2*h)
 print("Delta_sigma, Delta_pi (meV):", a_s*${kTc.toFixed(3)}, a_p*${kTc.toFixed(3)}, "  C/gT at 0.3 Tc:", C_over_T(0.3))`);
- window.CHECK1={jump:tot[i1]-1,jb:cb[i1]-1}}
-bind(['i1s','i1p','i1w'],draw);LABS.t1=draw;})();
+ window.CHECK2={jump:tot[i1]-1,jb:cb[i1]-1}}
+bind(['i2s','i2p','i2w'],draw);LABS.t2=draw;})();
 
-/* ---------- 2. Gap symmetry: s-wave, anisotropic and d-wave ---------- */
+/* ---------- 3. Gap symmetry: s-wave, anisotropic and d-wave ---------- */
 (function(){
-const P1=Plot('c2a',{xlab:'Δₓ',ylab:'Δ_y',title:'Gap on the Fermi surface Δ(φ): colour shows the sign'});
-const P2=Plot('c2b',{xlab:'energy  E / Δ_max',ylab:'N_s(E) / N(0)',title:'Density of states at T = 0, averaged over the Fermi surface'});
+const P1=Plot('c3a',{xlab:'Δₓ',ylab:'Δ_y',title:'Gap on the Fermi surface Δ(φ): colour shows the sign'});
+const P2=Plot('c3b',{xlab:'energy  E / Δ_max',ylab:'N_s(E) / N(0)',title:'Density of states at T = 0, averaged over the Fermi surface'});
 const gp=(sym,a,ph)=>sym==='s'?1:sym==='d'?Math.cos(2*ph):(1+a*Math.cos(4*ph))/(1+a);
-function draw(){const C=Cs(),sym=$('s2').value,a=+$('i2a').value,G=+$('i2G').value;setv('o2a',F(a,3));setv('o2G',F(G,3));
+function draw(){const C=Cs(),sym=$('s3').value,a=+$('i3a').value,G=+$('i3G').value;setv('o3a',F(a,3));setv('o3G',F(G,3));
  const ph=lin(0,2*Math.PI,721),r=ph.map(p=>gp(sym,a,p)),ar=(P1.H-110)/906;P1.axes(-1.3/ar,1.3/ar,-1.3,1.3).circle(0,0,1,C.m,1,[3,4]);
  for(let i=1;i<ph.length;i++){const c=r[i]>=0?C.a:C.r;P1.line([Math.abs(r[i-1])*Math.cos(ph[i-1]),Math.abs(r[i])*Math.cos(ph[i])],[Math.abs(r[i-1])*Math.sin(ph[i-1]),Math.abs(r[i])*Math.sin(ph[i])],c,3.5)}P1.legend([['Δ > 0',C.a],['Δ < 0',C.r],['Fermi surface (reference)',C.m,[3,4]]],'left');
  const es=lin(0,2.5,500),phs=Array.from({length:180},(_,k)=>(k+0.5)*Math.PI/90),N=es.map(E=>{let s=0;phs.forEach(p=>{const d=gp(sym,a,p),z2r=E*E-G*G-d*d,z2i=2*E*G,rr=Math.hypot(z2r,z2i),sr=Math.sqrt((rr+z2r)/2),si=Math.sqrt(Math.max(0,(rr-z2r)/2)),den=sr*sr+si*si;s+=(E*sr+G*si)/den});return s/phs.length});
  P2.axes(0,2.5,0,Math.min(Math.max(...N)*1.05,6)).line(es,N.map(v=>Math.min(v,6)),C.a,3).hline(1,C.m,[4,4]).legend([['N_s(E)',C.a],['normal state',C.m,[4,4]]],'right');
  const lo=N[Math.round(0.1/2.5*499)];const dmin=Math.min(...r.map(Math.abs));
- setv('r2a',F(dmin,3)+' Δ_max'+(dmin<1e-3?'  (nodes)':''));setv('r2b',F(lo,3)+'  at E = 0.1 Δ_max');setv('r2c',sym==='d'?'V-shaped: N(E) ∝ E (line nodes) → C ∝ T², λ(T) linear':sym==='a'?'gap minimum '+F(dmin,3)+': fully gapped but anisotropic':'U-shaped: no states below Δ');setv('r2d',sym==='d'?'cuprates (d_{x²−y²}), also CeCoIn₅':sym==='a'?'many conventional and some pnictide materials':'Al, Nb, Pb (conventional BCS)');
- setv('py2',`import numpy as np
+ setv('r3a',F(dmin,3)+' Δ_max'+(dmin<1e-3?'  (nodes)':''));setv('r3b',F(lo,3)+'  at E = 0.1 Δ_max');setv('r3c',sym==='d'?'V-shaped: N(E) ∝ E (line nodes) → C ∝ T², λ(T) linear':sym==='a'?'gap minimum '+F(dmin,3)+': fully gapped but anisotropic':'U-shaped: no states below Δ');setv('r3d',sym==='d'?'cuprates (d_{x²−y²}), also CeCoIn₅':sym==='a'?'many conventional and some pnictide materials':'Al, Nb, Pb (conventional BCS)');
+ setv('py3',`import numpy as np
 
 sym, a, G = "${sym}", ${a}, ${G}
 def gap(phi):
@@ -223,8 +248,9 @@ phi = (np.arange(180) + 0.5)*np.pi/90
 E = np.linspace(0, 2.5, 501)[:, None] + 1j*G
 N = np.mean(np.real(E/np.sqrt(E**2 - gap(phi)**2)), axis=1)
 print(N[20], N[200])                 # E = 0.1 and 1.0`);
- window.CHECK2={lo,dmin}}
-bind(['s2','i2a','i2G'],draw);LABS.t2=draw;})();
+ window.CHECK3={lo,dmin}}
+bind(['s3','i3a','i3G'],draw);LABS.t3=draw;})();
+
 
 initTabs();
 })();

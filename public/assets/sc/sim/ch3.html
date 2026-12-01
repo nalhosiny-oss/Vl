@@ -68,8 +68,8 @@ html.vl-solo #vlFS,html.vl-solo #vlLaunch{display:none!important}
 <script id="vlGAcfg">window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments)}gtag("js",new Date());(function(){var t=(document.title||"lab").trim(),solo=!!window.__vlSolo;gtag("config","G-7Z27Z6GK0C",{page_title:"Lab: "+t,page_location:location.href.split("#")[0],cookie_flags:"SameSite=None;Secure"});document.addEventListener("click",function(e){var b=e.target&&e.target.closest&&e.target.closest("button,[role=tab]");if(b)gtag("event","lab_click",{lab:t,control:(b.textContent||"").trim().slice(0,40)})},true);})();</script>
 </head><body>
 <header class="top"><small>SUPERCONDUCTIVITY 203655-3 · CHAPTER 3</small><h1>Interactive lab · The Phenomenon of Superconductivity</h1><p>Zero resistance · persistent currents · transition temperature T<sub>c</sub> · isotope effect · perfect diamagnetism and the Meissner effect · penetration depth · critical field.</p></header>
-<div class="wrap"><nav class="tabs" role="tablist" aria-label="Simulators"><button role="tab" aria-selected="true" data-t="t1">1. Meissner effect and penetration depth</button><button role="tab" aria-selected="false" data-t="t2">2. Critical field and the isotope effect</button></nav>
-<section class="lab on" id="t1" role="tabpanel"><div class="plots"><canvas id="c1a" width="1000" height="380" aria-label="Field across a slab"></canvas><canvas id="c1b" width="1000" height="340" aria-label="Penetration depth against T"></canvas></div><div class="ctrl"><div class="eq">London: ∇²B = B/λ² ,  λ = √(m/μ₀n<sub>s</sub>e²)<br>slab: B(x) = B<sub>a</sub> cosh(x/λ)/cosh(d/2λ)</div><label><span>Slab thickness d (units λ(0))</span> <b id="o1d"></b></label><input type="range" id="i1d" min="0.2" max="30" step="0.1" value="8" aria-label="Slab thickness d (units λ(0))"><label><span>Temperature T/T<sub>c</sub></span> <b id="o1t"></b></label><input type="range" id="i1t" min="0" max="0.99" step="0.01" value="0.5" aria-label="Temperature T/Tc"><details class="py"><summary>Python code for this simulator</summary><pre id="py1"></pre></details><div class="ro"><div><span>λ(T)</span><b id="r1a">—</b></div><div><span>B at the centre</span><b id="r1b">—</b></div><div><span>average ⟨B⟩/B<sub>a</sub></span><b id="r1c">—</b></div><div><span>behaviour</span><b id="r1d">—</b></div></div><div class="ar">الموصل الفائق ليس مجرد موصل مثالي، فهو يطرد المجال المغناطيسي من داخله (أثر مايسنر). يخترق المجال مسافة قصيرة فقط تسمى عمق الاختراق <bdi dir="ltr">λ</bdi>، وتزداد هذه المسافة مع اقتراب درجة الحرارة من الحرجة.</div><div class="task"><b>Try:</b> (1) For d = 10λ, how much field reaches the centre? (2) Make the slab thin: is it still a perfect diamagnet? (3) What happens to λ as T → T<sub>c</sub>?</div></div></section><section class="lab" id="t2" role="tabpanel"><div class="plots"><canvas id="c2a" width="1000" height="380" aria-label="Phase diagram H–T"></canvas><canvas id="c2b" width="1000" height="340" aria-label="Isotope effect"></canvas></div><div class="ctrl"><div class="eq">H<sub>c</sub>(T) = H<sub>c</sub>(0)[1 − (T/T<sub>c</sub>)²]<br>T<sub>c</sub> ∝ M<sup>−α</sup> ,  BCS: α = ½</div><label for="s2"><span>Metal</span></label><select id="s2"><option value="Pb" selected>lead</option><option value="Hg">mercury</option><option value="Sn">tin</option><option value="Al">aluminium</option></select><label><span>Temperature T (K)</span> <b id="o2T"></b></label><input type="range" id="i2T" min="0" max="8" step="0.01" value="2" aria-label="Temperature T (K)"><label><span>Applied field μ₀H (mT)</span> <b id="o2H"></b></label><input type="range" id="i2H" min="0" max="90" step="0.1" value="20" aria-label="Applied field μ₀H (mT)"><details class="py"><summary>Python code for this simulator</summary><pre id="py2"></pre></details><div class="ro"><div><span>μ₀H<sub>c</sub>(T)</span><b id="r2a">—</b></div><div><span>state</span><b id="r2b">—</b></div><div><span>T<sub>c</sub> in this field</span><b id="r2c">—</b></div><div><span>isotope exponent α</span><b id="r2d">—</b></div></div><div class="ar">يُهدم الموصل الفائق إذا تجاوز المجال المغناطيسي قيمة حرجة تقل مع ارتفاع درجة الحرارة. ويبين أثر النظير أن درجة الحرارة الحرجة تقل كلما زادت كتلة النظير، وهذا دليل على دور اهتزازات الشبكة (الفونونات) في الموصلية الفائقة.</div><div class="task"><b>Try:</b> (1) Find the field that destroys superconductivity in Pb at 4.2 K. (2) Is the point superconducting or normal? (3) Read α from the slope.</div></div></section></div>
+<div class="wrap"><nav class="tabs" role="tablist" aria-label="Simulators"><button role="tab" aria-selected="true" data-t="t1">1. Zero resistance and persistent currents</button><button role="tab" aria-selected="false" data-t="t2">2. Meissner effect and penetration depth</button><button role="tab" aria-selected="false" data-t="t3">3. Critical field and the isotope effect</button></nav>
+<section class="lab on" id="t1" role="tabpanel"><div class="plots"><canvas id="c1a" width="1000" height="350" aria-label="Decay of the current"></canvas><canvas id="c1b" width="1000" height="350" aria-label="Bound on the resistivity"></canvas></div><div class="ctrl"><div class="eq">L dI/dt + RI = 0  ⇒  I = I₀ e<sup>−Rt/L</sup> ,  ring: L = μ₀a[ln(8a/r) − 2]<br>no change δI/I in time t  ⇒  R < (δI/I) L/t ,  ρ = RA/ℓ</div><label><span>Ring radius a (cm)</span> <b id="o1a"></b></label><input type="range" id="i1a" min="1" max="20" step="0.5" value="5" aria-label="Ring radius a (cm)"><label><span>Wire radius r (mm)</span> <b id="o1r"></b></label><input type="range" id="i1r" min="0.1" max="2" step="0.05" value="0.5" aria-label="Wire radius r (mm)"><label><span>Normal-metal resistivity (log₁₀ ρ, Ω m)</span> <b id="o1p"></b></label><input type="range" id="i1p" min="-11" max="-7" step="0.1" value="-9.8" aria-label="Normal-metal resistivity (log₁₀ ρ, Ω m)"><label><span>Relative resolution δI/I (log₁₀)</span> <b id="o1d"></b></label><input type="range" id="i1d" min="-7" max="-2" step="0.1" value="-5" aria-label="Relative resolution δI/I (log₁₀)"><details class="py"><summary>Python code for this simulator</summary><pre id="py1"></pre></details><div class="ro"><div><span>self-inductance</span><b id="r1a">—</b></div><div><span>normal ring</span><b id="r1b">—</b></div><div><span>resistivity bound</span><b id="r1c">—</b></div><div><span>application</span><b id="r1d">—</b></div></div><div class="ar">إذا أُحدث تيار في حلقة فائقة التوصيل استمر سنوات دون أن يتناقص، لأن المقاومة صفر فعلًا وليست صغيرة فقط. أما في حلقة نحاسية فيتلاشى التيار خلال أجزاء من الثانية. ومن عدم رصد أي تناقص خلال مدة طويلة نحصل على حد أعلى للمقاومية أصغر بنحو خمس عشرة رتبة من مقاومية النحاس.</div><div class="task"><b>Try:</b> (1) How long does the current last in a copper ring at 4 K? (2) What resistivity bound follows from one year with δI/I = 10⁻⁵? (3) Why are MRI magnets run in persistent mode?</div></div></section><section class="lab" id="t2" role="tabpanel"><div class="plots"><canvas id="c2a" width="1000" height="380" aria-label="Field across a slab"></canvas><canvas id="c2b" width="1000" height="340" aria-label="Penetration depth against T"></canvas></div><div class="ctrl"><div class="eq">London: ∇²B = B/λ² ,  λ = √(m/μ₀n<sub>s</sub>e²)<br>slab: B(x) = B<sub>a</sub> cosh(x/λ)/cosh(d/2λ)</div><label><span>Slab thickness d (units λ(0))</span> <b id="o2d"></b></label><input type="range" id="i2d" min="0.2" max="30" step="0.1" value="8" aria-label="Slab thickness d (units λ(0))"><label><span>Temperature T/T<sub>c</sub></span> <b id="o2t"></b></label><input type="range" id="i2t" min="0" max="0.99" step="0.01" value="0.5" aria-label="Temperature T/Tc"><details class="py"><summary>Python code for this simulator</summary><pre id="py2"></pre></details><div class="ro"><div><span>λ(T)</span><b id="r2a">—</b></div><div><span>B at the centre</span><b id="r2b">—</b></div><div><span>average ⟨B⟩/B<sub>a</sub></span><b id="r2c">—</b></div><div><span>behaviour</span><b id="r2d">—</b></div></div><div class="ar">الموصل الفائق ليس مجرد موصل مثالي، فهو يطرد المجال المغناطيسي من داخله (أثر مايسنر). يخترق المجال مسافة قصيرة فقط تسمى عمق الاختراق <bdi dir="ltr">λ</bdi>، وتزداد هذه المسافة مع اقتراب درجة الحرارة من الحرجة.</div><div class="task"><b>Try:</b> (1) For d = 10λ, how much field reaches the centre? (2) Make the slab thin: is it still a perfect diamagnet? (3) What happens to λ as T → T<sub>c</sub>?</div></div></section><section class="lab" id="t3" role="tabpanel"><div class="plots"><canvas id="c3a" width="1000" height="380" aria-label="Phase diagram H–T"></canvas><canvas id="c3b" width="1000" height="340" aria-label="Isotope effect"></canvas></div><div class="ctrl"><div class="eq">H<sub>c</sub>(T) = H<sub>c</sub>(0)[1 − (T/T<sub>c</sub>)²]<br>T<sub>c</sub> ∝ M<sup>−α</sup> ,  BCS: α = ½</div><label for="s3"><span>Metal</span></label><select id="s3"><option value="Pb" selected>lead</option><option value="Hg">mercury</option><option value="Sn">tin</option><option value="Al">aluminium</option></select><label><span>Temperature T (K)</span> <b id="o3T"></b></label><input type="range" id="i3T" min="0" max="8" step="0.01" value="2" aria-label="Temperature T (K)"><label><span>Applied field μ₀H (mT)</span> <b id="o3H"></b></label><input type="range" id="i3H" min="0" max="90" step="0.1" value="20" aria-label="Applied field μ₀H (mT)"><details class="py"><summary>Python code for this simulator</summary><pre id="py3"></pre></details><div class="ro"><div><span>μ₀H<sub>c</sub>(T)</span><b id="r3a">—</b></div><div><span>state</span><b id="r3b">—</b></div><div><span>T<sub>c</sub> in this field</span><b id="r3c">—</b></div><div><span>isotope exponent α</span><b id="r3d">—</b></div></div><div class="ar">يُهدم الموصل الفائق إذا تجاوز المجال المغناطيسي قيمة حرجة تقل مع ارتفاع درجة الحرارة. ويبين أثر النظير أن درجة الحرارة الحرجة تقل كلما زادت كتلة النظير، وهذا دليل على دور اهتزازات الشبكة (الفونونات) في الموصلية الفائقة.</div><div class="task"><b>Try:</b> (1) Find the field that destroys superconductivity in Pb at 4.2 K. (2) Is the point superconducting or normal? (3) Read α from the slope.</div></div></section></div>
 <footer>Built with AI under the supervision of Prof. Najm Al-Hosiny · Physics Department, Taif University</footer>
 <script>
 (function(){
@@ -160,16 +160,39 @@ function jacobiEig(A0){const n=A0.length,A=A0.map(r=>r.slice()),V=A0.map((r,i)=>
  const idx=[...Array(n).keys()].sort((a,b)=>A[a][a]-A[b][b]);return{vals:idx.map(i=>A[i][i]),vecs:idx.map(i=>V.map(r=>r[i]))}}
 
 /* Superconductivity · Chapter 3 · The phenomenon of superconductivity */
-/* ---------- 1. Meissner effect and penetration depth ---------- */
+/* ---------- 1. Zero resistance and persistent currents ---------- */
 (function(){
-const P1=Plot('c1a',{xlab:'position across the slab  x / λ(0)',ylab:'B / B_a',title:'Field inside a superconducting slab: B = B_a cosh(x/λ)/cosh(d/2λ)'});
-const P2=Plot('c1b',{xlab:'temperature  T / T_c',ylab:'λ(T) / λ(0)',title:'Penetration depth λ(T) = λ(0)/√(1 − (T/T_c)⁴)  (two-fluid model)'});
-function draw(){const C=Cs(),d=+$('i1d').value,t=+$('i1t').value;setv('o1d',F(d,3)+' λ(0)');setv('o1t',F(t,3));
+const P1=Plot('c1a',{xlog:true,xlab:'time after the field is removed  t  (s)',ylab:'I(t) / I₀',title:'Current in a ring: I = I₀ exp(−Rt/L)'});
+const P2=Plot('c1b',{xlog:true,ylog:true,xlab:'observation time  t  (days)',ylab:'upper bound on ρ  (Ω m)',title:'No measurable decay over t sets the bound ρ < (δI/I) (L/t)(A/ℓ)'});
+const mu0=4e-7*Math.PI,day=86400;
+function draw(){const C=Cs(),a=+$('i1a').value/100,r=+$('i1r').value/1000,rho=Math.pow(10,+$('i1p').value),dI=Math.pow(10,+$('i1d').value);setv('o1a',F(a*100,3)+' cm');setv('o1r',F(r*1000,3)+' mm');setv('o1p',F(rho,3)+' Ω m');setv('o1d',F(dI,3));
+ const L=mu0*a*(Math.log(8*a/r)-2),len=2*Math.PI*a,A=Math.PI*r*r,R=rho*len/A,tau=L/R,ts=logsp(1e-6,1e9,300);
+ P1.axes(1e-6,1e9,0,1.05).line(ts,ts.map(t=>Math.exp(-t/tau)),C.r,3).hline(1,C.a,[],3).vline(tau,C.m,[3,4]).legend([['normal ring (ρ from the slider)',C.r],['superconducting ring: no decay observed',C.a]],'left');
+ const td=logsp(0.01,1e4,200),bound=t=>dI*L/(t*day)*A/len;P2.axes(0.01,1e4,1e-28,1e-8).line(td,td.map(bound),C.a,3).hline(rho,C.r,[6,5]).hline(3.6e-25,C.t,[3,4]).legend([['bound from this experiment',C.a],['normal metal (slider)',C.r,[6,5]],['Quinn & Ittner (1962): 3.6×10⁻²⁵ Ω m',C.t,[3,4]]],'right');
+ setv('r1a',F(L*1e9,4)+' nH');setv('r1b',F(R,4)+' Ω,  τ = L/R = '+F(tau,4)+' s');setv('r1c',F(bound(365),3)+' Ω m after one year');setv('r1d','a persistent current flows for years without a power supply (MRI magnets)');
+ setv('py1',`import numpy as np
+
+mu0 = 4e-7*np.pi
+a, r = ${a}, ${r}                        # ring radius, wire radius (m)
+rho, dI = ${rho.toExponential(3)}, ${dI.toExponential(3)}    # normal resistivity (Ohm m), relative resolution
+L = mu0*a*(np.log(8*a/r) - 2)            # self-inductance of a thin ring
+R = rho*2*np.pi*a/(np.pi*r**2)
+print("L =", L, "H  R =", R, "Ohm  tau =", L/R, "s")
+t = 365*86400.0                          # one year without measurable decay
+print("rho bound =", dI*L/t*np.pi*r**2/(2*np.pi*a), "Ohm m")`);
+ window.CHECK1={L,R,tau,b:bound(365)}}
+bind(['i1a','i1r','i1p','i1d'],draw);LABS.t1=draw;})();
+
+/* ---------- 2. Meissner effect and penetration depth ---------- */
+(function(){
+const P1=Plot('c2a',{xlab:'position across the slab  x / λ(0)',ylab:'B / B_a',title:'Field inside a superconducting slab: B = B_a cosh(x/λ)/cosh(d/2λ)'});
+const P2=Plot('c2b',{xlab:'temperature  T / T_c',ylab:'λ(T) / λ(0)',title:'Penetration depth λ(T) = λ(0)/√(1 − (T/T_c)⁴)  (two-fluid model)'});
+function draw(){const C=Cs(),d=+$('i2d').value,t=+$('i2t').value;setv('o2d',F(d,3)+' λ(0)');setv('o2t',F(t,3));
  const lam=t<1?1/Math.sqrt(1-Math.pow(t,4)):Infinity,xs=lin(-d/2,d/2,400),B=x=>isFinite(lam)?Math.cosh(x/lam)/Math.cosh(d/(2*lam)):1;
  P1.axes(-d/2-1,d/2+1,0,1.15).fill([-d/2,d/2],[1.15,1.15],0,C.fa).line([-d/2-1,-d/2],[1,1],C.t,3).line([d/2,d/2+1],[1,1],C.t,3).line(xs,xs.map(B),C.t,3).line(xs,xs.map(x=>Math.exp(-(x+d/2)/lam)),C.m,1.5,[4,4]).legend([['B(x)',C.t],['superconductor',C.fa,null,'bar'],['single surface e^{−x/λ}',C.m,[4,4]]],'right');
  const ts=lin(0,0.995,300);P2.axes(0,1,0,6).line(ts,ts.map(x=>1/Math.sqrt(1-Math.pow(x,4))),C.a,3).dots([t],[Math.min(6,lam)],C.r,8);
- const avg=isFinite(lam)?2*lam/d*Math.tanh(d/(2*lam)):1;setv('r1a',F(lam,4)+' λ(0)');setv('r1b',F(B(0),4));setv('r1c',F(avg,4)+'  (M/H = '+F(avg-1,4)+')');setv('r1d',d>10*lam?'thick slab: perfect diamagnet (χ ≈ −1)':'thin slab: field penetrates, χ > −1');
- setv('py1',`import numpy as np
+ const avg=isFinite(lam)?2*lam/d*Math.tanh(d/(2*lam)):1;setv('r2a',F(lam,4)+' λ(0)');setv('r2b',F(B(0),4));setv('r2c',F(avg,4)+'  (M/H = '+F(avg-1,4)+')');setv('r2d',d>10*lam?'thick slab: perfect diamagnet (χ ≈ −1)':'thin slab: field penetrates, χ > −1');
+ setv('py2',`import numpy as np
 
 d, t = ${d}, ${t}                       # slab thickness (units lambda(0)), T/Tc
 lam = 1/np.sqrt(1 - t**4)              # two-fluid lambda(T)/lambda(0)
@@ -177,22 +200,22 @@ x = np.linspace(-d/2, d/2, 401)
 B = np.cosh(x/lam)/np.cosh(d/(2*lam))  # solution of B'' = B/lambda^2
 avg = 2*lam/d*np.tanh(d/(2*lam))       # <B>/B_a
 print(lam, B.min(), avg, "chi =", avg - 1)`);
- window.CHECK1={avg,num:(()=>{let s=0;xs.forEach(x=>s+=B(x));return s/xs.length})()}}
-bind(['i1d','i1t'],draw);LABS.t1=draw;})();
+ window.CHECK2={avg,num:(()=>{let s=0;xs.forEach(x=>s+=B(x));return s/xs.length})()}}
+bind(['i2d','i2t'],draw);LABS.t2=draw;})();
 
-/* ---------- 2. Critical field and the isotope effect ---------- */
+/* ---------- 3. Critical field and the isotope effect ---------- */
 (function(){
-const P1=Plot('c2a',{xlab:'temperature  T  (K)',ylab:'μ₀H_c  (mT)',title:'Critical field H_c(T) = H_c(0)[1 − (T/T_c)²]: the phase boundary'});
-const P2=Plot('c2b',{xlab:'ln M  (isotope mass, u)',ylab:'ln T_c',title:'Isotope effect: T_c ∝ M^{−α} (illustrative values for mercury)'});
+const P1=Plot('c3a',{xlab:'temperature  T  (K)',ylab:'μ₀H_c  (mT)',title:'Critical field H_c(T) = H_c(0)[1 − (T/T_c)²]: the phase boundary'});
+const P2=Plot('c3b',{xlab:'ln M  (isotope mass, u)',ylab:'ln T_c',title:'Isotope effect: T_c ∝ M^{−α} (illustrative values for mercury)'});
 const MT={Pb:{Tc:7.19,H0:80.3,lab:'lead'},Hg:{Tc:4.15,H0:41.1,lab:'mercury'},Sn:{Tc:3.72,H0:30.5,lab:'tin'},Al:{Tc:1.18,H0:10.5,lab:'aluminium'}};
 const ISO=[[198.0,4.181],[199.7,4.162],[200.6,4.155],[202.0,4.139],[203.4,4.126]];/* illustrative values: T_c = 4.154 K (M/200.59)^{-1/2} with small scatter */
-function draw(){const C=Cs(),key=$('s2').value,T=+$('i2T').value,H=+$('i2H').value,M=MT[key];setv('o2T',F(T,3)+' K');setv('o2H',F(H,3)+' mT');
+function draw(){const C=Cs(),key=$('s3').value,T=+$('i3T').value,H=+$('i3H').value,M=MT[key];setv('o3T',F(T,3)+' K');setv('o3H',F(H,3)+' mT');
  const Hc=t=>t<M.Tc?M.H0*(1-Math.pow(t/M.Tc,2)):0,Ts=lin(0,M.Tc*1.15,300);
  P1.axes(0,M.Tc*1.15,0,M.H0*1.15).fill(Ts.filter(t=>t<=M.Tc),Ts.filter(t=>t<=M.Tc).map(Hc),0,C.fa).line(Ts,Ts.map(Hc),C.a,3).dots([T],[H],Hc(T)>H?C.a:C.r,9).text('superconducting',M.Tc*0.12,M.H0*0.3,C.a).text('normal',M.Tc*0.75,M.H0*0.95,C.r).legend([['H_c(T)',C.a]],'right');
  const X=ISO.map(p=>Math.log(p[0])),Y=ISO.map(p=>Math.log(p[1])),n=X.length,sx=X.reduce((a,b)=>a+b,0),sy=Y.reduce((a,b)=>a+b,0),sxx=X.reduce((a,b)=>a+b*b,0),sxy=X.reduce((a,b,i)=>a+b*Y[i],0),b=(n*sxy-sx*sy)/(n*sxx-sx*sx),a=(sy-b*sx)/n;
  P2.axes(5.285,5.32,1.415,1.432).dots(X,Y,C.a,7).line([5.285,5.32],[a+b*5.285,a+b*5.32],C.r,2,[8,5]).legend([['Hg isotopes (illustrative, α ≈ 0.5)',C.a,null,'dot'],['fit: slope = −α',C.r,[8,5]]],'right');
- setv('r2a',F(Hc(T),4)+' mT');setv('r2b',Hc(T)>H?'superconducting':'normal');setv('r2c',F(M.Tc*Math.sqrt(Math.max(0,1-H/M.H0)),4)+' K');setv('r2d',F(-b,3)+'  (BCS: 0.5)');
- setv('py2',`import numpy as np
+ setv('r3a',F(Hc(T),4)+' mT');setv('r3b',Hc(T)>H?'superconducting':'normal');setv('r3c',F(M.Tc*Math.sqrt(Math.max(0,1-H/M.H0)),4)+' K');setv('r3d',F(-b,3)+'  (BCS: 0.5)');
+ setv('py3',`import numpy as np
 
 Tc, H0 = ${M.Tc}, ${M.H0}                # ${M.lab}: K, mT
 T, H = ${T}, ${H}
@@ -204,8 +227,9 @@ M  = np.array(${JSON.stringify(ISO.map(p=>p[0]))})       # isotope masses (u)
 Tc_iso = np.array(${JSON.stringify(ISO.map(p=>p[1]))})   # K
 alpha = -np.polyfit(np.log(M), np.log(Tc_iso), 1)[0]
 print("isotope exponent alpha =", alpha)`);
- window.CHECK2={alpha:-b}}
-bind(['s2','i2T','i2H'],draw);LABS.t2=draw;})();
+ window.CHECK3={alpha:-b}}
+bind(['s3','i3T','i3H'],draw);LABS.t3=draw;})();
+
 
 initTabs();
 })();

@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8"><script src="../typo.js"></script>
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Certificate of Achievement – Advanced Quantum Mechanics</title>
+<title>Certificate of Achievement – Advanced Quantum Physics</title>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;700&family=STIX+Two+Text&family=Playfair+Display:wght@700&display=swap">
 <style>
 :root{--bg:#F4F6F8;--panel:#FFFFFF;--ink:#111315;--muted:#5B6360;--line:#C9D1CD;--acc:#1B2430;--acc2:#3F7D2E;--chip:#EAF2E4;--ok:#2E7D4F;--okbg:#E3F5EC;--bad:#C8322F;--badbg:#FBE6E6}
@@ -42,7 +42,7 @@ code{font-family:Consolas,"Courier New",monospace;direction:ltr;unicode-bidi:iso
 </head>
 <body>
 <div class="wrap">
-<span class="badge">Advanced Quantum Mechanics · 203521-3</span>
+<span class="badge">Advanced Quantum Physics · 203521-3</span>
 <h1>Certificate of Achievement · <span>Virtual Labs</span></h1>
 
 <section id="sIntro" class="card">
@@ -80,7 +80,7 @@ code{font-family:Consolas,"Courier New",monospace;direction:ltr;unicode-bidi:iso
 <section id="sCert" class="card hide">
 <p class="muted" id="saveHint">On a phone: long-press the certificate and choose “Save image”. On a computer: use the download button.</p>
 <img id="certImg" alt="Certificate of achievement">
-<div class="row"><a class="btn" id="dl" download="Certificate_Advanced_Quantum_Mechanics.png" href="#" style="text-decoration:none;display:inline-flex;align-items:center">Download certificate</a><button class="btn ghost" id="back">Back</button></div>
+<div class="row"><a class="btn" id="dl" download="Certificate_Advanced_Quantum_Physics.png" href="#" style="text-decoration:none;display:inline-flex;align-items:center">Download certificate</a><button class="btn ghost" id="back">Back</button></div>
 <canvas id="cv" class="hide"></canvas>
 </section>
 </div>
@@ -134,7 +134,7 @@ function drawCert(cv,d){const t=TH,W=1600,H=1131;cv.width=W;cv.height=H;const c=
   const g=c.createLinearGradient(cx-260,0,cx+260,0);g.addColorStop(0,'rgba(0,0,0,0)');g.addColorStop(.5,t.beam);g.addColorStop(1,'rgba(0,0,0,0)');c.fillStyle=g;c.fillRect(cx-260,360,520,5);
   c.fillStyle=t.text;c.font='400 36px '+SF;c.fillText('This certifies that',cx,450);
   c.fillStyle=t.name;fitFont(c,d.name,'700',76,SF,1250);c.fillText(d.name,cx,550);c.fillStyle=t.accent;c.fillRect(cx-300,610,600,2);
-  const L1='has completed the labs of “Advanced Quantum Mechanics” (203521-3)';c.fillStyle=t.text;fitFont(c,L1,'400',36,SF,1300);c.fillText(L1,cx,690);
+  const L1='has completed the labs of “Advanced Quantum Physics” (203521-3)';c.fillStyle=t.text;fitFont(c,L1,'400',36,SF,1300);c.fillText(L1,cx,690);
   c.font='400 36px '+SF;c.fillText('and passed the final quiz with a score of '+d.score+'%',cx,750);
   c.font='400 28px '+SF;c.fillStyle=t.muted;const fy=920;c.fillText('Date',300,fy);c.fillText('Course instructor',W-300,fy);
   c.fillStyle=t.text;c.font='700 34px '+SF;c.fillText(d.date,300,fy+50);c.fillText('Prof. Najm Al-Hosiny',W-300,fy+50);

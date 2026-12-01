@@ -68,8 +68,8 @@ html.vl-solo #vlFS,html.vl-solo #vlLaunch{display:none!important}
 <script id="vlGAcfg">window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments)}gtag("js",new Date());(function(){var t=(document.title||"lab").trim(),solo=!!window.__vlSolo;gtag("config","G-7Z27Z6GK0C",{page_title:"Lab: "+t,page_location:location.href.split("#")[0],cookie_flags:"SameSite=None;Secure"});document.addEventListener("click",function(e){var b=e.target&&e.target.closest&&e.target.closest("button,[role=tab]");if(b)gtag("event","lab_click",{lab:t,control:(b.textContent||"").trim().slice(0,40)})},true);})();</script>
 </head><body>
 <header class="top"><small>COMPUTATIONAL PHYSICS 203626-3 · CHAPTER 1</small><h1>Interactive lab · Python Basics</h1><p>The Python interpreter · simple input and output · variables · mathematical operators · control structures · functions · expanding Python.</p></header>
-<div class="wrap"><nav class="tabs" role="tablist" aria-label="Simulators"><button role="tab" aria-selected="true" data-t="t1">1. Variables and numbers: floating point and round-off</button><button role="tab" aria-selected="false" data-t="t2">2. Control structures and functions: a series to a tolerance</button></nav>
-<section class="lab on" id="t1" role="tabpanel"><div class="plots"><canvas id="c1a" width="1000" height="400" aria-label="Error of a sum against the number of terms"></canvas><canvas id="c1b" width="1000" height="360" aria-label="Relative error of a cancelling formula"></canvas></div><div class="ctrl"><div class="eq">machine epsilon: ε = 2<sup>−23</sup> ≈ 1.2×10<sup>−7</sup> (float32),  2<sup>−52</sup> ≈ 2.2×10<sup>−16</sup> (float64)<br>Σ<sub>k=1</sub><sup>N</sup> 1/k² → π²/6</div><label><span>Number of terms (log₁₀ N)</span> <b id="o1N"></b></label><input type="range" id="i1N" min="1" max="7" step="0.1" value="6" aria-label="Number of terms (log₁₀ N)"><label><span>x for (1 − cos x)/x² (log₁₀ x)</span> <b id="o1x"></b></label><input type="range" id="i1x" min="-9" max="0" step="0.1" value="-6" aria-label="x for (1 − cos x)/x² (log₁₀ x)"><details class="py"><summary>Python code for this simulator</summary><pre id="py1"></pre></details><div class="ro"><div><span>float32, forward</span><b id="r1a">—</b></div><div><span>float32, backward</span><b id="r1b">—</b></div><div><span>float64, forward</span><b id="r1c">—</b></div><div><span>exact partial sum</span><b id="r1d">—</b></div><div><span>(1 − cos x)/x²: direct / rewritten</span><b id="r1e">—</b></div><div><span>ε: float32 / float64</span><b id="r1f">—</b></div></div><div class="ar">يخزّن الحاسوب الأعداد الحقيقية بعدد محدود من الخانات، فكل عملية جمع تحمل خطأ تقريب صغيرًا. عند جمع حدود صغيرة إلى مجموع كبير تضيع الحدود الصغيرة، ولذلك يكون الجمع من الأصغر إلى الأكبر أدق. وطرح عددين متقاربين يضخّم الخطأ النسبي كثيرًا.</div><div class="task"><b>Try:</b> (1) From which N does the forward float32 sum stop changing? (2) Why is the backward sum better? (3) Make x small: when does the direct formula give 0?</div></div></section><section class="lab" id="t2" role="tabpanel"><div class="plots"><canvas id="c2a" width="1000" height="380" aria-label="Terms and error against the number of terms"></canvas><canvas id="c2b" width="1000" height="360" aria-label="Relative error against x"></canvas></div><div class="ctrl"><div class="eq">eˣ = Σ xⁿ/n! ,  termₙ = termₙ₋₁ · x/n<br>while |term| > tol · |sum| : add the next term</div><label><span>x</span> <b id="o2x"></b></label><input type="range" id="i2x" min="-30" max="30" step="0.5" value="-10" aria-label="x"><label><span>Tolerance (log₁₀ tol)</span> <b id="o2t"></b></label><input type="range" id="i2t" min="-16" max="-2" step="1" value="-8" aria-label="Tolerance (log₁₀ tol)"><details class="py"><summary>Python code for this simulator</summary><pre id="py2"></pre></details><div class="ro"><div><span>terms used</span><b id="r2a">—</b></div><div><span>series / math.exp</span><b id="r2b">—</b></div><div><span>relative error (direct)</span><b id="r2c">—</b></div><div><span>relative error (1/series(|x|))</span><b id="r2d">—</b></div><div><span>largest term</span><b id="r2e">—</b></div></div><div class="ar">الدالة تجمع حدود المتسلسلة داخل حلقة <bdi dir="ltr">while</bdi> حتى يصبح الحد التالي أصغر من التفاوت المطلوب. لكن عند x سالبة كبيرة تكون الحدود كبيرة ومتناوبة الإشارة، فتضيع الدقة في الطرح. والحل حساب <bdi dir="ltr">1/e<sup>|x|</sup></bdi> بدلًا من ذلك.</div><div class="task"><b>Try:</b> (1) For x = 10, how many terms are needed for tol = 10⁻⁸? (2) For x = −20, why is the direct result wrong? (3) Does a smaller tolerance help for x = −20?</div></div></section></div>
+<div class="wrap"><nav class="tabs" role="tablist" aria-label="Simulators"><button role="tab" aria-selected="true" data-t="t1">1. The interpreter, input and output, and expanding Python</button><button role="tab" aria-selected="false" data-t="t2">2. Variables and numbers: floating point and round-off</button><button role="tab" aria-selected="false" data-t="t3">3. Control structures and functions: a series to a tolerance</button></nav>
+<section class="lab on" id="t1" role="tabpanel"><div class="plots"><canvas id="c1a" width="1000" height="330" aria-label="Data and fit"></canvas><canvas id="c1b" width="1000" height="360" aria-label="Formatted output"></canvas></div><div class="ctrl"><div class="eq">interpreter: python3 runs statements one by one (>>>) ;  input: input(), open(), numpy.loadtxt ;  output: print(f"{x:.3f}")<br>expanding Python: import math, numpy, scipy, matplotlib ;  T² = (4π²/g) L</div><label><span>Number of measurements</span> <b id="o1n"></b></label><input type="range" id="i1n" min="4" max="20" step="1" value="8" aria-label="Number of measurements"><label><span>Timing noise (%)</span> <b id="o1s"></b></label><input type="range" id="i1s" min="0" max="5" step="0.1" value="1" aria-label="Timing noise (%)"><label for="s1"><span>Format type</span></label><select id="s1"><option value="f" selected>f (fixed point)</option><option value="e">e (exponent)</option><option value="g">g (general)</option></select><label><span>Precision</span> <b id="o1p"></b></label><input type="range" id="i1p" min="1" max="8" step="1" value="3" aria-label="Precision"><button class="btn" id="b1">New data set</button><details class="py"><summary>Python code for this simulator</summary><pre id="py1"></pre></details><div class="ro"><div><span>fitted g</span><b id="r1a">—</b></div><div><span>error</span><b id="r1b">—</b></div><div><span>formatted value</span><b id="r1c">—</b></div><div><span>modules</span><b id="r1d">—</b></div></div><div class="ar">ينفّذ مفسر بايثون الأوامر سطرًا بعد سطر، وتُقرأ البيانات من ملف وتُطبع النتائج بتنسيق يحدد عدد الأرقام. وتوسَّع اللغة باستيراد مكتبات مثل <bdi dir="ltr">numpy</bdi> و<bdi dir="ltr">scipy</bdi> التي تضيف دوال جاهزة للحساب العلمي.</div><div class="task"><b>Try:</b> (1) How many digits of g are meaningful for 1 % timing noise? (2) Compare the f, e and g formats. (3) Which module provides polyfit?</div></div></section><section class="lab" id="t2" role="tabpanel"><div class="plots"><canvas id="c2a" width="1000" height="400" aria-label="Error of a sum against the number of terms"></canvas><canvas id="c2b" width="1000" height="360" aria-label="Relative error of a cancelling formula"></canvas></div><div class="ctrl"><div class="eq">machine epsilon: ε = 2<sup>−23</sup> ≈ 1.2×10<sup>−7</sup> (float32),  2<sup>−52</sup> ≈ 2.2×10<sup>−16</sup> (float64)<br>Σ<sub>k=1</sub><sup>N</sup> 1/k² → π²/6</div><label><span>Number of terms (log₁₀ N)</span> <b id="o2N"></b></label><input type="range" id="i2N" min="1" max="7" step="0.1" value="6" aria-label="Number of terms (log₁₀ N)"><label><span>x for (1 − cos x)/x² (log₁₀ x)</span> <b id="o2x"></b></label><input type="range" id="i2x" min="-9" max="0" step="0.1" value="-6" aria-label="x for (1 − cos x)/x² (log₁₀ x)"><details class="py"><summary>Python code for this simulator</summary><pre id="py2"></pre></details><div class="ro"><div><span>float32, forward</span><b id="r2a">—</b></div><div><span>float32, backward</span><b id="r2b">—</b></div><div><span>float64, forward</span><b id="r2c">—</b></div><div><span>exact partial sum</span><b id="r2d">—</b></div><div><span>(1 − cos x)/x²: direct / rewritten</span><b id="r2e">—</b></div><div><span>ε: float32 / float64</span><b id="r2f">—</b></div></div><div class="ar">يخزّن الحاسوب الأعداد الحقيقية بعدد محدود من الخانات، فكل عملية جمع تحمل خطأ تقريب صغيرًا. عند جمع حدود صغيرة إلى مجموع كبير تضيع الحدود الصغيرة، ولذلك يكون الجمع من الأصغر إلى الأكبر أدق. وطرح عددين متقاربين يضخّم الخطأ النسبي كثيرًا.</div><div class="task"><b>Try:</b> (1) From which N does the forward float32 sum stop changing? (2) Why is the backward sum better? (3) Make x small: when does the direct formula give 0?</div></div></section><section class="lab" id="t3" role="tabpanel"><div class="plots"><canvas id="c3a" width="1000" height="380" aria-label="Terms and error against the number of terms"></canvas><canvas id="c3b" width="1000" height="360" aria-label="Relative error against x"></canvas></div><div class="ctrl"><div class="eq">eˣ = Σ xⁿ/n! ,  termₙ = termₙ₋₁ · x/n<br>while |term| > tol · |sum| : add the next term</div><label><span>x</span> <b id="o3x"></b></label><input type="range" id="i3x" min="-30" max="30" step="0.5" value="-10" aria-label="x"><label><span>Tolerance (log₁₀ tol)</span> <b id="o3t"></b></label><input type="range" id="i3t" min="-16" max="-2" step="1" value="-8" aria-label="Tolerance (log₁₀ tol)"><details class="py"><summary>Python code for this simulator</summary><pre id="py3"></pre></details><div class="ro"><div><span>terms used</span><b id="r3a">—</b></div><div><span>series / math.exp</span><b id="r3b">—</b></div><div><span>relative error (direct)</span><b id="r3c">—</b></div><div><span>relative error (1/series(|x|))</span><b id="r3d">—</b></div><div><span>largest term</span><b id="r3e">—</b></div></div><div class="ar">الدالة تجمع حدود المتسلسلة داخل حلقة <bdi dir="ltr">while</bdi> حتى يصبح الحد التالي أصغر من التفاوت المطلوب. لكن عند x سالبة كبيرة تكون الحدود كبيرة ومتناوبة الإشارة، فتضيع الدقة في الطرح. والحل حساب <bdi dir="ltr">1/e<sup>|x|</sup></bdi> بدلًا من ذلك.</div><div class="task"><b>Try:</b> (1) For x = 10, how many terms are needed for tol = 10⁻⁸? (2) For x = −20, why is the direct result wrong? (3) Does a smaller tolerance help for x = −20?</div></div></section></div>
 <footer>Built with AI under the supervision of Prof. Najm Al-Hosiny · Physics Department, Taif University</footer>
 <script>
 (function(){
@@ -160,10 +160,39 @@ function jacobiEig(A0){const n=A0.length,A=A0.map(r=>r.slice()),V=A0.map((r,i)=>
  const idx=[...Array(n).keys()].sort((a,b)=>A[a][a]-A[b][b]);return{vals:idx.map(i=>A[i][i]),vecs:idx.map(i=>V.map(r=>r[i]))}}
 
 /* Computational Physics · Chapter 1 · Python basics */
-/* ---------- 1. Floating-point numbers and round-off ---------- */
+/* ---------- 1. The interpreter, input and output, and expanding Python ---------- */
 (function(){
-const P1=Plot('c1a',{xlog:true,ylog:true,xlab:'number of terms  N',ylab:'|error of the sum|',title:'S = Σ 1/k²: single precision (forward, backward) against double precision'});
-const P2=Plot('c1b',{xlog:true,ylog:true,xlab:'x',ylab:'relative error',title:'Cancellation: (1 − cos x)/x² computed directly against 2 sin²(x/2)/x²'});
+const P1=Plot('c1a',{xlab:'pendulum length  L  (m)',ylab:'T²  (s²)',title:'Data read from a file: T² = (4π²/g) L, fitted with numpy.polyfit'});
+const P2=Plot('c1b',{xlab:'',ylab:'',title:'What print() shows with the chosen format specification'});
+let seed=3;
+function draw(){const C=Cs(),n=+$('i1n').value,ns=+$('i1s').value/100,fm=$('s1').value,pr=+$('i1p').value;setv('o1n',n);setv('o1s',F(ns*100,3)+' %');setv('o1p',pr);
+ srand(seed);const g=9.80665,Ls=lin(0.2,1.0,n),T=Ls.map(L=>2*Math.PI*Math.sqrt(L/g)*(1+ns*gauss())),y=T.map(t=>t*t);
+ const mx=Ls.reduce((a,b)=>a+b,0)/n,my=y.reduce((a,b)=>a+b,0)/n;let sxy=0,sxx=0;for(let i=0;i<n;i++){sxy+=(Ls[i]-mx)*(y[i]-my);sxx+=(Ls[i]-mx)**2}const sl=sxy/sxx,ic=my-sl*mx,gf=4*Math.PI*Math.PI/sl;
+ P1.axes(0,1.1,0,4.6).dots(Ls,y,C.a,7).line([0,1.1],[ic,ic+sl*1.1],C.r,2.5).legend([['measurements (file)',C.a,null,'dot'],['least-squares line',C.r]],'left');
+ const fmt=v=>fm==='f'?v.toFixed(pr):fm==='e'?v.toExponential(pr).replace('e+','e+0').replace(/e([+-])0(\d\d)/,'e$1$2').replace(/e([+-])(\d)$/,'e$10$2'):String(+v.toPrecision(Math.max(1,pr)));
+ P2.axes(0,1,0,1);const c=P2.c;c.save();c.font='19px Consolas,"Courier New",monospace';c.fillStyle=C.ink;c.textAlign='left';const X=P2.X(0.04);let Y=P2.Y(0.95);
+ c.fillText(`>>> for L, T in data: print(f"{L:.2f}  {T:.${pr}${fm}}")`,X,Y);for(let i=0;i<Math.min(n,5);i++){Y+=24;c.fillText(Ls[i].toFixed(2)+'  '+fmt(T[i]),X,Y)}if(n>5){Y+=24;c.fillText('...',X,Y)}Y+=30;c.fillText(`>>> print(f"g = {g:.${pr}${fm}} m/s^2")`,X,Y);Y+=24;c.fillText('g = '+fmt(gf)+' m/s^2',X,Y);c.restore();
+ setv('r1a',F(gf,5)+' m/s²  (true 9.80665)');setv('r1b',F((gf-g)/g*100,3)+' %');setv('r1c','format :.'+pr+fm+'  →  '+fmt(gf));setv('r1d','import numpy as np  /  from scipy import stats: modules expand the core language');
+ setv('py1',`import io
+import numpy as np                       # "expanding Python": import a library
+
+text = """# L(m)  T(s)
+${Ls.map((L,i)=>L.toFixed(3)+'  '+T[i].toFixed(5)).join('\n')}
+"""
+L, T = np.loadtxt(io.StringIO(text), unpack=True)   # input: read a data file (here from a string)
+slope, intercept = np.polyfit(L, T**2, 1)
+g = 4*np.pi**2/slope
+for Li, Ti in zip(L, T):
+    print(f"{Li:.2f}  {Ti:.${pr}${fm}}")                 # output with a format specification
+print(f"g = {g:.${pr}${fm}} m/s^2")
+# interactive input would be:  L = float(input("length in m: "))`);
+ window.CHECK1={gf}}
+bind(['i1n','i1s','s1','i1p'],draw);$('b1').onclick=()=>{seed++;draw()};LABS.t1=draw;})();
+
+/* ---------- 2. Floating-point numbers and round-off ---------- */
+(function(){
+const P1=Plot('c2a',{xlog:true,ylog:true,xlab:'number of terms  N',ylab:'|error of the sum|',title:'S = Σ 1/k²: single precision (forward, backward) against double precision'});
+const P2=Plot('c2b',{xlog:true,ylog:true,xlab:'x',ylab:'relative error',title:'Cancellation: (1 − cos x)/x² computed directly against 2 sin²(x/2)/x²'});
 const f32=Math.fround,Z2=Math.PI*Math.PI/6;
 const exact=N=>{if(N<20){let s=0;for(let k=N;k>=1;k--)s+=1/(k*k);return s}return Z2-(1/N-1/(2*N*N)+1/(6*N*N*N)-1/(30*Math.pow(N,5)))};
 function sums(N){let a=0,c=0;for(let k=1;k<=N;k++){a=f32(a+f32(1/(k*k)));c+=1/(k*k)}let b=0;for(let k=N;k>=1;k--)b=f32(b+f32(1/(k*k)));return{a,b,c}}
@@ -171,13 +200,13 @@ let cache=null;
 function curve(){if(cache)return cache;const Ns=logsp(10,1e7,22).map(v=>Math.round(v)),fw=[],bw=[],db=[];
  /* forward sums for all N in one pass */let a=0,c=0,j=0;for(let k=1;k<=Ns[Ns.length-1];k++){a=f32(a+f32(1/(k*k)));c+=1/(k*k);while(j<Ns.length&&Ns[j]===k){const e=exact(k);fw.push(Math.abs(a-e));db.push(Math.max(Math.abs(c-e),1e-17));j++}}
  Ns.forEach(N=>{let b=0;for(let k=N;k>=1;k--)b=f32(b+f32(1/(k*k)));bw.push(Math.max(Math.abs(b-exact(N)),1e-17))});cache={Ns,fw,bw,db};return cache}
-function draw(){const C=Cs(),lN=+$('i1N').value,lx=+$('i1x').value,N=Math.round(Math.pow(10,lN)),x=Math.pow(10,lx);setv('o1N',F(N,3));setv('o1x',F(x,3));
+function draw(){const C=Cs(),lN=+$('i2N').value,lx=+$('i2x').value,N=Math.round(Math.pow(10,lN)),x=Math.pow(10,lx);setv('o2N',F(N,3));setv('o2x',F(x,3));
  const D=curve();P1.axes(10,1e7,1e-17,1).line(D.Ns,D.fw,C.r,3).line(D.Ns,D.bw,C.a,3).line(D.Ns,D.db,C.t,3,[8,5]).vline(N,C.m,[3,4]).legend([['single precision, forward (1, 1/4, 1/9, …)',C.r],['single precision, backward (smallest terms first)',C.a],['double precision, forward',C.t,[8,5]]],'left');
  const xs=logsp(1e-9,1,300),nv=v=>(1-Math.cos(v))/(v*v),st=v=>2*Math.pow(Math.sin(v/2),2)/(v*v),re=xs.map(v=>Math.max(Math.abs(nv(v)-st(v))/st(v),1e-17));
  P2.axes(1e-9,1,1e-17,10).line(xs,re,C.r,2.5).line(xs,xs.map(v=>1.1e-16/(v*v)),C.t,2,[8,5]).vline(x,C.m,[3,4]).legend([['relative error of the direct formula',C.r],['estimate ε/x²  (ε = 2.2×10^-16)',C.t,[8,5]]],'left');
- const S=sums(N),e=exact(N);setv('r1a',F(S.a,8)+'  (error '+F(Math.abs(S.a-e),2)+')');setv('r1b',F(S.b,8)+'  (error '+F(Math.abs(S.b-e),2)+')');setv('r1c',F(S.c,15)+'  (error '+F(Math.abs(S.c-e),2)+')');setv('r1d',F(e,15));
- setv('r1e',F(nv(x),8)+'  /  '+F(st(x),8));setv('r1f','2^-23 = 1.19×10^-7  /  2^-52 = 2.22×10^-16');
- setv('py1',`import numpy as np
+ const S=sums(N),e=exact(N);setv('r2a',F(S.a,8)+'  (error '+F(Math.abs(S.a-e),2)+')');setv('r2b',F(S.b,8)+'  (error '+F(Math.abs(S.b-e),2)+')');setv('r2c',F(S.c,15)+'  (error '+F(Math.abs(S.c-e),2)+')');setv('r2d',F(e,15));
+ setv('r2e',F(nv(x),8)+'  /  '+F(st(x),8));setv('r2f','2^-23 = 1.19×10^-7  /  2^-52 = 2.22×10^-16');
+ setv('py2',`import numpy as np
 
 N = ${N}
 k = np.arange(1, N + 1, dtype=np.float64)
@@ -198,23 +227,23 @@ x = ${x.toExponential(2)}
 naive  = (1 - np.cos(x)) / x**2               # cancellation
 stable = 2 * np.sin(x / 2)**2 / x**2           # same function, rewritten
 print(naive, stable, np.finfo(np.float32).eps, np.finfo(float).eps)`);
- window.CHECK1={f32fwd:Math.abs(S.a-e),f32bwd:Math.abs(S.b-e),f64:Math.abs(S.c-e),naive:nv(x),stable:st(x)}}
-bind(['i1N','i1x'],draw);LABS.t1=draw;})();
+ window.CHECK2={f32fwd:Math.abs(S.a-e),f32bwd:Math.abs(S.b-e),f64:Math.abs(S.c-e),naive:nv(x),stable:st(x)}}
+bind(['i2N','i2x'],draw);LABS.t2=draw;})();
 
-/* ---------- 2. Loops and functions: a series summed to a tolerance ---------- */
+/* ---------- 3. Loops and functions: a series summed to a tolerance ---------- */
 (function(){
-const P1=Plot('c2a',{ylog:true,xlab:'number of terms  n',ylab:'|term|  and  |partial sum − eˣ|',title:'while loop: add terms until |term| < tol · |sum|'});
-const P2=Plot('c2b',{ylog:true,xlab:'x',ylab:'relative error',title:'Direct series against 1/series(|x|) for negative x'});
+const P1=Plot('c3a',{ylog:true,xlab:'number of terms  n',ylab:'|term|  and  |partial sum − eˣ|',title:'while loop: add terms until |term| < tol · |sum|'});
+const P2=Plot('c3b',{ylog:true,xlab:'x',ylab:'relative error',title:'Direct series against 1/series(|x|) for negative x'});
 function ser(x,tol){let term=1,s=1,n=0;const T=[1],S=[1];while(Math.abs(term)>tol*Math.abs(s)&&n<400){n++;term*=x/n;s+=term;T.push(Math.abs(term));S.push(s)}return{s,n,T,S}}
-function draw(){const C=Cs(),x=+$('i2x').value,lt=+$('i2t').value,tol=Math.pow(10,lt);setv('o2x',F(x,3));setv('o2t',F(tol,2));
+function draw(){const C=Cs(),x=+$('i3x').value,lt=+$('i3t').value,tol=Math.pow(10,lt);setv('o3x',F(x,3));setv('o3t',F(tol,2));
  const R=ser(x,tol),ex=Math.exp(x),ns=R.T.map((_,i)=>i),err=R.S.map(s=>Math.max(Math.abs(s-ex),1e-300));
  const lo=Math.max(1e-30,Math.min(...err,...R.T)*0.3),hi=Math.max(...err,...R.T,1)*3;
  P1.axes(0,Math.max(5,R.n),lo,hi).line(ns,R.T,C.t,2.5).dots(ns,R.T,C.t,3).line(ns,err,C.a,3).hline(Math.abs(ex)*tol,C.m,[3,4]).legend([['|term n| = |x|ⁿ/n!',C.t],['|partial sum − eˣ|',C.a],['tol · eˣ',C.m,[3,4]]],'right');
  const xs=lin(-30,30,241),d=xs.map(v=>Math.max(Math.abs(ser(v,tol).s-Math.exp(v))/Math.exp(v),1e-17)),r=xs.map(v=>{const s=v<0?1/ser(-v,tol).s:ser(v,tol).s;return Math.max(Math.abs(s-Math.exp(v))/Math.exp(v),1e-17)});
  P2.axes(-30,30,1e-17,1e6).line(xs,d,C.r,3).line(xs,r,C.a,2.5,[8,5]).hline(tol,C.m,[3,4]).vline(x,C.m,[3,4]).legend([['direct series',C.r],['1/series(|x|) when x < 0',C.a,[8,5]],['tolerance',C.m,[3,4]]],'left');
  const rec=x<0?1/ser(-x,tol).s:R.s,big=Math.max(...R.T);
- setv('r2a',R.n);setv('r2b',F(R.s,10)+'  /  '+F(ex,10));setv('r2c',F(Math.abs(R.s-ex)/ex,3));setv('r2d',F(Math.abs(rec-ex)/ex,3));setv('r2e',F(big,4)+'  →  round-off ≈ '+F(big*2.2e-16/ex,2)+' (relative)');
- setv('py2',`import math
+ setv('r3a',R.n);setv('r3b',F(R.s,10)+'  /  '+F(ex,10));setv('r3c',F(Math.abs(R.s-ex)/ex,3));setv('r3d',F(Math.abs(rec-ex)/ex,3));setv('r3e',F(big,4)+'  →  round-off ≈ '+F(big*2.2e-16/ex,2)+' (relative)');
+ setv('py3',`import math
 
 def exp_series(x, tol=1e-8):
     """Sum the Taylor series of e**x until the next term is small."""
@@ -232,8 +261,9 @@ print(n, s, math.exp(x), abs(s - math.exp(x)) / math.exp(x))
 if x < 0:                      # avoid cancellation of large alternating terms
     s2, _ = exp_series(-x, tol=${tol.toExponential(0)})
     print(1 / s2)`);
- window.CHECK2={n:R.n,rel:Math.abs(R.s-ex)/ex,relRec:Math.abs(rec-ex)/ex}}
-bind(['i2x','i2t'],draw);LABS.t2=draw;})();
+ window.CHECK3={n:R.n,rel:Math.abs(R.s-ex)/ex,relRec:Math.abs(rec-ex)/ex}}
+bind(['i3x','i3t'],draw);LABS.t3=draw;})();
+
 
 initTabs();
 })();

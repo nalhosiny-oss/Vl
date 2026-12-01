@@ -67,9 +67,9 @@ html.vl-solo #vlFS,html.vl-solo #vlLaunch{display:none!important}
 <script id="vlGA" async src="https://www.googletagmanager.com/gtag/js?id=G-7Z27Z6GK0C"></script>
 <script id="vlGAcfg">window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments)}gtag("js",new Date());(function(){var t=(document.title||"lab").trim(),solo=!!window.__vlSolo;gtag("config","G-7Z27Z6GK0C",{page_title:"Lab: "+t,page_location:location.href.split("#")[0],cookie_flags:"SameSite=None;Secure"});document.addEventListener("click",function(e){var b=e.target&&e.target.closest&&e.target.closest("button,[role=tab]");if(b)gtag("event","lab_click",{lab:t,control:(b.textContent||"").trim().slice(0,40)})},true);})();</script>
 </head><body>
-<header class="top"><small>SUPERCONDUCTIVITY 203655-3 · CHAPTER 6</small><h1>Interactive lab · Microscopic (BCS) Theory</h1><p>Electron–phonon interaction · Cooper pairs · BCS Hamiltonian · variational approach · finite temperatures · properties of the BCS ground state · macroscopic properties.</p></header>
-<div class="wrap"><nav class="tabs" role="tablist" aria-label="Simulators"><button role="tab" aria-selected="true" data-t="t1">1. The BCS gap equation</button><button role="tab" aria-selected="false" data-t="t2">2. Cooper pairs and the BCS ground state</button></nav>
-<section class="lab on" id="t1" role="tabpanel"><div class="plots"><canvas id="c1a" width="1000" height="380" aria-label="Gap against temperature"></canvas><canvas id="c1b" width="1000" height="360" aria-label="Tc against coupling"></canvas></div><div class="ctrl"><div class="eq">1/N(0)V = ∫ tanh(E/2k<sub>B</sub>T)/E dξ  (ξ from 0 to ħω<sub>D</sub>) ,  E = √(ξ² + Δ²)<br>Δ(0) = ħω<sub>D</sub>/sinh(1/N(0)V) ,  k<sub>B</sub>T<sub>c</sub> = 1.134 ħω<sub>D</sub> e<sup>−1/N(0)V</sup></div><label><span>Coupling N(0)V</span> <b id="o1l"></b></label><input type="range" id="i1l" min="0.15" max="0.5" step="0.005" value="0.25" aria-label="Coupling N(0)V"><label><span>Debye temperature θ<sub>D</sub> (K)</span> <b id="o1w"></b></label><input type="range" id="i1w" min="100" max="500" step="5" value="300" aria-label="Debye temperature θD (K)"><label><span>Temperature T/T<sub>c</sub></span> <b id="o1t"></b></label><input type="range" id="i1t" min="0.02" max="1" step="0.01" value="0.5" aria-label="Temperature T/Tc"><details class="py"><summary>Python code for this simulator</summary><pre id="py1"></pre></details><div class="ro"><div><span>T<sub>c</sub></span><b id="r1a">—</b></div><div><span>Δ(0)</span><b id="r1b">—</b></div><div><span>2Δ(0)/k<sub>B</sub>T<sub>c</sub></span><b id="r1c">—</b></div><div><span>Δ(T)/Δ(0)</span><b id="r1d">—</b></div></div><div class="ar">في نظرية BCS يتجاذب إلكترونان عبر الفونونات فيكوّنان زوج كوبر، ويتكاثف عدد كبير من الأزواج في حالة واحدة. تُحسب الفجوة من معادلة تكاملية تُحل عدديًا هنا، وتعطي نسبة شبه ثابتة <bdi dir="ltr">2Δ(0)/k<sub>B</sub>T<sub>c</sub> ≈ 3.53</bdi> مهما كانت قيمة الاقتران.</div><div class="task"><b>Try:</b> (1) Check 2Δ/k<sub>B</sub>T<sub>c</sub> for several couplings. (2) Double ω<sub>D</sub>: how does T<sub>c</sub> change? (3) Does the numerical Δ(T) follow the universal curve?</div></div></section><section class="lab" id="t2" role="tabpanel"><div class="plots"><canvas id="c2a" width="1000" height="380" aria-label="Pair occupation"></canvas><canvas id="c2b" width="1000" height="360" aria-label="Density of states"></canvas></div><div class="ctrl"><div class="eq">v<sub>k</sub>² = ½(1 − ξ<sub>k</sub>/E<sub>k</sub>) ,  E<sub>k</sub> = √(ξ<sub>k</sub>² + Δ²)<br>N<sub>s</sub>(E)/N(0) = E/√(E² − Δ²) ,  Cooper pair: E<sub>b</sub> = 2ħω<sub>D</sub>/(e<sup>2/N(0)V</sup> − 1)</div><label><span>Temperature T/T<sub>c</sub></span> <b id="o2t"></b></label><input type="range" id="i2t" min="0" max="0.99" step="0.01" value="0" aria-label="Temperature T/Tc"><label><span>Broadening Γ</span> <b id="o2G"></b></label><input type="range" id="i2G" min="0.001" max="0.2" step="0.001" value="0.01" aria-label="Broadening Γ"><label><span>Coupling N(0)V</span> <b id="o2l"></b></label><input type="range" id="i2l" min="0.1" max="0.6" step="0.01" value="0.3" aria-label="Coupling N(0)V"><details class="py"><summary>Python code for this simulator</summary><pre id="py2"></pre></details><div class="ro"><div><span>Δ(T)</span><b id="r2a">—</b></div><div><span>Cooper-pair binding</span><b id="r2b">—</b></div><div><span>coherence length</span><b id="r2c">—</b></div><div><span>note</span><b id="r2d">—</b></div></div><div class="ar">في الحالة الأرضية لـ BCS لا تكون حالات الإلكترونات مشغولة بحدة عند سطح فيرمي، بل تتوزع في مدى يساوي الفجوة. وتظهر فجوة في طاقة الإثارات، وتتجمع الحالات المزاحة على حافتي الفجوة في قمتين حادتين.</div><div class="task"><b>Try:</b> (1) Compare v<sub>k</sub>² with the normal step. (2) Where did the states inside the gap go? (3) Raise T: what happens to the DOS peaks?</div></div></section></div>
+<header class="top"><small>SUPERCONDUCTIVITY 203655-3 · CHAPTER 6</small><h1>Interactive lab · Microscopic (BCS) Theory</h1><p>Electron–phonon interaction · Cooper pairs · BCS Hamiltonian · variational approach · canonical transformation · finite temperatures · properties of the BCS ground state · macroscopic properties.</p></header>
+<div class="wrap"><nav class="tabs" role="tablist" aria-label="Simulators"><button role="tab" aria-selected="true" data-t="t1">1. Cooper pairs and the BCS ground state</button><button role="tab" aria-selected="false" data-t="t2">2. The canonical (Bogoliubov–Valatin) transformation</button><button role="tab" aria-selected="false" data-t="t3">3. The BCS gap equation</button></nav>
+<section class="lab on" id="t1" role="tabpanel"><div class="plots"><canvas id="c1a" width="1000" height="380" aria-label="Pair occupation"></canvas><canvas id="c1b" width="1000" height="360" aria-label="Density of states"></canvas></div><div class="ctrl"><div class="eq">v<sub>k</sub>² = ½(1 − ξ<sub>k</sub>/E<sub>k</sub>) ,  E<sub>k</sub> = √(ξ<sub>k</sub>² + Δ²)<br>N<sub>s</sub>(E)/N(0) = E/√(E² − Δ²) ,  Cooper pair: E<sub>b</sub> = 2ħω<sub>D</sub>/(e<sup>2/N(0)V</sup> − 1)</div><label><span>Temperature T/T<sub>c</sub></span> <b id="o1t"></b></label><input type="range" id="i1t" min="0" max="0.99" step="0.01" value="0" aria-label="Temperature T/Tc"><label><span>Broadening Γ</span> <b id="o1G"></b></label><input type="range" id="i1G" min="0.001" max="0.2" step="0.001" value="0.01" aria-label="Broadening Γ"><label><span>Coupling N(0)V</span> <b id="o1l"></b></label><input type="range" id="i1l" min="0.1" max="0.6" step="0.01" value="0.3" aria-label="Coupling N(0)V"><details class="py"><summary>Python code for this simulator</summary><pre id="py1"></pre></details><div class="ro"><div><span>Δ(T)</span><b id="r1a">—</b></div><div><span>Cooper-pair binding</span><b id="r1b">—</b></div><div><span>coherence length</span><b id="r1c">—</b></div><div><span>note</span><b id="r1d">—</b></div></div><div class="ar">في الحالة الأرضية لـ BCS لا تكون حالات الإلكترونات مشغولة بحدة عند سطح فيرمي، بل تتوزع في مدى يساوي الفجوة. وتظهر فجوة في طاقة الإثارات، وتتجمع الحالات المزاحة على حافتي الفجوة في قمتين حادتين.</div><div class="task"><b>Try:</b> (1) Compare v<sub>k</sub>² with the normal step. (2) Where did the states inside the gap go? (3) Raise T: what happens to the DOS peaks?</div></div></section><section class="lab" id="t2" role="tabpanel"><div class="plots"><canvas id="c2a" width="1000" height="350" aria-label="Coherence factors"></canvas><canvas id="c2b" width="1000" height="350" aria-label="Quasiparticle spectrum"></canvas></div><div class="ctrl"><div class="eq">γ<sub>k0</sub> = u<sub>k</sub>c<sub>k↑</sub> − v<sub>k</sub>c<sup>†</sup><sub>−k↓</sub> ,  u<sub>k</sub>² + v<sub>k</sub>² = 1<br>u<sub>k</sub>², v<sub>k</sub>² = ½(1 ± ξ<sub>k</sub>/E<sub>k</sub>) ,  E<sub>k</sub> = (ξ<sub>k</sub>² + Δ²)<sup>1/2</sup> ,  2u<sub>k</sub>v<sub>k</sub> = Δ/E<sub>k</sub></div><label><span>Gap Δ (meV)</span> <b id="o2D"></b></label><input type="range" id="i2D" min="0.1" max="3" step="0.05" value="1.5" aria-label="Gap Δ (meV)"><label><span>ξ<sub>k</sub> (meV)</span> <b id="o2x"></b></label><input type="range" id="i2x" min="-10" max="10" step="0.05" value="1" aria-label="ξk (meV)"><details class="py"><summary>Python code for this simulator</summary><pre id="py2"></pre></details><div class="ro"><div><span>u², v²</span><b id="r2a">—</b></div><div><span>quasiparticle energy</span><b id="r2b">—</b></div><div><span>2uv</span><b id="r2c">—</b></div><div><span>transformation</span><b id="r2d">—</b></div></div><div class="ar">يحوّل تحويل بوغوليوبوف وفالاتين هاملتونيان BCS إلى مجموع لجسيمات شبيهة مستقلة. ويبين المعاملان u وv احتمال أن يكون الزوج فارغًا أو مشغولًا، فيتغير الإشغال تدريجيًا حول سطح فيرمي بدل القفزة الحادة، وتظهر فجوة في طاقة الإثارة.</div><div class="task"><b>Try:</b> (1) Verify u² + v² = 1 for any ξ. (2) Where is v² = ½? (3) What is the smallest excitation energy?</div></div></section><section class="lab" id="t3" role="tabpanel"><div class="plots"><canvas id="c3a" width="1000" height="380" aria-label="Gap against temperature"></canvas><canvas id="c3b" width="1000" height="360" aria-label="Tc against coupling"></canvas></div><div class="ctrl"><div class="eq">1/N(0)V = ∫ tanh(E/2k<sub>B</sub>T)/E dξ  (ξ from 0 to ħω<sub>D</sub>) ,  E = √(ξ² + Δ²)<br>Δ(0) = ħω<sub>D</sub>/sinh(1/N(0)V) ,  k<sub>B</sub>T<sub>c</sub> = 1.134 ħω<sub>D</sub> e<sup>−1/N(0)V</sup></div><label><span>Coupling N(0)V</span> <b id="o3l"></b></label><input type="range" id="i3l" min="0.15" max="0.5" step="0.005" value="0.25" aria-label="Coupling N(0)V"><label><span>Debye temperature θ<sub>D</sub> (K)</span> <b id="o3w"></b></label><input type="range" id="i3w" min="100" max="500" step="5" value="300" aria-label="Debye temperature θD (K)"><label><span>Temperature T/T<sub>c</sub></span> <b id="o3t"></b></label><input type="range" id="i3t" min="0.02" max="1" step="0.01" value="0.5" aria-label="Temperature T/Tc"><details class="py"><summary>Python code for this simulator</summary><pre id="py3"></pre></details><div class="ro"><div><span>T<sub>c</sub></span><b id="r3a">—</b></div><div><span>Δ(0)</span><b id="r3b">—</b></div><div><span>2Δ(0)/k<sub>B</sub>T<sub>c</sub></span><b id="r3c">—</b></div><div><span>Δ(T)/Δ(0)</span><b id="r3d">—</b></div></div><div class="ar">في نظرية BCS يتجاذب إلكترونان عبر الفونونات فيكوّنان زوج كوبر، ويتكاثف عدد كبير من الأزواج في حالة واحدة. تُحسب الفجوة من معادلة تكاملية تُحل عدديًا هنا، وتعطي نسبة شبه ثابتة <bdi dir="ltr">2Δ(0)/k<sub>B</sub>T<sub>c</sub> ≈ 3.53</bdi> مهما كانت قيمة الاقتران.</div><div class="task"><b>Try:</b> (1) Check 2Δ/k<sub>B</sub>T<sub>c</sub> for several couplings. (2) Double ω<sub>D</sub>: how does T<sub>c</sub> change? (3) Does the numerical Δ(T) follow the universal curve?</div></div></section></div>
 <footer>Built with AI under the supervision of Prof. Najm Al-Hosiny · Physics Department, Taif University</footer>
 <script>
 (function(){
@@ -167,19 +167,61 @@ function bcsGap(t){if(t>=1)return 0;if(t<0.02)return D0;const I=d=>{let s=0;cons
 /* entropy per γT_c of one band with gap Δ (units T_c): S/γ = (6/π²) ∫₀^∞ dξ [ln(1+e^{−x}) + x/(e^x+1)], x = E/T */
 function bcsS(t,d){if(t<=0)return 0;const n=600,X=Math.sqrt(Math.pow(40*t,2)+0);let s=0;for(let i=0;i<n;i++){const xi=(i+0.5)*X/n,x=Math.sqrt(xi*xi+d*d)/t;s+=Math.log1p(Math.exp(-x))+x/(Math.exp(x)+1)}return 6/(Math.PI*Math.PI)*s*X/n}
 
-/* ---------- 1. The BCS gap equation ---------- */
+/* ---------- 1. Cooper pairs and the BCS ground state ---------- */
 (function(){
-const P1=Plot('c1a',{xlab:'temperature  T / T_c',ylab:'Δ(T) / Δ(0)',title:'Gap from 1/N(0)V = ∫ tanh(E/2k_B T)/E dξ  (ξ from 0 to ħω_D, numerical)'});
-const P2=Plot('c1b',{xlab:'coupling  N(0)V',ylab:'T_c  (K)',ylog:true,title:'T_c from the gap equation against 1.134 ħω_D e^{−1/N(0)V}'});
+const P1=Plot('c1a',{xlab:'ξ_k / Δ₀  (energy from the Fermi level)',ylab:'v_k²  and  E_k/Δ₀',title:'Pair occupation v_k² = ½(1 − ξ/E) and quasiparticle energy E = √(ξ² + Δ²)'});
+const P2=Plot('c1b',{xlab:'energy  E / Δ₀',ylab:'N_s(E) / N(0)',title:'Quasiparticle density of states N_s = Re[E/√(E² − Δ²)]'});
+function draw(){const C=Cs(),t=+$('i1t').value,G=+$('i1G').value,lam=+$('i1l').value;setv('o1t',F(t,3));setv('o1G',F(G,3)+' Δ₀');setv('o1l',F(lam,3));
+ const d=bcsGap(t)/D0,xs=lin(-4,4,500),E=xs.map(x=>Math.hypot(x,d));
+ P1.axes(-4,4,0,4.2).line(xs,xs.map((x,i)=>0.5*(1-(E[i]>0?x/E[i]:Math.sign(x)))),C.a,3).line(xs,xs.map(x=>x<0?1:0),C.m,1.5,[4,4]).line(xs,E,C.t,3).line(xs,xs.map(Math.abs),C.m,1.5,[2,4]).legend([['v_k² (pair occupation)',C.a],['normal metal at T = 0',C.m,[4,4]],['E_k',C.t],['|ξ_k| (normal)',C.m,[2,4]]],'right');
+ const es=lin(0,4,800),N=es.map(e=>{const z=[e,G],z2=cx.sub(cx.mul(z,z),[d*d,0]),r=Math.hypot(z2[0],z2[1]),sq=[Math.sqrt((r+z2[0])/2),Math.sign(z2[1]||1)*Math.sqrt((r-z2[0])/2)];return d<1e-9?1:cx.div(z,sq)[0]});
+ P2.axes(0,4,0,Math.min(Math.max(...N)*1.05,8)).line(es,N.map(v=>Math.min(v,8)),C.a,3).hline(1,C.m,[4,4]).vline(d,C.r,[3,4]).legend([['N_s(E) (Dynes broadening Γ)',C.a],['normal metal',C.m,[4,4]],['Δ(T)',C.r,[3,4]]],'right');
+ const Eb=2/(Math.exp(2/lam)-1);
+ setv('r1a',F(d,4)+' Δ₀');setv('r1b',F(Eb,4)+' ħω_D  (one Cooper pair, N(0)V = '+F(lam,3)+')');setv('r1c',F(1/(Math.PI*1.764),4)+' ħv_F/k_B T_c  (ξ₀ = ħv_F/πΔ₀)');setv('r1d','v_k² is smeared over ~Δ around k_F: pairs form from states near the Fermi surface');
+ setv('py1',`import numpy as np
+
+d, G = ${d.toFixed(4)}, ${G}               # Delta(T)/Delta0, Dynes broadening
+xi = np.linspace(-4, 4, 801)
+E = np.sqrt(xi**2 + d**2)
+v2 = 0.5*(1 - xi/E)                   # BCS ground-state occupation
+e = np.linspace(0, 4, 801) + 1j*G
+Ns = np.real(e/np.sqrt(e**2 - d**2))  # density of states
+lam = ${lam}
+print("Cooper pair binding:", 2/(np.exp(2/lam) - 1), "hbar wD")`);
+ window.CHECK1={d,Eb}}
+bind(['i1t','i1G','i1l'],draw);LABS.t1=draw;})();
+
+/* ---------- 2. The canonical (Bogoliubov–Valatin) transformation ---------- */
+(function(){
+const P1=Plot('c2a',{xlab:'ξ_k = ε_k − μ  (meV)',ylab:'occupation',title:'Coherence factors: v_k² = ½(1 − ξ/E) is the pair occupation, u_k² = 1 − v_k²'});
+const P2=Plot('c2b',{xlab:'ξ_k  (meV)',ylab:'energy  (meV)',title:'Quasiparticle energy E_k = (ξ_k² + Δ²)^{1/2}: a gap Δ at the Fermi surface'});
+function draw(){const C=Cs(),D=+$('i2D').value,x=+$('i2x').value;setv('o2D',F(D,3)+' meV');setv('o2x',F(x,3)+' meV');
+ const xs=lin(-10,10,400),E=q=>Math.sqrt(q*q+D*D),v2=q=>0.5*(1-q/E(q)),u2=q=>0.5*(1+q/E(q));
+ P1.axes(-10,10,-0.05,1.1).line(xs,xs.map(q=>q<0?1:0),C.m,2,[6,5]).line(xs,xs.map(v2),C.a,3).line(xs,xs.map(u2),C.t,3).line(xs,xs.map(q=>2*Math.sqrt(u2(q)*v2(q))),C.r,2,[3,4]).vline(x,C.ink,[2,4]).legend([['normal state at T = 0',C.m,[6,5]],['v_k² (pair occupied)',C.a],['u_k² (pair empty)',C.t],['2u_k v_k = Δ/E_k',C.r,[3,4]]],'right');
+ P2.axes(-10,10,-11,11).line(xs,xs.map(E),C.a,3).line(xs,xs.map(q=>-E(q)),C.a,2,[6,5]).line(xs,xs.map(q=>Math.abs(q)),C.m,2,[3,4]).hline(D,C.r,[4,4],1.5).hline(-D,C.r,[4,4],1.5).dots([x],[E(x)],C.r,8).legend([['E_k (quasiparticle)',C.a],['normal-state |ξ_k|',C.m,[3,4]]],'right');
+ setv('r2a','u² = '+F(u2(x),5)+',  v² = '+F(v2(x),5)+',  u² + v² = '+F(u2(x)+v2(x),6));setv('r2b',F(E(x),5)+' meV');setv('r2c','2uv = '+F(2*Math.sqrt(u2(x)*v2(x)),5)+'  =  Δ/E = '+F(D/E(x),5));setv('r2d','γ_k = u_k c_k↑ − v_k c†₋k↓ diagonalises the reduced BCS Hamiltonian');
+ setv('py2',`import numpy as np
+
+D, xi = ${D}, ${x}                     # gap and xi_k (meV)
+E = np.sqrt(xi**2 + D**2)              # quasiparticle energy
+u2, v2 = 0.5*(1 + xi/E), 0.5*(1 - xi/E)
+print("u^2 =", u2, " v^2 =", v2, " u^2 + v^2 =", u2 + v2, " 2uv =", 2*np.sqrt(u2*v2), " D/E =", D/E)`);
+ window.CHECK2={u2:u2(x),v2:v2(x),E:E(x)}}
+bind(['i2D','i2x'],draw);LABS.t2=draw;})();
+
+/* ---------- 3. The BCS gap equation ---------- */
+(function(){
+const P1=Plot('c3a',{xlab:'temperature  T / T_c',ylab:'Δ(T) / Δ(0)',title:'Gap from 1/N(0)V = ∫ tanh(E/2k_B T)/E dξ  (ξ from 0 to ħω_D, numerical)'});
+const P2=Plot('c3b',{xlab:'coupling  N(0)V',ylab:'T_c  (K)',ylog:true,title:'T_c from the gap equation against 1.134 ħω_D e^{−1/N(0)V}'});
 const I=(d,T,w)=>{const n=600;if(d<1e-12){let s=0;for(let i=0;i<n;i++){const x=(i+0.5)*w/n;s+=Math.tanh(x/(2*T))/x}return s*w/n}const U=Math.asinh(w/d);let s=0;for(let i=0;i<n;i++){const u=(i+0.5)*U/n;s+=Math.tanh(d*Math.cosh(u)/(2*Math.max(T,1e-9)))}return s*U/n};
 function Tc(lam,w){return bisect(T=>I(0,T,w)-1/lam,1e-4,w,80)}
 function gap(T,lam,w){const d0=w/Math.sinh(1/lam);if(I(1e-13,T,w)<1/lam)return 0;return bisect(d=>I(d,T,w)-1/lam,1e-12,d0*1.0001,80)}
-function draw(){const C=Cs(),lam=+$('i1l').value,w=+$('i1w').value,t=+$('i1t').value;setv('o1l',F(lam,3));setv('o1w',F(w,3)+' K');setv('o1t',F(t,3));
+function draw(){const C=Cs(),lam=+$('i3l').value,w=+$('i3w').value,t=+$('i3t').value;setv('o3l',F(lam,3));setv('o3w',F(w,3)+' K');setv('o3t',F(t,3));
  const tc=Tc(lam,w),d0=w/Math.sinh(1/lam),ts=lin(0.02,1.05,60),ds=ts.map(x=>gap(x*tc,lam,w)/d0);
  P1.axes(0,1.1,0,1.1).line(lin(0.02,1,200),lin(0.02,1,200).map(x=>bcsGap(x)/D0),C.m,2,[6,5]).dots(ts,ds,C.a,5).vline(t,C.r).legend([['numerical, this N(0)V and ω_D',C.a,null,'dot'],['universal weak-coupling curve',C.m,[6,5]]],'left');
  const ls=lin(0.15,0.5,40);P2.axes(0.15,0.5,0.01,Math.max(100,w)).line(ls,ls.map(l=>1.134*w*Math.exp(-1/l)),C.t,2.5,[8,5]).dots(ls,ls.map(l=>Tc(l,w)),C.a,4).dots([lam],[tc],C.r,8).legend([['1.134 ω_D e^{−1/N(0)V}',C.t,[8,5]],['numerical T_c',C.a,null,'dot']],'left');
- setv('r1a',F(tc,5)+' K  (formula '+F(1.134*w*Math.exp(-1/lam),5)+' K)');setv('r1b',F(d0,4)+' K  = '+F(d0*8.617333e-2,4)+' meV');setv('r1c',F(2*d0/tc,4)+'  (weak coupling: 3.528)');setv('r1d',F(gap(t*tc,lam,w)/d0,4)+'  (universal '+F(bcsGap(t)/D0,4)+')');
- setv('py1',`import numpy as np
+ setv('r3a',F(tc,5)+' K  (formula '+F(1.134*w*Math.exp(-1/lam),5)+' K)');setv('r3b',F(d0,4)+' K  = '+F(d0*8.617333e-2,4)+' meV');setv('r3c',F(2*d0/tc,4)+'  (weak coupling: 3.528)');setv('r3d',F(gap(t*tc,lam,w)/d0,4)+'  (universal '+F(bcsGap(t)/D0,4)+')');
+ setv('py3',`import numpy as np
 from scipy.integrate import quad
 from scipy.optimize import brentq
 
@@ -194,32 +236,9 @@ D0 = wD/np.sinh(1/lam)
 print("Tc =", Tc, " formula:", 1.134*wD*np.exp(-1/lam), " 2D0/kTc =", 2*D0/Tc)
 T = ${t}*Tc
 print("Delta(T) =", brentq(lambda D: I(D, T) - 1/lam, 1e-12, D0))`);
- window.CHECK1={tc,tcf:1.134*w*Math.exp(-1/lam),ratio:2*d0/tc}}
-bind(['i1l','i1w','i1t'],draw);LABS.t1=draw;})();
+ window.CHECK3={tc,tcf:1.134*w*Math.exp(-1/lam),ratio:2*d0/tc}}
+bind(['i3l','i3w','i3t'],draw);LABS.t3=draw;})();
 
-/* ---------- 2. Cooper pairs and the BCS ground state ---------- */
-(function(){
-const P1=Plot('c2a',{xlab:'ξ_k / Δ₀  (energy from the Fermi level)',ylab:'v_k²  and  E_k/Δ₀',title:'Pair occupation v_k² = ½(1 − ξ/E) and quasiparticle energy E = √(ξ² + Δ²)'});
-const P2=Plot('c2b',{xlab:'energy  E / Δ₀',ylab:'N_s(E) / N(0)',title:'Quasiparticle density of states N_s = Re[E/√(E² − Δ²)]'});
-function draw(){const C=Cs(),t=+$('i2t').value,G=+$('i2G').value,lam=+$('i2l').value;setv('o2t',F(t,3));setv('o2G',F(G,3)+' Δ₀');setv('o2l',F(lam,3));
- const d=bcsGap(t)/D0,xs=lin(-4,4,500),E=xs.map(x=>Math.hypot(x,d));
- P1.axes(-4,4,0,4.2).line(xs,xs.map((x,i)=>0.5*(1-(E[i]>0?x/E[i]:Math.sign(x)))),C.a,3).line(xs,xs.map(x=>x<0?1:0),C.m,1.5,[4,4]).line(xs,E,C.t,3).line(xs,xs.map(Math.abs),C.m,1.5,[2,4]).legend([['v_k² (pair occupation)',C.a],['normal metal at T = 0',C.m,[4,4]],['E_k',C.t],['|ξ_k| (normal)',C.m,[2,4]]],'right');
- const es=lin(0,4,800),N=es.map(e=>{const z=[e,G],z2=cx.sub(cx.mul(z,z),[d*d,0]),r=Math.hypot(z2[0],z2[1]),sq=[Math.sqrt((r+z2[0])/2),Math.sign(z2[1]||1)*Math.sqrt((r-z2[0])/2)];return d<1e-9?1:cx.div(z,sq)[0]});
- P2.axes(0,4,0,Math.min(Math.max(...N)*1.05,8)).line(es,N.map(v=>Math.min(v,8)),C.a,3).hline(1,C.m,[4,4]).vline(d,C.r,[3,4]).legend([['N_s(E) (Dynes broadening Γ)',C.a],['normal metal',C.m,[4,4]],['Δ(T)',C.r,[3,4]]],'right');
- const Eb=2/(Math.exp(2/lam)-1);
- setv('r2a',F(d,4)+' Δ₀');setv('r2b',F(Eb,4)+' ħω_D  (one Cooper pair, N(0)V = '+F(lam,3)+')');setv('r2c',F(1/(Math.PI*1.764),4)+' ħv_F/k_B T_c  (ξ₀ = ħv_F/πΔ₀)');setv('r2d','v_k² is smeared over ~Δ around k_F: pairs form from states near the Fermi surface');
- setv('py2',`import numpy as np
-
-d, G = ${d.toFixed(4)}, ${G}               # Delta(T)/Delta0, Dynes broadening
-xi = np.linspace(-4, 4, 801)
-E = np.sqrt(xi**2 + d**2)
-v2 = 0.5*(1 - xi/E)                   # BCS ground-state occupation
-e = np.linspace(0, 4, 801) + 1j*G
-Ns = np.real(e/np.sqrt(e**2 - d**2))  # density of states
-lam = ${lam}
-print("Cooper pair binding:", 2/(np.exp(2/lam) - 1), "hbar wD")`);
- window.CHECK2={d,Eb}}
-bind(['i2t','i2G','i2l'],draw);LABS.t2=draw;})();
 
 initTabs();
 })();
