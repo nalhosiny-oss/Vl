@@ -1,0 +1,257 @@
+<!DOCTYPE html>
+<html lang="en" dir="ltr"><head><meta charset="utf-8"><script src="../../typo.js"></script>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Surface and Interface Physics · Advanced Solid State Physics</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Arabic:wght@400;500;700&display=swap">
+<style>:root{--bg:#F4F7F5;--panel:#FFFFFF;--ink:#14201A;--muted:#56635B;--line:#D6E0D9;--a:#2E7D4F;--t:#2F6690;--r:#D1495B;--p:#C9961A;--plot:#FBFCFB;--grid:#E6ECE8;--chip:#E9F3EC;--fa:rgba(46,125,79,.22);--ft:rgba(47,102,144,.22);--hd:#14201A;--hdk:#7BD389}.py{margin-top:12px;border:1px solid var(--line);border-radius:10px;background:var(--chip)}.py summary{cursor:pointer;padding:7px 10px;font-size:14px;color:var(--ink);font-weight:bold}.py pre{margin:0;padding:10px 12px;background:#14201A;color:#E4F3E7;font:12.5px/1.45 Consolas,"Courier New",monospace;border-radius:0 0 10px 10px;overflow-x:auto;white-space:pre;direction:ltr;text-align:left;max-height:420px}
+@media (prefers-color-scheme: dark){:root{--bg:#101813;--panel:#17221B;--ink:#E8F2EB;--muted:#A3B3A8;--line:#2A3A30;--a:#7BD389;--t:#8FB8E8;--r:#FF8A80;--p:#F2C27B;--plot:#131D17;--grid:#22302A;--chip:#1E2C24;--fa:rgba(123,211,137,.25);--ft:rgba(143,184,232,.25);--hd:#0C120E}}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:Calibri,'Segoe UI',Arial,sans-serif;line-height:1.55}
+header.top{background:var(--hd);color:#F2F4F3;padding:14px 18px;border-bottom:3px solid var(--hdk)}
+header.top small{color:var(--hdk);font-weight:bold;letter-spacing:.5px}
+header.top h1{margin:4px 0 2px;font-family:Cambria,Georgia,serif;font-size:23px;font-weight:normal}
+header.top p{margin:0;color:#C9CED3;font-size:15px;max-width:80ch}
+.wrap{max-width:1120px;margin:0 auto;padding:14px 16px 26px}
+.tabs{display:flex;gap:6px;flex-wrap:wrap;margin:4px 0 12px}
+.tabs button{font:inherit;font-size:15px;border:1px solid var(--line);background:var(--panel);color:var(--ink);padding:7px 14px;border-radius:999px;cursor:pointer}
+.tabs button[aria-selected="true"]{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+button:focus-visible,input:focus-visible,select:focus-visible{outline:3px solid var(--t);outline-offset:2px}
+.lab{display:none}
+.lab.on{display:grid;grid-template-columns:minmax(0,1fr) 320px;gap:14px}
+@media (max-width:860px){.lab.on{grid-template-columns:1fr}}
+.plots canvas{width:100%;height:auto;display:block;border:1px solid var(--line);border-radius:10px;margin-bottom:10px;background:var(--plot)}
+.ctrl{background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:12px 14px;align-self:start}
+.ctrl label{display:flex;justify-content:space-between;gap:8px;font-size:14px;color:var(--muted);margin-top:10px}
+.ctrl label b{color:var(--ink);font-family:Cambria,Georgia,serif;font-weight:normal;font-size:16px;white-space:nowrap}
+input[type=range]{width:100%;accent-color:var(--a)}
+select{font:inherit;font-size:14px;padding:4px 6px;border:1px solid var(--line);border-radius:6px;background:var(--panel);color:var(--ink);max-width:100%}
+.btn{font:inherit;font-size:14px;border:1px solid var(--a);background:var(--panel);color:var(--a);border-radius:8px;padding:6px 12px;cursor:pointer;margin:10px 6px 0 0}
+.btn.main{background:var(--a);color:#fff}
+.eq{font-family:Cambria,'STIX Two Text',Georgia,serif;background:var(--chip);border-radius:8px;padding:8px 10px;text-align:center;line-height:1.7;font-size:16px}
+.ro{display:grid;grid-template-columns:1fr;gap:5px;margin-top:12px}
+.ro div{background:var(--chip);border-radius:8px;padding:5px 9px;display:flex;justify-content:space-between;gap:8px;align-items:baseline}
+.ro span{font-size:13px;color:var(--muted)}.ro b{font-family:Cambria,Georgia,serif;font-weight:normal;font-size:16px;text-align:right}
+.ar{direction:rtl;text-align:right;background:var(--chip);border-right:4px solid var(--t);border-radius:8px;padding:9px 11px;margin-top:12px;font-family:'IBM Plex Sans Arabic',Tahoma,Arial,sans-serif;font-size:14.5px;line-height:1.8}
+.task{font-size:14px;color:var(--muted);border-top:1px solid var(--line);margin-top:12px;padding-top:8px}.task b{color:var(--a)}
+footer{text-align:center;color:var(--muted);font-size:12.5px;padding:4px 0 14px}
+.plots canvas[width="600"]{max-width:520px;margin:0 auto 10px}
+.sq{width:100%;height:auto;border-radius:8px;display:block;margin-top:10px;border:1px solid var(--line)}</style><style id="vlMobCss">
+#vlFS{position:fixed;top:8px;right:8px;z-index:9999;background:#14284b;color:#fff;border:1px solid #fff6;
+  border-radius:8px;padding:5px 10px;font:600 13px system-ui,Tahoma,sans-serif;cursor:pointer;opacity:.9;box-shadow:0 2px 8px #0004}
+#vlFS:hover{opacity:1}
+html.vl-solo #vlFS,html.vl-solo #vlLaunch{display:none!important}
+#vlLaunch{display:none}
+@media (max-width:600px){
+  html.vl-framed #vlLaunch{display:block;margin:10px;padding:14px;border-radius:14px;text-align:center;
+    background:linear-gradient(135deg,#14284b,#1f4e8c);color:#fff;font-family:system-ui,Tahoma,sans-serif}
+  #vlLaunch b{display:block;font-size:17px;margin-bottom:4px}
+  #vlLaunch p{margin:0 0 10px;font-size:13px;color:#d3e0f2}
+  #vlLaunch button{width:100%;padding:12px;border:0;border-radius:10px;background:#e8742a;color:#fff;font:700 16px system-ui,Tahoma,sans-serif}
+  #vlLaunch small{display:block;margin-top:8px;color:#d3e0f2}
+  html.vl-framed #vlFS{display:none}
+  /* compact layout */
+  body{font-size:15px;line-height:1.6}
+  header{padding:12px 10px 8px!important}
+  h1{font-size:20px!important}
+  h2{font-size:18px} h3{font-size:16px}
+  .wrap,.container,main{padding:8px!important}
+  .card,section,.panel{padding:10px!important}
+  .grid,.row,.cols{grid-template-columns:1fr!important;flex-direction:column}
+  nav button{flex:1 1 45%!important;padding:7px 4px!important;font-size:13px!important}
+  canvas,svg,img,video{max-width:100%!important;height:auto!important}
+  table{display:block;overflow-x:auto;font-size:13px!important}
+  input,select,button{font-size:15px}
+  .eq.big{font-size:17px!important}
+}
+</style>
+<script id="vlGA" async src="https://www.googletagmanager.com/gtag/js?id=G-7Z27Z6GK0C"></script>
+<script id="vlGAcfg">window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments)}gtag("js",new Date());(function(){var t=(document.title||"lab").trim(),solo=!!window.__vlSolo;gtag("config","G-7Z27Z6GK0C",{page_title:"Lab: "+t,page_location:location.href.split("#")[0],cookie_flags:"SameSite=None;Secure"});document.addEventListener("click",function(e){var b=e.target&&e.target.closest&&e.target.closest("button,[role=tab]");if(b)gtag("event","lab_click",{lab:t,control:(b.textContent||"").trim().slice(0,40)})},true);})();</script>
+</head><body>
+<header class="top"><small>ADVANCED SOLID STATE PHYSICS 203628-3 · CHAPTER 4</small><h1>Interactive lab · Surface and Interface Physics</h1><p>Reconstruction and relaxation · surface crystallography · reflection high-energy and low-energy electron diffraction · surface electronic structure · work function · heterostructures and band bending.</p></header>
+<div class="wrap"><nav class="tabs" role="tablist" aria-label="Simulators"><button role="tab" aria-selected="true" data-t="t1">1. Surface crystallography and LEED</button><button role="tab" aria-selected="false" data-t="t2">2. Band bending at a metal–semiconductor contact</button><button role="tab" aria-selected="false" data-t="t3">3. Two-dimensional electron gas at a heterojunction</button></nav>
+<section class="lab on" id="t1" role="tabpanel"><div class="plots"><canvas id="c1a" width="1000" height="460" aria-label="Surface lattice"></canvas><canvas id="c1b" width="1000" height="480" aria-label="LEED pattern"></canvas></div><div class="ctrl"><div class="eq">G∥ = h b₁* + k b₂*  (two-dimensional reciprocal lattice)<br>spot visible if |G∥| ≤ k = √(2mE)/ħ ,  sin θ = |G∥|/k</div><label for="s1"><span>Surface</span></label><select id="s1"><option value="sq21" selected>square (2×1), e.g. Si(001) dimers</option><option value="sq1">square (1×1)</option><option value="c22">square c(2×2)</option><option value="hx1">hexagonal (1×1)</option><option value="r3">hexagonal (√3×√3)R30°</option></select><label><span>Electron energy E (eV)</span> <b id="o1E"></b></label><input type="range" id="i1E" min="20" max="300" step="1" value="80" aria-label="Electron energy E (eV)"><label><span>Surface lattice constant a (nm)</span> <b id="o1a"></b></label><input type="range" id="i1a" min="0.25" max="0.5" step="0.001" value="0.384" aria-label="Surface lattice constant a (nm)"><details class="py"><summary>Python code for this simulator</summary><pre id="py1"></pre></details><div class="ro"><div><span>k and λ</span><b id="r1a">—</b></div><div><span>spots on the screen</span><b id="r1b">—</b></div><div><span>angle of the first-order spot</span><b id="r1c">—</b></div><div><span>surface cell</span><b id="r1d">—</b></div></div><div class="ar">ذرات السطح تعيد ترتيب نفسها غالبًا في خلية أكبر من خلية البلورة تحتها. يكشف حيود الإلكترونات منخفضة الطاقة ذلك مباشرة: تظهر بقع إضافية بين البقع الأساسية، ويدل عددها وموضعها على حجم الخلية السطحية الجديدة.</div><div class="task"><b>Try:</b> (1) Compare the (1×1) and (2×1) patterns. (2) Raise the energy: why do more spots appear? (3) Which surface gives spots at one third of the distance?</div></div></section><section class="lab" id="t2" role="tabpanel"><div class="plots"><canvas id="c2a" width="1000" height="400" aria-label="Band diagram"></canvas><canvas id="c2b" width="1000" height="320" aria-label="Electric field"></canvas></div><div class="ctrl"><div class="eq">φ<sub>B</sub> = φ<sub>m</sub> − χ  (Schottky–Mott) ,  V<sub>bi</sub> = φ<sub>B</sub> − (E<sub>c</sub> − E<sub>F</sub>)<br>W = √(2ε<sub>s</sub>(V<sub>bi</sub> − V)/(eN<sub>D</sub>)) ,  E<sub>max</sub> = 2(V<sub>bi</sub> − V)/W</div><label><span>Metal work function φ<sub>m</sub> (eV)</span> <b id="o2m"></b></label><input type="range" id="i2m" min="4.2" max="5.6" step="0.01" value="4.8" aria-label="Metal work function φm (eV)"><label><span>Donor density (log₁₀ N<sub>D</sub>, cm⁻³)</span> <b id="o2N"></b></label><input type="range" id="i2N" min="14" max="18" step="0.1" value="16" aria-label="Donor density (log₁₀ ND, cm⁻³)"><label><span>Applied bias V (forward > 0)</span> <b id="o2V"></b></label><input type="range" id="i2V" min="-3" max="0.5" step="0.01" value="0" aria-label="Applied bias V (forward &gt; 0)"><details class="py"><summary>Python code for this simulator</summary><pre id="py2"></pre></details><div class="ro"><div><span>barrier height φ<sub>B</sub></span><b id="r2a">—</b></div><div><span>built-in voltage</span><b id="r2b">—</b></div><div><span>depletion width W</span><b id="r2c">—</b></div><div><span>maximum field</span><b id="r2d">—</b></div></div><div class="ar">عند تلامس فلز مع شبه موصل تنتقل الإلكترونات حتى تتساوى مستويات فيرمي، فتنحني النطاقات قرب السطح وتتكون منطقة استنزاف وحاجز يمنع مرور الإلكترونات. يقل عرض هذه المنطقة بزيادة التطعيم، ويتغير مع الجهد المطبق، وهذا أساس عمل ثنائي شوتكي.</div><div class="task"><b>Try:</b> (1) Increase N<sub>D</sub> 100 times: how does W change? (2) Apply reverse bias: what happens to W and the field? (3) When is the contact ohmic?</div></div></section><section class="lab" id="t3" role="tabpanel"><div class="plots"><canvas id="c3a" width="1000" height="420" aria-label="Triangular well"></canvas><canvas id="c3b" width="1000" height="340" aria-label="Subbands against field"></canvas></div><div class="ctrl"><div class="eq">V(z) = eFz (z > 0), wall at z = 0<br>E<sub>n</sub> = (ħ²e²F²/2m*)<sup>1/3</sup> a<sub>n</sub> ,  a<sub>n</sub> = 2.338, 4.088, 5.521, …</div><label><span>Interface field F (kV/cm)</span> <b id="o3F"></b></label><input type="range" id="i3F" min="5" max="100" step="0.5" value="30" aria-label="Interface field F (kV/cm)"><label><span>Effective mass m*/mₑ</span> <b id="o3m"></b></label><input type="range" id="i3m" min="0.02" max="0.3" step="0.001" value="0.067" aria-label="Effective mass m*/mₑ"><details class="py"><summary>Python code for this simulator</summary><pre id="py3"></pre></details><div class="ro"><div><span>E₁: numerical / Airy</span><b id="r3a">—</b></div><div><span>E₂: numerical / Airy</span><b id="r3b">—</b></div><div><span>⟨z⟩ of subband 1</span><b id="r3c">—</b></div><div><span>sheet density for this field</span><b id="r3d">—</b></div></div><div class="ar">عند الوصلة بين مادتين مختلفتين مثل <bdi dir="ltr">AlGaAs/GaAs</bdi> يحصر المجال الكهربائي الإلكترونات في بئر مثلثي رقيق، فتتكمم حركتها العمودية وتبقى حرة في المستوى. هذا الغاز الإلكتروني ثنائي البعد أساس ترانزستورات الحركية العالية وأثر هول الكمي.</div><div class="task"><b>Try:</b> (1) Check E<sub>n</sub> against the Airy zeros. (2) Double F: by what factor does E₁ grow? (3) How thick is the 2DEG?</div></div></section></div>
+<footer>Built with AI under the supervision of Prof. Najm Al-Hosiny · Physics Department, Taif University</footer>
+<script>
+(function(){
+const $=id=>document.getElementById(id);
+const css=n=>getComputedStyle(document.documentElement).getPropertyValue(n).trim();
+const Cs=()=>({ink:css('--ink'),a:css('--a'),t:css('--t'),r:css('--r'),p:css('--p'),m:css('--muted'),g:css('--grid'),bg:css('--plot'),line:css('--line'),fa:css('--fa'),ft:css('--ft')});
+const K={kB:1.380649e-23,h:6.62607015e-34,c:299792458,e:1.602176634e-19,u:1.66053906660e-27,me:9.1093837015e-31,muB:9.2740100783e-24,mu0:1.25663706212e-6,NA:6.02214076e23,R:8.314462618};K.hb=K.h/2/Math.PI;
+const Z32=2.6123753486854883,Z52=1.3414872572509171,Z12=-1.4603545088095868,Zm12=-0.20788622497735457,Zm32=-0.025485201889833036,Zm52=0.008516928777551,Z3=1.2020569031595942;
+function niceStep(r){const p=Math.pow(10,Math.floor(Math.log10(r)));const f=r/p;return (f<1.5?1:f<3?2:f<7?5:10)*p}
+function tk(v){const a=Math.abs(v);if(v===0)return'0';if(a>=1e4||a<1e-3)return v.toExponential(0);return String(+v.toPrecision(4))}
+/* number for read-outs: plain, or a×10^n (typo.js draws the exponent) */
+function F(v,d){d=d||3;if(v===undefined||v===null||isNaN(v))return'—';if(!isFinite(v))return'∞';const a=Math.abs(v);if(v===0)return'0';if(a>=1e5||a<1e-3){const e=Math.floor(Math.log10(a));let m=v/Math.pow(10,e);m=+m.toPrecision(d);return(m===1?'':m===-1?'−':String(m).replace('-','−')+'×')+'10^'+e}return String(+v.toPrecision(d)).replace('-','−')}
+function Plot(id,o){const cv=$(id),c=cv.getContext('2d'),W=cv.width,H=cv.height,L=o.left||96,R=24,T=44,B=66;const P={c,W,H,o,L,R,T,B};
+ P.axes=function(x0,x1,y0,y1){const C=Cs();P.C=C;if(P.clipped){c.restore();P.clipped=false}Object.assign(P,{x0,x1,y0,y1});
+  c.clearRect(0,0,W,H);c.fillStyle=C.bg;c.fillRect(0,0,W,H);const lx=o.xlog,ly=o.ylog,f=(v,l)=>l?Math.log10(Math.max(v,1e-300)):v;
+  P.X=x=>L+(f(x,lx)-f(x0,lx))/(f(x1,lx)-f(x0,lx))*(W-L-R);P.Y=y=>H-B-(f(y,ly)-f(y0,ly))/(f(y1,ly)-f(y0,ly))*(H-B-T);
+  c.font='21px Calibri,Arial,sans-serif';c.lineWidth=1;
+  const ticks=(a,b,log)=>{const t=[];if(log){for(let e=Math.ceil(Math.log10(a)-1e-9);e<=Math.log10(b)+1e-9;e++)t.push(Math.pow(10,e));return t.length>7?t.filter((v,i)=>i%2==0):t}const s=niceStep((b-a)/6);for(let v=Math.ceil(a/s-1e-9)*s;v<=b+s*1e-6;v+=s)t.push(Math.abs(v)<s*1e-9?0:v);return t};
+  const lab=(v,log)=>log?'10^'+Math.round(Math.log10(v)):tk(v);
+  ticks(x0,x1,lx).forEach(v=>{const X=P.X(v);c.strokeStyle=C.g;c.beginPath();c.moveTo(X,T);c.lineTo(X,H-B);c.stroke();c.fillStyle=C.m;c.textAlign='center';c.fillText(lab(v,lx),X,H-B+26)});
+  ticks(y0,y1,ly).forEach(v=>{const Y=P.Y(v);c.strokeStyle=C.g;c.beginPath();c.moveTo(L,Y);c.lineTo(W-R,Y);c.stroke();c.fillStyle=C.m;c.textAlign='right';c.fillText(lab(v,ly),L-8,Y+7)});
+  c.strokeStyle=C.ink;c.lineWidth=1.5;c.beginPath();c.moveTo(L,T);c.lineTo(L,H-B);c.lineTo(W-R,H-B);c.stroke();
+  if(!ly&&y0<0&&y1>0){c.strokeStyle=C.m;c.beginPath();c.moveTo(L,P.Y(0));c.lineTo(W-R,P.Y(0));c.stroke()}
+  c.fillStyle=C.ink;c.textAlign='center';c.fillText(o.xlab||'',L+(W-L-R)/2,H-8);
+  c.save();c.translate(20,T+(H-B-T)/2);c.rotate(-Math.PI/2);c.fillText(o.ylab||'',0,0);c.restore();
+  if(o.title){c.textAlign='left';c.font='bold 21px Calibri,Arial,sans-serif';c.fillText(o.title,L,28);c.font='21px Calibri,Arial,sans-serif'}
+  c.save();c.beginPath();c.rect(L,T,W-L-R,H-B-T);c.clip();P.clipped=true;return P};
+ P.line=function(xs,ys,col,w,dash){c.strokeStyle=col;c.lineWidth=w||3;c.setLineDash(dash||[]);c.beginPath();let s=false;
+  for(let i=0;i<xs.length;i++){const y=ys[i],x=xs[i];if(!isFinite(y)||!isFinite(x)||(o.ylog&&y<=0)||(o.xlog&&x<=0)){s=false;continue}const X=P.X(x),Y=Math.max(-1e5,Math.min(1e5,P.Y(y)));s?c.lineTo(X,Y):c.moveTo(X,Y);s=true}c.stroke();c.setLineDash([]);return P};
+ P.fill=function(xs,ys,base,col){c.fillStyle=col;c.beginPath();c.moveTo(P.X(xs[0]),P.Y(base));for(let i=0;i<xs.length;i++)c.lineTo(P.X(xs[i]),P.Y(ys[i]));c.lineTo(P.X(xs[xs.length-1]),P.Y(base));c.closePath();c.fill();return P};
+ P.dots=function(xs,ys,col,r){c.fillStyle=col;r=r||4;for(let i=0;i<xs.length;i++){if(!isFinite(ys[i]))continue;c.beginPath();c.arc(P.X(xs[i]),P.Y(ys[i]),r,0,7);c.fill()}return P};
+ P.vline=function(x,col,dash,w){c.strokeStyle=col;c.lineWidth=w||2;c.setLineDash(dash===undefined?[7,6]:dash);c.beginPath();c.moveTo(P.X(x),T);c.lineTo(P.X(x),H-B);c.stroke();c.setLineDash([]);return P};
+ P.hline=function(y,col,dash,w){c.strokeStyle=col;c.lineWidth=w||2;c.setLineDash(dash===undefined?[7,6]:dash);c.beginPath();c.moveTo(L,P.Y(y));c.lineTo(W-R,P.Y(y));c.stroke();c.setLineDash([]);return P};
+ P.bars=function(xs,ys,w,col,base){c.fillStyle=col;const b0=base===undefined?(o.ylog?P.y0:0):base;for(let i=0;i<xs.length;i++){if(!isFinite(ys[i]))continue;const a=P.X(xs[i]-w/2),b=P.X(xs[i]+w/2);c.fillRect(a,P.Y(ys[i]),Math.max(1,b-a),P.Y(b0)-P.Y(ys[i]))}return P};
+ P.text=function(t,x,y,col,al){c.fillStyle=col||P.C.ink;c.textAlign=al||'left';c.fillText(t,P.X(x),P.Y(y));return P};
+ P.legend=function(items,pos){if(P.clipped){c.restore();P.clipped=false}c.font='20px Calibri,Arial,sans-serif';const w=Math.max(...items.map(it=>c.measureText(it[0]).width))+62,h=items.length*26+12;
+  const x=pos==='left'?L+12:W-R-w-10,y=T+8;c.fillStyle=P.C.bg;c.globalAlpha=.88;c.fillRect(x,y,w,h);c.globalAlpha=1;c.strokeStyle=P.C.line;c.lineWidth=1;c.strokeRect(x,y,w,h);
+  items.forEach((it,i)=>{const yy=y+22+i*26;c.strokeStyle=it[1];c.fillStyle=it[1];if(it[3]==='bar'){c.fillRect(x+10,yy-12,34,14)}else if(it[3]==='dot'){c.beginPath();c.arc(x+27,yy-5,6,0,7);c.fill()}else{c.lineWidth=3.5;c.setLineDash(it[2]||[]);c.beginPath();c.moveTo(x+10,yy-5);c.lineTo(x+44,yy-5);c.stroke();c.setLineDash([])}
+   c.fillStyle=P.C.ink;c.textAlign='left';c.fillText(it[0],x+52,yy)});return P};
+ P.image=function(f,nx,ny){const a=P.X(P.x0),b=P.X(P.x1),c0=P.Y(P.y1),d=P.Y(P.y0);const oc=document.createElement('canvas');oc.width=nx;oc.height=ny;const g=oc.getContext('2d'),im=g.createImageData(nx,ny);
+  for(let j=0;j<ny;j++){const y=P.y1-(j+0.5)/ny*(P.y1-P.y0);for(let i=0;i<nx;i++){const x=P.x0+(i+0.5)/nx*(P.x1-P.x0),v=f(x,y),k=4*(j*nx+i);im.data[k]=v[0];im.data[k+1]=v[1];im.data[k+2]=v[2];im.data[k+3]=v[3]===undefined?255:v[3]}}
+  g.putImageData(im,0,0);c.imageSmoothingEnabled=true;c.drawImage(oc,a,c0,b-a,d-c0);return P};
+ P.arrow=function(x,y,dx,dy,col,w){const X0=P.X(x),Y0=P.Y(y),X1=P.X(x+dx),Y1=P.Y(y+dy),L=Math.hypot(X1-X0,Y1-Y0);if(L<2)return P;c.strokeStyle=col;c.fillStyle=col;c.lineWidth=w||2;c.beginPath();c.moveTo(X0,Y0);c.lineTo(X1,Y1);c.stroke();
+  const a=Math.atan2(Y1-Y0,X1-X0),h=Math.min(12,L*0.45);c.beginPath();c.moveTo(X1,Y1);c.lineTo(X1-h*Math.cos(a-0.4),Y1-h*Math.sin(a-0.4));c.lineTo(X1-h*Math.cos(a+0.4),Y1-h*Math.sin(a+0.4));c.closePath();c.fill();return P};
+ P.circle=function(x,y,r,col,w,dash){c.strokeStyle=col;c.lineWidth=w||2;c.setLineDash(dash||[]);c.beginPath();for(let k=0;k<=200;k++){const t=2*Math.PI*k/200,X=P.X(x+r*Math.cos(t)),Y=P.Y(y+r*Math.sin(t));k?c.lineTo(X,Y):c.moveTo(X,Y)}c.stroke();c.setLineDash([]);return P};
+ return P}
+function lin(a,b,n){const r=new Array(n);for(let i=0;i<n;i++)r[i]=a+(b-a)*i/(n-1);return r}
+function logsp(a,b,n){return lin(Math.log10(a),Math.log10(b),n).map(v=>Math.pow(10,v))}
+function simp(f,a,b,n){n=n||400;if(n%2)n++;const h=(b-a)/n;let s=f(a)+f(b);for(let i=1;i<n;i++)s+=(i%2?4:2)*f(a+i*h);return s*h/3}
+function lgam(x){const g=7,p=[0.99999999999980993,676.5203681218851,-1259.1392167224028,771.32342877765313,-176.61502916214059,12.507343278686905,-0.13857109526572012,9.9843695780195716e-6,1.5056327351493116e-7];
+ if(x<0.5)return Math.log(Math.PI/Math.abs(Math.sin(Math.PI*x)))-lgam(1-x);x-=1;let a=p[0];const t=x+g+0.5;for(let i=1;i<9;i++)a+=p[i]/(x+i);return 0.5*Math.log(2*Math.PI)+(x+0.5)*Math.log(t)-t+Math.log(a)}
+function bisect(f,a,b,n){let fa=f(a);for(let i=0;i<(n||100);i++){const m=(a+b)/2,fm=f(m);if((fm>0)===(fa>0)){a=m;fa=fm}else b=m}return (a+b)/2}
+let _seed=1;function srand(s){_seed=s>>>0||1}function rnd(){_seed^=_seed<<13;_seed>>>=0;_seed^=_seed>>>17;_seed^=_seed<<5;_seed>>>=0;return (_seed+0.5)/4294967296}
+function gauss(){return Math.sqrt(-2*Math.log(rnd()))*Math.cos(2*Math.PI*rnd())}
+function hist(v,a,b,n){const h=new Array(n).fill(0),w=(b-a)/n;v.forEach(x=>{const k=Math.floor((x-a)/w);if(k>=0&&k<n)h[k]++});const c=lin(a+w/2,b-w/2,n);return{c,h,w}}
+function setv(id,t){const e=$(id);if(e)e.textContent=t}
+function bind(ids,f){ids.forEach(id=>{const e=$(id);if(e){e.addEventListener('input',f);if(e.tagName==='SELECT')e.addEventListener('change',f)}})}
+const LABS={};let active='t1';const ready={};
+function show(k){document.querySelectorAll('.tabs button').forEach(b=>b.setAttribute('aria-selected',b.dataset.t===k));document.querySelectorAll('.lab').forEach(s=>s.classList.toggle('on',s.id===k));active=k;if(LABS[k]){try{LABS[k]()}catch(e){console.error(e)}}}
+function initTabs(){document.querySelectorAll('.tabs button').forEach(b=>b.addEventListener('click',()=>show(b.dataset.t)));
+ try{matchMedia('(prefers-color-scheme: dark)').addEventListener('change',()=>show(active))}catch(e){}show('t1')}
+
+function hex2rgb(h){h=h.replace('#','');if(h.length===3)h=h.split('').map(x=>x+x).join('');return[parseInt(h.slice(0,2),16),parseInt(h.slice(2,4),16),parseInt(h.slice(4,6),16)]}
+function mixc(a,b,t){return[a[0]+(b[0]-a[0])*t,a[1]+(b[1]-a[1])*t,a[2]+(b[2]-a[2])*t]}
+function hsl(h,s,l){h=((h%1)+1)%1;const q=l<.5?l*(1+s):l+s-l*s,p=2*l-q,f=t=>{t=((t%1)+1)%1;return t<1/6?p+(q-p)*6*t:t<.5?q:t<2/3?p+(q-p)*(2/3-t)*6:p};return[255*f(h+1/3),255*f(h),255*f(h-1/3)]}
+/* complex numbers as [re, im] */
+const cx={add:(a,b)=>[a[0]+b[0],a[1]+b[1]],sub:(a,b)=>[a[0]-b[0],a[1]-b[1]],mul:(a,b)=>[a[0]*b[0]-a[1]*b[1],a[0]*b[1]+a[1]*b[0]],
+ div:(a,b)=>{const d=b[0]*b[0]+b[1]*b[1];return[(a[0]*b[0]+a[1]*b[1])/d,(a[1]*b[0]-a[0]*b[1])/d]},exp:a=>{const e=Math.exp(a[0]);return[e*Math.cos(a[1]),e*Math.sin(a[1])]},
+ abs:a=>Math.hypot(a[0],a[1]),arg:a=>Math.atan2(a[1],a[0]),log:a=>[Math.log(Math.hypot(a[0],a[1])),Math.atan2(a[1],a[0])],
+ sin:a=>[Math.sin(a[0])*Math.cosh(a[1]),Math.cos(a[0])*Math.sinh(a[1])],cos:a=>[Math.cos(a[0])*Math.cosh(a[1]),-Math.sin(a[0])*Math.sinh(a[1])],sc:(a,s)=>[a[0]*s,a[1]*s]};
+function cfmt(z,d){d=d||4;const re=F(z[0],d),im=F(Math.abs(z[1]),d);return re+(z[1]<0?' − ':' + ')+im+' i'}
+/* in-place radix-2 FFT on Float64Arrays re, im (length 2^k); inv = true for the inverse (scaled) */
+function fft(re,im,inv){const n=re.length;for(let i=1,j=0;i<n;i++){let b=n>>1;for(;j&b;b>>=1)j^=b;j^=b;if(i<j){[re[i],re[j]]=[re[j],re[i]];[im[i],im[j]]=[im[j],im[i]]}}
+ for(let len=2;len<=n;len<<=1){const a=(inv?2:-2)*Math.PI/len,wr=Math.cos(a),wi=Math.sin(a);for(let i=0;i<n;i+=len){let ur=1,ui=0;for(let k=0;k<len/2;k++){const p=i+k,q=p+len/2,tr=re[q]*ur-im[q]*ui,ti=re[q]*ui+im[q]*ur;re[q]=re[p]-tr;im[q]=im[p]-ti;re[p]+=tr;im[p]+=ti;const t=ur*wr-ui*wi;ui=ur*wi+ui*wr;ur=t}}}
+ if(inv)for(let i=0;i<n;i++){re[i]/=n;im[i]/=n}}
+/* symmetric tridiagonal eigenproblem (diagonal d, off-diagonal e): lowest K eigenvalues by Sturm bisection, vectors by inverse iteration */
+function triEig(d,e,K){const n=d.length;let lo=Infinity,hi=-Infinity;for(let i=0;i<n;i++){const r=(i>0?Math.abs(e[i-1]):0)+(i<n-1?Math.abs(e[i]):0);lo=Math.min(lo,d[i]-r);hi=Math.max(hi,d[i]+r)}
+ const cnt=x=>{let c=0,q=d[0]-x;if(q<0)c++;for(let i=1;i<n;i++){q=d[i]-x-e[i-1]*e[i-1]/(q===0?1e-300:q);if(q<0)c++}return c};
+ const vals=[],vecs=[];for(let k=0;k<K;k++){let a=lo,b=hi;for(let it=0;it<100;it++){const m=(a+b)/2;if(cnt(m)>k)b=m;else a=m}vals.push((a+b)/2)}
+ vals.forEach(lam=>{const s=lam+1e-10*(Math.abs(lam)+1);let v=new Float64Array(n).fill(1);for(let it=0;it<3;it++){const cc=new Float64Array(n),dd=new Float64Array(n),x=new Float64Array(n);
+   let bb=d[0]-s;cc[0]=(n>1?e[0]:0)/bb;dd[0]=v[0]/bb;for(let i=1;i<n;i++){bb=d[i]-s-e[i-1]*cc[i-1];if(bb===0)bb=1e-300;cc[i]=i<n-1?e[i]/bb:0;dd[i]=(v[i]-e[i-1]*dd[i-1])/bb}
+   x[n-1]=dd[n-1];for(let i=n-2;i>=0;i--)x[i]=dd[i]-cc[i]*x[i+1];let nm=0;for(let i=0;i<n;i++)nm+=x[i]*x[i];nm=Math.sqrt(nm);for(let i=0;i<n;i++)v[i]=x[i]/nm}vecs.push(v)});return{vals,vecs}}
+/* full symmetric eigenproblem (small matrices), cyclic Jacobi; returns sorted values and column vectors */
+function jacobiEig(A0){const n=A0.length,A=A0.map(r=>r.slice()),V=A0.map((r,i)=>r.map((_,j)=>i===j?1:0));for(let sw=0;sw<60;sw++){let off=0;for(let p=0;p<n;p++)for(let q=p+1;q<n;q++)off+=A[p][q]*A[p][q];if(off<1e-22)break;
+ for(let p=0;p<n;p++)for(let q=p+1;q<n;q++){if(Math.abs(A[p][q])<1e-300)continue;const th=(A[q][q]-A[p][p])/(2*A[p][q]),t=Math.sign(th||1)/(Math.abs(th)+Math.sqrt(th*th+1)),c=1/Math.sqrt(t*t+1),s=t*c;
+  for(let k=0;k<n;k++){const akp=A[k][p],akq=A[k][q];A[k][p]=c*akp-s*akq;A[k][q]=s*akp+c*akq}for(let k=0;k<n;k++){const apk=A[p][k],aqk=A[q][k];A[p][k]=c*apk-s*aqk;A[q][k]=s*apk+c*aqk}
+  for(let k=0;k<n;k++){const vkp=V[k][p],vkq=V[k][q];V[k][p]=c*vkp-s*vkq;V[k][q]=s*vkp+c*vkq}}}
+ const idx=[...Array(n).keys()].sort((a,b)=>A[a][a]-A[b][b]);return{vals:idx.map(i=>A[i][i]),vecs:idx.map(i=>V.map(r=>r[i]))}}
+
+/* Advanced Solid State Physics · Chapter 4 · Surface and interface physics */
+/* ---------- 1. Surface crystallography and LEED ---------- */
+(function(){
+const P1=Plot('c1a',{xlab:'x  (nm)',ylab:'y  (nm)',title:'Real space: substrate atoms (small) and the surface unit cell'});
+const P2=Plot('c1b',{xlab:'k∥ₓ / k',ylab:'k∥ᵧ / k',title:'LEED pattern on a flat screen: spots where |G∥| ≤ k (sin θ = |G∥|/k)'});
+const SURF={sq1:{hex:false,M:[[1,0],[0,1]],lab:'square (1×1)'},sq21:{hex:false,M:[[2,0],[0,1]],lab:'square (2×1)'},c22:{hex:false,M:[[1,1],[1,-1]],lab:'square c(2×2)'},hx1:{hex:true,M:[[1,0],[0,1]],lab:'hexagonal (1×1)'},r3:{hex:true,M:[[1,1],[-1,2]],lab:'hexagonal (√3×√3)R30°'}};
+function draw(){const C=Cs(),key=$('s1').value,E=+$('i1E').value,a=+$('i1a').value,S=SURF[key];setv('o1E',F(E,3)+' eV');setv('o1a',F(a,3)+' nm');
+ const a1=[a,0],a2=S.hex?[a/2,a*Math.sqrt(3)/2]:[0,a],b1=[S.M[0][0]*a1[0]+S.M[0][1]*a2[0],S.M[0][0]*a1[1]+S.M[0][1]*a2[1]],b2=[S.M[1][0]*a1[0]+S.M[1][1]*a2[0],S.M[1][0]*a1[1]+S.M[1][1]*a2[1]];
+ const ar=(P1.H-110)/906,L=3*a;P1.axes(-L/ar,L/ar,-L,L);const xs=[],ys=[];for(let i=-12;i<=12;i++)for(let j=-12;j<=12;j++){const x=i*a1[0]+j*a2[0],y=i*a1[1]+j*a2[1];if(Math.abs(y)<L*1.1&&Math.abs(x)<L/ar*1.1){xs.push(x);ys.push(y)}}P1.dots(xs,ys,C.m,4);
+ /* superstructure atoms: one adatom per surface cell */const sx=[],sy=[];for(let i=-8;i<=8;i++)for(let j=-8;j<=8;j++){const x=i*b1[0]+j*b2[0],y=i*b1[1]+j*b2[1];if(Math.abs(y)<L*1.1&&Math.abs(x)<L/ar*1.1){sx.push(x);sy.push(y)}}P1.dots(sx,sy,C.a,8);
+ P1.line([0,b1[0],b1[0]+b2[0],b2[0],0],[0,b1[1],b1[1]+b2[1],b2[1],0],C.r,3).legend([['substrate (1×1) lattice',C.m,null,'dot'],['surface (reconstructed) lattice',C.a,null,'dot'],['surface unit cell',C.r]],'left');
+ /* reciprocal lattices */const rec=(u,v)=>{const det=u[0]*v[1]-u[1]*v[0];return[[2*Math.PI*v[1]/det,-2*Math.PI*v[0]/det],[-2*Math.PI*u[1]/det,2*Math.PI*u[0]/det]]};
+ const k=Math.sqrt(2*9.1093837e-31*E*1.602176634e-19)/1.054571817e-34*1e-9;/* nm⁻¹ */
+ const R0=rec(a1,a2),R1=rec(b1,b2),spots=(R)=>{const o=[];for(let i=-20;i<=20;i++)for(let j=-20;j<=20;j++){const gx=i*R[0][0]+j*R[1][0],gy=i*R[0][1]+j*R[1][1];if(Math.hypot(gx,gy)<=k)o.push([gx/k,gy/k])}return o};
+ const s0=spots(R0),s1=spots(R1),frac=s1.filter(p=>!s0.some(q=>Math.hypot(p[0]-q[0],p[1]-q[1])<1e-6));const ar2=(P2.H-110)/906;
+ P2.axes(-1.05/ar2,1.05/ar2,-1.05,1.05).circle(0,0,1,C.m,1.5,[4,4]).dots(s0.map(p=>p[0]),s0.map(p=>p[1]),C.a,8).dots(frac.map(p=>p[0]),frac.map(p=>p[1]),C.r,5).dots([0],[0],C.ink,4).legend([['integer-order spots (substrate)',C.a,null,'dot'],['fractional-order spots (reconstruction)',C.r,null,'dot'],['limit |G∥| = k',C.m,[4,4]]],'left');
+ const g10=2*Math.PI/(S.hex?a*Math.sqrt(3)/2:a);setv('r1a',F(k,4)+' nm⁻¹  (λ = '+F(2*Math.PI/k,3)+' nm)');setv('r1b',s0.length+' integer + '+frac.length+' fractional');setv('r1c',g10<=k?F(Math.asin(g10/k)*180/Math.PI,4)+'°':'not visible (|G| > k)');setv('r1d',S.lab+': surface cell area = '+F(Math.abs(b1[0]*b2[1]-b1[1]*b2[0])/Math.abs(a1[0]*a2[1]-a1[1]*a2[0]),2)+' × substrate cell');
+ setv('py1',`import numpy as np
+
+hbar, me, e = 1.054571817e-34, 9.1093837e-31, 1.602176634e-19
+E, a = ${E}, ${a}                         # eV, nm
+k = np.sqrt(2*me*E*e)/hbar*1e-9           # electron wavevector, nm^-1
+
+a1 = np.array([a, 0.0]); a2 = np.array(${S.hex?'[a/2, a*np.sqrt(3)/2]':'[0.0, a]'})
+M = np.array(${JSON.stringify(S.M)})      # surface cell b = M @ (a1, a2)
+b1, b2 = M @ np.array([a1, a2])
+
+def reciprocal(u, v):
+    A = np.array([u, v]); return 2*np.pi*np.linalg.inv(A).T
+G = reciprocal(b1, b2)
+spots = [i*G[0] + j*G[1] for i in range(-20, 21) for j in range(-20, 21)
+         if np.hypot(*(i*G[0] + j*G[1])) <= k]
+print(len(spots), "spots;  sin(theta) of each =", [round(np.hypot(*g)/k, 3) for g in spots[:5]])`);
+ window.CHECK1={k,n0:s0.length,nf:frac.length}}
+bind(['s1','i1E','i1a'],draw);LABS.t1=draw;})();
+
+/* ---------- 2. Band bending at a metal–semiconductor contact ---------- */
+(function(){
+const P1=Plot('c2a',{xlab:'distance from the metal  x  (nm)',ylab:'energy  (eV)',title:'Band diagram of a Schottky contact on n-type silicon'});
+const P2=Plot('c2b',{xlab:'distance  x  (nm)',ylab:'electric field  (kV/cm)',title:'Field in the depletion region (depletion approximation)'});
+const chi=4.05,Eg=1.12,es=11.7*8.8541878e-14,q=1.602176634e-19,kT=0.02585,Nc=2.8e19;
+function draw(){const C=Cs(),phm=+$('i2m').value,lN=+$('i2N').value,Nd=Math.pow(10,lN),V=+$('i2V').value;setv('o2m',F(phm,3)+' eV');setv('o2N',F(Nd,2)+' cm⁻³');setv('o2V',F(V,3)+' V');
+ const phB=phm-chi,xn=kT*Math.log(Nc/Nd),Vbi=phB-xn,Vt=Vbi-V,W=Vt>0?Math.sqrt(2*es*Vt/(q*Nd))*1e7:0;/* nm */
+ const X=Math.max(3*W,50),xs=lin(0,X,400),phi=x=>x<W?Vt*Math.pow(1-x/W,2):0;/* band bending (eV) */
+ const Ec=xs.map(x=>xn+phi(x)),Ev=Ec.map(e=>e-Eg);P1.axes(-0.15*X,X,-Eg-0.3,Math.max(phB,xn+Vt)+0.4).line(xs,Ec,C.t,3).line(xs,Ev,C.a,3).line([0,X],[0,0].map(()=>0),C.r,2,[8,5]).line([-0.15*X,0],[-V,-V],C.r,3).line([0,0],[-Eg-0.3,Math.max(phB,xn+Vt)+0.4],C.ink,2).vline(W,C.m,[3,4]).legend([['E_c',C.t],['E_v',C.a],['Fermi level (semiconductor)',C.r,[8,5]],['metal Fermi level (shifted by V)',C.r],['depletion edge W',C.m,[3,4]]],'right');
+ const Fm=Vt>0?2*Vt/W*1e7/1e3:0;/* kV/cm */P2.axes(0,X,0,Math.max(Fm*1.15,1)).line(xs,xs.map(x=>x<W?Fm*(1-x/W):0),C.a,3).vline(W,C.m,[3,4]);
+ setv('r2a',F(phB,4)+' eV'+(phB<=xn?'  → ohmic (no barrier)':''));setv('r2b',F(Vbi,4)+' V');setv('r2c',F(W,4)+' nm');setv('r2d',F(Fm,4)+' kV/cm');
+ setv('py2',`import numpy as np
+
+q, eps = 1.602176634e-19, 11.7*8.8541878e-14      # C, F/cm (silicon)
+phi_m, chi, Nd, V = ${phm}, 4.05, ${Nd.toExponential(2)}, ${V}   # eV, eV, cm^-3, V
+kT, Nc = 0.02585, 2.8e19
+
+phi_B = phi_m - chi                       # Schottky-Mott barrier
+xn  = kT*np.log(Nc/Nd)                    # E_c - E_F in the bulk
+Vbi = phi_B - xn
+W   = np.sqrt(2*eps*(Vbi - V)/(q*Nd))     # cm
+Emax = 2*(Vbi - V)/W                      # V/cm
+print(f"phi_B = {phi_B:.3f} eV, Vbi = {Vbi:.3f} V, W = {W*1e7:.1f} nm, Emax = {Emax/1e3:.1f} kV/cm")`);
+ window.CHECK2={W,Vbi}}
+bind(['i2m','i2N','i2V'],draw);LABS.t2=draw;})();
+
+/* ---------- 3. Two-dimensional electron gas at a heterojunction ---------- */
+(function(){
+const P1=Plot('c3a',{xlab:'distance from the interface  z  (nm)',ylab:'energy  (meV)',title:'Triangular well V = eFz: subbands and wavefunctions (finite differences)'});
+const P2=Plot('c3b',{xlab:'field  F  (kV/cm)',ylab:'subband energy  (meV)',title:'E_n = (ħ²e²F²/2m*)^{1/3} a_n  (a_n: zeros of the Airy function)'});
+const AZ=[2.338107410,4.087949444,5.520559828,6.786708090],hb=1.054571817e-34,me=9.1093837e-31,q=1.602176634e-19;
+function solve(Fk,m){/* Fk in kV/cm; units nm and meV */const Fv=Fk*1e5,L=Math.min(200,Math.max(40,6*Math.pow(hb*hb/(2*m*me*q*Fv),1/3)*1e9*8)),N=1500,h=L/N,c=hb*hb/(2*m*me)/(1e-18)/q*1e3;/* meV·nm² */
+ const d=[],e=[];for(let i=1;i<=N;i++){const z=i*h;d.push(2*c/(h*h)+Fv*z*1e-9*1e3);if(i<N)e.push(-c/(h*h))}const R=triEig(d,e,4);return{R,z:lin(h,L,N),L}}
+function draw(){const C=Cs(),Fk=+$('i3F').value,m=+$('i3m').value;setv('o3F',F(Fk,3)+' kV/cm');setv('o3m',F(m,3)+' mₑ');
+ const S=solve(Fk,m),E0=Math.pow(hb*hb*q*q*Math.pow(Fk*1e5,2)/(2*m*me),1/3)/q*1e3,Ea=AZ.map(a=>a*E0);const Lp=Math.min(S.L,1.4*Ea[3]/(Fk*1e5*1e-6));
+ const zs=lin(0,Lp,200);P1.axes(-2,Lp,0,Ea[3]*1.25).line([0,0],[0,Ea[3]*1.3],C.ink,3).line(zs,zs.map(z=>Fk*1e5*z*1e-9*1e3),C.ink,2);const cols=[C.a,C.t,C.p,C.r];
+ S.R.vals.forEach((E,n)=>{const v=Array.from(S.R.vecs[n]),mx=Math.max(...v.map(Math.abs)),sc=(Ea[0]*0.45)/mx;P1.line(S.z,S.z.map(()=>E),cols[n],1.5,[4,4]).line(S.z,v.map(x=>E+x*sc*(v[5]<0?-1:1)),cols[n],2.5)});P1.legend([['V(z) = eFz, wall at z = 0',C.ink],['E_n and ψ_n',C.a]],'right');
+ const Fs=lin(5,100,100);P2.axes(0,100,0,AZ[3]*Math.pow(hb*hb*q*q*1e14/(2*m*me),1/3)/q*1e3*1.05);AZ.forEach((a,n)=>P2.line(Fs,Fs.map(f=>a*Math.pow(hb*hb*q*q*Math.pow(f*1e5,2)/(2*m*me),1/3)/q*1e3),cols[n],2.5));P2.vline(Fk,C.m,[3,4]).legend(AZ.map((a,n)=>['n = '+(n+1),cols[n]]),'left');
+ const zav=(()=>{const v=Array.from(S.R.vecs[0]);let s=0,w=0;v.forEach((x,i)=>{s+=x*x*S.z[i];w+=x*x});return s/w})();
+ setv('r3a',F(S.R.vals[0],5)+'  /  '+F(Ea[0],5)+' meV');setv('r3b',F(S.R.vals[1],5)+'  /  '+F(Ea[1],5)+' meV');setv('r3c',F(zav,4)+' nm  (Airy: 2a₁/3 ·ℓ = '+F(2*AZ[0]/3*E0/(Fk*1e5*1e-6),4)+' nm)');setv('r3d',F(12.9*8.8541878e-12*Fk*1e5/q*1e-4,3)+' cm⁻²  (n_s = εF/e, GaAs)');
+ setv('py3',`import numpy as np
+from scipy.linalg import eigh_tridiagonal
+from scipy.special import ai_zeros
+
+hbar, me, q = 1.054571817e-34, 9.1093837e-31, 1.602176634e-19
+m, F = ${m}*me, ${Fk}*1e5                  # effective mass, field in V/m
+N, L = 1500, ${S.L.toFixed(1)}e-9
+z = np.linspace(L/N, L, N); h = z[1] - z[0]
+c = hbar**2/(2*m)
+E, psi = eigh_tridiagonal(2*c/h**2 + q*F*z, -c/h**2*np.ones(N - 1),
+                          select="i", select_range=(0, 3))
+airy = -ai_zeros(4)[0] * (hbar**2*q**2*F**2/(2*m))**(1/3)
+print(E/q*1e3, airy/q*1e3)                # meV`);
+ window.CHECK3={E1:S.R.vals[0],A1:Ea[0],E2:S.R.vals[1],A2:Ea[1]}}
+bind(['i3F','i3m'],draw);LABS.t3=draw;})();
+
+initTabs();
+})();
+</script><script>(function(){document.documentElement.classList.add("vl-solo");function s(){try{parent.postMessage({__vlh:Math.ceil(document.body.getBoundingClientRect().height+24),id:"f2"},"*")}catch(e){}}addEventListener("load",s);addEventListener("click",function(){setTimeout(s,50);setTimeout(s,400)},true);if(window.ResizeObserver)new ResizeObserver(s).observe(document.body||document.documentElement);setInterval(s,1200);s();})()</script><script src="/assets/report.js" defer></script>
+</body></html>
