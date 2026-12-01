@@ -1,0 +1,212 @@
+<!DOCTYPE html>
+<html lang="en" dir="ltr"><head><meta charset="utf-8"><script src="../../typo.js"></script>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>The Fundamentals of Statistical Mechanics · Statistical Mechanics</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Arabic:wght@400;500;700&display=swap">
+<style>:root{--bg:#F5F4F1;--panel:#FFFFFF;--ink:#1E2328;--muted:#5D646C;--line:#DDD9D1;--a:#C27612;--t:#13897F;--r:#C8322F;--p:#6B4FA0;--plot:#FCFBF8;--grid:#ECE8E0;--chip:#F5ECDD;--fa:rgba(194,118,18,.30);--ft:rgba(19,137,127,.25);--hd:#1E2328;--hdk:#F2A541}
+@media (prefers-color-scheme: dark){:root{--bg:#14181C;--panel:#1C2126;--ink:#ECEEF0;--muted:#A3ABB3;--line:#2F363D;--a:#F2A541;--t:#2EC4B6;--r:#FF7A7A;--p:#B9A2E8;--plot:#171B1F;--grid:#262D33;--chip:#262C32;--fa:rgba(242,165,65,.32);--ft:rgba(46,196,182,.28);--hd:#0F1215}}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:Calibri,'Segoe UI',Arial,sans-serif;line-height:1.55}
+header.top{background:var(--hd);color:#F2F4F3;padding:14px 18px;border-bottom:3px solid var(--hdk)}
+header.top small{color:var(--hdk);font-weight:bold;letter-spacing:.5px}
+header.top h1{margin:4px 0 2px;font-family:Cambria,Georgia,serif;font-size:23px;font-weight:normal}
+header.top p{margin:0;color:#C9CED3;font-size:15px;max-width:80ch}
+.wrap{max-width:1120px;margin:0 auto;padding:14px 16px 26px}
+.tabs{display:flex;gap:6px;flex-wrap:wrap;margin:4px 0 12px}
+.tabs button{font:inherit;font-size:15px;border:1px solid var(--line);background:var(--panel);color:var(--ink);padding:7px 14px;border-radius:999px;cursor:pointer}
+.tabs button[aria-selected="true"]{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+button:focus-visible,input:focus-visible,select:focus-visible{outline:3px solid var(--t);outline-offset:2px}
+.lab{display:none}
+.lab.on{display:grid;grid-template-columns:minmax(0,1fr) 320px;gap:14px}
+@media (max-width:860px){.lab.on{grid-template-columns:1fr}}
+.plots canvas{width:100%;height:auto;display:block;border:1px solid var(--line);border-radius:10px;margin-bottom:10px;background:var(--plot)}
+.ctrl{background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:12px 14px;align-self:start}
+.ctrl label{display:flex;justify-content:space-between;gap:8px;font-size:14px;color:var(--muted);margin-top:10px}
+.ctrl label b{color:var(--ink);font-family:Cambria,Georgia,serif;font-weight:normal;font-size:16px;white-space:nowrap}
+input[type=range]{width:100%;accent-color:var(--a)}
+select{font:inherit;font-size:14px;padding:4px 6px;border:1px solid var(--line);border-radius:6px;background:var(--panel);color:var(--ink);max-width:100%}
+.btn{font:inherit;font-size:14px;border:1px solid var(--a);background:var(--panel);color:var(--a);border-radius:8px;padding:6px 12px;cursor:pointer;margin:10px 6px 0 0}
+.btn.main{background:var(--a);color:#fff}
+.eq{font-family:Cambria,'STIX Two Text',Georgia,serif;background:var(--chip);border-radius:8px;padding:8px 10px;text-align:center;line-height:1.7;font-size:16px}
+.ro{display:grid;grid-template-columns:1fr;gap:5px;margin-top:12px}
+.ro div{background:var(--chip);border-radius:8px;padding:5px 9px;display:flex;justify-content:space-between;gap:8px;align-items:baseline}
+.ro span{font-size:13px;color:var(--muted)}.ro b{font-family:Cambria,Georgia,serif;font-weight:normal;font-size:16px;text-align:right}
+.ar{direction:rtl;text-align:right;background:var(--chip);border-right:4px solid var(--t);border-radius:8px;padding:9px 11px;margin-top:12px;font-family:'IBM Plex Sans Arabic',Tahoma,Arial,sans-serif;font-size:14.5px;line-height:1.8}
+.task{font-size:14px;color:var(--muted);border-top:1px solid var(--line);margin-top:12px;padding-top:8px}.task b{color:var(--a)}
+footer{text-align:center;color:var(--muted);font-size:12.5px;padding:4px 0 14px}
+.plots #c2a[width="600"]{max-width:520px;margin:0 auto 10px}
+.sq{width:100%;height:auto;border-radius:8px;display:block;margin-top:10px;border:1px solid var(--line)}</style><style id="vlMobCss">
+#vlFS{position:fixed;top:8px;right:8px;z-index:9999;background:#14284b;color:#fff;border:1px solid #fff6;
+  border-radius:8px;padding:5px 10px;font:600 13px system-ui,Tahoma,sans-serif;cursor:pointer;opacity:.9;box-shadow:0 2px 8px #0004}
+#vlFS:hover{opacity:1}
+html.vl-solo #vlFS,html.vl-solo #vlLaunch{display:none!important}
+#vlLaunch{display:none}
+@media (max-width:600px){
+  html.vl-framed #vlLaunch{display:block;margin:10px;padding:14px;border-radius:14px;text-align:center;
+    background:linear-gradient(135deg,#14284b,#1f4e8c);color:#fff;font-family:system-ui,Tahoma,sans-serif}
+  #vlLaunch b{display:block;font-size:17px;margin-bottom:4px}
+  #vlLaunch p{margin:0 0 10px;font-size:13px;color:#d3e0f2}
+  #vlLaunch button{width:100%;padding:12px;border:0;border-radius:10px;background:#e8742a;color:#fff;font:700 16px system-ui,Tahoma,sans-serif}
+  #vlLaunch small{display:block;margin-top:8px;color:#d3e0f2}
+  html.vl-framed #vlFS{display:none}
+  /* compact layout */
+  body{font-size:15px;line-height:1.6}
+  header{padding:12px 10px 8px!important}
+  h1{font-size:20px!important}
+  h2{font-size:18px} h3{font-size:16px}
+  .wrap,.container,main{padding:8px!important}
+  .card,section,.panel{padding:10px!important}
+  .grid,.row,.cols{grid-template-columns:1fr!important;flex-direction:column}
+  nav button{flex:1 1 45%!important;padding:7px 4px!important;font-size:13px!important}
+  canvas,svg,img,video{max-width:100%!important;height:auto!important}
+  table{display:block;overflow-x:auto;font-size:13px!important}
+  input,select,button{font-size:15px}
+  .eq.big{font-size:17px!important}
+}
+</style>
+<script id="vlGA" async src="https://www.googletagmanager.com/gtag/js?id=G-7Z27Z6GK0C"></script>
+<script id="vlGAcfg">window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments)}gtag("js",new Date());(function(){var t=(document.title||"lab").trim(),solo=!!window.__vlSolo;gtag("config","G-7Z27Z6GK0C",{page_title:"Lab: "+t,page_location:location.href.split("#")[0],cookie_flags:"SameSite=None;Secure"});document.addEventListener("click",function(e){var b=e.target&&e.target.closest&&e.target.closest("button,[role=tab]");if(b)gtag("event","lab_click",{lab:t,control:(b.textContent||"").trim().slice(0,40)})},true);})();</script>
+</head><body>
+<header class="top"><small>STATISTICAL MECHANICS 203511-3 · CHAPTER 1</small><h1>Interactive lab · The Fundamentals of Statistical Mechanics</h1><p>Microcanonical ensemble · entropy and the second law · temperature · canonical ensemble · grand canonical ensemble.</p></header>
+<div class="wrap"><nav class="tabs" role="tablist" aria-label="Simulators"><button role="tab" aria-selected="true" data-t="t1">1. Microcanonical ensemble: two Einstein solids</button><button role="tab" aria-selected="false" data-t="t2">2. Canonical ensemble: partition function and heat capacity</button><button role="tab" aria-selected="false" data-t="t3">3. Grand canonical ensemble: adsorption and number fluctuations</button></nav>
+<section class="lab on" id="t1" role="tabpanel"><div class="plots"><canvas id="c1a" width="1000" height="400" aria-label="Entropy of solid A, solid B and the total as a function of the energy in A"></canvas><canvas id="c1b" width="1000" height="360" aria-label="Probability of each macrostate"></canvas><canvas id="c1c" width="1000" height="330" aria-label="Relaxation of the energy of solid A in a Monte Carlo exchange"></canvas></div><div class="ctrl"><div class="eq">Ω(N,q) = (q+N−1)! / [q! (N−1)!]<br>S = k<sub>B</sub> ln Ω ,  1/T = ∂S/∂E</div><label><span>Oscillators in A, N<sub>A</sub></span> <b id="o1na"></b></label><input type="range" id="i1na" min="10" max="300" step="1" value="60" aria-label="Oscillators in A, NA"><label><span>Oscillators in B, N<sub>B</sub></span> <b id="o1nb"></b></label><input type="range" id="i1nb" min="10" max="300" step="1" value="40" aria-label="Oscillators in B, NB"><label><span>Total quanta q</span> <b id="o1q"></b></label><input type="range" id="i1q" min="10" max="400" step="1" value="100" aria-label="Total quanta q"><button class="btn main" id="b1run">Run the exchange</button><button class="btn" id="b1clr">Clear</button><div class="ro"><div><span>most probable q<sub>A</sub> (maximum of S)</span><b id="r1a">—</b></div><div><span>equipartition q N<sub>A</sub>/(N<sub>A</sub>+N<sub>B</sub>)</span><b id="r1b">—</b></div><div><span>relative width σ/⟨q<sub>A</sub>⟩</span><b id="r1c">—</b></div><div><span>k<sub>B</sub>T<sub>A</sub> / k<sub>B</sub>T<sub>B</sub> at the peak (ħω)</span><b id="r1d">—</b></div><div><span>entropy gain from “all in A” (k<sub>B</sub>)</span><b id="r1e">—</b></div><div><span>S<sub>max</sub>/k<sub>B</sub></span><b id="r1f">—</b></div></div><div class="ar">كل الحالات المجهرية متساوية الاحتمال، لكن الحالة العيانية التي تملك أكبر عدد منها هي التي نشاهدها. عند قمة الإنتروبي الكلية تتساوى درجتا حرارة الجسمين، وهذا هو الاتزان الحراري. وعند تكبير عدد المذبذبات يضيق توزيع الاحتمال، فيصبح القانون الثاني يقينًا عمليًا.</div><div class="task"><b>Try:</b> (1) Check that k<sub>B</sub>T<sub>A</sub> ≈ k<sub>B</sub>T<sub>B</sub> at the most probable q<sub>A</sub>. (2) Multiply N<sub>A</sub>, N<sub>B</sub> and q by 4: how does σ/⟨q<sub>A</sub>⟩ change? (3) Run the exchange: does q<sub>A</sub> ever return to q?</div></div></section><section class="lab" id="t2" role="tabpanel"><div class="plots"><canvas id="c2a" width="1000" height="400" aria-label="Heat capacity per particle against temperature"></canvas><canvas id="c2b" width="1000" height="360" aria-label="Occupation probability of the energy levels"></canvas></div><div class="ctrl"><div class="eq">Z = Σ g<sub>i</sub> e<sup>−E<sub>i</sub>/k<sub>B</sub>T</sup> ,  U = k<sub>B</sub>T<sup>2</sup> ∂ln Z/∂T<br>C = (⟨E<sup>2</sup>⟩ − ⟨E⟩<sup>2</sup>)/k<sub>B</sub>T<sup>2</sup> ,  F = −k<sub>B</sub>T ln Z</div><label for="s2"><span>System</span></label><select id="s2"><option value="two" selected>Two-level system (0, ε)</option><option value="ho">Quantum harmonic oscillator (n + ½)ε</option><option value="rot">Rigid rotor  l(l+1)ε,  g = 2l+1</option></select><label><span>Temperature τ = k<sub>B</sub>T/ε (log scale)</span> <b id="o2t"></b></label><input type="range" id="i2t" min="-1.3" max="1" step="0.01" value="0" aria-label="Temperature τ = kBT/ε (log scale)"><label><span>Number of particles N</span> <b id="o2n"></b></label><input type="range" id="i2n" min="0" max="24" step="1" value="3" aria-label="Number of particles N"><div class="ro"><div><span>Z</span><b id="r2a">—</b></div><div><span>U/ε per particle</span><b id="r2b">—</b></div><div><span>C/k<sub>B</sub> (numerical)</span><b id="r2c">—</b></div><div><span>C/k<sub>B</sub> (analytic)</span><b id="r2f">—</b></div><div><span>S/k<sub>B</sub></span><b id="r2d">—</b></div><div><span>F/ε</span><b id="r2e">—</b></div><div><span>energy fluctuation σ<sub>E</sub>/⟨E⟩ for N particles</span><b id="r2g">—</b></div></div><div class="ar">دالة التجزئة Z هي مفتاح المجموعة القانونية: منها نحصل على الطاقة والإنتروبي والطاقة الحرة. لاحظ قمة «شوتكي» في نظام المستويين، وأن السعة الحرارية تساوي تذبذب الطاقة مقسومًا على <bdi dir="ltr">k<sub>B</sub>T<sup>2</sup></bdi>، وأن التذبذب النسبي يصغر بنسبة <bdi dir="ltr">1/√N</bdi>.</div><div class="task"><b>Try:</b> (1) Find the τ of the Schottky peak of the two-level system (≈ 0.42). (2) For the oscillator, at what τ does C reach 90% of k<sub>B</sub>? (3) Set N = 10<sup>23</sup>: why are the canonical and microcanonical results the same for a macroscopic body?</div></div></section><section class="lab" id="t3" role="tabpanel"><div class="plots"><canvas id="c3a" width="1000" height="400" aria-label="Coverage of the adsorption sites against gas pressure"></canvas><canvas id="c3b" width="1000" height="360" aria-label="Histogram of the number of occupied sites"></canvas></div><div class="ctrl"><div class="eq">Ξ = Σ<sub>N</sub> e<sup>μN/k<sub>B</sub>T</sup> Z<sub>N</sub> = (1 + e<sup>(μ+ε<sub>0</sub>)/k<sub>B</sub>T</sup>)<sup>M</sup><br>θ = p/(p + p<sub>0</sub>) ,  σ<sub>N</sub><sup>2</sup> = k<sub>B</sub>T ∂⟨N⟩/∂μ</div><label><span>Binding energy ε<sub>0</sub></span> <b id="o3e"></b></label><input type="range" id="i3e" min="0.1" max="0.8" step="0.01" value="0.45" aria-label="Binding energy ε0"><label><span>Temperature T</span> <b id="o3T"></b></label><input type="range" id="i3T" min="150" max="600" step="5" value="300" aria-label="Temperature T"><label><span>Pressure p (log scale)</span> <b id="o3p"></b></label><input type="range" id="i3p" min="0" max="6" step="0.02" value="3" aria-label="Pressure p (log scale)"><label><span>Number of sites M</span> <b id="o3L"></b></label><input type="range" id="i3L" min="10" max="60" step="1" value="30" aria-label="Number of sites M"><button class="btn main" id="b3s">New snapshots</button><canvas id="c3c" class="sq" width="420" height="420" aria-label="Snapshot of occupied and empty adsorption sites"></canvas><div class="ro"><div><span>chemical potential μ (from the gas)</span><b id="r3a">—</b></div><div><span>coverage θ</span><b id="r3b">—</b></div><div><span>⟨N⟩ theory / snapshots</span><b id="r3c">—</b></div><div><span>σ<sub>N</sub> theory / snapshots</span><b id="r3d">—</b></div><div><span>σ<sub>N</sub><sup>2</sup> / k<sub>B</sub>T ∂⟨N⟩/∂μ</span><b id="r3e">—</b></div><div><span>half-coverage pressure p<sub>0</sub></span><b id="r3f">—</b></div></div><div class="ar">في المجموعة القانونية الكبرى يتبادل النظام الجسيمات مع خزان (هنا غاز النيتروجين) ويحدد الجهد الكيميائي μ عدد الجسيمات. ينتج عن ذلك منحنى لانغموير للامتزاز، ويتذبذب عدد المواقع المشغولة بتباين يساوي <bdi dir="ltr">k<sub>B</sub>T ∂⟨N⟩/∂μ</bdi>.</div><div class="task"><b>Try:</b> (1) At what pressure is half of the surface covered? Compare with p<sub>0</sub>. (2) Raise T by 100 K: why does the coverage drop? (3) Check that σ<sub>N</sub><sup>2</sup> equals k<sub>B</sub>T ∂⟨N⟩/∂μ.</div></div></section></div>
+<footer>Built with AI under the supervision of Prof. Najm Al-Hosiny · Physics Department, Taif University</footer>
+<script>
+(function(){
+const $=id=>document.getElementById(id);
+const css=n=>getComputedStyle(document.documentElement).getPropertyValue(n).trim();
+const Cs=()=>({ink:css('--ink'),a:css('--a'),t:css('--t'),r:css('--r'),p:css('--p'),m:css('--muted'),g:css('--grid'),bg:css('--plot'),line:css('--line'),fa:css('--fa'),ft:css('--ft')});
+const K={kB:1.380649e-23,h:6.62607015e-34,c:299792458,e:1.602176634e-19,u:1.66053906660e-27,me:9.1093837015e-31,muB:9.2740100783e-24,mu0:1.25663706212e-6,NA:6.02214076e23,R:8.314462618};K.hb=K.h/2/Math.PI;
+const Z32=2.6123753486854883,Z52=1.3414872572509171,Z12=-1.4603545088095868,Zm12=-0.20788622497735457,Zm32=-0.025485201889833036,Zm52=0.008516928777551,Z3=1.2020569031595942;
+function niceStep(r){const p=Math.pow(10,Math.floor(Math.log10(r)));const f=r/p;return (f<1.5?1:f<3?2:f<7?5:10)*p}
+function tk(v){const a=Math.abs(v);if(v===0)return'0';if(a>=1e4||a<1e-3)return v.toExponential(0);return String(+v.toPrecision(4))}
+/* number for read-outs: plain, or a×10^n (typo.js draws the exponent) */
+function F(v,d){d=d||3;if(v===undefined||v===null||isNaN(v))return'—';if(!isFinite(v))return'∞';const a=Math.abs(v);if(v===0)return'0';if(a>=1e5||a<1e-3){const e=Math.floor(Math.log10(a));let m=v/Math.pow(10,e);m=+m.toPrecision(d);return(m===1?'':m===-1?'−':String(m).replace('-','−')+'×')+'10^'+e}return String(+v.toPrecision(d)).replace('-','−')}
+function Plot(id,o){const cv=$(id),c=cv.getContext('2d'),W=cv.width,H=cv.height,L=o.left||96,R=24,T=44,B=66;const P={c,W,H,o,L,R,T,B};
+ P.axes=function(x0,x1,y0,y1){const C=Cs();P.C=C;if(P.clipped){c.restore();P.clipped=false}Object.assign(P,{x0,x1,y0,y1});
+  c.clearRect(0,0,W,H);c.fillStyle=C.bg;c.fillRect(0,0,W,H);const lx=o.xlog,ly=o.ylog,f=(v,l)=>l?Math.log10(Math.max(v,1e-300)):v;
+  P.X=x=>L+(f(x,lx)-f(x0,lx))/(f(x1,lx)-f(x0,lx))*(W-L-R);P.Y=y=>H-B-(f(y,ly)-f(y0,ly))/(f(y1,ly)-f(y0,ly))*(H-B-T);
+  c.font='21px Calibri,Arial,sans-serif';c.lineWidth=1;
+  const ticks=(a,b,log)=>{const t=[];if(log){for(let e=Math.ceil(Math.log10(a)-1e-9);e<=Math.log10(b)+1e-9;e++)t.push(Math.pow(10,e));return t.length>7?t.filter((v,i)=>i%2==0):t}const s=niceStep((b-a)/6);for(let v=Math.ceil(a/s-1e-9)*s;v<=b+s*1e-6;v+=s)t.push(Math.abs(v)<s*1e-9?0:v);return t};
+  const lab=(v,log)=>log?'10^'+Math.round(Math.log10(v)):tk(v);
+  ticks(x0,x1,lx).forEach(v=>{const X=P.X(v);c.strokeStyle=C.g;c.beginPath();c.moveTo(X,T);c.lineTo(X,H-B);c.stroke();c.fillStyle=C.m;c.textAlign='center';c.fillText(lab(v,lx),X,H-B+26)});
+  ticks(y0,y1,ly).forEach(v=>{const Y=P.Y(v);c.strokeStyle=C.g;c.beginPath();c.moveTo(L,Y);c.lineTo(W-R,Y);c.stroke();c.fillStyle=C.m;c.textAlign='right';c.fillText(lab(v,ly),L-8,Y+7)});
+  c.strokeStyle=C.ink;c.lineWidth=1.5;c.beginPath();c.moveTo(L,T);c.lineTo(L,H-B);c.lineTo(W-R,H-B);c.stroke();
+  if(!ly&&y0<0&&y1>0){c.strokeStyle=C.m;c.beginPath();c.moveTo(L,P.Y(0));c.lineTo(W-R,P.Y(0));c.stroke()}
+  c.fillStyle=C.ink;c.textAlign='center';c.fillText(o.xlab||'',L+(W-L-R)/2,H-8);
+  c.save();c.translate(20,T+(H-B-T)/2);c.rotate(-Math.PI/2);c.fillText(o.ylab||'',0,0);c.restore();
+  if(o.title){c.textAlign='left';c.font='bold 21px Calibri,Arial,sans-serif';c.fillText(o.title,L,28);c.font='21px Calibri,Arial,sans-serif'}
+  c.save();c.beginPath();c.rect(L,T,W-L-R,H-B-T);c.clip();P.clipped=true;return P};
+ P.line=function(xs,ys,col,w,dash){c.strokeStyle=col;c.lineWidth=w||3;c.setLineDash(dash||[]);c.beginPath();let s=false;
+  for(let i=0;i<xs.length;i++){const y=ys[i],x=xs[i];if(!isFinite(y)||!isFinite(x)||(o.ylog&&y<=0)||(o.xlog&&x<=0)){s=false;continue}const X=P.X(x),Y=Math.max(-1e5,Math.min(1e5,P.Y(y)));s?c.lineTo(X,Y):c.moveTo(X,Y);s=true}c.stroke();c.setLineDash([]);return P};
+ P.fill=function(xs,ys,base,col){c.fillStyle=col;c.beginPath();c.moveTo(P.X(xs[0]),P.Y(base));for(let i=0;i<xs.length;i++)c.lineTo(P.X(xs[i]),P.Y(ys[i]));c.lineTo(P.X(xs[xs.length-1]),P.Y(base));c.closePath();c.fill();return P};
+ P.dots=function(xs,ys,col,r){c.fillStyle=col;r=r||4;for(let i=0;i<xs.length;i++){if(!isFinite(ys[i]))continue;c.beginPath();c.arc(P.X(xs[i]),P.Y(ys[i]),r,0,7);c.fill()}return P};
+ P.vline=function(x,col,dash,w){c.strokeStyle=col;c.lineWidth=w||2;c.setLineDash(dash===undefined?[7,6]:dash);c.beginPath();c.moveTo(P.X(x),T);c.lineTo(P.X(x),H-B);c.stroke();c.setLineDash([]);return P};
+ P.hline=function(y,col,dash,w){c.strokeStyle=col;c.lineWidth=w||2;c.setLineDash(dash===undefined?[7,6]:dash);c.beginPath();c.moveTo(L,P.Y(y));c.lineTo(W-R,P.Y(y));c.stroke();c.setLineDash([]);return P};
+ P.bars=function(xs,ys,w,col,base){c.fillStyle=col;const b0=base===undefined?(o.ylog?P.y0:0):base;for(let i=0;i<xs.length;i++){if(!isFinite(ys[i]))continue;const a=P.X(xs[i]-w/2),b=P.X(xs[i]+w/2);c.fillRect(a,P.Y(ys[i]),Math.max(1,b-a),P.Y(b0)-P.Y(ys[i]))}return P};
+ P.text=function(t,x,y,col,al){c.fillStyle=col||P.C.ink;c.textAlign=al||'left';c.fillText(t,P.X(x),P.Y(y));return P};
+ P.legend=function(items,pos){if(P.clipped){c.restore();P.clipped=false}c.font='20px Calibri,Arial,sans-serif';const w=Math.max(...items.map(it=>c.measureText(it[0]).width))+62,h=items.length*26+12;
+  const x=pos==='left'?L+12:W-R-w-10,y=T+8;c.fillStyle=P.C.bg;c.globalAlpha=.88;c.fillRect(x,y,w,h);c.globalAlpha=1;c.strokeStyle=P.C.line;c.lineWidth=1;c.strokeRect(x,y,w,h);
+  items.forEach((it,i)=>{const yy=y+22+i*26;c.strokeStyle=it[1];c.fillStyle=it[1];if(it[3]==='bar'){c.fillRect(x+10,yy-12,34,14)}else if(it[3]==='dot'){c.beginPath();c.arc(x+27,yy-5,6,0,7);c.fill()}else{c.lineWidth=3.5;c.setLineDash(it[2]||[]);c.beginPath();c.moveTo(x+10,yy-5);c.lineTo(x+44,yy-5);c.stroke();c.setLineDash([])}
+   c.fillStyle=P.C.ink;c.textAlign='left';c.fillText(it[0],x+52,yy)});return P};
+ return P}
+function lin(a,b,n){const r=new Array(n);for(let i=0;i<n;i++)r[i]=a+(b-a)*i/(n-1);return r}
+function logsp(a,b,n){return lin(Math.log10(a),Math.log10(b),n).map(v=>Math.pow(10,v))}
+function simp(f,a,b,n){n=n||400;if(n%2)n++;const h=(b-a)/n;let s=f(a)+f(b);for(let i=1;i<n;i++)s+=(i%2?4:2)*f(a+i*h);return s*h/3}
+function lgam(x){const g=7,p=[0.99999999999980993,676.5203681218851,-1259.1392167224028,771.32342877765313,-176.61502916214059,12.507343278686905,-0.13857109526572012,9.9843695780195716e-6,1.5056327351493116e-7];
+ if(x<0.5)return Math.log(Math.PI/Math.abs(Math.sin(Math.PI*x)))-lgam(1-x);x-=1;let a=p[0];const t=x+g+0.5;for(let i=1;i<9;i++)a+=p[i]/(x+i);return 0.5*Math.log(2*Math.PI)+(x+0.5)*Math.log(t)-t+Math.log(a)}
+function bisect(f,a,b,n){let fa=f(a);for(let i=0;i<(n||100);i++){const m=(a+b)/2,fm=f(m);if((fm>0)===(fa>0)){a=m;fa=fm}else b=m}return (a+b)/2}
+let _seed=1;function srand(s){_seed=s>>>0||1}function rnd(){_seed^=_seed<<13;_seed>>>=0;_seed^=_seed>>>17;_seed^=_seed<<5;_seed>>>=0;return (_seed+0.5)/4294967296}
+function gauss(){return Math.sqrt(-2*Math.log(rnd()))*Math.cos(2*Math.PI*rnd())}
+function hist(v,a,b,n){const h=new Array(n).fill(0),w=(b-a)/n;v.forEach(x=>{const k=Math.floor((x-a)/w);if(k>=0&&k<n)h[k]++});const c=lin(a+w/2,b-w/2,n);return{c,h,w}}
+function setv(id,t){const e=$(id);if(e)e.textContent=t}
+function bind(ids,f){ids.forEach(id=>{const e=$(id);if(e){e.addEventListener('input',f);if(e.tagName==='SELECT')e.addEventListener('change',f)}})}
+const LABS={};let active='t1';const ready={};
+function show(k){document.querySelectorAll('.tabs button').forEach(b=>b.setAttribute('aria-selected',b.dataset.t===k));document.querySelectorAll('.lab').forEach(s=>s.classList.toggle('on',s.id===k));active=k;if(LABS[k]){try{LABS[k]()}catch(e){console.error(e)}}}
+function initTabs(){document.querySelectorAll('.tabs button').forEach(b=>b.addEventListener('click',()=>show(b.dataset.t)));
+ try{matchMedia('(prefers-color-scheme: dark)').addEventListener('change',()=>show(active))}catch(e){}show('t1')}
+
+/* ---------- 1. Microcanonical ensemble: two Einstein solids ---------- */
+(function(){
+const lnOm=(N,q)=>lgam(q+N)-lgam(q+1)-lgam(N);   /* Ω = (q+N−1)! / (q! (N−1)!) */
+const P1=Plot('c1a',{xlab:'quanta in solid A,  q_A',ylab:'entropy  S/k_B = ln Ω',title:'Entropy of A, of B and of the combined system'});
+const P2=Plot('c1b',{xlab:'quanta in solid A,  q_A',ylab:'probability  P(q_A)',title:'Probability of each macrostate (all microstates equally likely)'});
+const P3=Plot('c1c',{xlab:'Monte Carlo steps per oscillator',ylab:'q_A',title:'Relaxation: random exchange of quanta, starting with all energy in A'});
+let traj=null,run=null;
+function stat(){const NA=+$('i1na').value,NB=+$('i1nb').value,q=+$('i1q').value;
+ const xs=[],SA=[],SB=[],St=[];for(let k=0;k<=q;k++){xs.push(k);SA.push(lnOm(NA,k));SB.push(lnOm(NB,q-k));St.push(SA[k]+SB[k])}
+ const mx=Math.max(...St);let Zs=0;const P=St.map(s=>{const v=Math.exp(s-mx);Zs+=v;return v});for(let k=0;k<=q;k++)P[k]/=Zs;
+ let kp=0;St.forEach((s,k)=>{if(s>St[kp])kp=k});let m1=0,m2=0;P.forEach((p,k)=>{m1+=p*k;m2+=p*k*k});const sd=Math.sqrt(Math.max(0,m2-m1*m1));
+ return{NA,NB,q,xs,SA,SB,St,P,kp,m1,sd}}
+function draw(){const s=stat(),C=Cs();setv('o1na',s.NA);setv('o1nb',s.NB);setv('o1q',s.q);
+ const ymax=Math.max(...s.St)*1.08+1;P1.axes(0,s.q,0,ymax).line(s.xs,s.SA,C.a,3).line(s.xs,s.SB,C.t,3).line(s.xs,s.St,C.ink,3.5).vline(s.kp,C.r)
+  .legend([['S_A/k_B',C.a],['S_B/k_B',C.t],['S_{tot}/k_B',C.ink],['maximum',C.r,[7,6]]],'left');
+ const pm=Math.max(...s.P);const eq=s.q*s.NA/(s.NA+s.NB);
+ P2.axes(0,s.q,0,pm*1.15).bars(s.xs,s.P,1,C.fa).line(s.xs,s.P,C.a,2.5).vline(eq,C.t).legend([['P(q_A) ∝ Ω_A Ω_B',C.a],['q N_A/(N_A+N_B)',C.t,[7,6]]]);
+ /* temperatures from 1/kT = ∂ln Ω/∂q  (finite difference, units of ħω) */
+ const qA=s.kp,qB=s.q-s.kp,TA=1/Math.log((qA+s.NA)/(qA+1)),TB=1/Math.log((qB+s.NB)/(qB+1));
+ setv('r1a',s.kp);setv('r1b',F(eq,4));setv('r1c',F(s.sd/s.m1,3));setv('r1d',F(TA,4)+'  /  '+F(TB,4));
+ setv('r1e',F(s.St[s.kp]-s.St[s.q],4));setv('r1f',F(s.St[s.kp],5));drawTraj();window.CHECK1={peak:s.kp,equip:eq,TA,TB}}
+function drawTraj(){const C=Cs(),s=stat();if(!traj){P3.axes(0,100,0,s.q).text('Press “Run the exchange”',8,s.q*0.5,C.m);return}
+ const n=traj.length;P3.axes(0,Math.max(20,traj.tmax),0,s.q).line(traj.map(p=>p[0]),traj.map(p=>p[1]),C.a,2.5).hline(s.q*s.NA/(s.NA+s.NB),C.t)
+  .legend([['q_A (simulation)',C.a],['equilibrium value',C.t,[7,6]]])}
+function start(){if(run)cancelAnimationFrame(run);const NA=+$('i1na').value,NB=+$('i1nb').value,q=+$('i1q').value,N=NA+NB,n=new Int32Array(N);
+ for(let k=0;k<q;k++)n[Math.floor(Math.random()*NA)]++;let qa=q,steps=0;traj=[[0,q]];traj.tmax=100;
+ const per=N;function fr(){for(let r=0;r<6;r++){for(let k=0;k<per;k++){const i=Math.floor(Math.random()*N);if(n[i]===0)continue;const j=Math.floor(Math.random()*N);n[i]--;n[j]++;if(i<NA)qa--;if(j<NA)qa++}steps++;traj.push([steps,qa])}
+  drawTraj();if(steps<traj.tmax&&active==='t1')run=requestAnimationFrame(fr);else run=null}fr()}
+bind(['i1na','i1nb','i1q'],()=>{traj=null;if(run){cancelAnimationFrame(run);run=null}draw()});
+$('b1run').onclick=start;$('b1clr').onclick=()=>{traj=null;draw()};
+LABS.t1=draw;})();
+
+/* ---------- 2. Canonical ensemble ---------- */
+(function(){
+const P1=Plot('c2a',{xlog:true,xlab:'reduced temperature  τ = k_B T/ε',ylab:'heat capacity  C/k_B',title:'Heat capacity per particle'});
+const P2=Plot('c2b',{xlab:'level energy  E/ε',ylab:'occupation probability',title:'Boltzmann occupation of the levels at the chosen τ'});
+function levels(sys){const E=[],g=[];if(sys==='two'){E.push(0,1);g.push(1,1)}else if(sys==='ho'){for(let n=0;n<400;n++){E.push(n+0.5);g.push(1)}}else{for(let l=0;l<300;l++){E.push(l*(l+1));g.push(2*l+1)}}return{E,g}}
+function th(L,t){const E0=L.E[0];let z=0,u=0,u2=0;for(let i=0;i<L.E.length;i++){const w=L.g[i]*Math.exp(-(L.E[i]-E0)/t);if(w<1e-300&&L.E[i]>E0+5)break;z+=w;u+=w*L.E[i];u2+=w*L.E[i]*L.E[i]}
+ u/=z;u2/=z;const lnZ=Math.log(z)-E0/t,C=(u2-u*u)/(t*t);return{Z:Math.exp(lnZ),lnZ,U:u,C,S:lnZ+u/t,F:-t*lnZ}}
+function exact(sys,t){const x=1/t;if(sys==='two')return x*x*Math.exp(x)/Math.pow(1+Math.exp(x),2);if(sys==='ho')return x*x*Math.exp(x)/Math.pow(Math.expm1(x),2);return NaN}
+function draw(){const C=Cs(),sys=$('s2').value,t=Math.pow(10,+$('i2t').value),N=Math.pow(10,+$('i2n').value),L=levels(sys);setv('o2t',F(t,3));setv('o2n','10^'+(+$('i2n').value));
+ const ts=logsp(0.05,10,300),R=ts.map(x=>th(L,x));
+ P1.axes(0.05,10,0,sys==='two'?0.55:1.2).line(ts,R.map(r=>r.C),C.a,3.5);
+ if(sys!=='rot'){const tq=logsp(0.06,9,22);P1.dots(tq,tq.map(x=>exact(sys,x)),C.ink,5)}else P1.hline(1,C.t);
+ P1.vline(t,C.r).legend([['C/k_B (numerical sum over levels)',C.a]].concat(sys!=='rot'?[['analytic formula',C.ink,null,'dot']]:[['classical limit C = k_B',C.t,[7,6]]]),'left');
+ const r=th(L,t),E0=L.E[0];let nshow=sys==='two'?2:12;const xs=[],ps=[];for(let i=0;i<nshow;i++){xs.push(L.E[i]);ps.push(L.g[i]*Math.exp(-(L.E[i]-E0)/t-(r.lnZ+E0/t)))}
+ const emax=L.E[nshow-1]*1.05+0.5;P2.axes(-0.3,emax,0,Math.max(...ps)*1.15).bars(xs,ps,sys==='rot'?Math.min(2,emax/40):Math.min(0.4,emax/30),C.a);
+ if(sys==='rot')P2.legend([['P_l = (2l+1) exp(−E_l/k_B T) / Z',C.a,null,'bar']]);else P2.legend([['P_n = exp(−E_n/k_B T) / Z',C.a,null,'bar']]);
+ setv('r2a',F(r.Z,4));setv('r2b',F(r.U,4));setv('r2c',F(r.C,4));setv('r2d',F(r.S,4));setv('r2e',F(r.F,4));
+ const ex=exact(sys,t);setv('r2f',sys==='rot'?'high-τ limit: 1':F(ex,4));
+ setv('r2g',r.U>1e-12?F(Math.sqrt(r.C)*t/(r.U*Math.sqrt(N)),3):'—');window.CHECK2={C:r.C,exact:ex}}
+bind(['s2','i2t','i2n'],draw);LABS.t2=draw;})();
+
+/* ---------- 3. Grand canonical ensemble: Langmuir adsorption ---------- */
+(function(){
+const P1=Plot('c3a',{xlog:true,xlab:'gas pressure  p  (Pa)',ylab:'coverage  θ = ⟨N⟩/M',title:'Langmuir isotherm from the grand partition function (N₂ gas)'});
+const P2=Plot('c3b',{xlab:'number of occupied sites  N',ylab:'probability',title:'Particle-number fluctuations: 400 snapshots against the Gaussian'});
+const m=28.0134*K.u;let seed=11;
+function theta(p,T,e0){const kT=K.kB*T,nQ=Math.pow(2*Math.PI*m*kT/(K.h*K.h),1.5),p0=kT*nQ*Math.exp(-e0*K.e/kT);return{th:1/(1+p0/p),p0,mu:kT*Math.log(p/(kT*nQ))}}
+function draw(){const C=Cs(),e0=+$('i3e').value,T=+$('i3T').value,p=Math.pow(10,+$('i3p').value),L=+$('i3L').value,M=L*L;
+ setv('o3e',e0.toFixed(2)+' eV');setv('o3T',T+' K');setv('o3p',F(p,3)+' Pa');setv('o3L',L+' × '+L+' = '+M);
+ const ps=logsp(1,1e6,300);P1.axes(1,1e6,0,1.05);
+ [[T-100,C.t,[8,6]],[T,C.a,[]],[T+100,C.p,[3,5]]].forEach(([TT,cl,d])=>{if(TT>=100)P1.line(ps,ps.map(x=>theta(x,TT,e0).th),cl,TT===T?3.5:2.5,d)});
+ const R=theta(p,T,e0),lg=[];if(T-100>=100)lg.push([(T-100)+' K',C.t,[8,6]]);lg.push([T+' K',C.a]);lg.push([(T+100)+' K',C.p,[3,5]]);lg.push(['chosen p',C.r,null,'dot']);
+ P1.dots([p],[R.th],C.r,8).legend(lg,'left');
+ /* snapshots */
+ srand(seed);const Ns=[];let last=null;for(let s=0;s<400;s++){let n=0;const occ=s===399?new Uint8Array(M):null;for(let i=0;i<M;i++){const o=rnd()<R.th;if(o)n++;if(occ)occ[i]=o}Ns.push(n);if(occ)last=occ}
+ const mean=M*R.th,sd=Math.sqrt(M*R.th*(1-R.th));const sm=Ns.reduce((a,b)=>a+b,0)/Ns.length,ssd=Math.sqrt(Ns.reduce((a,b)=>a+(b-sm)*(b-sm),0)/(Ns.length-1));
+ const lo=Math.max(0,Math.floor(mean-5*sd-2)),hi=Math.min(M,Math.ceil(mean+5*sd+2));const bw=Math.max(1,Math.ceil((hi-lo+1)/40)),nb=Math.ceil((hi-lo+1)/bw);const H=hist(Ns,lo-0.5,lo-0.5+nb*bw,nb);
+ const dens=H.h.map(v=>v/(Ns.length*H.w));const gx=lin(lo,hi,300),gy=gx.map(x=>sd>0?Math.exp(-(x-mean)*(x-mean)/(2*sd*sd))/(sd*Math.sqrt(2*Math.PI)):0);
+ P2.axes(lo,hi,0,Math.max(...dens,sd>0?1/(sd*Math.sqrt(2*Math.PI)):0)*1.2+1e-9).bars(H.c,dens,H.w*0.92,C.fa).line(gx,gy,C.a,3).legend([['snapshots',C.fa,null,'bar'],['Gaussian, σ² = Mθ(1−θ)',C.a]]);
+ /* lattice */
+ const g=$('c3c').getContext('2d'),W=$('c3c').width,cell=W/L;g.fillStyle=C.bg;g.fillRect(0,0,W,W);
+ for(let i=0;i<M;i++){const x=(i%L)*cell,y=Math.floor(i/L)*cell;g.fillStyle=last[i]?C.a:C.g;g.fillRect(x+1,y+1,cell-2,cell-2)}
+ /* fluctuation–response check: σ² = k_B T ∂⟨N⟩/∂μ */
+ const kT=K.kB*T,dmu=1e-3*kT,thp=1/(1+Math.exp(-(R.mu+dmu+e0*K.e)/kT)),thm=1/(1+Math.exp(-(R.mu-dmu+e0*K.e)/kT));const resp=kT*M*(thp-thm)/(2*dmu);
+ setv('r3a',F(R.mu/K.e,4)+' eV');setv('r3b',F(R.th,4));setv('r3c',F(mean,4)+'  /  '+F(sm,4));setv('r3d',F(sd,4)+'  /  '+F(ssd,4));setv('r3e',F(sd*sd,4)+'  /  '+F(resp,4));setv('r3f',F(R.p0,3)+' Pa');
+ window.CHECK3={var:sd*sd,resp}}
+bind(['i3e','i3T','i3p','i3L'],draw);$('b3s').onclick=()=>{seed=(seed*7919+13)%100000;draw()};LABS.t3=draw;})();
+
+initTabs();
+})();
+</script><script>(function(){document.documentElement.classList.add("vl-solo");function s(){try{parent.postMessage({__vlh:Math.ceil(document.body.getBoundingClientRect().height+24),id:"f2"},"*")}catch(e){}}addEventListener("load",s);addEventListener("click",function(){setTimeout(s,50);setTimeout(s,400)},true);if(window.ResizeObserver)new ResizeObserver(s).observe(document.body||document.documentElement);setInterval(s,1200);s();})()</script><script src="/assets/report.js" defer></script>
+</body></html>

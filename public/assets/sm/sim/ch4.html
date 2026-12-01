@@ -1,0 +1,232 @@
+<!DOCTYPE html>
+<html lang="en" dir="ltr"><head><meta charset="utf-8"><script src="../../typo.js"></script>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Phase Transitions · Statistical Mechanics</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Arabic:wght@400;500;700&display=swap">
+<style>:root{--bg:#F5F4F1;--panel:#FFFFFF;--ink:#1E2328;--muted:#5D646C;--line:#DDD9D1;--a:#C27612;--t:#13897F;--r:#C8322F;--p:#6B4FA0;--plot:#FCFBF8;--grid:#ECE8E0;--chip:#F5ECDD;--fa:rgba(194,118,18,.30);--ft:rgba(19,137,127,.25);--hd:#1E2328;--hdk:#F2A541}
+@media (prefers-color-scheme: dark){:root{--bg:#14181C;--panel:#1C2126;--ink:#ECEEF0;--muted:#A3ABB3;--line:#2F363D;--a:#F2A541;--t:#2EC4B6;--r:#FF7A7A;--p:#B9A2E8;--plot:#171B1F;--grid:#262D33;--chip:#262C32;--fa:rgba(242,165,65,.32);--ft:rgba(46,196,182,.28);--hd:#0F1215}}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:Calibri,'Segoe UI',Arial,sans-serif;line-height:1.55}
+header.top{background:var(--hd);color:#F2F4F3;padding:14px 18px;border-bottom:3px solid var(--hdk)}
+header.top small{color:var(--hdk);font-weight:bold;letter-spacing:.5px}
+header.top h1{margin:4px 0 2px;font-family:Cambria,Georgia,serif;font-size:23px;font-weight:normal}
+header.top p{margin:0;color:#C9CED3;font-size:15px;max-width:80ch}
+.wrap{max-width:1120px;margin:0 auto;padding:14px 16px 26px}
+.tabs{display:flex;gap:6px;flex-wrap:wrap;margin:4px 0 12px}
+.tabs button{font:inherit;font-size:15px;border:1px solid var(--line);background:var(--panel);color:var(--ink);padding:7px 14px;border-radius:999px;cursor:pointer}
+.tabs button[aria-selected="true"]{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+button:focus-visible,input:focus-visible,select:focus-visible{outline:3px solid var(--t);outline-offset:2px}
+.lab{display:none}
+.lab.on{display:grid;grid-template-columns:minmax(0,1fr) 320px;gap:14px}
+@media (max-width:860px){.lab.on{grid-template-columns:1fr}}
+.plots canvas{width:100%;height:auto;display:block;border:1px solid var(--line);border-radius:10px;margin-bottom:10px;background:var(--plot)}
+.ctrl{background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:12px 14px;align-self:start}
+.ctrl label{display:flex;justify-content:space-between;gap:8px;font-size:14px;color:var(--muted);margin-top:10px}
+.ctrl label b{color:var(--ink);font-family:Cambria,Georgia,serif;font-weight:normal;font-size:16px;white-space:nowrap}
+input[type=range]{width:100%;accent-color:var(--a)}
+select{font:inherit;font-size:14px;padding:4px 6px;border:1px solid var(--line);border-radius:6px;background:var(--panel);color:var(--ink);max-width:100%}
+.btn{font:inherit;font-size:14px;border:1px solid var(--a);background:var(--panel);color:var(--a);border-radius:8px;padding:6px 12px;cursor:pointer;margin:10px 6px 0 0}
+.btn.main{background:var(--a);color:#fff}
+.eq{font-family:Cambria,'STIX Two Text',Georgia,serif;background:var(--chip);border-radius:8px;padding:8px 10px;text-align:center;line-height:1.7;font-size:16px}
+.ro{display:grid;grid-template-columns:1fr;gap:5px;margin-top:12px}
+.ro div{background:var(--chip);border-radius:8px;padding:5px 9px;display:flex;justify-content:space-between;gap:8px;align-items:baseline}
+.ro span{font-size:13px;color:var(--muted)}.ro b{font-family:Cambria,Georgia,serif;font-weight:normal;font-size:16px;text-align:right}
+.ar{direction:rtl;text-align:right;background:var(--chip);border-right:4px solid var(--t);border-radius:8px;padding:9px 11px;margin-top:12px;font-family:'IBM Plex Sans Arabic',Tahoma,Arial,sans-serif;font-size:14.5px;line-height:1.8}
+.task{font-size:14px;color:var(--muted);border-top:1px solid var(--line);margin-top:12px;padding-top:8px}.task b{color:var(--a)}
+footer{text-align:center;color:var(--muted);font-size:12.5px;padding:4px 0 14px}
+.plots #c2a[width="600"]{max-width:520px;margin:0 auto 10px}
+.sq{width:100%;height:auto;border-radius:8px;display:block;margin-top:10px;border:1px solid var(--line)}</style><style id="vlMobCss">
+#vlFS{position:fixed;top:8px;right:8px;z-index:9999;background:#14284b;color:#fff;border:1px solid #fff6;
+  border-radius:8px;padding:5px 10px;font:600 13px system-ui,Tahoma,sans-serif;cursor:pointer;opacity:.9;box-shadow:0 2px 8px #0004}
+#vlFS:hover{opacity:1}
+html.vl-solo #vlFS,html.vl-solo #vlLaunch{display:none!important}
+#vlLaunch{display:none}
+@media (max-width:600px){
+  html.vl-framed #vlLaunch{display:block;margin:10px;padding:14px;border-radius:14px;text-align:center;
+    background:linear-gradient(135deg,#14284b,#1f4e8c);color:#fff;font-family:system-ui,Tahoma,sans-serif}
+  #vlLaunch b{display:block;font-size:17px;margin-bottom:4px}
+  #vlLaunch p{margin:0 0 10px;font-size:13px;color:#d3e0f2}
+  #vlLaunch button{width:100%;padding:12px;border:0;border-radius:10px;background:#e8742a;color:#fff;font:700 16px system-ui,Tahoma,sans-serif}
+  #vlLaunch small{display:block;margin-top:8px;color:#d3e0f2}
+  html.vl-framed #vlFS{display:none}
+  /* compact layout */
+  body{font-size:15px;line-height:1.6}
+  header{padding:12px 10px 8px!important}
+  h1{font-size:20px!important}
+  h2{font-size:18px} h3{font-size:16px}
+  .wrap,.container,main{padding:8px!important}
+  .card,section,.panel{padding:10px!important}
+  .grid,.row,.cols{grid-template-columns:1fr!important;flex-direction:column}
+  nav button{flex:1 1 45%!important;padding:7px 4px!important;font-size:13px!important}
+  canvas,svg,img,video{max-width:100%!important;height:auto!important}
+  table{display:block;overflow-x:auto;font-size:13px!important}
+  input,select,button{font-size:15px}
+  .eq.big{font-size:17px!important}
+}
+</style>
+<script id="vlGA" async src="https://www.googletagmanager.com/gtag/js?id=G-7Z27Z6GK0C"></script>
+<script id="vlGAcfg">window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments)}gtag("js",new Date());(function(){var t=(document.title||"lab").trim(),solo=!!window.__vlSolo;gtag("config","G-7Z27Z6GK0C",{page_title:"Lab: "+t,page_location:location.href.split("#")[0],cookie_flags:"SameSite=None;Secure"});document.addEventListener("click",function(e){var b=e.target&&e.target.closest&&e.target.closest("button,[role=tab]");if(b)gtag("event","lab_click",{lab:t,control:(b.textContent||"").trim().slice(0,40)})},true);})();</script>
+</head><body>
+<header class="top"><small>STATISTICAL MECHANICS 203511-3 · CHAPTER 4</small><h1>Interactive lab · Phase Transitions</h1><p>Liquid–gas transition · the Ising model · some exact results for the Ising model · Landau theory · Landau–Ginzburg theory · applications.</p></header>
+<div class="wrap"><nav class="tabs" role="tablist" aria-label="Simulators"><button role="tab" aria-selected="true" data-t="t1">1. Liquid–gas transition: van der Waals and Maxwell construction</button><button role="tab" aria-selected="false" data-t="t2">2. The Ising model: Monte Carlo and exact results</button><button role="tab" aria-selected="false" data-t="t3">3. Landau theory of phase transitions</button><button role="tab" aria-selected="false" data-t="t4">4. Landau–Ginzburg theory: domain wall and correlation length</button></nav>
+<section class="lab on" id="t1" role="tabpanel"><div class="plots"><canvas id="c1a" width="1000" height="420" aria-label="van der Waals isotherms with the Maxwell equal-area line"></canvas><canvas id="c1b" width="1000" height="340" aria-label="Liquid and vapour densities against temperature"></canvas></div><div class="ctrl"><div class="eq">p<sub>r</sub> = 8t/(3v − 1) − 3/v<sup>2</sup><br>∫<sub>v<sub>l</sub></sub><sup>v<sub>g</sub></sup> (p<sub>r</sub> − p<sub>sat</sub>) dv = 0  (equal areas)</div><label><span>Reduced temperature t = T/T<sub>c</sub></span> <b id="o1t"></b></label><input type="range" id="i1t" min="0.8" max="1.1" step="0.002" value="0.9" aria-label="Reduced temperature t = T/Tc"><label for="s1"><span>Substance  (T<sub>c</sub>, p<sub>c</sub>)</span></label><select id="s1"><option value="CO2" selected>CO₂  (304.1 K, 73.8 bar)</option><option value="N2">N₂  (126.2 K, 33.9 bar)</option><option value="H2O">H₂O  (647.1 K, 220.6 bar)</option><option value="Ar">Ar  (150.7 K, 48.6 bar)</option></select><div class="ro"><div><span>saturation pressure p/p<sub>c</sub></span><b id="r1a">—</b></div><div><span>v<sub>l</sub> / v<sub>g</sub></span><b id="r1b">—</b></div><div><span>ρ<sub>l</sub> − ρ<sub>g</sub>: numerical / 4√(1−t)</span><b id="r1c">—</b></div><div><span>latent heat L/(p<sub>c</sub>V<sub>c</sub>) (Clausius–Clapeyron)</span><b id="r1d">—</b></div><div><span>equal-area residual</span><b id="r1e">—</b></div><div><span>temperature</span><b id="r1f">—</b></div></div><div class="ar">تحت درجة الحرارة الحرجة يظهر في متساوية فاندرفالس جزء غير مستقر، ويستبدل به خط أفقي بحيث تتساوى المساحتان المظللتان (إنشاء ماكسويل). يمثل هذا الخط تعايش السائل والبخار، ويتلاشى الفرق بين كثافتيهما عند النقطة الحرجة بالأس <bdi dir="ltr">1/2</bdi> كما تتنبأ نظرية المجال المتوسط.</div><div class="task"><b>Try:</b> (1) Check that the two shaded areas are equal (residual ≈ 0). (2) Plot ρ<sub>l</sub> − ρ<sub>g</sub> near t = 1: is the exponent 1/2? (3) Find the vapour pressure of CO₂ at 0 °C from the model and compare with the real value (34.9 bar).</div></div></section><section class="lab" id="t2" role="tabpanel"><div class="plots"><canvas id="c2a" width="600" height="600" aria-label="Ising spin lattice (amber spin up, teal spin down)"></canvas><canvas id="c2b" width="1000" height="400" aria-label="Magnetisation against temperature"></canvas></div><div class="ctrl"><div class="eq">H = −J Σ<sub>⟨ij⟩</sub> s<sub>i</sub>s<sub>j</sub> − h Σ s<sub>i</sub><br>k<sub>B</sub>T<sub>c</sub> = 2J/ln(1+√2) = 2.269 J<br>m = [1 − sinh<sup>−4</sup>(2J/k<sub>B</sub>T)]<sup>1/8</sup></div><label><span>Temperature k<sub>B</sub>T/J</span> <b id="o2T"></b></label><input type="range" id="i2T" min="0.5" max="5" step="0.01" value="2.0" aria-label="Temperature kBT/J"><label><span>Field h/J</span> <b id="o2h"></b></label><input type="range" id="i2h" min="-1" max="1" step="0.01" value="0" aria-label="Field h/J"><label for="s2"><span>Lattice</span></label><select id="s2"><option value="64" selected>64 × 64</option><option value="32">32 × 32</option><option value="128">128 × 128</option></select><button class="btn main" id="b2run">Run</button><button class="btn" id="b2rand">Random start</button><button class="btn" id="b2up">All up</button><button class="btn" id="b2sw">Temperature sweep</button><div class="ro"><div><span>T/T<sub>c</sub></span><b id="r2a">—</b></div><div><span>m now</span><b id="r2b">—</b></div><div><span>⟨|m|⟩ running average</span><b id="r2c">—</b></div><div><span>energy per spin e/J</span><b id="r2d">—</b></div><div><span>Onsager exact m</span><b id="r2e">—</b></div><div><span>mean-field m</span><b id="r2f">—</b></div><div><span>Monte Carlo sweeps</span><b id="r2g">—</b></div></div><div class="ar">يبيّن أنموذج آيزنج كيف ينشأ الترتيب المغناطيسي من تفاعل الجيران فقط. خوارزمية متروبوليس تقلب المغزل باحتمال <bdi dir="ltr">min(1, e<sup>−ΔE/k<sub>B</sub>T</sup>)</bdi>. الحل الدقيق لأونساغر في بعدين يعطي <bdi dir="ltr">T<sub>c</sub> = 2.269 J/k<sub>B</sub></bdi>، وهي أقل من تقدير المجال المتوسط <bdi dir="ltr">4J/k<sub>B</sub></bdi>. وفي بعد واحد لا يوجد انتقال طوري عند أي درجة حرارة موجبة.</div><div class="task"><b>Try:</b> (1) Start from random spins at T = 1.5 and watch domains coarsen. (2) Run the temperature sweep: where do the points drop, and how do they compare with Onsager? (3) Why do the points stay above zero just above T<sub>c</sub>? (finite-size effect)</div></div></section><section class="lab" id="t3" role="tabpanel"><div class="plots"><canvas id="c3a" width="1000" height="400" aria-label="Landau free energy as a function of the order parameter"></canvas><canvas id="c3b" width="1000" height="360" aria-label="Equilibrium order parameter against temperature"></canvas></div><div class="ctrl"><div class="eq">F(m) = a(T − T<sub>c</sub>)m<sup>2</sup> + b m<sup>4</sup> + c m<sup>6</sup> − h m<br>(here a = c = 1, t = T/T<sub>c</sub>)<br>b &gt; 0: m ∝ (1 − t)<sup>1/2</sup> ;  b &lt; 0: first order</div><label><span>t = T/T<sub>c</sub></span> <b id="o3t"></b></label><input type="range" id="i3t" min="0.6" max="1.6" step="0.002" value="0.9" aria-label="t = T/Tc"><label><span>Quartic coefficient b</span> <b id="o3b"></b></label><input type="range" id="i3b" min="-1" max="1" step="0.01" value="0.5" aria-label="Quartic coefficient b"><label><span>Field h</span> <b id="o3h"></b></label><input type="range" id="i3h" min="-0.2" max="0.2" step="0.002" value="0" aria-label="Field h"><div class="ro"><div><span>equilibrium m</span><b id="r3a">—</b></div><div><span>F<sub>min</sub> − F(0)</span><b id="r3b">—</b></div><div><span>type of transition</span><b id="r3c">—</b></div><div><span>transition temperature t</span><b id="r3d">—</b></div><div><span>susceptibility χ = ∂m/∂h = 1/F″(m)</span><b id="r3e">—</b></div><div><span>Landau χ: 1/2(t−1) above, 1/4(1−t) below</span><b id="r3f">—</b></div></div><div class="ar">نظرية لانداو تكتب الطاقة الحرة كمتسلسلة في بارامتر الترتيب m وتختار القيمة الدنيا. إذا كان معامل <bdi dir="ltr">m<sup>4</sup></bdi> موجبًا فالانتقال مستمر ويكبر m بالجذر التربيعي تحت <bdi dir="ltr">T<sub>c</sub></bdi>، وإذا كان سالبًا يظهر قاع جديد قبل <bdi dir="ltr">T<sub>c</sub></bdi> فيقفز m فجأة (انتقال من الرتبة الأولى).</div><div class="task"><b>Try:</b> (1) With b = 0.5, check that m<sup>2</sup> grows linearly with (1 − t). (2) Make b negative: at what t does m jump, and does it match 1 + b<sup>2</sup>/4? (3) Turn on a small h: why is there no sharp transition any more?</div></div></section><section class="lab" id="t4" role="tabpanel"><div class="plots"><canvas id="c4a" width="1000" height="400" aria-label="Order-parameter profile across a domain wall"></canvas><canvas id="c4b" width="1000" height="360" aria-label="Correlation length against distance from the critical temperature"></canvas></div><div class="ctrl"><div class="eq">F = ∫ [ (κ/2)(dm/dx)<sup>2</sup> + α m<sup>2</sup> + ½ m<sup>4</sup> ] dx ,  α = t − 1<br>m(x) = m<sub>0</sub> tanh(x/w) ,  w = √(κ/|α|)</div><label><span>t = T/T<sub>c</sub> (below T<sub>c</sub>)</span> <b id="o4t"></b></label><input type="range" id="i4t" min="0.5" max="0.99" step="0.005" value="0.8" aria-label="t = T/Tc (below Tc)"><label><span>Stiffness κ</span> <b id="o4k"></b></label><input type="range" id="i4k" min="0.2" max="4" step="0.05" value="1" aria-label="Stiffness κ"><button class="btn main" id="b4r">Relax from a sharp step</button><div class="ro"><div><span>m<sub>0</sub> = √|α|</span><b id="r4a">—</b></div><div><span>wall width w: analytic / numerical</span><b id="r4b">—</b></div><div><span>wall tension σ: numerical / (4/3)κm<sub>0</sub><sup>2</sup>/w</span><b id="r4c">—</b></div><div><span>ξ<sub>−</sub> below T<sub>c</sub></span><b id="r4d">—</b></div><div><span>ξ<sub>+</sub> at the same |t − 1| above T<sub>c</sub></span><b id="r4e">—</b></div><div><span>ξ<sub>+</sub>/ξ<sub>−</sub>  (expected √2)</span><b id="r4f">—</b></div></div><div class="ar">تضيف نظرية لانداو-غينزبرغ كلفة لتغير بارامتر الترتيب في المكان <bdi dir="ltr">(κ/2)(dm/dx)<sup>2</sup></bdi>. ينتج عن ذلك جدار مجال عرضه يساوي طول الترابط تقريبًا، ويتباعد هذا الطول عند الاقتراب من <bdi dir="ltr">T<sub>c</sub></bdi> بالأس <bdi dir="ltr">−1/2</bdi> في نظرية المجال المتوسط.</div><div class="task"><b>Try:</b> (1) Press “Relax”: watch the sharp step smooth into a tanh profile. (2) Move t towards 1: how does w change? (3) Check that the numerical wall tension agrees with (4/3)κm<sub>0</sub><sup>2</sup>/w.</div></div></section></div>
+<footer>Built with AI under the supervision of Prof. Najm Al-Hosiny · Physics Department, Taif University</footer>
+<script>
+(function(){
+const $=id=>document.getElementById(id);
+const css=n=>getComputedStyle(document.documentElement).getPropertyValue(n).trim();
+const Cs=()=>({ink:css('--ink'),a:css('--a'),t:css('--t'),r:css('--r'),p:css('--p'),m:css('--muted'),g:css('--grid'),bg:css('--plot'),line:css('--line'),fa:css('--fa'),ft:css('--ft')});
+const K={kB:1.380649e-23,h:6.62607015e-34,c:299792458,e:1.602176634e-19,u:1.66053906660e-27,me:9.1093837015e-31,muB:9.2740100783e-24,mu0:1.25663706212e-6,NA:6.02214076e23,R:8.314462618};K.hb=K.h/2/Math.PI;
+const Z32=2.6123753486854883,Z52=1.3414872572509171,Z12=-1.4603545088095868,Zm12=-0.20788622497735457,Zm32=-0.025485201889833036,Zm52=0.008516928777551,Z3=1.2020569031595942;
+function niceStep(r){const p=Math.pow(10,Math.floor(Math.log10(r)));const f=r/p;return (f<1.5?1:f<3?2:f<7?5:10)*p}
+function tk(v){const a=Math.abs(v);if(v===0)return'0';if(a>=1e4||a<1e-3)return v.toExponential(0);return String(+v.toPrecision(4))}
+/* number for read-outs: plain, or a×10^n (typo.js draws the exponent) */
+function F(v,d){d=d||3;if(v===undefined||v===null||isNaN(v))return'—';if(!isFinite(v))return'∞';const a=Math.abs(v);if(v===0)return'0';if(a>=1e5||a<1e-3){const e=Math.floor(Math.log10(a));let m=v/Math.pow(10,e);m=+m.toPrecision(d);return(m===1?'':m===-1?'−':String(m).replace('-','−')+'×')+'10^'+e}return String(+v.toPrecision(d)).replace('-','−')}
+function Plot(id,o){const cv=$(id),c=cv.getContext('2d'),W=cv.width,H=cv.height,L=o.left||96,R=24,T=44,B=66;const P={c,W,H,o,L,R,T,B};
+ P.axes=function(x0,x1,y0,y1){const C=Cs();P.C=C;if(P.clipped){c.restore();P.clipped=false}Object.assign(P,{x0,x1,y0,y1});
+  c.clearRect(0,0,W,H);c.fillStyle=C.bg;c.fillRect(0,0,W,H);const lx=o.xlog,ly=o.ylog,f=(v,l)=>l?Math.log10(Math.max(v,1e-300)):v;
+  P.X=x=>L+(f(x,lx)-f(x0,lx))/(f(x1,lx)-f(x0,lx))*(W-L-R);P.Y=y=>H-B-(f(y,ly)-f(y0,ly))/(f(y1,ly)-f(y0,ly))*(H-B-T);
+  c.font='21px Calibri,Arial,sans-serif';c.lineWidth=1;
+  const ticks=(a,b,log)=>{const t=[];if(log){for(let e=Math.ceil(Math.log10(a)-1e-9);e<=Math.log10(b)+1e-9;e++)t.push(Math.pow(10,e));return t.length>7?t.filter((v,i)=>i%2==0):t}const s=niceStep((b-a)/6);for(let v=Math.ceil(a/s-1e-9)*s;v<=b+s*1e-6;v+=s)t.push(Math.abs(v)<s*1e-9?0:v);return t};
+  const lab=(v,log)=>log?'10^'+Math.round(Math.log10(v)):tk(v);
+  ticks(x0,x1,lx).forEach(v=>{const X=P.X(v);c.strokeStyle=C.g;c.beginPath();c.moveTo(X,T);c.lineTo(X,H-B);c.stroke();c.fillStyle=C.m;c.textAlign='center';c.fillText(lab(v,lx),X,H-B+26)});
+  ticks(y0,y1,ly).forEach(v=>{const Y=P.Y(v);c.strokeStyle=C.g;c.beginPath();c.moveTo(L,Y);c.lineTo(W-R,Y);c.stroke();c.fillStyle=C.m;c.textAlign='right';c.fillText(lab(v,ly),L-8,Y+7)});
+  c.strokeStyle=C.ink;c.lineWidth=1.5;c.beginPath();c.moveTo(L,T);c.lineTo(L,H-B);c.lineTo(W-R,H-B);c.stroke();
+  if(!ly&&y0<0&&y1>0){c.strokeStyle=C.m;c.beginPath();c.moveTo(L,P.Y(0));c.lineTo(W-R,P.Y(0));c.stroke()}
+  c.fillStyle=C.ink;c.textAlign='center';c.fillText(o.xlab||'',L+(W-L-R)/2,H-8);
+  c.save();c.translate(20,T+(H-B-T)/2);c.rotate(-Math.PI/2);c.fillText(o.ylab||'',0,0);c.restore();
+  if(o.title){c.textAlign='left';c.font='bold 21px Calibri,Arial,sans-serif';c.fillText(o.title,L,28);c.font='21px Calibri,Arial,sans-serif'}
+  c.save();c.beginPath();c.rect(L,T,W-L-R,H-B-T);c.clip();P.clipped=true;return P};
+ P.line=function(xs,ys,col,w,dash){c.strokeStyle=col;c.lineWidth=w||3;c.setLineDash(dash||[]);c.beginPath();let s=false;
+  for(let i=0;i<xs.length;i++){const y=ys[i],x=xs[i];if(!isFinite(y)||!isFinite(x)||(o.ylog&&y<=0)||(o.xlog&&x<=0)){s=false;continue}const X=P.X(x),Y=Math.max(-1e5,Math.min(1e5,P.Y(y)));s?c.lineTo(X,Y):c.moveTo(X,Y);s=true}c.stroke();c.setLineDash([]);return P};
+ P.fill=function(xs,ys,base,col){c.fillStyle=col;c.beginPath();c.moveTo(P.X(xs[0]),P.Y(base));for(let i=0;i<xs.length;i++)c.lineTo(P.X(xs[i]),P.Y(ys[i]));c.lineTo(P.X(xs[xs.length-1]),P.Y(base));c.closePath();c.fill();return P};
+ P.dots=function(xs,ys,col,r){c.fillStyle=col;r=r||4;for(let i=0;i<xs.length;i++){if(!isFinite(ys[i]))continue;c.beginPath();c.arc(P.X(xs[i]),P.Y(ys[i]),r,0,7);c.fill()}return P};
+ P.vline=function(x,col,dash,w){c.strokeStyle=col;c.lineWidth=w||2;c.setLineDash(dash===undefined?[7,6]:dash);c.beginPath();c.moveTo(P.X(x),T);c.lineTo(P.X(x),H-B);c.stroke();c.setLineDash([]);return P};
+ P.hline=function(y,col,dash,w){c.strokeStyle=col;c.lineWidth=w||2;c.setLineDash(dash===undefined?[7,6]:dash);c.beginPath();c.moveTo(L,P.Y(y));c.lineTo(W-R,P.Y(y));c.stroke();c.setLineDash([]);return P};
+ P.bars=function(xs,ys,w,col,base){c.fillStyle=col;const b0=base===undefined?(o.ylog?P.y0:0):base;for(let i=0;i<xs.length;i++){if(!isFinite(ys[i]))continue;const a=P.X(xs[i]-w/2),b=P.X(xs[i]+w/2);c.fillRect(a,P.Y(ys[i]),Math.max(1,b-a),P.Y(b0)-P.Y(ys[i]))}return P};
+ P.text=function(t,x,y,col,al){c.fillStyle=col||P.C.ink;c.textAlign=al||'left';c.fillText(t,P.X(x),P.Y(y));return P};
+ P.legend=function(items,pos){if(P.clipped){c.restore();P.clipped=false}c.font='20px Calibri,Arial,sans-serif';const w=Math.max(...items.map(it=>c.measureText(it[0]).width))+62,h=items.length*26+12;
+  const x=pos==='left'?L+12:W-R-w-10,y=T+8;c.fillStyle=P.C.bg;c.globalAlpha=.88;c.fillRect(x,y,w,h);c.globalAlpha=1;c.strokeStyle=P.C.line;c.lineWidth=1;c.strokeRect(x,y,w,h);
+  items.forEach((it,i)=>{const yy=y+22+i*26;c.strokeStyle=it[1];c.fillStyle=it[1];if(it[3]==='bar'){c.fillRect(x+10,yy-12,34,14)}else if(it[3]==='dot'){c.beginPath();c.arc(x+27,yy-5,6,0,7);c.fill()}else{c.lineWidth=3.5;c.setLineDash(it[2]||[]);c.beginPath();c.moveTo(x+10,yy-5);c.lineTo(x+44,yy-5);c.stroke();c.setLineDash([])}
+   c.fillStyle=P.C.ink;c.textAlign='left';c.fillText(it[0],x+52,yy)});return P};
+ return P}
+function lin(a,b,n){const r=new Array(n);for(let i=0;i<n;i++)r[i]=a+(b-a)*i/(n-1);return r}
+function logsp(a,b,n){return lin(Math.log10(a),Math.log10(b),n).map(v=>Math.pow(10,v))}
+function simp(f,a,b,n){n=n||400;if(n%2)n++;const h=(b-a)/n;let s=f(a)+f(b);for(let i=1;i<n;i++)s+=(i%2?4:2)*f(a+i*h);return s*h/3}
+function lgam(x){const g=7,p=[0.99999999999980993,676.5203681218851,-1259.1392167224028,771.32342877765313,-176.61502916214059,12.507343278686905,-0.13857109526572012,9.9843695780195716e-6,1.5056327351493116e-7];
+ if(x<0.5)return Math.log(Math.PI/Math.abs(Math.sin(Math.PI*x)))-lgam(1-x);x-=1;let a=p[0];const t=x+g+0.5;for(let i=1;i<9;i++)a+=p[i]/(x+i);return 0.5*Math.log(2*Math.PI)+(x+0.5)*Math.log(t)-t+Math.log(a)}
+function bisect(f,a,b,n){let fa=f(a);for(let i=0;i<(n||100);i++){const m=(a+b)/2,fm=f(m);if((fm>0)===(fa>0)){a=m;fa=fm}else b=m}return (a+b)/2}
+let _seed=1;function srand(s){_seed=s>>>0||1}function rnd(){_seed^=_seed<<13;_seed>>>=0;_seed^=_seed>>>17;_seed^=_seed<<5;_seed>>>=0;return (_seed+0.5)/4294967296}
+function gauss(){return Math.sqrt(-2*Math.log(rnd()))*Math.cos(2*Math.PI*rnd())}
+function hist(v,a,b,n){const h=new Array(n).fill(0),w=(b-a)/n;v.forEach(x=>{const k=Math.floor((x-a)/w);if(k>=0&&k<n)h[k]++});const c=lin(a+w/2,b-w/2,n);return{c,h,w}}
+function setv(id,t){const e=$(id);if(e)e.textContent=t}
+function bind(ids,f){ids.forEach(id=>{const e=$(id);if(e){e.addEventListener('input',f);if(e.tagName==='SELECT')e.addEventListener('change',f)}})}
+const LABS={};let active='t1';const ready={};
+function show(k){document.querySelectorAll('.tabs button').forEach(b=>b.setAttribute('aria-selected',b.dataset.t===k));document.querySelectorAll('.lab').forEach(s=>s.classList.toggle('on',s.id===k));active=k;if(LABS[k]){try{LABS[k]()}catch(e){console.error(e)}}}
+function initTabs(){document.querySelectorAll('.tabs button').forEach(b=>b.addEventListener('click',()=>show(b.dataset.t)));
+ try{matchMedia('(prefers-color-scheme: dark)').addEventListener('change',()=>show(active))}catch(e){}show('t1')}
+
+/* ---------- 1. Liquid–gas transition: van der Waals + Maxwell construction ---------- */
+(function(){
+const P1=Plot('c1a',{xlab:'reduced volume  v = V/V_c',ylab:'reduced pressure  p/p_c',title:'van der Waals isotherms and the Maxwell equal-area construction'});
+const P2=Plot('c1b',{xlab:'reduced temperature  t = T/T_c',ylab:'reduced density  ρ/ρ_c',title:'Coexistence curve: liquid and vapour densities (order parameter)'});
+const SUB={CO2:[304.13,73.77],N2:[126.2,33.9],H2O:[647.1,220.6],Ar:[150.7,48.6]};
+const pv=(v,t)=>8*t/(3*v-1)-3/(v*v),I=(v,t)=>8*t/3*Math.log(3*v-1)+3/v;
+function roots(p,t){/* real roots v > 1/3 of 3p v³ − (p+8t) v² + 9v − 3 = 0 */const B=-(p+8*t)/(3*p),Cc=3/p,D=-1/p,P=Cc-B*B/3,Q=2*B*B*B/27-B*Cc/3+D,r=[];
+ const disc=Q*Q/4+P*P*P/27;if(disc<0){const R=2*Math.sqrt(-P/3),ph=Math.acos(Math.max(-1,Math.min(1,3*Q/(2*P)*Math.sqrt(-3/P))))/3;for(let k=0;k<3;k++)r.push(R*Math.cos(ph-2*Math.PI*k/3)-B/3)}
+ else{const sd=Math.sqrt(disc);r.push(Math.cbrt(-Q/2+sd)+Math.cbrt(-Q/2-sd)-B/3)}
+ /* polish with Newton */return r.map(v=>{for(let i=0;i<30;i++){const f=3*p*v*v*v-(p+8*t)*v*v+9*v-3,d=9*p*v*v-2*(p+8*t)*v+9;if(d===0)break;v-=f/d}return v}).filter(v=>v>1/3+1e-12).sort((a,b)=>a-b)}
+function maxwell(t){if(t>=1)return null;let vmin=null,vmax=null;const vs=lin(0.34,6,4000);for(let i=1;i<vs.length-1;i++){const a=pv(vs[i-1],t),b=pv(vs[i],t),c=pv(vs[i+1],t);if(b<a&&b<c&&vmin===null)vmin=vs[i];if(b>a&&b>c)vmax=vs[i]}
+ const plo=Math.max(1e-6,pv(vmin,t))+1e-9,phi=pv(vmax,t)-1e-9;
+ const A=p=>{const r=roots(p,t);if(r.length<3)return NaN;return I(r[2],t)-I(r[0],t)-p*(r[2]-r[0])};
+ const p0=bisect(A,plo,phi,70),r=roots(p0,t);return{p:p0,vl:r[0],vg:r[2],res:A(p0)}}
+let dome=null;
+function mkDome(){dome=[];for(const t of lin(0.80,0.999,60)){const M=maxwell(t);dome.push([t,M.vl,M.vg,M.p])}dome.push([1,1,1,1])}
+function draw(){const C=Cs(),t=+$('i1t').value,sk=$('s1').value,[Tc,pc]=SUB[sk];setv('o1t',F(t,4));if(!dome)mkDome();
+ const vs=logsp(0.4,8,600);P1.axes(0.4,6,0,1.7);
+ const dv=dome.map(d=>d[1]).concat(dome.slice().reverse().map(d=>d[2])),dp=dome.map(d=>d[3]).concat(dome.slice().reverse().map(d=>d[3]));P1.line(dv,dp,C.m,2,[2,4]);
+ [0.85,0.95,1.05].forEach(tt=>P1.line(vs,vs.map(v=>pv(v,tt)),C.line,1.6));P1.line(vs,vs.map(v=>pv(v,1)),C.ink,2.2,[9,6]);
+ const M=maxwell(t);
+ if(M){const seg=vs.filter(v=>v>=M.vl&&v<=M.vg);P1.fill([M.vl].concat(seg).concat([M.vg]),[M.p].concat(seg.map(v=>Math.max(M.p,pv(v,t)))).concat([M.p]),M.p,C.ft).fill([M.vl].concat(seg).concat([M.vg]),[M.p].concat(seg.map(v=>Math.min(M.p,pv(v,t)))).concat([M.p]),M.p,C.fa);
+  P1.line(vs,vs.map(v=>pv(v,t)),C.a,3.5).line([M.vl,M.vg],[M.p,M.p],C.r,3).dots([M.vl,M.vg],[M.p,M.p],C.r,6)}
+ else P1.line(vs,vs.map(v=>pv(v,t)),C.a,3.5);
+ P1.dots([1],[1],C.ink,6).legend([['isotherm at t',C.a],['critical isotherm t = 1',C.ink,[9,6]],['Maxwell line',C.r],['coexistence dome',C.m,[2,4]]]);
+ const ts=dome.map(d=>d[0]);P2.axes(0.8,1.02,0,2.6).line(ts,dome.map(d=>1/d[1]),C.a,3.5).line(ts,dome.map(d=>1/d[2]),C.t,3.5)
+  .line(ts,ts.map(x=>1+2*Math.sqrt(Math.max(0,1-x))),C.ink,1.8,[3,5]).line(ts,ts.map(x=>1-2*Math.sqrt(Math.max(0,1-x))),C.ink,1.8,[3,5]).vline(t,C.r)
+  .legend([['liquid ρ_l',C.a],['vapour ρ_g',C.t],['near T_c: 1 ± 2√(1−t)',C.ink,[3,5]]],'left');
+ if(M){const h=0.001,dpdt=(maxwell(Math.min(t+h,0.9995)).p-maxwell(t-h).p)/(Math.min(t+h,0.9995)-(t-h)),L=t*(M.vg-M.vl)*dpdt;
+  setv('r1a',F(M.p,4)+'  ('+F(M.p*pc,4)+' bar)');setv('r1b',F(M.vl,4)+'  /  '+F(M.vg,4));setv('r1c',F(1/M.vl-1/M.vg,4)+'  /  '+F(4*Math.sqrt(1-t),4));setv('r1d',F(L,4));setv('r1e',F(Math.abs(M.res),2));
+  window.CHECK1={p:M.p,res:M.res}}
+ else{setv('r1a','no coexistence (t ≥ 1)');setv('r1b','—');setv('r1c','0');setv('r1d','0');setv('r1e','—')}
+ setv('r1f',F(t*Tc,4)+' K')}
+bind(['i1t','s1'],draw);LABS.t1=draw;})();
+
+/* ---------- 2. Ising model: Metropolis Monte Carlo + exact results ---------- */
+(function(){
+const P=Plot('c2b',{xlab:'temperature  k_B T/J',ylab:'magnetisation per spin  |m|',title:'Spontaneous magnetisation: simulation, Onsager exact result and mean field'});
+const Tc=2/Math.log(1+Math.SQRT2);let L=64,s=null,running=false,raf=null,sweeps=0,mAvg=0,eAvg=0,nAvg=0,sweepPts=[];
+const ons=T=>T>=Tc?0:Math.pow(1-Math.pow(Math.sinh(2/T),-4),1/8);
+const mf=T=>{if(T>=4)return 0;let m=1;for(let i=0;i<500;i++)m=Math.tanh(4*m/T);return m};
+function init(mode){L=+$('s2').value;s=new Int8Array(L*L);for(let i=0;i<L*L;i++)s[i]=mode==='up'?1:(Math.random()<0.5?1:-1);sweeps=0;nAvg=0;mAvg=0;eAvg=0}
+function sweep(S,LL,T,h){const N=LL*LL;for(let k=0;k<N;k++){const i=(Math.random()*N)|0,x=i%LL,y=(i/LL)|0;const nb=S[y*LL+(x+1)%LL]+S[y*LL+(x+LL-1)%LL]+S[((y+1)%LL)*LL+x]+S[((y+LL-1)%LL)*LL+x];
+ const dE=2*S[i]*(nb+h);if(dE<=0||Math.random()<Math.exp(-dE/T))S[i]=-S[i]}}
+function meas(S,LL,h){let M=0,E=0;for(let y=0;y<LL;y++)for(let x=0;x<LL;x++){const v=S[y*LL+x];M+=v;E-=v*(S[y*LL+(x+1)%LL]+S[((y+1)%LL)*LL+x])+h*v}return{m:M/(LL*LL),e:E/(LL*LL)}}
+function drawLat(){const C=Cs(),cv=$('c2a'),g=cv.getContext('2d'),W=cv.width,c=W/L;g.fillStyle=C.bg;g.fillRect(0,0,W,W);
+ for(let i=0;i<L*L;i++){g.fillStyle=s[i]>0?C.a:C.t;g.fillRect((i%L)*c,((i/L)|0)*c,Math.ceil(c),Math.ceil(c))}}
+function plot(){const C=Cs(),T=+$('i2T').value,ts=lin(0.5,5,400);P.axes(0.5,5,0,1.08).line(ts,ts.map(ons),C.a,3.5).line(ts,ts.map(mf),C.t,2.5,[9,6]).vline(Tc,C.m,[3,5],1.5).vline(T,C.r);
+ if(sweepPts.length)P.dots(sweepPts.map(p=>p[0]),sweepPts.map(p=>p[1]),C.ink,6);if(nAvg>0)P.dots([T],[Math.abs(mAvg)],C.r,8);
+ P.legend([['Onsager exact (h = 0)',C.a],['mean field (T_c = 4J/k_B)',C.t,[9,6]],['temperature sweep (L = 32)',C.ink,null,'dot'],['running average now',C.r,null,'dot']])}
+function read(){const T=+$('i2T').value,h=+$('i2h').value,q=meas(s,L,h);setv('r2a',F(T/Tc,4));setv('r2b',F(q.m,3));setv('r2c',nAvg?F(Math.abs(mAvg),3):'—');setv('r2d',nAvg?F(eAvg,4):F(q.e,4));
+ setv('r2e',F(ons(T),4));setv('r2f',F(mf(T),4));setv('r2g',sweeps)}
+function step(){const T=+$('i2T').value,h=+$('i2h').value,n=L<=32?6:L<=64?3:1;for(let k=0;k<n;k++){sweep(s,L,T,h);sweeps++;if(sweeps>30){const q=meas(s,L,h);nAvg++;const w=1/Math.min(nAvg,300);mAvg+=(q.m-mAvg)*w;eAvg+=(q.e-eAvg)*w}}
+ drawLat();plot();read();if(running&&active==='t2')raf=requestAnimationFrame(step);else{running=false;$('b2run').textContent='Run'}}
+function draw(){setv('o2T',F(+$('i2T').value,3));setv('o2h',F(+$('i2h').value,3));if(!s)init('rand');drawLat();plot();read()}
+$('b2run').onclick=()=>{running=!running;$('b2run').textContent=running?'Pause':'Run';if(running)step()};
+$('b2rand').onclick=()=>{init('rand');draw()};$('b2up').onclick=()=>{init('up');draw()};$('s2').onchange=()=>{init('rand');draw()};
+bind(['i2T','i2h'],()=>{nAvg=0;mAvg=0;eAvg=0;draw()});
+$('b2sw').onclick=()=>{const b=$('b2sw');b.disabled=true;sweepPts=[];const LL=32,S=new Int8Array(LL*LL).fill(1);const Ts=[];for(let T=1.0;T<=4.001;T+=0.1)Ts.push(+T.toFixed(2));let k=0;
+ function one(){const T=Ts[k];for(let i=0;i<300;i++)sweep(S,LL,T,0);let a=0;for(let i=0;i<500;i++){sweep(S,LL,T,0);a+=Math.abs(meas(S,LL,0).m)}sweepPts.push([T,a/500]);plot();k++;b.textContent='Sweeping… '+Math.round(100*k/Ts.length)+'%';
+  if(k<Ts.length)setTimeout(one,0);else{b.disabled=false;b.textContent='Temperature sweep';window.CHECK2={pts:sweepPts}}}one()};
+LABS.t2=draw;})();
+
+/* ---------- 3. Landau theory ---------- */
+(function(){
+const P1=Plot('c3a',{xlab:'order parameter  m',ylab:'free energy  F(m) − F(0)',title:'Landau free energy  F = (t−1)m² + b m⁴ + m⁶ − h m'});
+const P2=Plot('c3b',{xlab:'reduced temperature  t = T/T_c',ylab:'equilibrium  m',title:'Order parameter against temperature: continuous or first-order transition'});
+const Fm=(m,t,b,h)=>(t-1)*m*m+b*m*m*m*m+m*m*m*m*m*m-h*m;
+function gmin(t,b,h){let best=0,fb=Infinity;for(let i=0;i<=2400;i++){const m=-2+4*i/2400,f=Fm(m,t,b,h);if(f<fb){fb=f;best=m}}let a=best-0.002,c=best+0.002;for(let k=0;k<60;k++){const m1=a+(c-a)/3,m2=c-(c-a)/3;if(Fm(m1,t,b,h)<Fm(m2,t,b,h))c=m2;else a=m1}return (a+c)/2}
+function draw(){const C=Cs(),t=+$('i3t').value,b=+$('i3b').value,h=+$('i3h').value;setv('o3t',F(t,3));setv('o3b',F(b,3));setv('o3h',F(h,3));
+ const ms=lin(-1.4,1.4,500),fs=ms.map(m=>Fm(m,t,b,h)),me0=gmin(t,b,h),me=h===0?Math.abs(me0):me0,fe=Fm(me,t,b,h);const lo=Math.min(-0.05,...fs),hi=Math.max(0.2,lo+0.5);
+ P1.axes(-1.4,1.4,lo-0.02,hi).line(ms,fs,C.a,4).dots([me],[fe],C.r,9).legend([['F(m)',C.a],['global minimum',C.r,null,'dot']]);
+ const ts=lin(0.6,1.6,500),mt=ts.map(x=>Math.abs(gmin(x,b,h)));const t1=b<0?1+b*b/4:1;
+ P2.axes(0.6,1.6,0,1.2).line(ts,mt,C.a,4);if(b>0)P2.line(ts,ts.map(x=>x<1?Math.sqrt((1-x)/(2*b)):NaN),C.t,2.5,[9,6]);P2.vline(t1,C.m,[3,5],1.5).vline(t,C.r)
+  .legend([['|m| (global minimum of F)',C.a]].concat(b>0?[['√[(1−t)/2b]  (Landau, small m)',C.t,[9,6]]]:[]).concat([[b<0?'first-order point t_1 = 1 + b²/4':'T_c',C.m,[3,5]]]));
+ const F2=m=>2*(t-1)+12*b*m*m+30*m*m*m*m,chi=1/F2(me);
+ setv('r3a',F(me,4));setv('r3b',F(fe,4));setv('r3c',b>0?'second order (continuous)':b<0?'first order (jump in m)':'tricritical point (b = 0)');setv('r3d',F(t1,4));
+ setv('r3e',isFinite(chi)&&chi>0?F(chi,4):'∞');setv('r3f',b>0&&Math.abs(h)<1e-9?(t>1?F(1/(2*(t-1)),4):F(1/(4*(1-t)),4)+'  (small m)'):'—');window.CHECK3={me,chi}}
+bind(['i3t','i3b','i3h'],draw);LABS.t3=draw;})();
+
+/* ---------- 4. Landau–Ginzburg: domain wall and correlation length ---------- */
+(function(){
+const P1=Plot('c4a',{xlab:'position  x',ylab:'order parameter  m(x)',title:'Domain wall between m = −m_0 and m = +m_0'});
+const P2=Plot('c4b',{xlog:true,ylog:true,xlab:'|t − 1|',ylab:'correlation length  ξ',title:'Correlation length diverges as |t − 1|^{−1/2}'});
+let raf=null,prof=null;
+function params(){const t=+$('i4t').value,k=+$('i4k').value,al=t-1,m0=Math.sqrt(-al),w=Math.sqrt(k/(-al));return{t,k,al,m0,w}}
+function relaxed(q,init,iters){const n=241,Lx=8*q.w,dx=2*Lx/(n-1),xs=lin(-Lx,Lx,n),m=init?init.slice():xs.map(x=>x<0?-q.m0:x>0?q.m0:0),dt=0.2*dx*dx/q.k;
+ for(let it=0;it<iters;it++){const lap=new Float64Array(n);for(let i=1;i<n-1;i++)lap[i]=(m[i+1]-2*m[i]+m[i-1])/(dx*dx);for(let i=1;i<n-1;i++)m[i]+=dt*(q.k*lap[i]-2*q.al*m[i]-4*0.5*m[i]*m[i]*m[i])}return{xs,m,dx}}
+/* f = (κ/2)m'² + α m² + (1/2)m⁴ :  m0² = −α ,  w = √(κ/|α|) ,  σ = (4/3)κ m0²/w */
+function show(R,q){const C=Cs(),an=R.xs.map(x=>q.m0*Math.tanh(x/q.w));P1.axes(R.xs[0],R.xs[R.xs.length-1],-1.25*q.m0,1.25*q.m0).line(R.xs,an,C.a,3.5).dots(R.xs.filter((x,i)=>i%6==0),R.m.filter((x,i)=>i%6==0),C.ink,4.5)
+  .vline(-q.w,C.m,[3,5],1.5).vline(q.w,C.m,[3,5],1.5).legend([['analytic m_0 tanh(x/w)',C.a],['numerical relaxation',C.ink,null,'dot'],['± w',C.m,[3,5]]],'left');
+ const i0=(R.xs.length-1)/2,slope=(R.m[i0+1]-R.m[i0-1])/(2*R.dx),wn=q.m0/slope;let sg=0;for(let i=1;i<R.xs.length;i++){const d=(R.m[i]-R.m[i-1])/R.dx;sg+=q.k*d*d*R.dx}
+ setv('r4a',F(q.m0,4));setv('r4b',F(q.w,4)+'  /  '+F(wn,4));setv('r4c',F(sg,4)+'  /  '+F(4/3*q.k*q.m0*q.m0/q.w,4));
+ const xm=Math.sqrt(q.k/(4*-q.al)),xp=Math.sqrt(q.k/(2*-q.al));setv('r4d',F(xm,4));setv('r4e',F(xp,4));setv('r4f',F(xp/xm,4));window.CHECK4={w:q.w,wn,sg,sga:4/3*q.k*q.m0*q.m0/q.w}}
+function corr(q){const C=Cs(),d=logsp(1e-3,1,100);P2.axes(1e-3,1,0.05,100).line(d,d.map(x=>Math.sqrt(q.k/(2*x))),C.t,3.5).line(d,d.map(x=>Math.sqrt(q.k/(4*x))),C.a,3.5).vline(1-q.t,C.r)
+  .legend([['above T_c: ξ₊ = √(κ/2α)',C.t],['below T_c: ξ₋ = √(κ/4|α|)',C.a]])}
+function draw(){if(raf){cancelAnimationFrame(raf);raf=null}const q=params();setv('o4t',F(q.t,3));setv('o4k',F(q.k,3));const R=relaxed(q,null,6000);show(R,q);corr(q)}
+$('b4r').onclick=()=>{if(raf)cancelAnimationFrame(raf);const q=params();let R=relaxed(q,null,0),it=0;function fr(){R=relaxed(q,R.m,60);it+=60;show(R,q);if(it<6000&&active==='t4')raf=requestAnimationFrame(fr);else raf=null}fr()};
+bind(['i4t','i4k'],draw);LABS.t4=draw;})();
+
+initTabs();
+})();
+</script><script>(function(){document.documentElement.classList.add("vl-solo");function s(){try{parent.postMessage({__vlh:Math.ceil(document.body.getBoundingClientRect().height+24),id:"f2"},"*")}catch(e){}}addEventListener("load",s);addEventListener("click",function(){setTimeout(s,50);setTimeout(s,400)},true);if(window.ResizeObserver)new ResizeObserver(s).observe(document.body||document.documentElement);setInterval(s,1200);s();})()</script><script src="/assets/report.js" defer></script>
+</body></html>

@@ -1,0 +1,190 @@
+<!DOCTYPE html>
+<html lang="en" dir="ltr"><head><meta charset="utf-8"><script src="../../typo.js"></script>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Classical Gases · Statistical Mechanics</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Arabic:wght@400;500;700&display=swap">
+<style>:root{--bg:#F5F4F1;--panel:#FFFFFF;--ink:#1E2328;--muted:#5D646C;--line:#DDD9D1;--a:#C27612;--t:#13897F;--r:#C8322F;--p:#6B4FA0;--plot:#FCFBF8;--grid:#ECE8E0;--chip:#F5ECDD;--fa:rgba(194,118,18,.30);--ft:rgba(19,137,127,.25);--hd:#1E2328;--hdk:#F2A541}
+@media (prefers-color-scheme: dark){:root{--bg:#14181C;--panel:#1C2126;--ink:#ECEEF0;--muted:#A3ABB3;--line:#2F363D;--a:#F2A541;--t:#2EC4B6;--r:#FF7A7A;--p:#B9A2E8;--plot:#171B1F;--grid:#262D33;--chip:#262C32;--fa:rgba(242,165,65,.32);--ft:rgba(46,196,182,.28);--hd:#0F1215}}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:Calibri,'Segoe UI',Arial,sans-serif;line-height:1.55}
+header.top{background:var(--hd);color:#F2F4F3;padding:14px 18px;border-bottom:3px solid var(--hdk)}
+header.top small{color:var(--hdk);font-weight:bold;letter-spacing:.5px}
+header.top h1{margin:4px 0 2px;font-family:Cambria,Georgia,serif;font-size:23px;font-weight:normal}
+header.top p{margin:0;color:#C9CED3;font-size:15px;max-width:80ch}
+.wrap{max-width:1120px;margin:0 auto;padding:14px 16px 26px}
+.tabs{display:flex;gap:6px;flex-wrap:wrap;margin:4px 0 12px}
+.tabs button{font:inherit;font-size:15px;border:1px solid var(--line);background:var(--panel);color:var(--ink);padding:7px 14px;border-radius:999px;cursor:pointer}
+.tabs button[aria-selected="true"]{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+button:focus-visible,input:focus-visible,select:focus-visible{outline:3px solid var(--t);outline-offset:2px}
+.lab{display:none}
+.lab.on{display:grid;grid-template-columns:minmax(0,1fr) 320px;gap:14px}
+@media (max-width:860px){.lab.on{grid-template-columns:1fr}}
+.plots canvas{width:100%;height:auto;display:block;border:1px solid var(--line);border-radius:10px;margin-bottom:10px;background:var(--plot)}
+.ctrl{background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:12px 14px;align-self:start}
+.ctrl label{display:flex;justify-content:space-between;gap:8px;font-size:14px;color:var(--muted);margin-top:10px}
+.ctrl label b{color:var(--ink);font-family:Cambria,Georgia,serif;font-weight:normal;font-size:16px;white-space:nowrap}
+input[type=range]{width:100%;accent-color:var(--a)}
+select{font:inherit;font-size:14px;padding:4px 6px;border:1px solid var(--line);border-radius:6px;background:var(--panel);color:var(--ink);max-width:100%}
+.btn{font:inherit;font-size:14px;border:1px solid var(--a);background:var(--panel);color:var(--a);border-radius:8px;padding:6px 12px;cursor:pointer;margin:10px 6px 0 0}
+.btn.main{background:var(--a);color:#fff}
+.eq{font-family:Cambria,'STIX Two Text',Georgia,serif;background:var(--chip);border-radius:8px;padding:8px 10px;text-align:center;line-height:1.7;font-size:16px}
+.ro{display:grid;grid-template-columns:1fr;gap:5px;margin-top:12px}
+.ro div{background:var(--chip);border-radius:8px;padding:5px 9px;display:flex;justify-content:space-between;gap:8px;align-items:baseline}
+.ro span{font-size:13px;color:var(--muted)}.ro b{font-family:Cambria,Georgia,serif;font-weight:normal;font-size:16px;text-align:right}
+.ar{direction:rtl;text-align:right;background:var(--chip);border-right:4px solid var(--t);border-radius:8px;padding:9px 11px;margin-top:12px;font-family:'IBM Plex Sans Arabic',Tahoma,Arial,sans-serif;font-size:14.5px;line-height:1.8}
+.task{font-size:14px;color:var(--muted);border-top:1px solid var(--line);margin-top:12px;padding-top:8px}.task b{color:var(--a)}
+footer{text-align:center;color:var(--muted);font-size:12.5px;padding:4px 0 14px}
+.plots #c2a[width="600"]{max-width:520px;margin:0 auto 10px}
+.sq{width:100%;height:auto;border-radius:8px;display:block;margin-top:10px;border:1px solid var(--line)}</style><style id="vlMobCss">
+#vlFS{position:fixed;top:8px;right:8px;z-index:9999;background:#14284b;color:#fff;border:1px solid #fff6;
+  border-radius:8px;padding:5px 10px;font:600 13px system-ui,Tahoma,sans-serif;cursor:pointer;opacity:.9;box-shadow:0 2px 8px #0004}
+#vlFS:hover{opacity:1}
+html.vl-solo #vlFS,html.vl-solo #vlLaunch{display:none!important}
+#vlLaunch{display:none}
+@media (max-width:600px){
+  html.vl-framed #vlLaunch{display:block;margin:10px;padding:14px;border-radius:14px;text-align:center;
+    background:linear-gradient(135deg,#14284b,#1f4e8c);color:#fff;font-family:system-ui,Tahoma,sans-serif}
+  #vlLaunch b{display:block;font-size:17px;margin-bottom:4px}
+  #vlLaunch p{margin:0 0 10px;font-size:13px;color:#d3e0f2}
+  #vlLaunch button{width:100%;padding:12px;border:0;border-radius:10px;background:#e8742a;color:#fff;font:700 16px system-ui,Tahoma,sans-serif}
+  #vlLaunch small{display:block;margin-top:8px;color:#d3e0f2}
+  html.vl-framed #vlFS{display:none}
+  /* compact layout */
+  body{font-size:15px;line-height:1.6}
+  header{padding:12px 10px 8px!important}
+  h1{font-size:20px!important}
+  h2{font-size:18px} h3{font-size:16px}
+  .wrap,.container,main{padding:8px!important}
+  .card,section,.panel{padding:10px!important}
+  .grid,.row,.cols{grid-template-columns:1fr!important;flex-direction:column}
+  nav button{flex:1 1 45%!important;padding:7px 4px!important;font-size:13px!important}
+  canvas,svg,img,video{max-width:100%!important;height:auto!important}
+  table{display:block;overflow-x:auto;font-size:13px!important}
+  input,select,button{font-size:15px}
+  .eq.big{font-size:17px!important}
+}
+</style>
+<script id="vlGA" async src="https://www.googletagmanager.com/gtag/js?id=G-7Z27Z6GK0C"></script>
+<script id="vlGAcfg">window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments)}gtag("js",new Date());(function(){var t=(document.title||"lab").trim(),solo=!!window.__vlSolo;gtag("config","G-7Z27Z6GK0C",{page_title:"Lab: "+t,page_location:location.href.split("#")[0],cookie_flags:"SameSite=None;Secure"});document.addEventListener("click",function(e){var b=e.target&&e.target.closest&&e.target.closest("button,[role=tab]");if(b)gtag("event","lab_click",{lab:t,control:(b.textContent||"").trim().slice(0,40)})},true);})();</script>
+</head><body>
+<header class="top"><small>STATISTICAL MECHANICS 203511-3 · CHAPTER 2</small><h1>Interactive lab · Classical Gases</h1><p>Classical partition function · ideal gas · Maxwell distribution · diatomic gas · interacting gas · applications.</p></header>
+<div class="wrap"><nav class="tabs" role="tablist" aria-label="Simulators"><button role="tab" aria-selected="true" data-t="t1">1. Ideal gas and the Maxwell speed distribution</button><button role="tab" aria-selected="false" data-t="t2">2. Diatomic gas: rotation and vibration</button><button role="tab" aria-selected="false" data-t="t3">3. Interacting gas: second virial coefficient</button></nav>
+<section class="lab on" id="t1" role="tabpanel"><div class="plots"><canvas id="c1a" width="1000" height="420" aria-label="Maxwell speed distribution with a histogram of sampled molecular speeds"></canvas><canvas id="c1b" width="1000" height="340" aria-label="Distribution of one velocity component"></canvas></div><div class="ctrl"><div class="eq">Z<sub>1</sub> = V/λ<sup>3</sup> ,  λ = h/√(2πmk<sub>B</sub>T)<br>f(v) = 4π (m/2πk<sub>B</sub>T)<sup>3/2</sup> v<sup>2</sup> e<sup>−mv²/2k<sub>B</sub>T</sup></div><label for="s1"><span>Gas</span></label><select id="s1"><option value="28.0134" selected>N₂ (28 u)</option><option value="2.016">H₂ (2 u)</option><option value="4.0026">He (4 u)</option><option value="31.998">O₂ (32 u)</option><option value="39.948">Ar (40 u)</option><option value="44.01">CO₂ (44 u)</option><option value="131.29">Xe (131 u)</option></select><label><span>Temperature T</span> <b id="o1T"></b></label><input type="range" id="i1T" min="50" max="2000" step="10" value="300" aria-label="Temperature T"><label><span>Sample size (log scale)</span> <b id="o1n"></b></label><input type="range" id="i1n" min="2" max="4.5" step="0.1" value="3.7" aria-label="Sample size (log scale)"><button class="btn main" id="b1s">New sample</button><div class="ro"><div><span>most probable speed v<sub>p</sub> = √(2k<sub>B</sub>T/m)</span><b id="r1a">—</b></div><div><span>⟨v⟩ = √(8k<sub>B</sub>T/πm): theory / sample</span><b id="r1b">—</b></div><div><span>v<sub>rms</sub> = √(3k<sub>B</sub>T/m): theory / sample</span><b id="r1c">—</b></div><div><span>⟨½mv<sup>2</sup>⟩ / (3/2)k<sub>B</sub>T  (sample)</span><b id="r1d">—</b></div><div><span>(3/2)k<sub>B</sub>T</span><b id="r1e">—</b></div><div><span>degeneracy nλ<sup>3</sup> at 1 atm</span><b id="r1f">—</b></div></div><div class="ar">كل مركبة من مركبات السرعة تتبع توزيعًا جاوسيًا مستقلًا، ومن تركيب المركبات الثلاث ينتج توزيع ماكسويل للسرعات. الشرط <bdi dir="ltr">nλ<sup>3</sup> ≪ 1</bdi> يعني أن الغاز كلاسيكي، أي أن الآثار الكمية مهملة.</div><div class="task"><b>Try:</b> (1) Order v<sub>p</sub> &lt; ⟨v⟩ &lt; v<sub>rms</sub>: check the ratios 1 : 1.128 : 1.225. (2) Compare H₂ and Xe at the same T: which has the higher mean kinetic energy? (3) Lower T to 50 K: is helium still a classical gas?</div></div></section><section class="lab" id="t2" role="tabpanel"><div class="plots"><canvas id="c2a" width="1000" height="420" aria-label="Heat capacity of a diatomic gas against temperature"></canvas><canvas id="c2b" width="1000" height="340" aria-label="Population of rotational levels"></canvas></div><div class="ctrl"><div class="eq">Z<sub>1</sub> = Z<sub>tr</sub> Z<sub>rot</sub> Z<sub>vib</sub><br>Z<sub>rot</sub> = Σ (2J+1) e<sup>−J(J+1)θ<sub>r</sub>/T</sup> ,  Z<sub>vib</sub> = Σ e<sup>−(n+½)θ<sub>v</sub>/T</sup></div><label for="s2"><span>Molecule  (θ<sub>r</sub>, θ<sub>v</sub>)</span></label><select id="s2"><option value="N2" selected>N₂  (2.88 K, 3374 K)</option><option value="H2">H₂  (85.3 K, 6332 K)</option><option value="O2">O₂  (2.08 K, 2256 K)</option><option value="CO">CO  (2.78 K, 3103 K)</option><option value="HCl">HCl  (15.2 K, 4227 K)</option><option value="I2">I₂  (0.054 K, 308 K)</option></select><label><span>Temperature T (log scale)</span> <b id="o2T"></b></label><input type="range" id="i2T" min="1" max="4" step="0.01" value="2.477" aria-label="Temperature T (log scale)"><div class="ro"><div><span>C<sub>V</sub>/Nk<sub>B</sub></span><b id="r2a">—</b></div><div><span>γ = C<sub>p</sub>/C<sub>V</sub></span><b id="r2b">—</b></div><div><span>Z<sub>rot</sub>: numerical / T/θ<sub>r</sub> + 1/3</span><b id="r2c">—</b></div><div><span>most populated J: numerical / formula</span><b id="r2d">—</b></div><div><span>mean vibrational quanta ⟨n⟩</span><b id="r2e">—</b></div><div><span>θ<sub>r</sub> / θ<sub>v</sub></span><b id="r2f">—</b></div></div><div class="ar">تتجمد درجات الحرية الكمية عند درجات الحرارة المنخفضة: يبدأ الدوران بالمساهمة عندما تقترب T من <bdi dir="ltr">θ<sub>r</sub></bdi>، والاهتزاز عندما تقترب من <bdi dir="ltr">θ<sub>v</sub></bdi>. لذلك تكون السعة الحرارية للنيتروجين عند درجة حرارة الغرفة <bdi dir="ltr">5/2</bdi> وليست <bdi dir="ltr">7/2</bdi>. (المنحنى المحسوب هنا للجزيء غير المتجانس؛ والهيدروجين الحقيقي يتأثر عند الحرارة المنخفضة بحالتي أورثو وبارا.)</div><div class="task"><b>Try:</b> (1) Read C<sub>V</sub>/Nk<sub>B</sub> of N₂ at 300 K and explain why γ ≈ 1.40. (2) For I₂ at 300 K, why is γ already below 1.40? (3) Check that Z<sub>rot</sub> → T/θ<sub>r</sub> + 1/3 at high T.</div></div></section><section class="lab" id="t3" role="tabpanel"><div class="plots"><canvas id="c3a" width="1000" height="420" aria-label="Second virial coefficient of the Lennard-Jones gas against temperature"></canvas><canvas id="c3b" width="1000" height="340" aria-label="Lennard-Jones potential and Mayer function"></canvas></div><div class="ctrl"><div class="eq">p/nk<sub>B</sub>T = 1 + B<sub>2</sub>(T) n + …<br>B<sub>2</sub> = −2π ∫<sub>0</sub><sup>∞</sup> (e<sup>−u(r)/k<sub>B</sub>T</sup> − 1) r<sup>2</sup> dr<br>u(r) = 4ε[(σ/r)<sup>12</sup> − (σ/r)<sup>6</sup>]</div><label for="s3"><span>Gas  (ε/k<sub>B</sub>, σ)</span></label><select id="s3"><option value="Ar" selected>Ar  (119.8 K, 3.405 Å)</option><option value="Ne">Ne  (35.6 K, 2.75 Å)</option><option value="N2">N₂  (95.05 K, 3.698 Å)</option><option value="CH4">CH₄  (148.6 K, 3.758 Å)</option><option value="CO2">CO₂  (195.2 K, 3.941 Å)</option></select><label><span>Temperature T</span> <b id="o3T"></b></label><input type="range" id="i3T" min="50" max="1000" step="5" value="300" aria-label="Temperature T"><label><span>Pressure p</span> <b id="o3p"></b></label><input type="range" id="i3p" min="1" max="200" step="1" value="50" aria-label="Pressure p"><div class="ro"><div><span>T* = k<sub>B</sub>T/ε</span><b id="r3a">—</b></div><div><span>B<sub>2</sub> (exact LJ)</span><b id="r3b">—</b></div><div><span>B<sub>2</sub> (van der Waals estimate)</span><b id="r3c">—</b></div><div><span>Boyle temperature (B<sub>2</sub> = 0)</span><b id="r3d">—</b></div><div><span>compressibility Z = pV/RT</span><b id="r3e">—</b></div><div><span>molar volume: real / ideal</span><b id="r3f">—</b></div></div><div class="ar">التفاعل بين الجزيئات يجعل الغاز الحقيقي يحيد عن الغاز المثالي. المعامل <bdi dir="ltr">B<sub>2</sub></bdi> سالب عند الحرارة المنخفضة لأن التجاذب يغلب، وموجب عند الحرارة العالية لأن التنافر يغلب. وتسمى درجة الحرارة التي ينعدم عندها <bdi dir="ltr">B<sub>2</sub></bdi> درجة حرارة بويل.</div><div class="task"><b>Try:</b> (1) Find T* where B<sub>2</sub> = 0 (≈ 3.42) and compare with the van der Waals value 8/3. (2) For CO₂ at 300 K and 50 bar, how far is Z from 1? (3) Why does f(r) → −1 inside the repulsive core?</div></div></section></div>
+<footer>Built with AI under the supervision of Prof. Najm Al-Hosiny · Physics Department, Taif University</footer>
+<script>
+(function(){
+const $=id=>document.getElementById(id);
+const css=n=>getComputedStyle(document.documentElement).getPropertyValue(n).trim();
+const Cs=()=>({ink:css('--ink'),a:css('--a'),t:css('--t'),r:css('--r'),p:css('--p'),m:css('--muted'),g:css('--grid'),bg:css('--plot'),line:css('--line'),fa:css('--fa'),ft:css('--ft')});
+const K={kB:1.380649e-23,h:6.62607015e-34,c:299792458,e:1.602176634e-19,u:1.66053906660e-27,me:9.1093837015e-31,muB:9.2740100783e-24,mu0:1.25663706212e-6,NA:6.02214076e23,R:8.314462618};K.hb=K.h/2/Math.PI;
+const Z32=2.6123753486854883,Z52=1.3414872572509171,Z12=-1.4603545088095868,Zm12=-0.20788622497735457,Zm32=-0.025485201889833036,Zm52=0.008516928777551,Z3=1.2020569031595942;
+function niceStep(r){const p=Math.pow(10,Math.floor(Math.log10(r)));const f=r/p;return (f<1.5?1:f<3?2:f<7?5:10)*p}
+function tk(v){const a=Math.abs(v);if(v===0)return'0';if(a>=1e4||a<1e-3)return v.toExponential(0);return String(+v.toPrecision(4))}
+/* number for read-outs: plain, or a×10^n (typo.js draws the exponent) */
+function F(v,d){d=d||3;if(v===undefined||v===null||isNaN(v))return'—';if(!isFinite(v))return'∞';const a=Math.abs(v);if(v===0)return'0';if(a>=1e5||a<1e-3){const e=Math.floor(Math.log10(a));let m=v/Math.pow(10,e);m=+m.toPrecision(d);return(m===1?'':m===-1?'−':String(m).replace('-','−')+'×')+'10^'+e}return String(+v.toPrecision(d)).replace('-','−')}
+function Plot(id,o){const cv=$(id),c=cv.getContext('2d'),W=cv.width,H=cv.height,L=o.left||96,R=24,T=44,B=66;const P={c,W,H,o,L,R,T,B};
+ P.axes=function(x0,x1,y0,y1){const C=Cs();P.C=C;if(P.clipped){c.restore();P.clipped=false}Object.assign(P,{x0,x1,y0,y1});
+  c.clearRect(0,0,W,H);c.fillStyle=C.bg;c.fillRect(0,0,W,H);const lx=o.xlog,ly=o.ylog,f=(v,l)=>l?Math.log10(Math.max(v,1e-300)):v;
+  P.X=x=>L+(f(x,lx)-f(x0,lx))/(f(x1,lx)-f(x0,lx))*(W-L-R);P.Y=y=>H-B-(f(y,ly)-f(y0,ly))/(f(y1,ly)-f(y0,ly))*(H-B-T);
+  c.font='21px Calibri,Arial,sans-serif';c.lineWidth=1;
+  const ticks=(a,b,log)=>{const t=[];if(log){for(let e=Math.ceil(Math.log10(a)-1e-9);e<=Math.log10(b)+1e-9;e++)t.push(Math.pow(10,e));return t.length>7?t.filter((v,i)=>i%2==0):t}const s=niceStep((b-a)/6);for(let v=Math.ceil(a/s-1e-9)*s;v<=b+s*1e-6;v+=s)t.push(Math.abs(v)<s*1e-9?0:v);return t};
+  const lab=(v,log)=>log?'10^'+Math.round(Math.log10(v)):tk(v);
+  ticks(x0,x1,lx).forEach(v=>{const X=P.X(v);c.strokeStyle=C.g;c.beginPath();c.moveTo(X,T);c.lineTo(X,H-B);c.stroke();c.fillStyle=C.m;c.textAlign='center';c.fillText(lab(v,lx),X,H-B+26)});
+  ticks(y0,y1,ly).forEach(v=>{const Y=P.Y(v);c.strokeStyle=C.g;c.beginPath();c.moveTo(L,Y);c.lineTo(W-R,Y);c.stroke();c.fillStyle=C.m;c.textAlign='right';c.fillText(lab(v,ly),L-8,Y+7)});
+  c.strokeStyle=C.ink;c.lineWidth=1.5;c.beginPath();c.moveTo(L,T);c.lineTo(L,H-B);c.lineTo(W-R,H-B);c.stroke();
+  if(!ly&&y0<0&&y1>0){c.strokeStyle=C.m;c.beginPath();c.moveTo(L,P.Y(0));c.lineTo(W-R,P.Y(0));c.stroke()}
+  c.fillStyle=C.ink;c.textAlign='center';c.fillText(o.xlab||'',L+(W-L-R)/2,H-8);
+  c.save();c.translate(20,T+(H-B-T)/2);c.rotate(-Math.PI/2);c.fillText(o.ylab||'',0,0);c.restore();
+  if(o.title){c.textAlign='left';c.font='bold 21px Calibri,Arial,sans-serif';c.fillText(o.title,L,28);c.font='21px Calibri,Arial,sans-serif'}
+  c.save();c.beginPath();c.rect(L,T,W-L-R,H-B-T);c.clip();P.clipped=true;return P};
+ P.line=function(xs,ys,col,w,dash){c.strokeStyle=col;c.lineWidth=w||3;c.setLineDash(dash||[]);c.beginPath();let s=false;
+  for(let i=0;i<xs.length;i++){const y=ys[i],x=xs[i];if(!isFinite(y)||!isFinite(x)||(o.ylog&&y<=0)||(o.xlog&&x<=0)){s=false;continue}const X=P.X(x),Y=Math.max(-1e5,Math.min(1e5,P.Y(y)));s?c.lineTo(X,Y):c.moveTo(X,Y);s=true}c.stroke();c.setLineDash([]);return P};
+ P.fill=function(xs,ys,base,col){c.fillStyle=col;c.beginPath();c.moveTo(P.X(xs[0]),P.Y(base));for(let i=0;i<xs.length;i++)c.lineTo(P.X(xs[i]),P.Y(ys[i]));c.lineTo(P.X(xs[xs.length-1]),P.Y(base));c.closePath();c.fill();return P};
+ P.dots=function(xs,ys,col,r){c.fillStyle=col;r=r||4;for(let i=0;i<xs.length;i++){if(!isFinite(ys[i]))continue;c.beginPath();c.arc(P.X(xs[i]),P.Y(ys[i]),r,0,7);c.fill()}return P};
+ P.vline=function(x,col,dash,w){c.strokeStyle=col;c.lineWidth=w||2;c.setLineDash(dash===undefined?[7,6]:dash);c.beginPath();c.moveTo(P.X(x),T);c.lineTo(P.X(x),H-B);c.stroke();c.setLineDash([]);return P};
+ P.hline=function(y,col,dash,w){c.strokeStyle=col;c.lineWidth=w||2;c.setLineDash(dash===undefined?[7,6]:dash);c.beginPath();c.moveTo(L,P.Y(y));c.lineTo(W-R,P.Y(y));c.stroke();c.setLineDash([]);return P};
+ P.bars=function(xs,ys,w,col,base){c.fillStyle=col;const b0=base===undefined?(o.ylog?P.y0:0):base;for(let i=0;i<xs.length;i++){if(!isFinite(ys[i]))continue;const a=P.X(xs[i]-w/2),b=P.X(xs[i]+w/2);c.fillRect(a,P.Y(ys[i]),Math.max(1,b-a),P.Y(b0)-P.Y(ys[i]))}return P};
+ P.text=function(t,x,y,col,al){c.fillStyle=col||P.C.ink;c.textAlign=al||'left';c.fillText(t,P.X(x),P.Y(y));return P};
+ P.legend=function(items,pos){if(P.clipped){c.restore();P.clipped=false}c.font='20px Calibri,Arial,sans-serif';const w=Math.max(...items.map(it=>c.measureText(it[0]).width))+62,h=items.length*26+12;
+  const x=pos==='left'?L+12:W-R-w-10,y=T+8;c.fillStyle=P.C.bg;c.globalAlpha=.88;c.fillRect(x,y,w,h);c.globalAlpha=1;c.strokeStyle=P.C.line;c.lineWidth=1;c.strokeRect(x,y,w,h);
+  items.forEach((it,i)=>{const yy=y+22+i*26;c.strokeStyle=it[1];c.fillStyle=it[1];if(it[3]==='bar'){c.fillRect(x+10,yy-12,34,14)}else if(it[3]==='dot'){c.beginPath();c.arc(x+27,yy-5,6,0,7);c.fill()}else{c.lineWidth=3.5;c.setLineDash(it[2]||[]);c.beginPath();c.moveTo(x+10,yy-5);c.lineTo(x+44,yy-5);c.stroke();c.setLineDash([])}
+   c.fillStyle=P.C.ink;c.textAlign='left';c.fillText(it[0],x+52,yy)});return P};
+ return P}
+function lin(a,b,n){const r=new Array(n);for(let i=0;i<n;i++)r[i]=a+(b-a)*i/(n-1);return r}
+function logsp(a,b,n){return lin(Math.log10(a),Math.log10(b),n).map(v=>Math.pow(10,v))}
+function simp(f,a,b,n){n=n||400;if(n%2)n++;const h=(b-a)/n;let s=f(a)+f(b);for(let i=1;i<n;i++)s+=(i%2?4:2)*f(a+i*h);return s*h/3}
+function lgam(x){const g=7,p=[0.99999999999980993,676.5203681218851,-1259.1392167224028,771.32342877765313,-176.61502916214059,12.507343278686905,-0.13857109526572012,9.9843695780195716e-6,1.5056327351493116e-7];
+ if(x<0.5)return Math.log(Math.PI/Math.abs(Math.sin(Math.PI*x)))-lgam(1-x);x-=1;let a=p[0];const t=x+g+0.5;for(let i=1;i<9;i++)a+=p[i]/(x+i);return 0.5*Math.log(2*Math.PI)+(x+0.5)*Math.log(t)-t+Math.log(a)}
+function bisect(f,a,b,n){let fa=f(a);for(let i=0;i<(n||100);i++){const m=(a+b)/2,fm=f(m);if((fm>0)===(fa>0)){a=m;fa=fm}else b=m}return (a+b)/2}
+let _seed=1;function srand(s){_seed=s>>>0||1}function rnd(){_seed^=_seed<<13;_seed>>>=0;_seed^=_seed>>>17;_seed^=_seed<<5;_seed>>>=0;return (_seed+0.5)/4294967296}
+function gauss(){return Math.sqrt(-2*Math.log(rnd()))*Math.cos(2*Math.PI*rnd())}
+function hist(v,a,b,n){const h=new Array(n).fill(0),w=(b-a)/n;v.forEach(x=>{const k=Math.floor((x-a)/w);if(k>=0&&k<n)h[k]++});const c=lin(a+w/2,b-w/2,n);return{c,h,w}}
+function setv(id,t){const e=$(id);if(e)e.textContent=t}
+function bind(ids,f){ids.forEach(id=>{const e=$(id);if(e){e.addEventListener('input',f);if(e.tagName==='SELECT')e.addEventListener('change',f)}})}
+const LABS={};let active='t1';const ready={};
+function show(k){document.querySelectorAll('.tabs button').forEach(b=>b.setAttribute('aria-selected',b.dataset.t===k));document.querySelectorAll('.lab').forEach(s=>s.classList.toggle('on',s.id===k));active=k;if(LABS[k]){try{LABS[k]()}catch(e){console.error(e)}}}
+function initTabs(){document.querySelectorAll('.tabs button').forEach(b=>b.addEventListener('click',()=>show(b.dataset.t)));
+ try{matchMedia('(prefers-color-scheme: dark)').addEventListener('change',()=>show(active))}catch(e){}show('t1')}
+
+/* ---------- 1. Ideal gas: Maxwell speed distribution ---------- */
+(function(){
+const P1=Plot('c1a',{xlab:'speed  v  (m/s)',ylab:'f(v)  (s/m)',title:'Maxwell speed distribution and a sample of molecules'});
+const P2=Plot('c1b',{xlab:'velocity component  v_x  (m/s)',ylab:'f(v_x)  (s/m)',title:'One velocity component: a Gaussian with variance k_B T/m'});
+let seed=5;
+function draw(){const C=Cs(),A=+$('s1').value,m=A*K.u,T=+$('i1T').value,N=Math.round(Math.pow(10,+$('i1n').value));setv('o1T',T+' K');setv('o1n',N);
+ const kT=K.kB*T,s=Math.sqrt(kT/m),vp=Math.sqrt(2)*s,vm=Math.sqrt(8/Math.PI)*s,vr=Math.sqrt(3)*s;
+ srand(seed);const sp=new Array(N),vx=new Array(N);let s1=0,s2=0;for(let i=0;i<N;i++){const a=gauss()*s,b=gauss()*s,c=gauss()*s;vx[i]=a;const v=Math.sqrt(a*a+b*b+c*c);sp[i]=v;s1+=v;s2+=v*v}
+ const vmax=4.2*s,H=hist(sp,0,vmax,50),d=H.h.map(v=>v/(N*H.w));const vs=lin(0,vmax,400),f=v=>4*Math.PI*Math.pow(m/(2*Math.PI*kT),1.5)*v*v*Math.exp(-m*v*v/(2*kT));
+ const ymax=Math.max(f(vp),...d)*1.18;
+ P1.axes(0,vmax,0,ymax).bars(H.c,d,H.w*0.92,C.fa).line(vs,vs.map(f),C.a,3.5).vline(vp,C.t,[7,6]).vline(vm,C.ink,[3,5]).vline(vr,C.r,[10,5])
+  .legend([['sample of '+N+' molecules',C.fa,null,'bar'],['Maxwell f(v)',C.a],['v_p',C.t,[7,6]],['⟨v⟩',C.ink,[3,5]],['v_{rms}',C.r,[10,5]]]);
+ const H2=hist(vx,-vmax,vmax,50),d2=H2.h.map(v=>v/(N*H2.w)),xs=lin(-vmax,vmax,400),g=x=>Math.exp(-x*x/(2*s*s))/(s*Math.sqrt(2*Math.PI));
+ P2.axes(-vmax,vmax,0,Math.max(g(0),...d2)*1.2).bars(H2.c,d2,H2.w*0.92,C.ft).line(xs,xs.map(g),C.t,3.5).legend([['sample',C.ft,null,'bar'],['Gaussian',C.t]]);
+ const mv=s1/N,rms=Math.sqrt(s2/N);
+ setv('r1a',F(vp,4)+' m/s');setv('r1b',F(vm,4)+'  /  '+F(mv,4));setv('r1c',F(vr,4)+'  /  '+F(rms,4));setv('r1d',F(0.5*m*rms*rms/(1.5*kT),4));setv('r1e',F(1.5*kT/K.e*1000,4)+' meV');
+ setv('r1f',F((101325/kT)*Math.pow(K.h/Math.sqrt(2*Math.PI*m*kT),3),3));
+ window.CHECK1={vp,vm,vr,mv,rms}}
+bind(['s1','i1T','i1n'],draw);$('b1s').onclick=()=>{seed=(seed*16807+3)%2147483647;draw()};LABS.t1=draw;})();
+
+/* ---------- 2. Diatomic gas ---------- */
+(function(){
+const P1=Plot('c2a',{xlog:true,xlab:'temperature  T  (K)',ylab:'C_V / N k_B',title:'Molar heat capacity: translation + rotation + vibration'});
+const P2=Plot('c2b',{xlab:'rotational quantum number  J',ylab:'fraction of molecules',title:'Population of the rotational levels at the chosen T'});
+const MOL={H2:[85.3,6332],N2:[2.88,3374],O2:[2.08,2256],CO:[2.78,3103],HCl:[15.2,4227],I2:[0.0537,308]};
+function rot(tr,T){const x=tr/T;let z=0,u=0,u2=0;const Jm=Math.min(4000,Math.ceil(Math.sqrt(60/x))+6);for(let J=0;J<=Jm;J++){const E=J*(J+1)*x,w=(2*J+1)*Math.exp(-E);z+=w;u+=w*E;u2+=w*E*E}u/=z;u2/=z;return{z,C:u2-u*u}}
+function vib(tv,T){const x=tv/T;if(x>700)return 0;return x*x*Math.exp(x)/Math.pow(Math.expm1(x),2)}
+function draw(){const C=Cs(),mk=$('s2').value,[tr,tv]=MOL[mk],T=Math.pow(10,+$('i2T').value);setv('o2T',F(T,3)+' K');
+ const Ts=logsp(10,1e4,400),cr=Ts.map(t=>rot(tr,t).C),cv=Ts.map(t=>vib(tv,t)),ct=Ts.map((t,i)=>1.5+cr[i]+cv[i]);
+ P1.axes(10,1e4,0,4).hline(1.5,C.m,[3,5],1.5).hline(2.5,C.m,[3,5],1.5).hline(3.5,C.m,[3,5],1.5).line(Ts,ct,C.ink,4).line(Ts,cr.map(v=>1.5+v),C.a,2.5,[9,6]).line(Ts,cv,C.t,2.5).vline(T,C.r)
+  .text('3/2',12,1.58,C.m).text('5/2',12,2.58,C.m).text('7/2',12,3.58,C.m)
+  .legend([['total C_V/Nk_B',C.ink],['translation + rotation',C.a,[9,6]],['vibration only',C.t]],'left');
+ const R=rot(tr,T),x=tr/T,Jm=Math.min(4000,Math.ceil(Math.sqrt(60/x))+6),Js=[],Ps=[];for(let J=0;J<=Jm;J++){Js.push(J);Ps.push((2*J+1)*Math.exp(-J*(J+1)*x)/R.z)}
+ let kbest=0;Ps.forEach((p,k)=>{if(p>Ps[kbest])kbest=k});let Jl=0;Ps.forEach((p,k)=>{if(p>1e-3*Ps[kbest])Jl=k});const Jmax=Math.max(4,Jl+1);
+ P2.axes(-0.8,Jmax+0.8,0,Ps[kbest]*1.2).bars(Js.slice(0,Jmax+1),Ps.slice(0,Jmax+1),Jmax>80?1:0.6,C.a).vline(Math.sqrt(T/(2*tr))-0.5,C.t).legend([['P_J ∝ (2J+1) exp(−J(J+1)θ_r/T)',C.a,null,'bar'],['J ≈ √(T/2θ_r) − 1/2',C.t,[7,6]]]);
+ const Cv=1.5+R.C+vib(tv,T);setv('r2a',F(Cv,4));setv('r2b',F((Cv+1)/Cv,4));setv('r2c',F(R.z,4)+'  /  '+F(T/tr+1/3,4));setv('r2d',kbest+'  /  '+F(Math.sqrt(T/(2*tr))-0.5,3));
+ setv('r2e',F(1/Math.expm1(tv/T),3));setv('r2f',tr+' K  /  '+tv+' K');window.CHECK2={Zrot:R.z,approx:T/tr+1/3,Cv}}
+bind(['s2','i2T'],draw);LABS.t2=draw;})();
+
+/* ---------- 3. Interacting gas: second virial coefficient ---------- */
+(function(){
+const P1=Plot('c3a',{xlog:true,xlab:'reduced temperature  T* = k_B T/ε',ylab:'B_2 / b_0',title:'Second virial coefficient of the Lennard-Jones gas  (b_0 = 2πσ³/3)'});
+const P2=Plot('c3b',{xlab:'distance  r/σ',ylab:'u/ε  and  f(r)',title:'Lennard-Jones potential and the Mayer function at the chosen T'});
+const GAS={Ne:[35.6,2.75],Ar:[119.8,3.405],N2:[95.05,3.698],CH4:[148.6,3.758],CO2:[195.2,3.941]};
+const u=x=>4*(Math.pow(x,-12)-Math.pow(x,-6));
+function B2(Ts){const g=x=>{const v=-u(x)/Ts;return(v<-700?-1:Math.expm1(v))*x*x},X=12;return -3*(simp(g,1e-3,1,2000)+simp(g,1,X,8000))+(12/Ts)*(Math.pow(X,-9)/9-Math.pow(X,-3)/3)}
+const vdW=Ts=>1-8/(3*Ts);let TB=null;
+function draw(){const C=Cs(),gk=$('s3').value,[ek,sg]=GAS[gk],T=+$('i3T').value,pb=+$('i3p').value;setv('o3T',T+' K');setv('o3p',pb+' bar');
+ if(TB===null)TB=bisect(B2,2,6,60);const Ts=T/ek;
+ const xs=logsp(0.6,50,260),ys=xs.map(B2);P1.axes(0.6,50,-8,1.2).hline(0,C.m,[],1.5).line(xs,ys,C.a,3.5).line(xs,xs.map(vdW),C.t,2.5,[9,6]).vline(TB,C.p,[3,5]).dots([Ts],[B2(Ts)],C.r,8)
+  .legend([['exact LJ (numerical integral)',C.a],['van der Waals: 1 − 8/(3T*)',C.t,[9,6]],['Boyle temperature',C.p,[3,5]],['chosen T',C.r,null,'dot']],'left');
+ const rs=lin(0.85,3,400);P2.axes(0.85,3,-1.6,2).hline(0,C.m,[],1.5).line(rs,rs.map(u),C.ink,3).line(rs,rs.map(x=>Math.expm1(-u(x)/Ts)),C.a,3).vline(Math.pow(2,1/6),C.m,[3,5],1.5)
+  .legend([['u(r)/ε',C.ink],['f(r) = exp(−u/k_B T) − 1',C.a]]);
+ const b0=2*Math.PI/3*Math.pow(sg*1e-10,3)*K.NA*1e6,B=B2(Ts)*b0,p=pb*1e5,Vid=K.R*T/p*1e6,Z=1+B/Vid;
+ setv('r3a',F(Ts,4));setv('r3b',F(B,4)+' cm³/mol');setv('r3c',F(vdW(Ts)*b0,4)+' cm³/mol');setv('r3d',F(TB*ek,4)+' K  (T* = '+F(TB,4)+')');setv('r3e',F(Z,4));setv('r3f',F(Vid*Z,5)+'  /  '+F(Vid,5)+' cm³/mol');
+ window.CHECK3={TBstar:TB,B2star:B2(Ts)}}
+bind(['s3','i3T','i3p'],draw);LABS.t3=draw;})();
+
+initTabs();
+})();
+</script><script>(function(){document.documentElement.classList.add("vl-solo");function s(){try{parent.postMessage({__vlh:Math.ceil(document.body.getBoundingClientRect().height+24),id:"f2"},"*")}catch(e){}}addEventListener("load",s);addEventListener("click",function(){setTimeout(s,50);setTimeout(s,400)},true);if(window.ResizeObserver)new ResizeObserver(s).observe(document.body||document.documentElement);setInterval(s,1200);s();})()</script><script src="/assets/report.js" defer></script>
+</body></html>

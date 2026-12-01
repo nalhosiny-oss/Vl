@@ -1,0 +1,220 @@
+<!DOCTYPE html>
+<html lang="en" dir="ltr"><head><meta charset="utf-8"><script src="../../typo.js"></script>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Quantum Gases · Statistical Mechanics</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Arabic:wght@400;500;700&display=swap">
+<style>:root{--bg:#F5F4F1;--panel:#FFFFFF;--ink:#1E2328;--muted:#5D646C;--line:#DDD9D1;--a:#C27612;--t:#13897F;--r:#C8322F;--p:#6B4FA0;--plot:#FCFBF8;--grid:#ECE8E0;--chip:#F5ECDD;--fa:rgba(194,118,18,.30);--ft:rgba(19,137,127,.25);--hd:#1E2328;--hdk:#F2A541}
+@media (prefers-color-scheme: dark){:root{--bg:#14181C;--panel:#1C2126;--ink:#ECEEF0;--muted:#A3ABB3;--line:#2F363D;--a:#F2A541;--t:#2EC4B6;--r:#FF7A7A;--p:#B9A2E8;--plot:#171B1F;--grid:#262D33;--chip:#262C32;--fa:rgba(242,165,65,.32);--ft:rgba(46,196,182,.28);--hd:#0F1215}}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:Calibri,'Segoe UI',Arial,sans-serif;line-height:1.55}
+header.top{background:var(--hd);color:#F2F4F3;padding:14px 18px;border-bottom:3px solid var(--hdk)}
+header.top small{color:var(--hdk);font-weight:bold;letter-spacing:.5px}
+header.top h1{margin:4px 0 2px;font-family:Cambria,Georgia,serif;font-size:23px;font-weight:normal}
+header.top p{margin:0;color:#C9CED3;font-size:15px;max-width:80ch}
+.wrap{max-width:1120px;margin:0 auto;padding:14px 16px 26px}
+.tabs{display:flex;gap:6px;flex-wrap:wrap;margin:4px 0 12px}
+.tabs button{font:inherit;font-size:15px;border:1px solid var(--line);background:var(--panel);color:var(--ink);padding:7px 14px;border-radius:999px;cursor:pointer}
+.tabs button[aria-selected="true"]{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+button:focus-visible,input:focus-visible,select:focus-visible{outline:3px solid var(--t);outline-offset:2px}
+.lab{display:none}
+.lab.on{display:grid;grid-template-columns:minmax(0,1fr) 320px;gap:14px}
+@media (max-width:860px){.lab.on{grid-template-columns:1fr}}
+.plots canvas{width:100%;height:auto;display:block;border:1px solid var(--line);border-radius:10px;margin-bottom:10px;background:var(--plot)}
+.ctrl{background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:12px 14px;align-self:start}
+.ctrl label{display:flex;justify-content:space-between;gap:8px;font-size:14px;color:var(--muted);margin-top:10px}
+.ctrl label b{color:var(--ink);font-family:Cambria,Georgia,serif;font-weight:normal;font-size:16px;white-space:nowrap}
+input[type=range]{width:100%;accent-color:var(--a)}
+select{font:inherit;font-size:14px;padding:4px 6px;border:1px solid var(--line);border-radius:6px;background:var(--panel);color:var(--ink);max-width:100%}
+.btn{font:inherit;font-size:14px;border:1px solid var(--a);background:var(--panel);color:var(--a);border-radius:8px;padding:6px 12px;cursor:pointer;margin:10px 6px 0 0}
+.btn.main{background:var(--a);color:#fff}
+.eq{font-family:Cambria,'STIX Two Text',Georgia,serif;background:var(--chip);border-radius:8px;padding:8px 10px;text-align:center;line-height:1.7;font-size:16px}
+.ro{display:grid;grid-template-columns:1fr;gap:5px;margin-top:12px}
+.ro div{background:var(--chip);border-radius:8px;padding:5px 9px;display:flex;justify-content:space-between;gap:8px;align-items:baseline}
+.ro span{font-size:13px;color:var(--muted)}.ro b{font-family:Cambria,Georgia,serif;font-weight:normal;font-size:16px;text-align:right}
+.ar{direction:rtl;text-align:right;background:var(--chip);border-right:4px solid var(--t);border-radius:8px;padding:9px 11px;margin-top:12px;font-family:'IBM Plex Sans Arabic',Tahoma,Arial,sans-serif;font-size:14.5px;line-height:1.8}
+.task{font-size:14px;color:var(--muted);border-top:1px solid var(--line);margin-top:12px;padding-top:8px}.task b{color:var(--a)}
+footer{text-align:center;color:var(--muted);font-size:12.5px;padding:4px 0 14px}
+.plots #c2a[width="600"]{max-width:520px;margin:0 auto 10px}
+.sq{width:100%;height:auto;border-radius:8px;display:block;margin-top:10px;border:1px solid var(--line)}</style><style id="vlMobCss">
+#vlFS{position:fixed;top:8px;right:8px;z-index:9999;background:#14284b;color:#fff;border:1px solid #fff6;
+  border-radius:8px;padding:5px 10px;font:600 13px system-ui,Tahoma,sans-serif;cursor:pointer;opacity:.9;box-shadow:0 2px 8px #0004}
+#vlFS:hover{opacity:1}
+html.vl-solo #vlFS,html.vl-solo #vlLaunch{display:none!important}
+#vlLaunch{display:none}
+@media (max-width:600px){
+  html.vl-framed #vlLaunch{display:block;margin:10px;padding:14px;border-radius:14px;text-align:center;
+    background:linear-gradient(135deg,#14284b,#1f4e8c);color:#fff;font-family:system-ui,Tahoma,sans-serif}
+  #vlLaunch b{display:block;font-size:17px;margin-bottom:4px}
+  #vlLaunch p{margin:0 0 10px;font-size:13px;color:#d3e0f2}
+  #vlLaunch button{width:100%;padding:12px;border:0;border-radius:10px;background:#e8742a;color:#fff;font:700 16px system-ui,Tahoma,sans-serif}
+  #vlLaunch small{display:block;margin-top:8px;color:#d3e0f2}
+  html.vl-framed #vlFS{display:none}
+  /* compact layout */
+  body{font-size:15px;line-height:1.6}
+  header{padding:12px 10px 8px!important}
+  h1{font-size:20px!important}
+  h2{font-size:18px} h3{font-size:16px}
+  .wrap,.container,main{padding:8px!important}
+  .card,section,.panel{padding:10px!important}
+  .grid,.row,.cols{grid-template-columns:1fr!important;flex-direction:column}
+  nav button{flex:1 1 45%!important;padding:7px 4px!important;font-size:13px!important}
+  canvas,svg,img,video{max-width:100%!important;height:auto!important}
+  table{display:block;overflow-x:auto;font-size:13px!important}
+  input,select,button{font-size:15px}
+  .eq.big{font-size:17px!important}
+}
+</style>
+<script id="vlGA" async src="https://www.googletagmanager.com/gtag/js?id=G-7Z27Z6GK0C"></script>
+<script id="vlGAcfg">window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments)}gtag("js",new Date());(function(){var t=(document.title||"lab").trim(),solo=!!window.__vlSolo;gtag("config","G-7Z27Z6GK0C",{page_title:"Lab: "+t,page_location:location.href.split("#")[0],cookie_flags:"SameSite=None;Secure"});document.addEventListener("click",function(e){var b=e.target&&e.target.closest&&e.target.closest("button,[role=tab]");if(b)gtag("event","lab_click",{lab:t,control:(b.textContent||"").trim().slice(0,40)})},true);})();</script>
+</head><body>
+<header class="top"><small>STATISTICAL MECHANICS 203511-3 · CHAPTER 3</small><h1>Interactive lab · Quantum Gases</h1><p>Density of states · photons and blackbody radiation · phonons and the Debye model · bosons and Bose–Einstein condensation · ideal Fermi gas · Pauli paramagnetism and Landau diamagnetism.</p></header>
+<div class="wrap"><nav class="tabs" role="tablist" aria-label="Simulators"><button role="tab" aria-selected="true" data-t="t1">1. Photons: blackbody radiation</button><button role="tab" aria-selected="false" data-t="t2">2. Phonons: the Debye model</button><button role="tab" aria-selected="false" data-t="t3">3. Bosons: Bose–Einstein condensation</button><button role="tab" aria-selected="false" data-t="t4">4. Fermions: ideal Fermi gas and Pauli paramagnetism</button></nav>
+<section class="lab on" id="t1" role="tabpanel"><div class="plots"><canvas id="c1a" width="1000" height="420" aria-label="Planck, Rayleigh-Jeans and Wien spectra"></canvas><canvas id="c1b" width="1000" height="340" aria-label="Mode density, mean photon number and their product"></canvas></div><div class="ctrl"><div class="eq">u(ν)dν = (8πν<sup>2</sup>/c<sup>3</sup>) · hν/(e<sup>hν/k<sub>B</sub>T</sup> − 1) dν<br>u = aT<sup>4</sup> ,  λ<sub>max</sub>T = b</div><label><span>Temperature T (log scale)</span> <b id="o1T"></b></label><input type="range" id="i1T" min="2.5" max="4.5" step="0.01" value="3.763" aria-label="Temperature T (log scale)"><div class="ro"><div><span>λ<sub>max</sub>: numerical / Wien b/T</span><b id="r1a">—</b></div><div><span>∫x³/(e<sup>x</sup>−1)dx: numerical / π<sup>4</sup>/15</span><b id="r1b">—</b></div><div><span>energy density: numerical / aT<sup>4</sup></span><b id="r1c">—</b></div><div><span>emitted flux σT<sup>4</sup></span><b id="r1d">—</b></div><div><span>photon number density</span><b id="r1e">—</b></div><div><span>mean photon energy</span><b id="r1f">—</b></div></div><div class="ar">الفوتونات بوزونات لا يُحفظ عددها، لذلك جهدها الكيميائي صفر. قانون بلانك هو حاصل ضرب كثافة الأنماط <bdi dir="ltr">∝ ν<sup>2</sup></bdi> في متوسط عدد الفوتونات في كل نمط. النظرية الكلاسيكية (رايلي-جينز) تعطي كل نمط <bdi dir="ltr">k<sub>B</sub>T</bdi> فتتباعد عند الأطوال الموجية القصيرة.</div><div class="task"><b>Try:</b> (1) Set T = 5800 K (the Sun): where is λ<sub>max</sub>? (2) Find the T at which λ<sub>max</sub> = 10 µm (the Earth). (3) Check that the mean photon energy stays ≈ 2.70 k<sub>B</sub>T at any T.</div></div></section><section class="lab" id="t2" role="tabpanel"><div class="plots"><canvas id="c2a" width="1000" height="420" aria-label="Heat capacity of a solid: Debye, Einstein and Dulong-Petit"></canvas><canvas id="c2b" width="1000" height="340" aria-label="Low-temperature heat capacity on a log-log scale"></canvas></div><div class="ctrl"><div class="eq">C<sub>V</sub> = 9Nk<sub>B</sub>(T/θ<sub>D</sub>)<sup>3</sup> ∫<sub>0</sub><sup>θ<sub>D</sub>/T</sup> x<sup>4</sup>e<sup>x</sup>/(e<sup>x</sup>−1)<sup>2</sup> dx<br>C<sub>V</sub> → (12π<sup>4</sup>/5)Nk<sub>B</sub>(T/θ<sub>D</sub>)<sup>3</sup> for T ≪ θ<sub>D</sub></div><label for="s2"><span>Solid  (θ<sub>D</sub>)</span></label><select id="s2"><option value="Cu" selected>Copper (343 K)</option><option value="Pb">Lead (105 K)</option><option value="Ag">Silver (225 K)</option><option value="Al">Aluminium (428 K)</option><option value="Si">Silicon (645 K)</option><option value="C">Diamond (2230 K)</option></select><label><span>Temperature T (log scale)</span> <b id="o2T"></b></label><input type="range" id="i2T" min="0" max="3.5" step="0.01" value="2.477" aria-label="Temperature T (log scale)"><div class="ro"><div><span>Debye temperature θ<sub>D</sub></span><b id="r2a">—</b></div><div><span>T/θ<sub>D</sub></span><b id="r2b">—</b></div><div><span>C<sub>V</sub> Debye</span><b id="r2c">—</b></div><div><span>C<sub>V</sub> Einstein</span><b id="r2d">—</b></div><div><span>C<sub>V</sub> T<sup>3</sup> law</span><b id="r2e">—</b></div><div><span>Dulong–Petit 3R</span><b id="r2f">—</b></div></div><div class="ar">الفونونات هي أنماط اهتزاز الشبكة البلورية. يفترض أنموذج أينشتاين ترددًا واحدًا فتهبط السعة الحرارية أسيًا عند الحرارة المنخفضة، بينما يأخذ ديباي كثافة أنماط <bdi dir="ltr">∝ ω<sup>2</sup></bdi> حتى تردد قطع، فيعطي قانون <bdi dir="ltr">T<sup>3</sup></bdi> المتفق مع التجربة.</div><div class="task"><b>Try:</b> (1) Why is diamond far below 3R at room temperature while lead is at 3R? (2) Below which T/θ<sub>D</sub> does the T<sup>3</sup> law agree with the full Debye result within 5%? (3) Compare Debye and Einstein at T/θ<sub>D</sub> = 0.02.</div></div></section><section class="lab" id="t3" role="tabpanel"><div class="plots"><canvas id="c3a" width="1000" height="420" aria-label="Condensate fraction and heat capacity of an ideal Bose gas"></canvas><canvas id="c3b" width="1000" height="340" aria-label="Chemical potential of the Bose gas and of a classical gas"></canvas></div><div class="ctrl"><div class="eq">n = g<sub>3/2</sub>(z)/λ<sup>3</sup> + n<sub>0</sub> ,  k<sub>B</sub>T<sub>c</sub> = (2πħ<sup>2</sup>/m)(n/ζ(3/2))<sup>2/3</sup><br>N<sub>0</sub>/N = 1 − (T/T<sub>c</sub>)<sup>3/2</sup>  (T &lt; T<sub>c</sub>)</div><label for="s3"><span>System</span></label><select id="s3"><option value="rb" selected>⁸⁷Rb atomic gas</option><option value="he">Liquid ⁴He density (2.18×10²⁸ m⁻³)</option></select><label><span>T/T<sub>c</sub></span> <b id="o3t"></b></label><input type="range" id="i3t" min="0.02" max="2.5" step="0.01" value="0.7" aria-label="T/Tc"><label><span>Rb density n (log scale)</span> <b id="o3n"></b></label><input type="range" id="i3n" min="17" max="21" step="0.05" value="19.5" aria-label="Rb density n (log scale)"><div class="ro"><div><span>T<sub>c</sub></span><b id="r3a">—</b></div><div><span>T</span><b id="r3b">—</b></div><div><span>condensate fraction N<sub>0</sub>/N</span><b id="r3c">—</b></div><div><span>C<sub>V</sub>/Nk<sub>B</sub></span><b id="r3d">—</b></div><div><span>μ/k<sub>B</sub>T<sub>c</sub></span><b id="r3e">—</b></div><div><span>phase-space density nλ<sup>3</sup></span><b id="r3f">—</b></div></div><div class="ar">عندما يصبح الطول الموجي الحراري مماثلًا للمسافة بين الذرات <bdi dir="ltr">(nλ<sup>3</sup> = 2.612)</bdi> يبلغ الجهد الكيميائي الصفر، فتبدأ نسبة عيانية من الذرات بالتكدس في الحالة الأرضية. لاحظ نتوء السعة الحرارية عند <bdi dir="ltr">T<sub>c</sub></bdi> وقيمته 1.925. (لهيليوم-4 السائل يعطي الأنموذج المثالي 3.1 كلفن، بينما نقطة لامدا الحقيقية 2.17 كلفن بسبب التفاعلات.)</div><div class="task"><b>Try:</b> (1) At what T/T<sub>c</sub> is half of the gas in the condensate? (2) Find T<sub>c</sub> of ⁸⁷Rb at n = 10<sup>20</sup> m<sup>−3</sup> (a few hundred nK). (3) Show that nλ<sup>3</sup> = 2.612 exactly at T<sub>c</sub>.</div></div></section><section class="lab" id="t4" role="tabpanel"><div class="plots"><canvas id="c4a" width="1000" height="420" aria-label="Fermi-Dirac occupation and occupied density of states"></canvas><canvas id="c4b" width="1000" height="340" aria-label="Pauli and Curie susceptibilities against temperature"></canvas></div><div class="ctrl"><div class="eq">E<sub>F</sub> = (ħ<sup>2</sup>/2m)(3π<sup>2</sup>n)<sup>2/3</sup> ,  μ ≈ E<sub>F</sub>[1 − (π<sup>2</sup>/12)(T/T<sub>F</sub>)<sup>2</sup>]<br>χ<sub>P</sub> = μ<sub>0</sub>μ<sub>B</sub><sup>2</sup> g(E<sub>F</sub>) ,  χ<sub>L</sub> = −χ<sub>P</sub>/3</div><label for="s4"><span>Metal (free-electron density)</span></label><select id="s4"><option value="Cu" selected>Cu (8.47×10²⁸ m⁻³)</option><option value="Na">Na (2.65×10²⁸ m⁻³)</option><option value="K">K (1.40×10²⁸ m⁻³)</option><option value="Ag">Ag (5.86×10²⁸ m⁻³)</option><option value="Al">Al (18.1×10²⁸ m⁻³)</option></select><label><span>Temperature T (log scale)</span> <b id="o4T"></b></label><input type="range" id="i4T" min="1" max="6.5" step="0.01" value="2.477" aria-label="Temperature T (log scale)"><div class="ro"><div><span>Fermi energy E<sub>F</sub></span><b id="r4a">—</b></div><div><span>Fermi temperature T<sub>F</sub></span><b id="r4b">—</b></div><div><span>Fermi speed v<sub>F</sub></span><b id="r4c">—</b></div><div><span>μ/E<sub>F</sub>: numerical / Sommerfeld</span><b id="r4d">—</b></div><div><span>electronic C<sub>V</sub>/Nk<sub>B</sub> = (π<sup>2</sup>/2)T/T<sub>F</sub></span><b id="r4e">—</b></div><div><span>χ<sub>Pauli</sub> / χ<sub>Landau</sub></span><b id="r4f">—</b></div><div><span>Curie χ for the same free spins</span><b id="r4g">—</b></div></div><div class="ar">بسبب مبدأ الاستبعاد لباولي تمتلئ الحالات حتى طاقة فيرمي، فلا تشارك في الإثارة الحرارية أو المغناطيسية إلا الإلكترونات القريبة من <bdi dir="ltr">E<sub>F</sub></bdi>. لذلك تكون القابلية المغناطيسية لباولي مستقلة تقريبًا عن درجة الحرارة وأصغر بكثير من قانون كوري، ولا يقترب الغاز من السلوك الكلاسيكي إلا عند <bdi dir="ltr">T ≫ T<sub>F</sub></bdi>.</div><div class="task"><b>Try:</b> (1) Copper at 300 K: how large is T/T<sub>F</sub>, and how much does μ differ from E<sub>F</sub>? (2) At what temperature would the Curie law equal the Pauli value? (3) Raise T above T<sub>F</sub>: watch f(E) become a Boltzmann tail.</div></div></section></div>
+<footer>Built with AI under the supervision of Prof. Najm Al-Hosiny · Physics Department, Taif University</footer>
+<script>
+(function(){
+const $=id=>document.getElementById(id);
+const css=n=>getComputedStyle(document.documentElement).getPropertyValue(n).trim();
+const Cs=()=>({ink:css('--ink'),a:css('--a'),t:css('--t'),r:css('--r'),p:css('--p'),m:css('--muted'),g:css('--grid'),bg:css('--plot'),line:css('--line'),fa:css('--fa'),ft:css('--ft')});
+const K={kB:1.380649e-23,h:6.62607015e-34,c:299792458,e:1.602176634e-19,u:1.66053906660e-27,me:9.1093837015e-31,muB:9.2740100783e-24,mu0:1.25663706212e-6,NA:6.02214076e23,R:8.314462618};K.hb=K.h/2/Math.PI;
+const Z32=2.6123753486854883,Z52=1.3414872572509171,Z12=-1.4603545088095868,Zm12=-0.20788622497735457,Zm32=-0.025485201889833036,Zm52=0.008516928777551,Z3=1.2020569031595942;
+function niceStep(r){const p=Math.pow(10,Math.floor(Math.log10(r)));const f=r/p;return (f<1.5?1:f<3?2:f<7?5:10)*p}
+function tk(v){const a=Math.abs(v);if(v===0)return'0';if(a>=1e4||a<1e-3)return v.toExponential(0);return String(+v.toPrecision(4))}
+/* number for read-outs: plain, or a×10^n (typo.js draws the exponent) */
+function F(v,d){d=d||3;if(v===undefined||v===null||isNaN(v))return'—';if(!isFinite(v))return'∞';const a=Math.abs(v);if(v===0)return'0';if(a>=1e5||a<1e-3){const e=Math.floor(Math.log10(a));let m=v/Math.pow(10,e);m=+m.toPrecision(d);return(m===1?'':m===-1?'−':String(m).replace('-','−')+'×')+'10^'+e}return String(+v.toPrecision(d)).replace('-','−')}
+function Plot(id,o){const cv=$(id),c=cv.getContext('2d'),W=cv.width,H=cv.height,L=o.left||96,R=24,T=44,B=66;const P={c,W,H,o,L,R,T,B};
+ P.axes=function(x0,x1,y0,y1){const C=Cs();P.C=C;if(P.clipped){c.restore();P.clipped=false}Object.assign(P,{x0,x1,y0,y1});
+  c.clearRect(0,0,W,H);c.fillStyle=C.bg;c.fillRect(0,0,W,H);const lx=o.xlog,ly=o.ylog,f=(v,l)=>l?Math.log10(Math.max(v,1e-300)):v;
+  P.X=x=>L+(f(x,lx)-f(x0,lx))/(f(x1,lx)-f(x0,lx))*(W-L-R);P.Y=y=>H-B-(f(y,ly)-f(y0,ly))/(f(y1,ly)-f(y0,ly))*(H-B-T);
+  c.font='21px Calibri,Arial,sans-serif';c.lineWidth=1;
+  const ticks=(a,b,log)=>{const t=[];if(log){for(let e=Math.ceil(Math.log10(a)-1e-9);e<=Math.log10(b)+1e-9;e++)t.push(Math.pow(10,e));return t.length>7?t.filter((v,i)=>i%2==0):t}const s=niceStep((b-a)/6);for(let v=Math.ceil(a/s-1e-9)*s;v<=b+s*1e-6;v+=s)t.push(Math.abs(v)<s*1e-9?0:v);return t};
+  const lab=(v,log)=>log?'10^'+Math.round(Math.log10(v)):tk(v);
+  ticks(x0,x1,lx).forEach(v=>{const X=P.X(v);c.strokeStyle=C.g;c.beginPath();c.moveTo(X,T);c.lineTo(X,H-B);c.stroke();c.fillStyle=C.m;c.textAlign='center';c.fillText(lab(v,lx),X,H-B+26)});
+  ticks(y0,y1,ly).forEach(v=>{const Y=P.Y(v);c.strokeStyle=C.g;c.beginPath();c.moveTo(L,Y);c.lineTo(W-R,Y);c.stroke();c.fillStyle=C.m;c.textAlign='right';c.fillText(lab(v,ly),L-8,Y+7)});
+  c.strokeStyle=C.ink;c.lineWidth=1.5;c.beginPath();c.moveTo(L,T);c.lineTo(L,H-B);c.lineTo(W-R,H-B);c.stroke();
+  if(!ly&&y0<0&&y1>0){c.strokeStyle=C.m;c.beginPath();c.moveTo(L,P.Y(0));c.lineTo(W-R,P.Y(0));c.stroke()}
+  c.fillStyle=C.ink;c.textAlign='center';c.fillText(o.xlab||'',L+(W-L-R)/2,H-8);
+  c.save();c.translate(20,T+(H-B-T)/2);c.rotate(-Math.PI/2);c.fillText(o.ylab||'',0,0);c.restore();
+  if(o.title){c.textAlign='left';c.font='bold 21px Calibri,Arial,sans-serif';c.fillText(o.title,L,28);c.font='21px Calibri,Arial,sans-serif'}
+  c.save();c.beginPath();c.rect(L,T,W-L-R,H-B-T);c.clip();P.clipped=true;return P};
+ P.line=function(xs,ys,col,w,dash){c.strokeStyle=col;c.lineWidth=w||3;c.setLineDash(dash||[]);c.beginPath();let s=false;
+  for(let i=0;i<xs.length;i++){const y=ys[i],x=xs[i];if(!isFinite(y)||!isFinite(x)||(o.ylog&&y<=0)||(o.xlog&&x<=0)){s=false;continue}const X=P.X(x),Y=Math.max(-1e5,Math.min(1e5,P.Y(y)));s?c.lineTo(X,Y):c.moveTo(X,Y);s=true}c.stroke();c.setLineDash([]);return P};
+ P.fill=function(xs,ys,base,col){c.fillStyle=col;c.beginPath();c.moveTo(P.X(xs[0]),P.Y(base));for(let i=0;i<xs.length;i++)c.lineTo(P.X(xs[i]),P.Y(ys[i]));c.lineTo(P.X(xs[xs.length-1]),P.Y(base));c.closePath();c.fill();return P};
+ P.dots=function(xs,ys,col,r){c.fillStyle=col;r=r||4;for(let i=0;i<xs.length;i++){if(!isFinite(ys[i]))continue;c.beginPath();c.arc(P.X(xs[i]),P.Y(ys[i]),r,0,7);c.fill()}return P};
+ P.vline=function(x,col,dash,w){c.strokeStyle=col;c.lineWidth=w||2;c.setLineDash(dash===undefined?[7,6]:dash);c.beginPath();c.moveTo(P.X(x),T);c.lineTo(P.X(x),H-B);c.stroke();c.setLineDash([]);return P};
+ P.hline=function(y,col,dash,w){c.strokeStyle=col;c.lineWidth=w||2;c.setLineDash(dash===undefined?[7,6]:dash);c.beginPath();c.moveTo(L,P.Y(y));c.lineTo(W-R,P.Y(y));c.stroke();c.setLineDash([]);return P};
+ P.bars=function(xs,ys,w,col,base){c.fillStyle=col;const b0=base===undefined?(o.ylog?P.y0:0):base;for(let i=0;i<xs.length;i++){if(!isFinite(ys[i]))continue;const a=P.X(xs[i]-w/2),b=P.X(xs[i]+w/2);c.fillRect(a,P.Y(ys[i]),Math.max(1,b-a),P.Y(b0)-P.Y(ys[i]))}return P};
+ P.text=function(t,x,y,col,al){c.fillStyle=col||P.C.ink;c.textAlign=al||'left';c.fillText(t,P.X(x),P.Y(y));return P};
+ P.legend=function(items,pos){if(P.clipped){c.restore();P.clipped=false}c.font='20px Calibri,Arial,sans-serif';const w=Math.max(...items.map(it=>c.measureText(it[0]).width))+62,h=items.length*26+12;
+  const x=pos==='left'?L+12:W-R-w-10,y=T+8;c.fillStyle=P.C.bg;c.globalAlpha=.88;c.fillRect(x,y,w,h);c.globalAlpha=1;c.strokeStyle=P.C.line;c.lineWidth=1;c.strokeRect(x,y,w,h);
+  items.forEach((it,i)=>{const yy=y+22+i*26;c.strokeStyle=it[1];c.fillStyle=it[1];if(it[3]==='bar'){c.fillRect(x+10,yy-12,34,14)}else if(it[3]==='dot'){c.beginPath();c.arc(x+27,yy-5,6,0,7);c.fill()}else{c.lineWidth=3.5;c.setLineDash(it[2]||[]);c.beginPath();c.moveTo(x+10,yy-5);c.lineTo(x+44,yy-5);c.stroke();c.setLineDash([])}
+   c.fillStyle=P.C.ink;c.textAlign='left';c.fillText(it[0],x+52,yy)});return P};
+ return P}
+function lin(a,b,n){const r=new Array(n);for(let i=0;i<n;i++)r[i]=a+(b-a)*i/(n-1);return r}
+function logsp(a,b,n){return lin(Math.log10(a),Math.log10(b),n).map(v=>Math.pow(10,v))}
+function simp(f,a,b,n){n=n||400;if(n%2)n++;const h=(b-a)/n;let s=f(a)+f(b);for(let i=1;i<n;i++)s+=(i%2?4:2)*f(a+i*h);return s*h/3}
+function lgam(x){const g=7,p=[0.99999999999980993,676.5203681218851,-1259.1392167224028,771.32342877765313,-176.61502916214059,12.507343278686905,-0.13857109526572012,9.9843695780195716e-6,1.5056327351493116e-7];
+ if(x<0.5)return Math.log(Math.PI/Math.abs(Math.sin(Math.PI*x)))-lgam(1-x);x-=1;let a=p[0];const t=x+g+0.5;for(let i=1;i<9;i++)a+=p[i]/(x+i);return 0.5*Math.log(2*Math.PI)+(x+0.5)*Math.log(t)-t+Math.log(a)}
+function bisect(f,a,b,n){let fa=f(a);for(let i=0;i<(n||100);i++){const m=(a+b)/2,fm=f(m);if((fm>0)===(fa>0)){a=m;fa=fm}else b=m}return (a+b)/2}
+let _seed=1;function srand(s){_seed=s>>>0||1}function rnd(){_seed^=_seed<<13;_seed>>>=0;_seed^=_seed>>>17;_seed^=_seed<<5;_seed>>>=0;return (_seed+0.5)/4294967296}
+function gauss(){return Math.sqrt(-2*Math.log(rnd()))*Math.cos(2*Math.PI*rnd())}
+function hist(v,a,b,n){const h=new Array(n).fill(0),w=(b-a)/n;v.forEach(x=>{const k=Math.floor((x-a)/w);if(k>=0&&k<n)h[k]++});const c=lin(a+w/2,b-w/2,n);return{c,h,w}}
+function setv(id,t){const e=$(id);if(e)e.textContent=t}
+function bind(ids,f){ids.forEach(id=>{const e=$(id);if(e){e.addEventListener('input',f);if(e.tagName==='SELECT')e.addEventListener('change',f)}})}
+const LABS={};let active='t1';const ready={};
+function show(k){document.querySelectorAll('.tabs button').forEach(b=>b.setAttribute('aria-selected',b.dataset.t===k));document.querySelectorAll('.lab').forEach(s=>s.classList.toggle('on',s.id===k));active=k;if(LABS[k]){try{LABS[k]()}catch(e){console.error(e)}}}
+function initTabs(){document.querySelectorAll('.tabs button').forEach(b=>b.addEventListener('click',()=>show(b.dataset.t)));
+ try{matchMedia('(prefers-color-scheme: dark)').addEventListener('change',()=>show(active))}catch(e){}show('t1')}
+
+/* polylogarithm Li_s(e^{-a}), s = 1/2, 3/2, 5/2, a ≥ 0 */
+const ZT={0.5:[Z12,Zm12,Zm32,Zm52],1.5:[Z32,Z12,Zm12,Zm32],2.5:[Z52,Z32,Z12,Zm12]},GT={0.5:Math.sqrt(Math.PI),1.5:-2*Math.sqrt(Math.PI),2.5:4*Math.sqrt(Math.PI)/3};
+function Li(s,a){if(a<0.3){const z=ZT[s];let r=GT[s]*Math.pow(a,s-1);let f=1;for(let k=0;k<4;k++){if(k>0)f*=k;r+=z[k]*Math.pow(-a,k)/f}return r}
+ let r=0;for(let k=1;k<400;k++){const t=Math.exp(-k*a)/Math.pow(k,s);r+=t;if(t<1e-15)break}return r}
+
+/* ---------- 1. Photon gas ---------- */
+(function(){
+const P1=Plot('c1a',{xlog:true,xlab:'wavelength  λ  (µm)',ylab:'u_λ  (normalised to the Planck peak)',title:'Blackbody spectrum: Planck against the classical and Wien limits'});
+const P2=Plot('c1b',{xlab:'x = hν / k_B T',ylab:'normalised',title:'Where the Planck law comes from: modes × mean photon number'});
+const b=2.897771955e-3,sig=5.670374419e-8,a=4*sig/K.c;
+function draw(){const C=Cs(),T=Math.pow(10,+$('i1T').value);setv('o1T',F(T,4)+' K');
+ const c1=8*Math.PI*K.h*K.c,c2=K.h*K.c/(K.kB*T),pl=l=>c1/Math.pow(l,5)/Math.expm1(c2/l),rj=l=>8*Math.PI*K.kB*T/Math.pow(l,4),wi=l=>c1/Math.pow(l,5)*Math.exp(-c2/l);
+ /* numerical peak */
+ const lp=bisect(l=>{const h=l*1e-4;return pl(l+h)-pl(l-h)},b/T*0.3,b/T*3,80),pk=pl(lp);
+ const ls=logsp(0.05,200,500).map(v=>v*1e-6);
+ P1.axes(0.05,200,0,1.25).line(ls.map(l=>l*1e6),ls.map(l=>pl(l)/pk),C.a,4).line(ls.map(l=>l*1e6),ls.map(l=>rj(l)/pk),C.t,2.5,[9,6]).line(ls.map(l=>l*1e6),ls.map(l=>wi(l)/pk),C.p,2.5,[3,5]).vline(lp*1e6,C.r)
+  .fill([0.38,0.75],[1.25,1.25],0,'rgba(140,140,140,.10)').legend([['Planck',C.a],['Rayleigh–Jeans (classical)',C.t,[9,6]],['Wien',C.p,[3,5]],['λ_max',C.r,[7,6]]]).text('visible',0.41,1.17,C.m);
+ const xs=lin(0.02,12,400),g=xs.map(x=>x*x/144),n=xs.map(x=>1/Math.expm1(x)),u=xs.map(x=>x*x*x/Math.expm1(x)/1.4214);
+ P2.axes(0,12,0,1.1).line(xs,g,C.t,2.5,[9,6]).line(xs,n.map(v=>Math.min(v,5)),C.p,2.5,[3,5]).line(xs,u,C.a,4).vline(2.8214,C.r)
+  .legend([['mode density ∝ x² (scaled)',C.t,[9,6]],['mean photon number 1/(e^x − 1)',C.p,[3,5]],['product ∝ x³/(e^x − 1)',C.a],['peak x = 2.821',C.r,[7,6]]]);
+ const I3=simp(x=>x*x*x/Math.expm1(x),1e-6,60,6000),I2=simp(x=>x*x/Math.expm1(x),1e-6,60,6000);
+ const pref=8*Math.PI*Math.pow(K.kB*T,4)/Math.pow(K.h*K.c,3),U=pref*I3,nph=8*Math.PI*Math.pow(K.kB*T/(K.h*K.c),3)*I2;
+ setv('r1a',F(lp*1e6,5)+'  /  '+F(b/T*1e6,5)+' µm');setv('r1b',F(I3,6)+'  /  '+F(Math.pow(Math.PI,4)/15,6));setv('r1c',F(U,4)+'  /  '+F(a*Math.pow(T,4),4)+' J/m³');
+ setv('r1d',F(sig*Math.pow(T,4),4)+' W/m²');setv('r1e',F(nph,4)+' m⁻³');setv('r1f',F(I3/I2,4)+' k_B T');window.CHECK1={lp,wien:b/T,I3,ex:Math.pow(Math.PI,4)/15}}
+bind(['i1T'],draw);LABS.t1=draw;})();
+
+/* ---------- 2. Phonons: Debye model ---------- */
+(function(){
+const P1=Plot('c2a',{xlog:true,xlab:'T / θ_D',ylab:'C_V / 3N k_B',title:'Heat capacity of a solid: Debye, Einstein and Dulong–Petit'});
+const P2=Plot('c2b',{xlog:true,ylog:true,xlab:'T / θ_D',ylab:'C_V / 3N k_B',title:'Low temperatures: the Debye T³ law'});
+const MAT={Pb:105,Ag:225,Cu:343,Al:428,Si:645,C:2230};const tE=Math.cbrt(Math.PI/6);
+function deb(t){const xd=1/t;if(xd>60)return 4*Math.pow(Math.PI,4)/5*t*t*t;return 3*t*t*t*simp(x=>x<1e-8?x*x:Math.pow(x,4)*Math.exp(x)/Math.pow(Math.expm1(x),2),0,xd,600)}
+function ein(t){const x=tE/t;if(x>700)return 0;return x*x*Math.exp(x)/Math.pow(Math.expm1(x),2)}
+function draw(){const C=Cs(),th=MAT[$('s2').value],T=Math.pow(10,+$('i2T').value);setv('o2T',F(T,3)+' K');const t=T/th;
+ const ts=logsp(0.01,3,300);P1.axes(0.01,3,0,1.12).hline(1,C.m,[3,5],1.5).line(ts,ts.map(deb),C.a,4).line(ts,ts.map(ein),C.t,2.5,[9,6]).vline(t,C.r)
+  .legend([['Debye',C.a],['Einstein (θ_E = 0.806 θ_D)',C.t,[9,6]],['Dulong–Petit',C.m,[3,5]]],'left');
+ const tl=logsp(0.004,0.5,200);P2.axes(0.004,0.5,1e-7,1.5).line(tl,tl.map(deb),C.a,4).line(tl,tl.map(x=>4*Math.pow(Math.PI,4)/5*x*x*x),C.ink,2,[3,5]).line(tl,tl.map(ein),C.t,2.5,[9,6]).vline(t,C.r)
+  .legend([['Debye',C.a],['T³ law: (4π⁴/5)(T/θ_D)³',C.ink,[3,5]],['Einstein',C.t,[9,6]]],'left');
+ const d=deb(t),e=ein(t),l3=4*Math.pow(Math.PI,4)/5*t*t*t,R3=3*K.R;
+ setv('r2a',th+' K');setv('r2b',F(t,3));setv('r2c',F(d*R3,4)+' J/(mol·K)');setv('r2d',F(e*R3,4)+' J/(mol·K)');setv('r2e',F(l3*R3,4)+' J/(mol·K)');setv('r2f',F(R3,4)+' J/(mol·K)');
+ window.CHECK2={deb:d,low:l3}}
+bind(['s2','i2T'],draw);LABS.t2=draw;})();
+
+/* ---------- 3. Ideal Bose gas ---------- */
+(function(){
+const P1=Plot('c3a',{xlab:'T / T_c',ylab:'N_0/N   and   C_V/N k_B',title:'Bose–Einstein condensation: condensate fraction and heat capacity'});
+const P2=Plot('c3b',{xlab:'T / T_c',ylab:'μ / k_B T_c',title:'Chemical potential: Bose gas against the classical gas'});
+function aOf(t){const rhs=Z32*Math.pow(t,-1.5);return bisect(a=>Li(1.5,a)-rhs,1e-12,60,90)}
+function st(t){if(t<=1)return{n0:1-Math.pow(t,1.5),C:3.75*Z52/Z32*Math.pow(t,1.5),mu:0};const a=aOf(t);return{n0:0,C:3.75*Li(2.5,a)/Li(1.5,a)-2.25*Li(1.5,a)/Li(0.5,a),mu:-a*t}}
+function draw(){const C=Cs(),sys=$('s3').value,t=+$('i3t').value;$('i3n').disabled=sys!=='rb';
+ const m=(sys==='he'?4.0026:86.909)*K.u,n=sys==='he'?2.18e28:Math.pow(10,+$('i3n').value);setv('o3t',F(t,3));setv('o3n',sys==='he'?'—':F(n,2)+' m⁻³');
+ const Tc=2*Math.PI*K.hb*K.hb/(m*K.kB)*Math.pow(n/Z32,2/3),T=t*Tc;
+ const ts=lin(0.01,2.5,320),S=ts.map(st);
+ P1.axes(0,2.5,0,2.05).hline(1.5,C.m,[3,5],1.5).line(ts,S.map(s=>s.n0),C.a,4).line(ts,S.map(s=>s.C),C.t,3.5).vline(1,C.m,[3,5],1.5).vline(t,C.r)
+  .legend([['condensate fraction N_0/N',C.a],['C_V/Nk_B',C.t],['classical value 3/2',C.m,[3,5]]]);
+ const cl=ts.map(x=>x*Math.log(Z32*Math.pow(x,-1.5)));
+ P2.axes(0,2.5,-2.5,0.6).line(ts,S.map(s=>s.mu),C.a,4).line(ts,cl,C.t,2.5,[9,6]).vline(t,C.r).legend([['ideal Bose gas',C.a],['classical: k_B T ln(nλ³)',C.t,[9,6]]],'left');
+ const s=st(t),lam=K.h/Math.sqrt(2*Math.PI*m*K.kB*T);
+ setv('r3a',F(Tc,4)+' K');setv('r3b',F(T,4)+' K');setv('r3c',F(s.n0,4));setv('r3d',F(s.C,4));setv('r3e',F(s.mu,4));setv('r3f',F(n*lam*lam*lam,4));
+ window.CHECK3={Cpeak:st(1).C,Cjustabove:st(1.0005).C,expect:1.925}}
+bind(['s3','i3t','i3n'],draw);LABS.t3=draw;})();
+
+/* ---------- 4. Ideal Fermi gas and Pauli paramagnetism ---------- */
+(function(){
+const P1=Plot('c4a',{xlab:'E / E_F',ylab:'f(E)   and   g(E)f(E)/g(E_F)',title:'Fermi–Dirac occupation and the occupied density of states'});
+const P2=Plot('c4b',{xlog:true,ylog:true,xlab:'temperature  T  (K)',ylab:'|χ|  (SI)',title:'Spin susceptibility: Pauli paramagnetism against the Curie law'});
+const MET={Na:2.65e28,K:1.40e28,Cu:8.47e28,Ag:5.86e28,Al:18.1e28};
+function N(m,t){const f=x=>Math.sqrt(x)/(Math.exp(Math.min(700,(x-m)/t))+1),a=m-25*t,b=Math.max(m,0)+45*t+1e-9;
+ if(a>0)return 1.5*(2/3*Math.pow(a,1.5)*(1-0)+simp(f,a,b,4000))-1.5*simp(x=>Math.sqrt(x)/(Math.exp(Math.min(700,(m-x)/t))+1),0,a,2000);return 1.5*simp(f,0,b,4000)}
+function muOf(t){if(t<1e-4)return 1-Math.PI*Math.PI/12*t*t;return bisect(m=>N(m,t)-1,-60*t-6,1.5,70)}
+function chiP(m,t){if(t<2e-3)return 1;const a=Math.max(0,m-40*t),b=m+40*t;return simp(x=>{const y=(x-m)/(2*t);const c=Math.cosh(Math.min(350,y));return Math.sqrt(x)/(4*t*c*c)},a,b,4000)}
+let cacheK=null,cache=null;
+function draw(){const C=Cs(),mk=$('s4').value,n=MET[mk],T=Math.pow(10,+$('i4T').value);setv('o4T',F(T,3)+' K');
+ const EF=K.hb*K.hb/(2*K.me)*Math.pow(3*Math.PI*Math.PI*n,2/3),TF=EF/K.kB,t=T/TF,mu=muOf(t);
+ const xmax=Math.max(2.5,mu+10*t),xs=lin(0,xmax,500),f=xs.map(x=>1/(Math.exp(Math.min(700,(x-mu)/t))+1));
+ P1.axes(0,xmax,0,1.5).line([0,1,1,xmax],[1,1,0,0],C.m,2,[3,5]).fill(xs,xs.map((x,i)=>Math.sqrt(x)*f[i]),0,C.fa).line(xs,xs.map((x,i)=>Math.sqrt(x)*f[i]),C.a,3).line(xs,f,C.t,3.5).vline(mu,C.r)
+  .legend([['f(E) at T',C.t],['occupied states g(E)f(E)',C.a],['f(E) at T = 0',C.m,[3,5]],['μ(T)',C.r,[7,6]]]);
+ const c0=K.mu0*K.muB*K.muB*1.5*n/EF;
+ if(cacheK!==mk){const Ts=logsp(10,1e7,90);cache={Ts,P:Ts.map(TT=>{const tt=TT/TF,mm=muOf(tt);return c0*chiP(mm,tt)})};cacheK=mk}
+ const Ts=cache.Ts,curie=Ts.map(TT=>K.mu0*n*K.muB*K.muB/(K.kB*TT));
+ P2.axes(10,1e7,1e-8,1e-1).line(Ts,cache.P,C.a,4).line(Ts,curie,C.t,2.5,[9,6]).line(Ts,cache.P.map(v=>v*2/3),C.ink,2.5,[3,5]).vline(T,C.r).vline(TF,C.m,[2,4],1.5)
+  .legend([['Pauli χ_P (numerical)',C.a],['Curie law (same free spins)',C.t,[9,6]],['net: χ_P + χ_L = (2/3)χ_P',C.ink,[3,5]]],'left');
+ const cp=c0*chiP(mu,t);
+ setv('r4a',F(EF/K.e,4)+' eV');setv('r4b',F(TF,4)+' K');setv('r4c',F(Math.sqrt(2*EF/K.me),4)+' m/s');setv('r4d',F(mu,5)+'  /  '+F(1-Math.PI*Math.PI/12*t*t,5));
+ setv('r4e',F(Math.PI*Math.PI/2*t,4));setv('r4f',F(cp,4)+'  /  '+F(-cp/3,3));setv('r4g',F(K.mu0*n*K.muB*K.muB/(K.kB*T),4));
+ window.CHECK4={EF:EF/K.e,mu,somm:1-Math.PI*Math.PI/12*t*t,Nchk:N(mu,Math.max(t,1e-4))}}
+bind(['s4','i4T'],draw);LABS.t4=draw;})();
+
+initTabs();
+})();
+</script><script>(function(){document.documentElement.classList.add("vl-solo");function s(){try{parent.postMessage({__vlh:Math.ceil(document.body.getBoundingClientRect().height+24),id:"f2"},"*")}catch(e){}}addEventListener("load",s);addEventListener("click",function(){setTimeout(s,50);setTimeout(s,400)},true);if(window.ResizeObserver)new ResizeObserver(s).observe(document.body||document.documentElement);setInterval(s,1200);s();})()</script><script src="/assets/report.js" defer></script>
+</body></html>
