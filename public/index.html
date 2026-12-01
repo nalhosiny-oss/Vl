@@ -172,6 +172,17 @@ footer .wrap{padding-top:18px;padding-bottom:24px;font-size:13px;color:var(--mut
 <script>
 const UNITS = ['الكهربية والمغناطيسية','الفيزياء الحديثة','الميكانيكا الكلاسيكية (1)','تطبيقات المعادلات التفاضلية للفيزياء','الميكانيكا الكلاسيكية (2)','فيزياء الحالة الصلبة (1)','الفيزياء الرياضية (1)','فيزياء الكم (1)','الإلكترونيات','الفيزياء الإحصائية','النظرية الكهرومغناطيسية','الفيزياء الرياضية (2)','فيزياء الحالة الصلبة (2)','الفيزياء النووية','الفيزياء الإشعاعية','فيزياء الكم (2)'];
 const LABS = [
+{"c":"Superconductivity (ماجستير)","n":1,"t":"Chapter 1: A Historical Overview","u":"sc/1.html","d":"2026-12-01","x":"2 محاكيات تفاعلية · Timeline of the transition temperature · Why a higher T_c matters: the cost of cooling"},
+{"c":"Superconductivity (ماجستير)","n":2,"t":"Chapter 2: Basic Properties of Metals in the Normal State","u":"sc/2.html","d":"2026-12-01","x":"3 محاكيات تفاعلية · Resistivity and thermal conductivity · Electronic and phonon specific heat · Free electrons: Fermi energy, susceptibility and Hall coefficient"},
+{"c":"Superconductivity (ماجستير)","n":3,"t":"Chapter 3: The Phenomenon of Superconductivity","u":"sc/3.html","d":"2026-12-01","x":"2 محاكيات تفاعلية · Meissner effect and penetration depth · Critical field and the isotope effect"},
+{"c":"Superconductivity (ماجستير)","n":4,"t":"Chapter 4: Thermodynamics of the Superconducting Transition","u":"sc/4.html","d":"2026-12-01","x":"2 محاكيات تفاعلية · Free energy, entropy and the order of the transition · Specific heat and thermal conductivity below T_c (BCS)"},
+{"c":"Superconductivity (ماجستير)","n":5,"t":"Chapter 5: Phenomenological Theory (Ginzburg–Landau)","u":"sc/5.html","d":"2026-12-01","x":"2 محاكيات تفاعلية · GL equations: coherence length and penetration depth · Flux quantization and the Little–Parks effect"},
+{"c":"Superconductivity (ماجستير)","n":6,"t":"Chapter 6: Microscopic (BCS) Theory","u":"sc/6.html","d":"2026-12-01","x":"2 محاكيات تفاعلية · The BCS gap equation · Cooper pairs and the BCS ground state"},
+{"c":"Superconductivity (ماجستير)","n":7,"t":"Chapter 7: Tunnelling and the Energy Gap","u":"sc/7.html","d":"2026-12-01","x":"2 محاكيات تفاعلية · Single-particle tunnelling: NIS and SIS junctions · The Josephson effect and quantum interference"},
+{"c":"Superconductivity (ماجستير)","n":8,"t":"Chapter 8: Type-I and Type-II Superconductivity","u":"sc/8.html","d":"2026-12-01","x":"2 محاكيات تفاعلية · Magnetization curves: intermediate and mixed states · The vortex lattice in the mixed state"},
+{"c":"Superconductivity (ماجستير)","n":9,"t":"Chapter 9: Experimental Methods for Probing the Superconducting State","u":"sc/9.html","d":"2026-12-01","x":"2 محاكيات تفاعلية · NMR: Knight shift and relaxation rate · Point-contact (Andreev) spectroscopy: the BTK model"},
+{"c":"Superconductivity (ماجستير)","n":10,"t":"Chapter 10: Unconventional Superconductors","u":"sc/10.html","d":"2026-12-01","x":"2 محاكيات تفاعلية · Magnesium diboride: two gaps · Gap symmetry: s-wave, anisotropic and d-wave"},
+{"c":"Superconductivity (ماجستير)","n":11,"t":"Chapter 11: Basics of High-T_c Superconductivity","u":"sc/11.html","d":"2026-12-01","x":"2 محاكيات تفاعلية · The cuprate phase diagram · Short coherence length and extreme type II behaviour"},
 {"c":"Advanced Solid State Physics (ماجستير)","n":1,"t":"Chapter 1: Energy Bands","u":"assp/1.html","d":"2026-12-01","x":"3 محاكيات تفاعلية · Kronig–Penney model · Tight binding: Fermi surface and density of states · Metals, insulators and semiconductors"},
 {"c":"Advanced Solid State Physics (ماجستير)","n":2,"t":"Chapter 2: Semiconductor Crystals","u":"assp/2.html","d":"2026-12-01","x":"3 محاكيات تفاعلية · Intrinsic carrier concentration · Donor and acceptor states · The Hall effect"},
 {"c":"Advanced Solid State Physics (ماجستير)","n":3,"t":"Chapter 3: Optical Processes and Excitons","u":"assp/3.html","d":"2026-12-01","x":"3 محاكيات تفاعلية · Reflectance and the Kramers–Kronig relations · Interband transitions: direct and indirect gaps · Excitons"},
@@ -219,6 +230,7 @@ PLANREF["Electrodynamics (ماجستير)"]={k:"Electrodynamics (ماجستير)
 PLANREF["Advanced Quantum Mechanics (ماجستير)"]={k:"Advanced Quantum Mechanics (ماجستير)",name:"Advanced Quantum Mechanics",col:"#1B2430",en:true};
 PLANREF["Computational Physics (ماجستير)"]={k:"Computational Physics (ماجستير)",name:"Computational Physics",col:"#1A1423",en:true};
 PLANREF["Advanced Solid State Physics (ماجستير)"]={k:"Advanced Solid State Physics (ماجستير)",name:"Advanced Solid State Physics",col:"#14201A",en:true};
+PLANREF["Superconductivity (ماجستير)"]={k:"Superconductivity (ماجستير)",name:"Superconductivity",col:"#151026",en:true};
 Object.assign(byKey, PLANREF);
 
 const $ = s => document.querySelector(s);
@@ -228,7 +240,7 @@ const norm = s => String(s).toLowerCase()
   .replace(/[أإآ]/g,'ا').replace(/ى/g,'ي').replace(/ة/g,'ه');
 
 /* stats: all computed from the data; NEXP (simulated experiments = tabs in all lab pages) is written by tools/update_counts.py */
-const NEXP = 955;
+const NEXP = 978;
 const NCRS = new Set([...COURSES.map(c=>c.k),...LABS.map(l=>l.c)]).size, NPRAC = COURSES.reduce((s,c)=>s+c.lab,0);
 $('#tagline').textContent = 'أكثر من '+Math.floor(NEXP/100)*100+' تجربة تفاعلية في '+LABS.length+' معملًا عبر '+NCRS+' مقررًا، من الفيزياء العامة إلى الماجستير. جرّبها بيدك من أي جهاز.';
 $('#stats').innerHTML =
@@ -362,7 +374,7 @@ const PLAN = [
   {lv:"m1", ms:true, k:"Advanced Quantum Mechanics (ماجستير)", name:"Advanced Quantum Mechanics", code:"203521-3", href:"aqm/index.html", col:"#1B2430", acc:"#B6F09C"},
   {lv:"m2", ms:true, k:"Computational Physics (ماجستير)", name:"Computational Physics", code:"203626-3", href:"cp/index.html", col:"#1A1423", acc:"#F7768E"},
   {lv:"m2", ms:true, k:"Advanced Solid State Physics (ماجستير)", name:"Advanced Solid State Physics", code:"203628-3", href:"assp/index.html", col:"#14201A", acc:"#7BD389"},
-  {lv:"m2", ms:true, k:"Superconductivity (ماجستير)", name:"Superconductivity", code:"203655-3"},
+  {lv:"m2", ms:true, k:"Superconductivity (ماجستير)", name:"Superconductivity", code:"203655-3", href:"sc/index.html", col:"#151026", acc:"#F9A03F"},
   {lv:"m2", ms:true, k:"Thin Films (ماجستير)", name:"Thin Films", code:"203629-3"},
   {lv:"m2", ms:true, k:"Advanced Radiation Physics (ماجستير)", name:"Advanced Radiation Physics", code:"203630-3"},
   {lv:"m2", ms:true, k:"Reactor Physics (ماجستير)", name:"Reactor Physics", code:"203627-3"},

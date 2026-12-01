@@ -1,0 +1,235 @@
+<!DOCTYPE html>
+<html lang="en" dir="ltr"><head><meta charset="utf-8"><script src="../../typo.js"></script>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Thermodynamics of the Superconducting Transition · Superconductivity</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Arabic:wght@400;500;700&display=swap">
+<style>:root{--bg:#F6F4F9;--panel:#FFFFFF;--ink:#151026;--muted:#5D5670;--line:#DDD7E8;--a:#5B3A9E;--t:#2F6690;--r:#E4572E;--p:#C9861A;--plot:#FCFBFE;--grid:#ECE8F3;--chip:#EFEAF7;--fa:rgba(91,58,158,.20);--ft:rgba(47,102,144,.22);--hd:#151026;--hdk:#F9A03F}.py{margin-top:12px;border:1px solid var(--line);border-radius:10px;background:var(--chip)}.py summary{cursor:pointer;padding:7px 10px;font-size:14px;color:var(--ink);font-weight:bold}.py pre{margin:0;padding:10px 12px;background:#151026;color:#F3ECFA;font:12.5px/1.45 Consolas,"Courier New",monospace;border-radius:0 0 10px 10px;overflow-x:auto;white-space:pre;direction:ltr;text-align:left;max-height:420px}
+@media (prefers-color-scheme: dark){:root{--bg:#120E1F;--panel:#1B1530;--ink:#F1ECFA;--muted:#AFA6C4;--line:#33294A;--a:#B9A0F0;--t:#8FB8E8;--r:#FF8A5B;--p:#F9C27B;--plot:#17122A;--grid:#272038;--chip:#241C38;--fa:rgba(185,160,240,.25);--ft:rgba(143,184,232,.25);--hd:#0D0A17}}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:Calibri,'Segoe UI',Arial,sans-serif;line-height:1.55}
+header.top{background:var(--hd);color:#F2F4F3;padding:14px 18px;border-bottom:3px solid var(--hdk)}
+header.top small{color:var(--hdk);font-weight:bold;letter-spacing:.5px}
+header.top h1{margin:4px 0 2px;font-family:Cambria,Georgia,serif;font-size:23px;font-weight:normal}
+header.top p{margin:0;color:#C9CED3;font-size:15px;max-width:80ch}
+.wrap{max-width:1120px;margin:0 auto;padding:14px 16px 26px}
+.tabs{display:flex;gap:6px;flex-wrap:wrap;margin:4px 0 12px}
+.tabs button{font:inherit;font-size:15px;border:1px solid var(--line);background:var(--panel);color:var(--ink);padding:7px 14px;border-radius:999px;cursor:pointer}
+.tabs button[aria-selected="true"]{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+button:focus-visible,input:focus-visible,select:focus-visible{outline:3px solid var(--t);outline-offset:2px}
+.lab{display:none}
+.lab.on{display:grid;grid-template-columns:minmax(0,1fr) 320px;gap:14px}
+@media (max-width:860px){.lab.on{grid-template-columns:1fr}}
+.plots canvas{width:100%;height:auto;display:block;border:1px solid var(--line);border-radius:10px;margin-bottom:10px;background:var(--plot)}
+.ctrl{background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:12px 14px;align-self:start}
+.ctrl label{display:flex;justify-content:space-between;gap:8px;font-size:14px;color:var(--muted);margin-top:10px}
+.ctrl label b{color:var(--ink);font-family:Cambria,Georgia,serif;font-weight:normal;font-size:16px;white-space:nowrap}
+input[type=range]{width:100%;accent-color:var(--a)}
+select{font:inherit;font-size:14px;padding:4px 6px;border:1px solid var(--line);border-radius:6px;background:var(--panel);color:var(--ink);max-width:100%}
+.btn{font:inherit;font-size:14px;border:1px solid var(--a);background:var(--panel);color:var(--a);border-radius:8px;padding:6px 12px;cursor:pointer;margin:10px 6px 0 0}
+.btn.main{background:var(--a);color:#fff}
+.eq{font-family:Cambria,'STIX Two Text',Georgia,serif;background:var(--chip);border-radius:8px;padding:8px 10px;text-align:center;line-height:1.7;font-size:16px}
+.ro{display:grid;grid-template-columns:1fr;gap:5px;margin-top:12px}
+.ro div{background:var(--chip);border-radius:8px;padding:5px 9px;display:flex;justify-content:space-between;gap:8px;align-items:baseline}
+.ro span{font-size:13px;color:var(--muted)}.ro b{font-family:Cambria,Georgia,serif;font-weight:normal;font-size:16px;text-align:right}
+.ar{direction:rtl;text-align:right;background:var(--chip);border-right:4px solid var(--t);border-radius:8px;padding:9px 11px;margin-top:12px;font-family:'IBM Plex Sans Arabic',Tahoma,Arial,sans-serif;font-size:14.5px;line-height:1.8}
+.task{font-size:14px;color:var(--muted);border-top:1px solid var(--line);margin-top:12px;padding-top:8px}.task b{color:var(--a)}
+footer{text-align:center;color:var(--muted);font-size:12.5px;padding:4px 0 14px}
+.plots canvas[width="600"]{max-width:520px;margin:0 auto 10px}
+.sq{width:100%;height:auto;border-radius:8px;display:block;margin-top:10px;border:1px solid var(--line)}</style><style id="vlMobCss">
+#vlFS{position:fixed;top:8px;right:8px;z-index:9999;background:#14284b;color:#fff;border:1px solid #fff6;
+  border-radius:8px;padding:5px 10px;font:600 13px system-ui,Tahoma,sans-serif;cursor:pointer;opacity:.9;box-shadow:0 2px 8px #0004}
+#vlFS:hover{opacity:1}
+html.vl-solo #vlFS,html.vl-solo #vlLaunch{display:none!important}
+#vlLaunch{display:none}
+@media (max-width:600px){
+  html.vl-framed #vlLaunch{display:block;margin:10px;padding:14px;border-radius:14px;text-align:center;
+    background:linear-gradient(135deg,#14284b,#1f4e8c);color:#fff;font-family:system-ui,Tahoma,sans-serif}
+  #vlLaunch b{display:block;font-size:17px;margin-bottom:4px}
+  #vlLaunch p{margin:0 0 10px;font-size:13px;color:#d3e0f2}
+  #vlLaunch button{width:100%;padding:12px;border:0;border-radius:10px;background:#e8742a;color:#fff;font:700 16px system-ui,Tahoma,sans-serif}
+  #vlLaunch small{display:block;margin-top:8px;color:#d3e0f2}
+  html.vl-framed #vlFS{display:none}
+  /* compact layout */
+  body{font-size:15px;line-height:1.6}
+  header{padding:12px 10px 8px!important}
+  h1{font-size:20px!important}
+  h2{font-size:18px} h3{font-size:16px}
+  .wrap,.container,main{padding:8px!important}
+  .card,section,.panel{padding:10px!important}
+  .grid,.row,.cols{grid-template-columns:1fr!important;flex-direction:column}
+  nav button{flex:1 1 45%!important;padding:7px 4px!important;font-size:13px!important}
+  canvas,svg,img,video{max-width:100%!important;height:auto!important}
+  table{display:block;overflow-x:auto;font-size:13px!important}
+  input,select,button{font-size:15px}
+  .eq.big{font-size:17px!important}
+}
+</style>
+<script id="vlGA" async src="https://www.googletagmanager.com/gtag/js?id=G-7Z27Z6GK0C"></script>
+<script id="vlGAcfg">window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments)}gtag("js",new Date());(function(){var t=(document.title||"lab").trim(),solo=!!window.__vlSolo;gtag("config","G-7Z27Z6GK0C",{page_title:"Lab: "+t,page_location:location.href.split("#")[0],cookie_flags:"SameSite=None;Secure"});document.addEventListener("click",function(e){var b=e.target&&e.target.closest&&e.target.closest("button,[role=tab]");if(b)gtag("event","lab_click",{lab:t,control:(b.textContent||"").trim().slice(0,40)})},true);})();</script>
+</head><body>
+<header class="top"><small>SUPERCONDUCTIVITY 203655-3 · CHAPTER 4</small><h1>Interactive lab · Thermodynamics of the Superconducting Transition</h1><p>First-order and second-order transitions · specific heat above and below T<sub>c</sub> · thermal conductivity.</p></header>
+<div class="wrap"><nav class="tabs" role="tablist" aria-label="Simulators"><button role="tab" aria-selected="true" data-t="t1">1. Free energy, entropy and the order of the transition</button><button role="tab" aria-selected="false" data-t="t2">2. Specific heat and thermal conductivity below T_c (BCS)</button></nav>
+<section class="lab on" id="t1" role="tabpanel"><div class="plots"><canvas id="c1a" width="1000" height="380" aria-label="Free energy"></canvas><canvas id="c1b" width="1000" height="340" aria-label="Specific heat difference"></canvas></div><div class="ctrl"><div class="eq">G<sub>n</sub> − G<sub>s</sub> = μ₀H<sub>c</sub>²/2 ,  S<sub>s</sub> − S<sub>n</sub> = μ₀H<sub>c</sub> dH<sub>c</sub>/dT<br>ΔC(T<sub>c</sub>) = μ₀T<sub>c</sub>(dH<sub>c</sub>/dT)² = 4μ₀H<sub>c</sub>(0)²/T<sub>c</sub>  (parabolic law)</div><label for="s1"><span>Metal</span></label><select id="s1"><option value="Al" selected>aluminium</option><option value="Sn">tin</option><option value="Hg">mercury</option><option value="Pb">lead</option></select><label><span>Applied field B<sub>a</sub>/B<sub>c</sub>(0)</span> <b id="o1h"></b></label><input type="range" id="i1h" min="0" max="0.95" step="0.01" value="0" aria-label="Applied field Ba/Bc(0)"><details class="py"><summary>Python code for this simulator</summary><pre id="py1"></pre></details><div class="ro"><div><span>condensation energy</span><b id="r1a">—</b></div><div><span>transition temperature</span><b id="r1b">—</b></div><div><span>latent heat</span><b id="r1c">—</b></div><div><span>specific-heat jump</span><b id="r1d">—</b></div></div><div class="ar">طاقة الحالة فائقة التوصيل أقل من طاقة الحالة العادية بمقدار طاقة التكثف <bdi dir="ltr">μ₀H<sub>c</sub>²/2</bdi>. في غياب المجال يكون التحول من الرتبة الثانية بقفزة في الحرارة النوعية دون حرارة كامنة، أما في وجود مجال فيصبح من الرتبة الأولى وتظهر حرارة كامنة.</div><div class="task"><b>Try:</b> (1) With no field, is there latent heat? (2) Apply a field: why does a latent heat appear? (3) Compare the jump with the BCS value 1.43 γT<sub>c</sub>.</div></div></section><section class="lab" id="t2" role="tabpanel"><div class="plots"><canvas id="c2a" width="1000" height="380" aria-label="Specific heat"></canvas><canvas id="c2b" width="1000" height="340" aria-label="Thermal conductivity"></canvas></div><div class="ctrl"><div class="eq">S = −2k<sub>B</sub>Σ[f ln f + (1 − f) ln(1 − f)] ,  C = T dS/dT<br>κ<sub>s</sub>/κ<sub>n</sub> = [2F₁(−y) + 2y ln(1 + e<sup>−y</sup>) + y²/(1 + e<sup>y</sup>)]/[2F₁(0)] ,  y = Δ/k<sub>B</sub>T</div><label><span>Temperature T/T<sub>c</sub></span> <b id="o2t"></b></label><input type="range" id="i2t" min="0.1" max="1.2" step="0.01" value="0.6" aria-label="Temperature T/Tc"><details class="py"><summary>Python code for this simulator</summary><pre id="py2"></pre></details><div class="ro"><div><span>gap Δ(T)</span><b id="r2a">—</b></div><div><span>C just below T<sub>c</sub></span><b id="r2b">—</b></div><div><span>κ<sub>s</sub>/κ<sub>n</sub></span><b id="r2c">—</b></div><div><span>low-T behaviour</span><b id="r2d">—</b></div></div><div class="ar">تحت درجة الحرارة الحرجة تُفتح فجوة في طاقة الإلكترونات، فتقل الإثارات الحرارية أسيًا. لذلك تهبط الحرارة النوعية بعد القفزة نحو الصفر، وتقل الموصلية الحرارية الإلكترونية لأن الإلكترونات المقترنة لا تحمل إنتروبيا.</div><div class="task"><b>Try:</b> (1) Read the jump at T<sub>c</sub>. (2) Is C below 0.3 T<sub>c</sub> linear or exponential? (3) Why does κ<sub>s</sub> fall below κ<sub>n</sub>?</div></div></section></div>
+<footer>Built with AI under the supervision of Prof. Najm Al-Hosiny · Physics Department, Taif University</footer>
+<script>
+(function(){
+const $=id=>document.getElementById(id);
+const css=n=>getComputedStyle(document.documentElement).getPropertyValue(n).trim();
+const Cs=()=>({ink:css('--ink'),a:css('--a'),t:css('--t'),r:css('--r'),p:css('--p'),m:css('--muted'),g:css('--grid'),bg:css('--plot'),line:css('--line'),fa:css('--fa'),ft:css('--ft')});
+const K={kB:1.380649e-23,h:6.62607015e-34,c:299792458,e:1.602176634e-19,u:1.66053906660e-27,me:9.1093837015e-31,muB:9.2740100783e-24,mu0:1.25663706212e-6,NA:6.02214076e23,R:8.314462618};K.hb=K.h/2/Math.PI;
+const Z32=2.6123753486854883,Z52=1.3414872572509171,Z12=-1.4603545088095868,Zm12=-0.20788622497735457,Zm32=-0.025485201889833036,Zm52=0.008516928777551,Z3=1.2020569031595942;
+function niceStep(r){const p=Math.pow(10,Math.floor(Math.log10(r)));const f=r/p;return (f<1.5?1:f<3?2:f<7?5:10)*p}
+function tk(v){const a=Math.abs(v);if(v===0)return'0';if(a>=1e4||a<1e-3)return v.toExponential(0);return String(+v.toPrecision(4))}
+/* number for read-outs: plain, or a×10^n (typo.js draws the exponent) */
+function F(v,d){d=d||3;if(v===undefined||v===null||isNaN(v))return'—';if(!isFinite(v))return'∞';const a=Math.abs(v);if(v===0)return'0';if(a>=1e5||a<1e-3){const e=Math.floor(Math.log10(a));let m=v/Math.pow(10,e);m=+m.toPrecision(d);return(m===1?'':m===-1?'−':String(m).replace('-','−')+'×')+'10^'+e}return String(+v.toPrecision(d)).replace('-','−')}
+function Plot(id,o){const cv=$(id),c=cv.getContext('2d'),W=cv.width,H=cv.height,L=o.left||96,R=24,T=44,B=66;const P={c,W,H,o,L,R,T,B};
+ P.axes=function(x0,x1,y0,y1){const C=Cs();P.C=C;if(P.clipped){c.restore();P.clipped=false}Object.assign(P,{x0,x1,y0,y1});
+  c.clearRect(0,0,W,H);c.fillStyle=C.bg;c.fillRect(0,0,W,H);const lx=o.xlog,ly=o.ylog,f=(v,l)=>l?Math.log10(Math.max(v,1e-300)):v;
+  P.X=x=>L+(f(x,lx)-f(x0,lx))/(f(x1,lx)-f(x0,lx))*(W-L-R);P.Y=y=>H-B-(f(y,ly)-f(y0,ly))/(f(y1,ly)-f(y0,ly))*(H-B-T);
+  c.font='21px Calibri,Arial,sans-serif';c.lineWidth=1;
+  const ticks=(a,b,log)=>{const t=[];if(log){for(let e=Math.ceil(Math.log10(a)-1e-9);e<=Math.log10(b)+1e-9;e++)t.push(Math.pow(10,e));return t.length>7?t.filter((v,i)=>i%2==0):t}const s=niceStep((b-a)/6);for(let v=Math.ceil(a/s-1e-9)*s;v<=b+s*1e-6;v+=s)t.push(Math.abs(v)<s*1e-9?0:v);return t};
+  const lab=(v,log)=>log?'10^'+Math.round(Math.log10(v)):tk(v);
+  ticks(x0,x1,lx).forEach(v=>{const X=P.X(v);c.strokeStyle=C.g;c.beginPath();c.moveTo(X,T);c.lineTo(X,H-B);c.stroke();c.fillStyle=C.m;c.textAlign='center';c.fillText(lab(v,lx),X,H-B+26)});
+  ticks(y0,y1,ly).forEach(v=>{const Y=P.Y(v);c.strokeStyle=C.g;c.beginPath();c.moveTo(L,Y);c.lineTo(W-R,Y);c.stroke();c.fillStyle=C.m;c.textAlign='right';c.fillText(lab(v,ly),L-8,Y+7)});
+  c.strokeStyle=C.ink;c.lineWidth=1.5;c.beginPath();c.moveTo(L,T);c.lineTo(L,H-B);c.lineTo(W-R,H-B);c.stroke();
+  if(!ly&&y0<0&&y1>0){c.strokeStyle=C.m;c.beginPath();c.moveTo(L,P.Y(0));c.lineTo(W-R,P.Y(0));c.stroke()}
+  c.fillStyle=C.ink;c.textAlign='center';c.fillText(o.xlab||'',L+(W-L-R)/2,H-8);
+  c.save();c.translate(20,T+(H-B-T)/2);c.rotate(-Math.PI/2);c.fillText(o.ylab||'',0,0);c.restore();
+  if(o.title){c.textAlign='left';c.font='bold 21px Calibri,Arial,sans-serif';c.fillText(o.title,L,28);c.font='21px Calibri,Arial,sans-serif'}
+  c.save();c.beginPath();c.rect(L,T,W-L-R,H-B-T);c.clip();P.clipped=true;return P};
+ P.line=function(xs,ys,col,w,dash){c.strokeStyle=col;c.lineWidth=w||3;c.setLineDash(dash||[]);c.beginPath();let s=false;
+  for(let i=0;i<xs.length;i++){const y=ys[i],x=xs[i];if(!isFinite(y)||!isFinite(x)||(o.ylog&&y<=0)||(o.xlog&&x<=0)){s=false;continue}const X=P.X(x),Y=Math.max(-1e5,Math.min(1e5,P.Y(y)));s?c.lineTo(X,Y):c.moveTo(X,Y);s=true}c.stroke();c.setLineDash([]);return P};
+ P.fill=function(xs,ys,base,col){c.fillStyle=col;c.beginPath();c.moveTo(P.X(xs[0]),P.Y(base));for(let i=0;i<xs.length;i++)c.lineTo(P.X(xs[i]),P.Y(ys[i]));c.lineTo(P.X(xs[xs.length-1]),P.Y(base));c.closePath();c.fill();return P};
+ P.dots=function(xs,ys,col,r){c.fillStyle=col;r=r||4;for(let i=0;i<xs.length;i++){if(!isFinite(ys[i]))continue;c.beginPath();c.arc(P.X(xs[i]),P.Y(ys[i]),r,0,7);c.fill()}return P};
+ P.vline=function(x,col,dash,w){c.strokeStyle=col;c.lineWidth=w||2;c.setLineDash(dash===undefined?[7,6]:dash);c.beginPath();c.moveTo(P.X(x),T);c.lineTo(P.X(x),H-B);c.stroke();c.setLineDash([]);return P};
+ P.hline=function(y,col,dash,w){c.strokeStyle=col;c.lineWidth=w||2;c.setLineDash(dash===undefined?[7,6]:dash);c.beginPath();c.moveTo(L,P.Y(y));c.lineTo(W-R,P.Y(y));c.stroke();c.setLineDash([]);return P};
+ P.bars=function(xs,ys,w,col,base){c.fillStyle=col;const b0=base===undefined?(o.ylog?P.y0:0):base;for(let i=0;i<xs.length;i++){if(!isFinite(ys[i]))continue;const a=P.X(xs[i]-w/2),b=P.X(xs[i]+w/2);c.fillRect(a,P.Y(ys[i]),Math.max(1,b-a),P.Y(b0)-P.Y(ys[i]))}return P};
+ P.text=function(t,x,y,col,al){c.fillStyle=col||P.C.ink;c.textAlign=al||'left';c.fillText(t,P.X(x),P.Y(y));return P};
+ P.legend=function(items,pos){if(P.clipped){c.restore();P.clipped=false}c.font='20px Calibri,Arial,sans-serif';const w=Math.max(...items.map(it=>c.measureText(it[0]).width))+62,h=items.length*26+12;
+  const x=pos==='left'?L+12:W-R-w-10,y=T+8;c.fillStyle=P.C.bg;c.globalAlpha=.88;c.fillRect(x,y,w,h);c.globalAlpha=1;c.strokeStyle=P.C.line;c.lineWidth=1;c.strokeRect(x,y,w,h);
+  items.forEach((it,i)=>{const yy=y+22+i*26;c.strokeStyle=it[1];c.fillStyle=it[1];if(it[3]==='bar'){c.fillRect(x+10,yy-12,34,14)}else if(it[3]==='dot'){c.beginPath();c.arc(x+27,yy-5,6,0,7);c.fill()}else{c.lineWidth=3.5;c.setLineDash(it[2]||[]);c.beginPath();c.moveTo(x+10,yy-5);c.lineTo(x+44,yy-5);c.stroke();c.setLineDash([])}
+   c.fillStyle=P.C.ink;c.textAlign='left';c.fillText(it[0],x+52,yy)});return P};
+ P.image=function(f,nx,ny){const a=P.X(P.x0),b=P.X(P.x1),c0=P.Y(P.y1),d=P.Y(P.y0);const oc=document.createElement('canvas');oc.width=nx;oc.height=ny;const g=oc.getContext('2d'),im=g.createImageData(nx,ny);
+  for(let j=0;j<ny;j++){const y=P.y1-(j+0.5)/ny*(P.y1-P.y0);for(let i=0;i<nx;i++){const x=P.x0+(i+0.5)/nx*(P.x1-P.x0),v=f(x,y),k=4*(j*nx+i);im.data[k]=v[0];im.data[k+1]=v[1];im.data[k+2]=v[2];im.data[k+3]=v[3]===undefined?255:v[3]}}
+  g.putImageData(im,0,0);c.imageSmoothingEnabled=true;c.drawImage(oc,a,c0,b-a,d-c0);return P};
+ P.arrow=function(x,y,dx,dy,col,w){const X0=P.X(x),Y0=P.Y(y),X1=P.X(x+dx),Y1=P.Y(y+dy),L=Math.hypot(X1-X0,Y1-Y0);if(L<2)return P;c.strokeStyle=col;c.fillStyle=col;c.lineWidth=w||2;c.beginPath();c.moveTo(X0,Y0);c.lineTo(X1,Y1);c.stroke();
+  const a=Math.atan2(Y1-Y0,X1-X0),h=Math.min(12,L*0.45);c.beginPath();c.moveTo(X1,Y1);c.lineTo(X1-h*Math.cos(a-0.4),Y1-h*Math.sin(a-0.4));c.lineTo(X1-h*Math.cos(a+0.4),Y1-h*Math.sin(a+0.4));c.closePath();c.fill();return P};
+ P.circle=function(x,y,r,col,w,dash){c.strokeStyle=col;c.lineWidth=w||2;c.setLineDash(dash||[]);c.beginPath();for(let k=0;k<=200;k++){const t=2*Math.PI*k/200,X=P.X(x+r*Math.cos(t)),Y=P.Y(y+r*Math.sin(t));k?c.lineTo(X,Y):c.moveTo(X,Y)}c.stroke();c.setLineDash([]);return P};
+ return P}
+function lin(a,b,n){const r=new Array(n);for(let i=0;i<n;i++)r[i]=a+(b-a)*i/(n-1);return r}
+function logsp(a,b,n){return lin(Math.log10(a),Math.log10(b),n).map(v=>Math.pow(10,v))}
+function simp(f,a,b,n){n=n||400;if(n%2)n++;const h=(b-a)/n;let s=f(a)+f(b);for(let i=1;i<n;i++)s+=(i%2?4:2)*f(a+i*h);return s*h/3}
+function lgam(x){const g=7,p=[0.99999999999980993,676.5203681218851,-1259.1392167224028,771.32342877765313,-176.61502916214059,12.507343278686905,-0.13857109526572012,9.9843695780195716e-6,1.5056327351493116e-7];
+ if(x<0.5)return Math.log(Math.PI/Math.abs(Math.sin(Math.PI*x)))-lgam(1-x);x-=1;let a=p[0];const t=x+g+0.5;for(let i=1;i<9;i++)a+=p[i]/(x+i);return 0.5*Math.log(2*Math.PI)+(x+0.5)*Math.log(t)-t+Math.log(a)}
+function bisect(f,a,b,n){let fa=f(a);for(let i=0;i<(n||100);i++){const m=(a+b)/2,fm=f(m);if((fm>0)===(fa>0)){a=m;fa=fm}else b=m}return (a+b)/2}
+let _seed=1;function srand(s){_seed=s>>>0||1}function rnd(){_seed^=_seed<<13;_seed>>>=0;_seed^=_seed>>>17;_seed^=_seed<<5;_seed>>>=0;return (_seed+0.5)/4294967296}
+function gauss(){return Math.sqrt(-2*Math.log(rnd()))*Math.cos(2*Math.PI*rnd())}
+function hist(v,a,b,n){const h=new Array(n).fill(0),w=(b-a)/n;v.forEach(x=>{const k=Math.floor((x-a)/w);if(k>=0&&k<n)h[k]++});const c=lin(a+w/2,b-w/2,n);return{c,h,w}}
+function setv(id,t){const e=$(id);if(e)e.textContent=t}
+function bind(ids,f){ids.forEach(id=>{const e=$(id);if(e){e.addEventListener('input',f);if(e.tagName==='SELECT')e.addEventListener('change',f)}})}
+const LABS={};let active='t1';const ready={};
+function show(k){document.querySelectorAll('.tabs button').forEach(b=>b.setAttribute('aria-selected',b.dataset.t===k));document.querySelectorAll('.lab').forEach(s=>s.classList.toggle('on',s.id===k));active=k;if(LABS[k]){try{LABS[k]()}catch(e){console.error(e)}}}
+function initTabs(){document.querySelectorAll('.tabs button').forEach(b=>b.addEventListener('click',()=>show(b.dataset.t)));
+ try{matchMedia('(prefers-color-scheme: dark)').addEventListener('change',()=>show(active))}catch(e){}show('t1')}
+
+function hex2rgb(h){h=h.replace('#','');if(h.length===3)h=h.split('').map(x=>x+x).join('');return[parseInt(h.slice(0,2),16),parseInt(h.slice(2,4),16),parseInt(h.slice(4,6),16)]}
+function mixc(a,b,t){return[a[0]+(b[0]-a[0])*t,a[1]+(b[1]-a[1])*t,a[2]+(b[2]-a[2])*t]}
+function hsl(h,s,l){h=((h%1)+1)%1;const q=l<.5?l*(1+s):l+s-l*s,p=2*l-q,f=t=>{t=((t%1)+1)%1;return t<1/6?p+(q-p)*6*t:t<.5?q:t<2/3?p+(q-p)*(2/3-t)*6:p};return[255*f(h+1/3),255*f(h),255*f(h-1/3)]}
+/* complex numbers as [re, im] */
+const cx={add:(a,b)=>[a[0]+b[0],a[1]+b[1]],sub:(a,b)=>[a[0]-b[0],a[1]-b[1]],mul:(a,b)=>[a[0]*b[0]-a[1]*b[1],a[0]*b[1]+a[1]*b[0]],
+ div:(a,b)=>{const d=b[0]*b[0]+b[1]*b[1];return[(a[0]*b[0]+a[1]*b[1])/d,(a[1]*b[0]-a[0]*b[1])/d]},exp:a=>{const e=Math.exp(a[0]);return[e*Math.cos(a[1]),e*Math.sin(a[1])]},
+ abs:a=>Math.hypot(a[0],a[1]),arg:a=>Math.atan2(a[1],a[0]),log:a=>[Math.log(Math.hypot(a[0],a[1])),Math.atan2(a[1],a[0])],
+ sin:a=>[Math.sin(a[0])*Math.cosh(a[1]),Math.cos(a[0])*Math.sinh(a[1])],cos:a=>[Math.cos(a[0])*Math.cosh(a[1]),-Math.sin(a[0])*Math.sinh(a[1])],sc:(a,s)=>[a[0]*s,a[1]*s]};
+function cfmt(z,d){d=d||4;const re=F(z[0],d),im=F(Math.abs(z[1]),d);return re+(z[1]<0?' − ':' + ')+im+' i'}
+/* in-place radix-2 FFT on Float64Arrays re, im (length 2^k); inv = true for the inverse (scaled) */
+function fft(re,im,inv){const n=re.length;for(let i=1,j=0;i<n;i++){let b=n>>1;for(;j&b;b>>=1)j^=b;j^=b;if(i<j){[re[i],re[j]]=[re[j],re[i]];[im[i],im[j]]=[im[j],im[i]]}}
+ for(let len=2;len<=n;len<<=1){const a=(inv?2:-2)*Math.PI/len,wr=Math.cos(a),wi=Math.sin(a);for(let i=0;i<n;i+=len){let ur=1,ui=0;for(let k=0;k<len/2;k++){const p=i+k,q=p+len/2,tr=re[q]*ur-im[q]*ui,ti=re[q]*ui+im[q]*ur;re[q]=re[p]-tr;im[q]=im[p]-ti;re[p]+=tr;im[p]+=ti;const t=ur*wr-ui*wi;ui=ur*wi+ui*wr;ur=t}}}
+ if(inv)for(let i=0;i<n;i++){re[i]/=n;im[i]/=n}}
+/* symmetric tridiagonal eigenproblem (diagonal d, off-diagonal e): lowest K eigenvalues by Sturm bisection, vectors by inverse iteration */
+function triEig(d,e,K){const n=d.length;let lo=Infinity,hi=-Infinity;for(let i=0;i<n;i++){const r=(i>0?Math.abs(e[i-1]):0)+(i<n-1?Math.abs(e[i]):0);lo=Math.min(lo,d[i]-r);hi=Math.max(hi,d[i]+r)}
+ const cnt=x=>{let c=0,q=d[0]-x;if(q<0)c++;for(let i=1;i<n;i++){q=d[i]-x-e[i-1]*e[i-1]/(q===0?1e-300:q);if(q<0)c++}return c};
+ const vals=[],vecs=[];for(let k=0;k<K;k++){let a=lo,b=hi;for(let it=0;it<100;it++){const m=(a+b)/2;if(cnt(m)>k)b=m;else a=m}vals.push((a+b)/2)}
+ vals.forEach(lam=>{const s=lam+1e-10*(Math.abs(lam)+1);let v=new Float64Array(n).fill(1);for(let it=0;it<3;it++){const cc=new Float64Array(n),dd=new Float64Array(n),x=new Float64Array(n);
+   let bb=d[0]-s;cc[0]=(n>1?e[0]:0)/bb;dd[0]=v[0]/bb;for(let i=1;i<n;i++){bb=d[i]-s-e[i-1]*cc[i-1];if(bb===0)bb=1e-300;cc[i]=i<n-1?e[i]/bb:0;dd[i]=(v[i]-e[i-1]*dd[i-1])/bb}
+   x[n-1]=dd[n-1];for(let i=n-2;i>=0;i--)x[i]=dd[i]-cc[i]*x[i+1];let nm=0;for(let i=0;i<n;i++)nm+=x[i]*x[i];nm=Math.sqrt(nm);for(let i=0;i<n;i++)v[i]=x[i]/nm}vecs.push(v)});return{vals,vecs}}
+/* full symmetric eigenproblem (small matrices), cyclic Jacobi; returns sorted values and column vectors */
+function jacobiEig(A0){const n=A0.length,A=A0.map(r=>r.slice()),V=A0.map((r,i)=>r.map((_,j)=>i===j?1:0));for(let sw=0;sw<60;sw++){let off=0;for(let p=0;p<n;p++)for(let q=p+1;q<n;q++)off+=A[p][q]*A[p][q];if(off<1e-22)break;
+ for(let p=0;p<n;p++)for(let q=p+1;q<n;q++){if(Math.abs(A[p][q])<1e-300)continue;const th=(A[q][q]-A[p][p])/(2*A[p][q]),t=Math.sign(th||1)/(Math.abs(th)+Math.sqrt(th*th+1)),c=1/Math.sqrt(t*t+1),s=t*c;
+  for(let k=0;k<n;k++){const akp=A[k][p],akq=A[k][q];A[k][p]=c*akp-s*akq;A[k][q]=s*akp+c*akq}for(let k=0;k<n;k++){const apk=A[p][k],aqk=A[q][k];A[p][k]=c*apk-s*aqk;A[q][k]=s*apk+c*aqk}
+  for(let k=0;k<n;k++){const vkp=V[k][p],vkq=V[k][q];V[k][p]=c*vkp-s*vkq;V[k][q]=s*vkp+c*vkq}}}
+ const idx=[...Array(n).keys()].sort((a,b)=>A[a][a]-A[b][b]);return{vals:idx.map(i=>A[i][i]),vecs:idx.map(i=>V.map(r=>r[i]))}}
+
+/* Superconductivity · Chapter 4 · Thermodynamics of the superconducting transition */
+/* BCS helpers (weak coupling, k_B = 1, T in units of T_c): gap from ln(Δ₀/Δ) = 2∫₀^∞ du /(e^{Δ cosh u / T} + 1) */
+const D0=1.7638769;
+function bcsGap(t){if(t>=1)return 0;if(t<0.02)return D0;const I=d=>{let s=0;const n=400,U=Math.acosh(Math.max(1,45*t/d))+0.5;for(let i=0;i<n;i++){const u=(i+0.5)*U/n;s+=1/(Math.exp(Math.min(700,d*Math.cosh(u)/t))+1)}return 2*s*U/n};
+ let a=1e-9,b=D0;for(let k=0;k<70;k++){const m=(a+b)/2;if(Math.log(D0/m)-I(m)>0)a=m;else b=m}return (a+b)/2}
+/* entropy per γT_c of one band with gap Δ (units T_c): S/γ = (6/π²) ∫₀^∞ dξ [ln(1+e^{−x}) + x/(e^x+1)], x = E/T */
+function bcsS(t,d){if(t<=0)return 0;const n=600,X=Math.sqrt(Math.pow(40*t,2)+0);let s=0;for(let i=0;i<n;i++){const xi=(i+0.5)*X/n,x=Math.sqrt(xi*xi+d*d)/t;s+=Math.log1p(Math.exp(-x))+x/(Math.exp(x)+1)}return 6/(Math.PI*Math.PI)*s*X/n}
+
+/* ---------- 1. Free energy, entropy and the order of the transition ---------- */
+(function(){
+const P1=Plot('c1a',{xlab:'temperature  T  (K)',ylab:'G_s − G_n  (J/m³)',title:'Condensation energy: G_s − G_n = −B_c²/2μ₀ (+ B_a²/2μ₀ in an applied field)'});
+const P2=Plot('c1b',{xlab:'temperature  T  (K)',ylab:'C_s − C_n  (mJ mol⁻¹ K⁻¹)',title:'Specific-heat difference from the parabolic law H_c(T)'});
+const MT={Al:{Tc:1.18,B0:10.5e-3,Vm:10.0e-6,g:1.35,lab:'aluminium'},Sn:{Tc:3.72,B0:30.5e-3,Vm:16.29e-6,g:1.78,lab:'tin'},Hg:{Tc:4.15,B0:41.1e-3,Vm:14.09e-6,g:1.79,lab:'mercury'},Pb:{Tc:7.19,B0:80.3e-3,Vm:18.26e-6,g:2.98,lab:'lead'}};
+const mu0=1.25663706212e-6;
+function draw(){const C=Cs(),key=$('s1').value,h=+$('i1h').value,M=MT[key];setv('o1h',F(h,3)+' B_c(0)');
+ const Bc=T=>T<M.Tc?M.B0*(1-Math.pow(T/M.Tc,2)):0,dB=T=>T<M.Tc?-2*M.B0*T/(M.Tc*M.Tc):0,d2B=T=>T<M.Tc?-2*M.B0/(M.Tc*M.Tc):0,Ts=lin(0,M.Tc*1.2,400),Ba=h*M.B0;
+ const G=T=>-Bc(T)*Bc(T)/(2*mu0)+Ba*Ba/(2*mu0),TH=M.Tc*Math.sqrt(Math.max(0,1-h));
+ P1.axes(0,M.Tc*1.2,-M.B0*M.B0/(2*mu0)*1.1,M.B0*M.B0/(2*mu0)*0.4).line(Ts,Ts.map(G),C.a,3).hline(0,C.m,[],1.5).vline(TH,C.r).legend([['G_s − G_n',C.a],['normal state (reference)',C.m],['transition in this field',C.r]],'right');
+ const dC=T=>T<M.Tc?M.Vm*T/mu0*(dB(T)*dB(T)+Bc(T)*d2B(T))*1000:0;P2.axes(0,M.Tc*1.2,Math.min(...Ts.map(dC))*1.2,Math.max(...Ts.map(dC))*1.2).line(Ts,Ts.map(dC),C.a,3).hline(0,C.m,[],1);
+ const jump=4*M.B0*M.B0/(mu0*M.Tc)*M.Vm*1000,L=TH>0&&h>0?-TH*Bc(TH)*dB(TH)/mu0*M.Vm*1000:0;
+ setv('r1a',F(M.B0*M.B0/(2*mu0),4)+' J/m³  (at T = 0)');setv('r1b',F(TH,4)+' K'+(h>0?'  (first order: latent heat)':'  (second order, no latent heat)'));setv('r1c',F(L,4)+' mJ/mol');setv('r1d',F(jump,4)+' mJ/(mol·K)  →  ΔC/γT_c = '+F(jump/(M.g*M.Tc),3)+'  (BCS 1.43)');
+ setv('py1',`import numpy as np
+
+mu0 = 4e-7*np.pi
+Tc, B0, Vm = ${M.Tc}, ${M.B0}, ${M.Vm}       # ${M.lab}: K, T, m^3/mol
+Bc   = lambda T: B0*(1 - (T/Tc)**2)
+dBc  = lambda T: -2*B0*T/Tc**2
+G_cond = -B0**2/(2*mu0)                       # J/m^3 at T = 0
+dS = lambda T: Bc(T)*dBc(T)/mu0               # S_s - S_n per volume (< 0)
+dC = lambda T: T/mu0*(dBc(T)**2 + Bc(T)*(-2*B0/Tc**2))
+h = ${h}                                      # applied field / B0
+TH = Tc*np.sqrt(1 - h)
+print(G_cond, "J/m^3,  T(H) =", TH, " latent heat =", -TH*dS(TH)*Vm*1e3, "mJ/mol")
+print("jump at Tc:", 4*B0**2/(mu0*Tc)*Vm*1e3, "mJ/(mol K)")`);
+ window.CHECK1={jump,ratio:jump/(M.g*M.Tc)}}
+bind(['s1','i1h'],draw);LABS.t1=draw;})();
+
+/* ---------- 2. Specific heat and thermal conductivity below T_c (BCS) ---------- */
+(function(){
+const P1=Plot('c2a',{xlab:'temperature  T / T_c',ylab:'C_e / γT_c',title:'Electronic specific heat: BCS (numerical) against the normal state γT'});
+const P2=Plot('c2b',{xlab:'temperature  T / T_c',ylab:'κ_s / κ_n',title:'Electronic thermal conductivity (Bardeen–Rickayzen–Tewordt)'});
+let tab=null;function table(){if(tab)return tab;const ts=lin(0.1,1.3,241),D=ts.map(bcsGap),S=ts.map((t,i)=>bcsS(t,D[i]));const Cv=ts.map((t,i)=>{if(t<=1.0001)return i>0?t*(S[i]-S[i-1])/(ts[i]-ts[i-1]):NaN;return i<ts.length-1?t*(S[i+1]-S[i])/(ts[i+1]-ts[i]):t});return tab={ts,D,S,Cv}}
+const F1=y=>{let s=0;const n=400,Z=40;for(let i=0;i<n;i++){const z=(i+0.5)*Z/n;s+=z/(1+Math.exp(Math.min(700,z+y)))}return s*Z/n};
+const kr=y=>(2*F1(y)+2*y*Math.log1p(Math.exp(-y))+y*y/(1+Math.exp(y)))/(2*Math.PI*Math.PI/12);
+function draw(){const C=Cs(),t=+$('i2t').value;setv('o2t',F(t,3));const Tb=table();
+ const ok=Tb.ts.map((x,i)=>isFinite(Tb.Cv[i]));const xs=Tb.ts.filter((_,i)=>ok[i]),ys=Tb.Cv.filter((_,i)=>ok[i]);
+ P1.axes(0,1.3,0,3).line(xs.filter(x=>x<=1.0001),ys.filter((_,i)=>xs[i]<=1.0001),C.a,3).line(xs.filter(x=>x>1.0001),ys.filter((_,i)=>xs[i]>1.0001),C.a,3).line([0,1.3],[0,1.3],C.m,1.5,[6,5]).vline(t,C.r).legend([['BCS (from the entropy, numerical)',C.a],['normal state γT',C.m,[6,5]]],'left');
+ const ts=lin(0.05,1,200),kk=ts.map(x=>{const d=bcsGap(x);return kr(d/x)});P2.axes(0,1.1,0,1.05).line(ts,kk,C.a,3).line([1,1.1],[1,1],C.a,3).vline(t,C.r);
+ const below=Tb.ts.findIndex(x=>x>0.9999),jumpC=Tb.Cv[below],d=bcsGap(t);
+ setv('r2a',F(d,4)+' k_B T_c  (Δ/Δ₀ = '+F(d/D0,4)+')');setv('r2b',F(jumpC,4)+' (just below T_c)  → jump ≈ '+F(jumpC-1,3)+'  (BCS 1.43)');setv('r2c',t<1?F(kr(d/t),4):'1');setv('r2d','at low T: C ∝ e^{−Δ/k_B T} (activated)');
+ setv('py2',`import numpy as np
+from scipy.optimize import brentq
+from scipy.integrate import quad
+
+D0 = np.pi/np.exp(np.euler_gamma)        # Delta(0)/kTc = 1.764
+def gap(t):                              # weak-coupling BCS gap, units k Tc
+    if t >= 1: return 0.0
+    f = lambda d: np.log(D0/d) - 2*quad(lambda u: 1/(np.exp(d*np.cosh(u)/t) + 1), 0, 30)[0]
+    return brentq(f, 1e-9, D0)
+
+def entropy(t):                          # S/(gamma Tc)
+    d = gap(t)
+    s = lambda xi: (lambda x: np.log1p(np.exp(-x)) + x/(np.exp(x) + 1))(np.hypot(xi, d)/t)
+    return 6/np.pi**2*quad(s, 0, 40*t)[0]
+
+t, h = ${t}, 1e-3
+print("Delta =", gap(t), "  C/(gamma Tc) =", t*(entropy(t + h) - entropy(t - h))/(2*h))`);
+ window.CHECK2={jumpC,kr:t<1?kr(d/t):1}}
+bind(['i2t'],draw);LABS.t2=draw;})();
+
+initTabs();
+})();
+</script><script>(function(){document.documentElement.classList.add("vl-solo");function s(){try{parent.postMessage({__vlh:Math.ceil(document.body.getBoundingClientRect().height+24),id:"f2"},"*")}catch(e){}}addEventListener("load",s);addEventListener("click",function(){setTimeout(s,50);setTimeout(s,400)},true);if(window.ResizeObserver)new ResizeObserver(s).observe(document.body||document.documentElement);setInterval(s,1200);s();})()</script><script src="/assets/report.js" defer></script>
+</body></html>
