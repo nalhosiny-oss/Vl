@@ -1,0 +1,313 @@
+<!DOCTYPE html>
+<html lang="en" dir="ltr"><head><meta charset="utf-8"><script src="../../typo.js"></script>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Basic Numerical Tools · Computational Physics</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Arabic:wght@400;500;700&display=swap">
+<style>:root{--bg:#F7F4F8;--panel:#FFFFFF;--ink:#1A1423;--muted:#5E5568;--line:#E0D8E6;--a:#5B2A86;--t:#2F6690;--r:#E4572E;--p:#C9961A;--plot:#FCFBFD;--grid:#ECE6F0;--chip:#F3ECF5;--fa:rgba(91,42,134,.20);--ft:rgba(47,102,144,.22);--hd:#1A1423;--hdk:#F7768E}.py{margin-top:12px;border:1px solid var(--line);border-radius:10px;background:var(--chip)}.py summary{cursor:pointer;padding:7px 10px;font-size:14px;color:var(--ink);font-weight:bold}.py pre{margin:0;padding:10px 12px;background:#1A1423;color:#F3E9F7;font:12.5px/1.45 Consolas,"Courier New",monospace;border-radius:0 0 10px 10px;overflow-x:auto;white-space:pre;direction:ltr;text-align:left;max-height:420px}
+@media (prefers-color-scheme: dark){:root{--bg:#14101B;--panel:#1E1828;--ink:#F1ECF5;--muted:#B0A6BC;--line:#352B42;--a:#D49BE0;--t:#8FB8E8;--r:#FF8A5B;--p:#F2C27B;--plot:#191421;--grid:#2A2235;--chip:#271F33;--fa:rgba(212,155,224,.25);--ft:rgba(143,184,232,.25);--hd:#100C15}}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:Calibri,'Segoe UI',Arial,sans-serif;line-height:1.55}
+header.top{background:var(--hd);color:#F2F4F3;padding:14px 18px;border-bottom:3px solid var(--hdk)}
+header.top small{color:var(--hdk);font-weight:bold;letter-spacing:.5px}
+header.top h1{margin:4px 0 2px;font-family:Cambria,Georgia,serif;font-size:23px;font-weight:normal}
+header.top p{margin:0;color:#C9CED3;font-size:15px;max-width:80ch}
+.wrap{max-width:1120px;margin:0 auto;padding:14px 16px 26px}
+.tabs{display:flex;gap:6px;flex-wrap:wrap;margin:4px 0 12px}
+.tabs button{font:inherit;font-size:15px;border:1px solid var(--line);background:var(--panel);color:var(--ink);padding:7px 14px;border-radius:999px;cursor:pointer}
+.tabs button[aria-selected="true"]{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+button:focus-visible,input:focus-visible,select:focus-visible{outline:3px solid var(--t);outline-offset:2px}
+.lab{display:none}
+.lab.on{display:grid;grid-template-columns:minmax(0,1fr) 320px;gap:14px}
+@media (max-width:860px){.lab.on{grid-template-columns:1fr}}
+.plots canvas{width:100%;height:auto;display:block;border:1px solid var(--line);border-radius:10px;margin-bottom:10px;background:var(--plot)}
+.ctrl{background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:12px 14px;align-self:start}
+.ctrl label{display:flex;justify-content:space-between;gap:8px;font-size:14px;color:var(--muted);margin-top:10px}
+.ctrl label b{color:var(--ink);font-family:Cambria,Georgia,serif;font-weight:normal;font-size:16px;white-space:nowrap}
+input[type=range]{width:100%;accent-color:var(--a)}
+select{font:inherit;font-size:14px;padding:4px 6px;border:1px solid var(--line);border-radius:6px;background:var(--panel);color:var(--ink);max-width:100%}
+.btn{font:inherit;font-size:14px;border:1px solid var(--a);background:var(--panel);color:var(--a);border-radius:8px;padding:6px 12px;cursor:pointer;margin:10px 6px 0 0}
+.btn.main{background:var(--a);color:#fff}
+.eq{font-family:Cambria,'STIX Two Text',Georgia,serif;background:var(--chip);border-radius:8px;padding:8px 10px;text-align:center;line-height:1.7;font-size:16px}
+.ro{display:grid;grid-template-columns:1fr;gap:5px;margin-top:12px}
+.ro div{background:var(--chip);border-radius:8px;padding:5px 9px;display:flex;justify-content:space-between;gap:8px;align-items:baseline}
+.ro span{font-size:13px;color:var(--muted)}.ro b{font-family:Cambria,Georgia,serif;font-weight:normal;font-size:16px;text-align:right}
+.ar{direction:rtl;text-align:right;background:var(--chip);border-right:4px solid var(--t);border-radius:8px;padding:9px 11px;margin-top:12px;font-family:'IBM Plex Sans Arabic',Tahoma,Arial,sans-serif;font-size:14.5px;line-height:1.8}
+.task{font-size:14px;color:var(--muted);border-top:1px solid var(--line);margin-top:12px;padding-top:8px}.task b{color:var(--a)}
+footer{text-align:center;color:var(--muted);font-size:12.5px;padding:4px 0 14px}
+.plots canvas[width="600"]{max-width:520px;margin:0 auto 10px}
+.sq{width:100%;height:auto;border-radius:8px;display:block;margin-top:10px;border:1px solid var(--line)}</style><style id="vlMobCss">
+#vlFS{position:fixed;top:8px;right:8px;z-index:9999;background:#14284b;color:#fff;border:1px solid #fff6;
+  border-radius:8px;padding:5px 10px;font:600 13px system-ui,Tahoma,sans-serif;cursor:pointer;opacity:.9;box-shadow:0 2px 8px #0004}
+#vlFS:hover{opacity:1}
+html.vl-solo #vlFS,html.vl-solo #vlLaunch{display:none!important}
+#vlLaunch{display:none}
+@media (max-width:600px){
+  html.vl-framed #vlLaunch{display:block;margin:10px;padding:14px;border-radius:14px;text-align:center;
+    background:linear-gradient(135deg,#14284b,#1f4e8c);color:#fff;font-family:system-ui,Tahoma,sans-serif}
+  #vlLaunch b{display:block;font-size:17px;margin-bottom:4px}
+  #vlLaunch p{margin:0 0 10px;font-size:13px;color:#d3e0f2}
+  #vlLaunch button{width:100%;padding:12px;border:0;border-radius:10px;background:#e8742a;color:#fff;font:700 16px system-ui,Tahoma,sans-serif}
+  #vlLaunch small{display:block;margin-top:8px;color:#d3e0f2}
+  html.vl-framed #vlFS{display:none}
+  /* compact layout */
+  body{font-size:15px;line-height:1.6}
+  header{padding:12px 10px 8px!important}
+  h1{font-size:20px!important}
+  h2{font-size:18px} h3{font-size:16px}
+  .wrap,.container,main{padding:8px!important}
+  .card,section,.panel{padding:10px!important}
+  .grid,.row,.cols{grid-template-columns:1fr!important;flex-direction:column}
+  nav button{flex:1 1 45%!important;padding:7px 4px!important;font-size:13px!important}
+  canvas,svg,img,video{max-width:100%!important;height:auto!important}
+  table{display:block;overflow-x:auto;font-size:13px!important}
+  input,select,button{font-size:15px}
+  .eq.big{font-size:17px!important}
+}
+</style>
+<script id="vlGA" async src="https://www.googletagmanager.com/gtag/js?id=G-7Z27Z6GK0C"></script>
+<script id="vlGAcfg">window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments)}gtag("js",new Date());(function(){var t=(document.title||"lab").trim(),solo=!!window.__vlSolo;gtag("config","G-7Z27Z6GK0C",{page_title:"Lab: "+t,page_location:location.href.split("#")[0],cookie_flags:"SameSite=None;Secure"});document.addEventListener("click",function(e){var b=e.target&&e.target.closest&&e.target.closest("button,[role=tab]");if(b)gtag("event","lab_click",{lab:t,control:(b.textContent||"").trim().slice(0,40)})},true);})();</script>
+</head><body>
+<header class="top"><small>COMPUTATIONAL PHYSICS 203626-3 · CHAPTER 2</small><h1>Interactive lab · Basic Numerical Tools</h1><p>Numeric solution · matrices and vector calculus · Python libraries · numeric integration · differentiation · minimization and maximization of functions.</p></header>
+<div class="wrap"><nav class="tabs" role="tablist" aria-label="Simulators"><button role="tab" aria-selected="true" data-t="t1">1. Numeric solution: roots of f(x) = 0</button><button role="tab" aria-selected="false" data-t="t2">2. Numerical differentiation</button><button role="tab" aria-selected="false" data-t="t3">3. Numerical integration</button><button role="tab" aria-selected="false" data-t="t4">4. Minimization and maximization of functions</button></nav>
+<section class="lab on" id="t1" role="tabpanel"><div class="plots"><canvas id="c1a" width="1000" height="380" aria-label="Error against iteration"></canvas><canvas id="c1b" width="1000" height="380" aria-label="The function with the Newton steps"></canvas></div><div class="ctrl"><div class="eq">bisection: error ∝ 2<sup>−n</sup><br>Newton: x<sub>n+1</sub> = x<sub>n</sub> − f(x<sub>n</sub>)/f′(x<sub>n</sub>)<br>secant: f′ ≈ [f(x<sub>n</sub>) − f(x<sub>n−1</sub>)]/(x<sub>n</sub> − x<sub>n−1</sub>)</div><label for="s1"><span>Equation</span></label><select id="s1"><option value="a" selected>x³ − 2x − 5 = 0</option><option value="b">cos x = x</option><option value="c">square well: tan z = √(16 − z²)/z</option></select><label><span>Starting point (position in the bracket)</span> <b id="o1x"></b></label><input type="range" id="i1x" min="0" max="1" step="0.01" value="0.9" aria-label="Starting point (position in the bracket)"><details class="py"><summary>Python code for this simulator</summary><pre id="py1"></pre></details><div class="ro"><div><span>root</span><b id="r1a">—</b></div><div><span>iterations to 10⁻¹²: bisection / Newton / secant</span><b id="r1b">—</b></div><div><span>starting point x₀</span><b id="r1c">—</b></div><div><span>note</span><b id="r1d">—</b></div></div><div class="ar">طريقة التنصيف بطيئة لكنها مضمونة ما دامت الدالة تغيّر إشارتها داخل الفترة. أما طريقة نيوتن فيتضاعف فيها عدد الأرقام الصحيحة في كل خطوة، لكنها تحتاج المشتقة ونقطة بداية قريبة من الجذر. والمعادلة الثالثة تعطي طاقة الحالة الأرضية لبئر جهد محدود.</div><div class="task"><b>Try:</b> (1) Count the iterations of each method. (2) Move the starting point: when does Newton fail? (3) Why does the secant method sit between the other two?</div></div></section><section class="lab" id="t2" role="tabpanel"><div class="plots"><canvas id="c2a" width="1000" height="400" aria-label="Error against step size"></canvas><canvas id="c2b" width="1000" height="340" aria-label="Secant and tangent"></canvas></div><div class="ctrl"><div class="eq">forward: [f(x+h) − f(x)]/h ,  error ~ h f″/2 + ε/h<br>central: [f(x+h) − f(x−h)]/2h ,  error ~ h² f‴/6 + ε/h</div><label for="s2"><span>Function</span></label><select id="s2"><option value="sin" selected>sin x at x₀ = 1</option><option value="exp">eˣ at x₀ = 1</option><option value="atan">arctan x at x₀ = 0.5</option></select><label><span>Step size (log₁₀ h)</span> <b id="o2h"></b></label><input type="range" id="i2h" min="-16" max="0" step="0.1" value="-5" aria-label="Step size (log₁₀ h)"><details class="py"><summary>Python code for this simulator</summary><pre id="py2"></pre></details><div class="ro"><div><span>exact derivative</span><b id="r2a">—</b></div><div><span>errors: forward / central / five-point</span><b id="r2b">—</b></div><div><span>best h (theory)</span><b id="r2c">—</b></div><div><span>best h (found)</span><b id="r2d">—</b></div></div><div class="ar">تصغير خطوة الاشتقاق يقلل خطأ القطع، لكنه يزيد خطأ التقريب لأننا نطرح قيمتين متقاربتين جدًا. لذلك يأخذ الخطأ شكل <bdi dir="ltr">V</bdi>، وتوجد خطوة مثلى لكل صيغة.</div><div class="task"><b>Try:</b> (1) Find the smallest error of each formula. (2) Why does the error rise again for very small h? (3) Read the slopes 1, 2 and 4 on the right side.</div></div></section><section class="lab" id="t3" role="tabpanel"><div class="plots"><canvas id="c3a" width="1000" height="400" aria-label="Error against the number of points"></canvas><canvas id="c3b" width="1000" height="340" aria-label="Trapezoid panels"></canvas></div><div class="ctrl"><div class="eq">trapezoid: error ∝ h² ,  Simpson: error ∝ h⁴<br>Gauss–Legendre: exact for polynomials of degree ≤ 2N − 1</div><label for="s3"><span>Integral</span></label><select id="s3"><option value="sin" selected>∫₀^π sin x dx = 2</option><option value="pi">∫₀¹ 4/(1 + x²) dx = π</option><option value="sq">∫₀¹ √x dx = 2/3</option><option value="per">∫₀^2π dx/(2 + cos x) = 2π/√3</option></select><label><span>Intervals N = 2ⁿ (n)</span> <b id="o3N"></b></label><input type="range" id="i3N" min="1" max="12" step="1" value="4" aria-label="Intervals N = 2ⁿ (n)"><details class="py"><summary>Python code for this simulator</summary><pre id="py3"></pre></details><div class="ro"><div><span>exact value</span><b id="r3a">—</b></div><div><span>errors: trapezoid / Simpson / Gauss</span><b id="r3b">—</b></div><div><span>note</span><b id="r3c">—</b></div></div><div class="ar">التكامل العددي يستبدل الدالة بقطع بسيطة: خطوط مستقيمة في قاعدة شبه المنحرف، وقطوع مكافئة في قاعدة سمبسون. أما طريقة جاوس فتختار مواضع النقاط وأوزانها بذكاء فتصل إلى دقة الآلة بنقاط قليلة. وسلوك الخطأ يعتمد على نعومة الدالة.</div><div class="task"><b>Try:</b> (1) Double N: by how much does each error fall? (2) Why does √x converge slowly? (3) Why is the trapezoid rule so good for the periodic integral?</div></div></section><section class="lab" id="t4" role="tabpanel"><div class="plots"><canvas id="c4a" width="1000" height="380" aria-label="The function and the shrinking bracket"></canvas><canvas id="c4b" width="1000" height="360" aria-label="Bracket width and error against iteration"></canvas></div><div class="ctrl"><div class="eq">golden section: bracket × (√5 − 1)/2 = 0.618 per step<br>maximum of f = minimum of −f</div><label for="s4"><span>Function</span></label><select id="s4"><option value="lj" selected>Lennard-Jones minimum (r* = 2¹ᐟ⁶)</option><option value="mo">Morse potential minimum</option><option value="wien">Planck spectrum maximum (Wien’s law)</option></select><label><span>Number of steps</span> <b id="o4n"></b></label><input type="range" id="i4n" min="0" max="40" step="1" value="10" aria-label="Number of steps"><details class="py"><summary>Python code for this simulator</summary><pre id="py4"></pre></details><div class="ro"><div><span>estimate / exact</span><b id="r4a">—</b></div><div><span>bracket width</span><b id="r4b">—</b></div><div><span>f at the estimate</span><b id="r4c">—</b></div><div><span>note</span><b id="r4d">—</b></div></div><div class="ar">البحث بالنسبة الذهبية يضيّق الفترة المحيطة بالقيمة الصغرى بنسبة ثابتة في كل خطوة، دون الحاجة إلى المشتقة. ولإيجاد القيمة العظمى نبحث عن القيمة الصغرى لسالب الدالة، كما في إيجاد قمة طيف بلانك التي تعطي قانون فين.</div><div class="task"><b>Try:</b> (1) How many steps give 6 correct digits? (2) Compare with parabolic interpolation. (3) Check x* = 2.8214 for Wien’s law.</div></div></section></div>
+<footer>Built with AI under the supervision of Prof. Najm Al-Hosiny · Physics Department, Taif University</footer>
+<script>
+(function(){
+const $=id=>document.getElementById(id);
+const css=n=>getComputedStyle(document.documentElement).getPropertyValue(n).trim();
+const Cs=()=>({ink:css('--ink'),a:css('--a'),t:css('--t'),r:css('--r'),p:css('--p'),m:css('--muted'),g:css('--grid'),bg:css('--plot'),line:css('--line'),fa:css('--fa'),ft:css('--ft')});
+const K={kB:1.380649e-23,h:6.62607015e-34,c:299792458,e:1.602176634e-19,u:1.66053906660e-27,me:9.1093837015e-31,muB:9.2740100783e-24,mu0:1.25663706212e-6,NA:6.02214076e23,R:8.314462618};K.hb=K.h/2/Math.PI;
+const Z32=2.6123753486854883,Z52=1.3414872572509171,Z12=-1.4603545088095868,Zm12=-0.20788622497735457,Zm32=-0.025485201889833036,Zm52=0.008516928777551,Z3=1.2020569031595942;
+function niceStep(r){const p=Math.pow(10,Math.floor(Math.log10(r)));const f=r/p;return (f<1.5?1:f<3?2:f<7?5:10)*p}
+function tk(v){const a=Math.abs(v);if(v===0)return'0';if(a>=1e4||a<1e-3)return v.toExponential(0);return String(+v.toPrecision(4))}
+/* number for read-outs: plain, or a×10^n (typo.js draws the exponent) */
+function F(v,d){d=d||3;if(v===undefined||v===null||isNaN(v))return'—';if(!isFinite(v))return'∞';const a=Math.abs(v);if(v===0)return'0';if(a>=1e5||a<1e-3){const e=Math.floor(Math.log10(a));let m=v/Math.pow(10,e);m=+m.toPrecision(d);return(m===1?'':m===-1?'−':String(m).replace('-','−')+'×')+'10^'+e}return String(+v.toPrecision(d)).replace('-','−')}
+function Plot(id,o){const cv=$(id),c=cv.getContext('2d'),W=cv.width,H=cv.height,L=o.left||96,R=24,T=44,B=66;const P={c,W,H,o,L,R,T,B};
+ P.axes=function(x0,x1,y0,y1){const C=Cs();P.C=C;if(P.clipped){c.restore();P.clipped=false}Object.assign(P,{x0,x1,y0,y1});
+  c.clearRect(0,0,W,H);c.fillStyle=C.bg;c.fillRect(0,0,W,H);const lx=o.xlog,ly=o.ylog,f=(v,l)=>l?Math.log10(Math.max(v,1e-300)):v;
+  P.X=x=>L+(f(x,lx)-f(x0,lx))/(f(x1,lx)-f(x0,lx))*(W-L-R);P.Y=y=>H-B-(f(y,ly)-f(y0,ly))/(f(y1,ly)-f(y0,ly))*(H-B-T);
+  c.font='21px Calibri,Arial,sans-serif';c.lineWidth=1;
+  const ticks=(a,b,log)=>{const t=[];if(log){for(let e=Math.ceil(Math.log10(a)-1e-9);e<=Math.log10(b)+1e-9;e++)t.push(Math.pow(10,e));return t.length>7?t.filter((v,i)=>i%2==0):t}const s=niceStep((b-a)/6);for(let v=Math.ceil(a/s-1e-9)*s;v<=b+s*1e-6;v+=s)t.push(Math.abs(v)<s*1e-9?0:v);return t};
+  const lab=(v,log)=>log?'10^'+Math.round(Math.log10(v)):tk(v);
+  ticks(x0,x1,lx).forEach(v=>{const X=P.X(v);c.strokeStyle=C.g;c.beginPath();c.moveTo(X,T);c.lineTo(X,H-B);c.stroke();c.fillStyle=C.m;c.textAlign='center';c.fillText(lab(v,lx),X,H-B+26)});
+  ticks(y0,y1,ly).forEach(v=>{const Y=P.Y(v);c.strokeStyle=C.g;c.beginPath();c.moveTo(L,Y);c.lineTo(W-R,Y);c.stroke();c.fillStyle=C.m;c.textAlign='right';c.fillText(lab(v,ly),L-8,Y+7)});
+  c.strokeStyle=C.ink;c.lineWidth=1.5;c.beginPath();c.moveTo(L,T);c.lineTo(L,H-B);c.lineTo(W-R,H-B);c.stroke();
+  if(!ly&&y0<0&&y1>0){c.strokeStyle=C.m;c.beginPath();c.moveTo(L,P.Y(0));c.lineTo(W-R,P.Y(0));c.stroke()}
+  c.fillStyle=C.ink;c.textAlign='center';c.fillText(o.xlab||'',L+(W-L-R)/2,H-8);
+  c.save();c.translate(20,T+(H-B-T)/2);c.rotate(-Math.PI/2);c.fillText(o.ylab||'',0,0);c.restore();
+  if(o.title){c.textAlign='left';c.font='bold 21px Calibri,Arial,sans-serif';c.fillText(o.title,L,28);c.font='21px Calibri,Arial,sans-serif'}
+  c.save();c.beginPath();c.rect(L,T,W-L-R,H-B-T);c.clip();P.clipped=true;return P};
+ P.line=function(xs,ys,col,w,dash){c.strokeStyle=col;c.lineWidth=w||3;c.setLineDash(dash||[]);c.beginPath();let s=false;
+  for(let i=0;i<xs.length;i++){const y=ys[i],x=xs[i];if(!isFinite(y)||!isFinite(x)||(o.ylog&&y<=0)||(o.xlog&&x<=0)){s=false;continue}const X=P.X(x),Y=Math.max(-1e5,Math.min(1e5,P.Y(y)));s?c.lineTo(X,Y):c.moveTo(X,Y);s=true}c.stroke();c.setLineDash([]);return P};
+ P.fill=function(xs,ys,base,col){c.fillStyle=col;c.beginPath();c.moveTo(P.X(xs[0]),P.Y(base));for(let i=0;i<xs.length;i++)c.lineTo(P.X(xs[i]),P.Y(ys[i]));c.lineTo(P.X(xs[xs.length-1]),P.Y(base));c.closePath();c.fill();return P};
+ P.dots=function(xs,ys,col,r){c.fillStyle=col;r=r||4;for(let i=0;i<xs.length;i++){if(!isFinite(ys[i]))continue;c.beginPath();c.arc(P.X(xs[i]),P.Y(ys[i]),r,0,7);c.fill()}return P};
+ P.vline=function(x,col,dash,w){c.strokeStyle=col;c.lineWidth=w||2;c.setLineDash(dash===undefined?[7,6]:dash);c.beginPath();c.moveTo(P.X(x),T);c.lineTo(P.X(x),H-B);c.stroke();c.setLineDash([]);return P};
+ P.hline=function(y,col,dash,w){c.strokeStyle=col;c.lineWidth=w||2;c.setLineDash(dash===undefined?[7,6]:dash);c.beginPath();c.moveTo(L,P.Y(y));c.lineTo(W-R,P.Y(y));c.stroke();c.setLineDash([]);return P};
+ P.bars=function(xs,ys,w,col,base){c.fillStyle=col;const b0=base===undefined?(o.ylog?P.y0:0):base;for(let i=0;i<xs.length;i++){if(!isFinite(ys[i]))continue;const a=P.X(xs[i]-w/2),b=P.X(xs[i]+w/2);c.fillRect(a,P.Y(ys[i]),Math.max(1,b-a),P.Y(b0)-P.Y(ys[i]))}return P};
+ P.text=function(t,x,y,col,al){c.fillStyle=col||P.C.ink;c.textAlign=al||'left';c.fillText(t,P.X(x),P.Y(y));return P};
+ P.legend=function(items,pos){if(P.clipped){c.restore();P.clipped=false}c.font='20px Calibri,Arial,sans-serif';const w=Math.max(...items.map(it=>c.measureText(it[0]).width))+62,h=items.length*26+12;
+  const x=pos==='left'?L+12:W-R-w-10,y=T+8;c.fillStyle=P.C.bg;c.globalAlpha=.88;c.fillRect(x,y,w,h);c.globalAlpha=1;c.strokeStyle=P.C.line;c.lineWidth=1;c.strokeRect(x,y,w,h);
+  items.forEach((it,i)=>{const yy=y+22+i*26;c.strokeStyle=it[1];c.fillStyle=it[1];if(it[3]==='bar'){c.fillRect(x+10,yy-12,34,14)}else if(it[3]==='dot'){c.beginPath();c.arc(x+27,yy-5,6,0,7);c.fill()}else{c.lineWidth=3.5;c.setLineDash(it[2]||[]);c.beginPath();c.moveTo(x+10,yy-5);c.lineTo(x+44,yy-5);c.stroke();c.setLineDash([])}
+   c.fillStyle=P.C.ink;c.textAlign='left';c.fillText(it[0],x+52,yy)});return P};
+ P.image=function(f,nx,ny){const a=P.X(P.x0),b=P.X(P.x1),c0=P.Y(P.y1),d=P.Y(P.y0);const oc=document.createElement('canvas');oc.width=nx;oc.height=ny;const g=oc.getContext('2d'),im=g.createImageData(nx,ny);
+  for(let j=0;j<ny;j++){const y=P.y1-(j+0.5)/ny*(P.y1-P.y0);for(let i=0;i<nx;i++){const x=P.x0+(i+0.5)/nx*(P.x1-P.x0),v=f(x,y),k=4*(j*nx+i);im.data[k]=v[0];im.data[k+1]=v[1];im.data[k+2]=v[2];im.data[k+3]=v[3]===undefined?255:v[3]}}
+  g.putImageData(im,0,0);c.imageSmoothingEnabled=true;c.drawImage(oc,a,c0,b-a,d-c0);return P};
+ P.arrow=function(x,y,dx,dy,col,w){const X0=P.X(x),Y0=P.Y(y),X1=P.X(x+dx),Y1=P.Y(y+dy),L=Math.hypot(X1-X0,Y1-Y0);if(L<2)return P;c.strokeStyle=col;c.fillStyle=col;c.lineWidth=w||2;c.beginPath();c.moveTo(X0,Y0);c.lineTo(X1,Y1);c.stroke();
+  const a=Math.atan2(Y1-Y0,X1-X0),h=Math.min(12,L*0.45);c.beginPath();c.moveTo(X1,Y1);c.lineTo(X1-h*Math.cos(a-0.4),Y1-h*Math.sin(a-0.4));c.lineTo(X1-h*Math.cos(a+0.4),Y1-h*Math.sin(a+0.4));c.closePath();c.fill();return P};
+ P.circle=function(x,y,r,col,w,dash){c.strokeStyle=col;c.lineWidth=w||2;c.setLineDash(dash||[]);c.beginPath();for(let k=0;k<=200;k++){const t=2*Math.PI*k/200,X=P.X(x+r*Math.cos(t)),Y=P.Y(y+r*Math.sin(t));k?c.lineTo(X,Y):c.moveTo(X,Y)}c.stroke();c.setLineDash([]);return P};
+ return P}
+function lin(a,b,n){const r=new Array(n);for(let i=0;i<n;i++)r[i]=a+(b-a)*i/(n-1);return r}
+function logsp(a,b,n){return lin(Math.log10(a),Math.log10(b),n).map(v=>Math.pow(10,v))}
+function simp(f,a,b,n){n=n||400;if(n%2)n++;const h=(b-a)/n;let s=f(a)+f(b);for(let i=1;i<n;i++)s+=(i%2?4:2)*f(a+i*h);return s*h/3}
+function lgam(x){const g=7,p=[0.99999999999980993,676.5203681218851,-1259.1392167224028,771.32342877765313,-176.61502916214059,12.507343278686905,-0.13857109526572012,9.9843695780195716e-6,1.5056327351493116e-7];
+ if(x<0.5)return Math.log(Math.PI/Math.abs(Math.sin(Math.PI*x)))-lgam(1-x);x-=1;let a=p[0];const t=x+g+0.5;for(let i=1;i<9;i++)a+=p[i]/(x+i);return 0.5*Math.log(2*Math.PI)+(x+0.5)*Math.log(t)-t+Math.log(a)}
+function bisect(f,a,b,n){let fa=f(a);for(let i=0;i<(n||100);i++){const m=(a+b)/2,fm=f(m);if((fm>0)===(fa>0)){a=m;fa=fm}else b=m}return (a+b)/2}
+let _seed=1;function srand(s){_seed=s>>>0||1}function rnd(){_seed^=_seed<<13;_seed>>>=0;_seed^=_seed>>>17;_seed^=_seed<<5;_seed>>>=0;return (_seed+0.5)/4294967296}
+function gauss(){return Math.sqrt(-2*Math.log(rnd()))*Math.cos(2*Math.PI*rnd())}
+function hist(v,a,b,n){const h=new Array(n).fill(0),w=(b-a)/n;v.forEach(x=>{const k=Math.floor((x-a)/w);if(k>=0&&k<n)h[k]++});const c=lin(a+w/2,b-w/2,n);return{c,h,w}}
+function setv(id,t){const e=$(id);if(e)e.textContent=t}
+function bind(ids,f){ids.forEach(id=>{const e=$(id);if(e){e.addEventListener('input',f);if(e.tagName==='SELECT')e.addEventListener('change',f)}})}
+const LABS={};let active='t1';const ready={};
+function show(k){document.querySelectorAll('.tabs button').forEach(b=>b.setAttribute('aria-selected',b.dataset.t===k));document.querySelectorAll('.lab').forEach(s=>s.classList.toggle('on',s.id===k));active=k;if(LABS[k]){try{LABS[k]()}catch(e){console.error(e)}}}
+function initTabs(){document.querySelectorAll('.tabs button').forEach(b=>b.addEventListener('click',()=>show(b.dataset.t)));
+ try{matchMedia('(prefers-color-scheme: dark)').addEventListener('change',()=>show(active))}catch(e){}show('t1')}
+
+function hex2rgb(h){h=h.replace('#','');if(h.length===3)h=h.split('').map(x=>x+x).join('');return[parseInt(h.slice(0,2),16),parseInt(h.slice(2,4),16),parseInt(h.slice(4,6),16)]}
+function mixc(a,b,t){return[a[0]+(b[0]-a[0])*t,a[1]+(b[1]-a[1])*t,a[2]+(b[2]-a[2])*t]}
+function hsl(h,s,l){h=((h%1)+1)%1;const q=l<.5?l*(1+s):l+s-l*s,p=2*l-q,f=t=>{t=((t%1)+1)%1;return t<1/6?p+(q-p)*6*t:t<.5?q:t<2/3?p+(q-p)*(2/3-t)*6:p};return[255*f(h+1/3),255*f(h),255*f(h-1/3)]}
+/* complex numbers as [re, im] */
+const cx={add:(a,b)=>[a[0]+b[0],a[1]+b[1]],sub:(a,b)=>[a[0]-b[0],a[1]-b[1]],mul:(a,b)=>[a[0]*b[0]-a[1]*b[1],a[0]*b[1]+a[1]*b[0]],
+ div:(a,b)=>{const d=b[0]*b[0]+b[1]*b[1];return[(a[0]*b[0]+a[1]*b[1])/d,(a[1]*b[0]-a[0]*b[1])/d]},exp:a=>{const e=Math.exp(a[0]);return[e*Math.cos(a[1]),e*Math.sin(a[1])]},
+ abs:a=>Math.hypot(a[0],a[1]),arg:a=>Math.atan2(a[1],a[0]),log:a=>[Math.log(Math.hypot(a[0],a[1])),Math.atan2(a[1],a[0])],
+ sin:a=>[Math.sin(a[0])*Math.cosh(a[1]),Math.cos(a[0])*Math.sinh(a[1])],cos:a=>[Math.cos(a[0])*Math.cosh(a[1]),-Math.sin(a[0])*Math.sinh(a[1])],sc:(a,s)=>[a[0]*s,a[1]*s]};
+function cfmt(z,d){d=d||4;const re=F(z[0],d),im=F(Math.abs(z[1]),d);return re+(z[1]<0?' − ':' + ')+im+' i'}
+/* in-place radix-2 FFT on Float64Arrays re, im (length 2^k); inv = true for the inverse (scaled) */
+function fft(re,im,inv){const n=re.length;for(let i=1,j=0;i<n;i++){let b=n>>1;for(;j&b;b>>=1)j^=b;j^=b;if(i<j){[re[i],re[j]]=[re[j],re[i]];[im[i],im[j]]=[im[j],im[i]]}}
+ for(let len=2;len<=n;len<<=1){const a=(inv?2:-2)*Math.PI/len,wr=Math.cos(a),wi=Math.sin(a);for(let i=0;i<n;i+=len){let ur=1,ui=0;for(let k=0;k<len/2;k++){const p=i+k,q=p+len/2,tr=re[q]*ur-im[q]*ui,ti=re[q]*ui+im[q]*ur;re[q]=re[p]-tr;im[q]=im[p]-ti;re[p]+=tr;im[p]+=ti;const t=ur*wr-ui*wi;ui=ur*wi+ui*wr;ur=t}}}
+ if(inv)for(let i=0;i<n;i++){re[i]/=n;im[i]/=n}}
+/* symmetric tridiagonal eigenproblem (diagonal d, off-diagonal e): lowest K eigenvalues by Sturm bisection, vectors by inverse iteration */
+function triEig(d,e,K){const n=d.length;let lo=Infinity,hi=-Infinity;for(let i=0;i<n;i++){const r=(i>0?Math.abs(e[i-1]):0)+(i<n-1?Math.abs(e[i]):0);lo=Math.min(lo,d[i]-r);hi=Math.max(hi,d[i]+r)}
+ const cnt=x=>{let c=0,q=d[0]-x;if(q<0)c++;for(let i=1;i<n;i++){q=d[i]-x-e[i-1]*e[i-1]/(q===0?1e-300:q);if(q<0)c++}return c};
+ const vals=[],vecs=[];for(let k=0;k<K;k++){let a=lo,b=hi;for(let it=0;it<100;it++){const m=(a+b)/2;if(cnt(m)>k)b=m;else a=m}vals.push((a+b)/2)}
+ vals.forEach(lam=>{const s=lam+1e-10*(Math.abs(lam)+1);let v=new Float64Array(n).fill(1);for(let it=0;it<3;it++){const cc=new Float64Array(n),dd=new Float64Array(n),x=new Float64Array(n);
+   let bb=d[0]-s;cc[0]=(n>1?e[0]:0)/bb;dd[0]=v[0]/bb;for(let i=1;i<n;i++){bb=d[i]-s-e[i-1]*cc[i-1];if(bb===0)bb=1e-300;cc[i]=i<n-1?e[i]/bb:0;dd[i]=(v[i]-e[i-1]*dd[i-1])/bb}
+   x[n-1]=dd[n-1];for(let i=n-2;i>=0;i--)x[i]=dd[i]-cc[i]*x[i+1];let nm=0;for(let i=0;i<n;i++)nm+=x[i]*x[i];nm=Math.sqrt(nm);for(let i=0;i<n;i++)v[i]=x[i]/nm}vecs.push(v)});return{vals,vecs}}
+/* full symmetric eigenproblem (small matrices), cyclic Jacobi; returns sorted values and column vectors */
+function jacobiEig(A0){const n=A0.length,A=A0.map(r=>r.slice()),V=A0.map((r,i)=>r.map((_,j)=>i===j?1:0));for(let sw=0;sw<60;sw++){let off=0;for(let p=0;p<n;p++)for(let q=p+1;q<n;q++)off+=A[p][q]*A[p][q];if(off<1e-22)break;
+ for(let p=0;p<n;p++)for(let q=p+1;q<n;q++){if(Math.abs(A[p][q])<1e-300)continue;const th=(A[q][q]-A[p][p])/(2*A[p][q]),t=Math.sign(th||1)/(Math.abs(th)+Math.sqrt(th*th+1)),c=1/Math.sqrt(t*t+1),s=t*c;
+  for(let k=0;k<n;k++){const akp=A[k][p],akq=A[k][q];A[k][p]=c*akp-s*akq;A[k][q]=s*akp+c*akq}for(let k=0;k<n;k++){const apk=A[p][k],aqk=A[q][k];A[p][k]=c*apk-s*aqk;A[q][k]=s*apk+c*aqk}
+  for(let k=0;k<n;k++){const vkp=V[k][p],vkq=V[k][q];V[k][p]=c*vkp-s*vkq;V[k][q]=s*vkp+c*vkq}}}
+ const idx=[...Array(n).keys()].sort((a,b)=>A[a][a]-A[b][b]);return{vals:idx.map(i=>A[i][i]),vecs:idx.map(i=>V.map(r=>r[i]))}}
+
+/* Computational Physics · Chapter 2 · Basic numerical tools */
+/* ---------- 1. Numeric solution of f(x) = 0 ---------- */
+(function(){
+const P1=Plot('c1a',{ylog:true,xlab:'iteration',ylab:'|x − root|',title:'Convergence of bisection, Newton–Raphson and secant'});
+const P2=Plot('c1b',{xlab:'x',ylab:'f(x)',title:'The function and the Newton steps (tangent lines)'});
+const Z0=4;
+const FN={a:{f:x=>x*x*x-2*x-5,d:x=>3*x*x-2,a:1.5,b:3,lab:'x³ − 2x − 5',py:'x**3 - 2*x - 5',dpy:'3*x**2 - 2'},
+ b:{f:x=>Math.cos(x)-x,d:x=>-Math.sin(x)-1,a:0,b:1.4,lab:'cos x − x',py:'np.cos(x) - x',dpy:'-np.sin(x) - 1'},
+ c:{f:z=>Math.tan(z)-Math.sqrt(Z0*Z0-z*z)/z,d:z=>1/Math.pow(Math.cos(z),2)+Z0*Z0/(z*z*Math.sqrt(Z0*Z0-z*z)),a:0.5,b:1.5,lab:'tan z − √(z₀² − z²)/z  (square well, z₀ = 4)',py:'np.tan(z) - np.sqrt(16 - z**2)/z',dpy:'1/np.cos(z)**2 + 16/(z**2*np.sqrt(16 - z**2))'}};
+function draw(){const C=Cs(),key=$('s1').value,fr=+$('i1x').value,G=FN[key];setv('o1x',F(fr,3));const x0=G.a+fr*(G.b-G.a);
+ const root=bisect(G.f,G.a,G.b,200),it=40;
+ const eb=[],en=[],es=[];let a=G.a,b=G.b;for(let i=0;i<it;i++){const m=(a+b)/2;eb.push(Math.abs(m-root));if((G.f(m)>0)===(G.f(a)>0))a=m;else b=m}
+ let x=x0;const nx=[x0];for(let i=0;i<it;i++){en.push(Math.abs(x-root));const dx=G.f(x)/G.d(x);if(!isFinite(dx))break;x-=dx;nx.push(x);if(Math.abs(x-root)<1e-16){en.push(1e-17);break}}
+ let p=G.a+0.25*(G.b-G.a),q=x0;for(let i=0;i<it;i++){es.push(Math.abs(q-root));const fq=G.f(q),fp=G.f(p);if(fq===fp){es.push(1e-17);break}const r=q-fq*(q-p)/(fq-fp);p=q;q=r;if(!isFinite(q))break;if(Math.abs(q-root)<1e-16){es.push(1e-17);break}}
+ const cl=v=>v.map(e=>Math.max(e,1e-17)),ix=v=>v.map((_,i)=>i);
+ P1.axes(0,it,1e-17,10).line(ix(eb),cl(eb),C.t,3).line(ix(en),cl(en),C.a,3).dots(ix(en),cl(en),C.a,4).line(ix(es),cl(es),C.p,3,[8,5]).legend([['bisection (error halves each step)',C.t],['Newton–Raphson (digits double)',C.a],['secant (order 1.618)',C.p,[8,5]]],'right');
+ const xs=lin(G.a,G.b,400),ys=xs.map(G.f),fin=ys.filter(isFinite),ym=Math.min(8,Math.max(...fin.map(Math.abs)));
+ P2.axes(G.a,G.b,-ym,ym).line(xs,ys,C.a,3.5).vline(root,C.m,[3,4]);
+ for(let i=0;i<Math.min(4,nx.length-1);i++){const u=nx[i],fu=G.f(u);if(!isFinite(fu))break;P2.line([u,u],[0,fu],C.m,1.5,[3,3]).line([u,nx[i+1]],[fu,0],C.r,2).dots([u],[fu],C.r,5)}
+ P2.legend([['f(x)',C.a],['Newton tangent steps',C.r]],'left');
+ const cnt=v=>{const k=v.findIndex(e=>e<1e-12);return k<0?'> '+v.length:k};
+ setv('r1a',F(root,16));setv('r1b',cnt(eb)+'  /  '+cnt(en)+'  /  '+cnt(es));setv('r1c',F(x0,5));setv('r1d','bisection: always converges if f changes sign; Newton: fastest, needs f′ and a good start');
+ setv('py1',`import numpy as np
+from scipy.optimize import bisect, newton
+
+f  = lambda x: ${G.py}
+df = lambda x: ${G.dpy}
+
+def my_newton(x, tol=1e-12, maxit=50):
+    for i in range(maxit):
+        dx = f(x) / df(x)
+        x -= dx
+        if abs(dx) < tol:
+            return x, i + 1
+    raise RuntimeError("no convergence")
+
+print(bisect(f, ${G.a}, ${G.b}, xtol=1e-14))
+print(my_newton(${x0.toFixed(4)}))
+print(newton(f, ${x0.toFixed(4)}))                 # secant (no derivative)
+print(newton(f, ${x0.toFixed(4)}, fprime=df))      # Newton-Raphson`);
+ window.CHECK1={root,res:G.f(root)}}
+bind(['s1','i1x'],draw);LABS.t1=draw;})();
+
+/* ---------- 2. Numerical differentiation ---------- */
+(function(){
+const P1=Plot('c2a',{xlog:true,ylog:true,xlab:'step size  h',ylab:'|error of f′(x₀)|',title:'Truncation error against round-off error'});
+const P2=Plot('c2b',{xlab:'x',ylab:'f(x)',title:'The function, the chosen point and the forward-difference secant'});
+const FN={sin:{f:Math.sin,d:Math.cos,x:1,lab:'sin x at x₀ = 1',py:'np.sin'},exp:{f:Math.exp,d:Math.exp,x:1,lab:'eˣ at x₀ = 1',py:'np.exp'},atan:{f:Math.atan,d:x=>1/(1+x*x),x:0.5,lab:'arctan x at x₀ = 0.5',py:'np.arctan'}};
+const fwd=(f,x,h)=>(f(x+h)-f(x))/h,cen=(f,x,h)=>(f(x+h)-f(x-h))/(2*h),five=(f,x,h)=>(-f(x+2*h)+8*f(x+h)-8*f(x-h)+f(x-2*h))/(12*h);
+function draw(){const C=Cs(),key=$('s2').value,lh=+$('i2h').value,h=Math.pow(10,lh),G=FN[key],x0=G.x,ex=G.d(x0);setv('o2h',F(h,2));
+ const hs=logsp(1e-16,1,400),er=g=>hs.map(s=>Math.max(Math.abs(g(G.f,x0,s)-ex),1e-17));
+ P1.axes(1e-16,1,1e-17,10).line(hs,er(fwd),C.r,2.5).line(hs,er(cen),C.a,2.5).line(hs,er(five),C.t,2.5).vline(h,C.m,[3,4]).legend([['forward  [f(x+h) − f(x)]/h   ~ h',C.r],['central  [f(x+h) − f(x−h)]/2h   ~ h²',C.a],['five-point   ~ h⁴',C.t]],'left');
+ const xs=lin(x0-1.5,x0+1.5,300),hh=Math.min(h,1.2);P2.axes(x0-1.5,x0+1.5,Math.min(...xs.map(G.f))-0.3,Math.max(...xs.map(G.f))+0.3).line(xs,xs.map(G.f),C.a,3.5).line(xs,xs.map(x=>G.f(x0)+ex*(x-x0)),C.t,2,[8,5]).line(xs,xs.map(x=>G.f(x0)+fwd(G.f,x0,hh)*(x-x0)),C.r,2).dots([x0,x0+hh],[G.f(x0),G.f(x0+hh)],C.r,6).legend([['f(x)',C.a],['exact tangent',C.t,[8,5]],['secant through x₀ and x₀ + h',C.r]],'left');
+ const e1=Math.abs(fwd(G.f,x0,h)-ex),e2=Math.abs(cen(G.f,x0,h)-ex),e3=Math.abs(five(G.f,x0,h)-ex);
+ setv('r2a',F(ex,15));setv('r2b',F(e1,2)+'  /  '+F(e2,2)+'  /  '+F(e3,2));setv('r2c','√ε ≈ 10^-8  /  ε^(1/3) ≈ 6×10^-6  /  ε^(1/5) ≈ 7×10^-4');
+ const best=g=>{const e=er(g);let k=0;for(let i=1;i<e.length;i++)if(e[i]<e[k])k=i;return hs[k]};setv('r2d',F(best(fwd),1)+'  /  '+F(best(cen),1)+'  /  '+F(best(five),1));
+ setv('py2',`import numpy as np
+
+f, x0 = ${G.py}, ${x0}
+exact = ${key==='sin'?'np.cos(x0)':key==='exp'?'np.exp(x0)':'1/(1 + x0**2)'}
+
+def forward(f, x, h):  return (f(x + h) - f(x)) / h
+def central(f, x, h):  return (f(x + h) - f(x - h)) / (2*h)
+def five_pt(f, x, h):  return (-f(x + 2*h) + 8*f(x + h) - 8*f(x - h) + f(x - 2*h)) / (12*h)
+
+for h in 10.0**np.arange(-1, -16, -1):
+    print(f"{h:8.0e}", *[f"{abs(d(f, x0, h) - exact):9.2e}"
+                         for d in (forward, central, five_pt)])`);
+ window.CHECK2={e1,e2,e3,bf:best(fwd),bc:best(cen)}}
+bind(['s2','i2h'],draw);LABS.t2=draw;})();
+
+/* ---------- 3. Numerical integration ---------- */
+(function(){
+const P1=Plot('c3a',{xlog:true,ylog:true,xlab:'number of function evaluations  N',ylab:'|error|',title:'Error against N: trapezoid, Simpson and Gauss–Legendre'});
+const P2=Plot('c3b',{xlab:'x',ylab:'f(x)',title:'The integrand and the trapezoid panels'});
+const FN={sin:{f:Math.sin,a:0,b:Math.PI,I:2,lab:'∫₀^π sin x dx = 2',py:'np.sin(x)',A:'0',B:'np.pi'},
+ pi:{f:x=>4/(1+x*x),a:0,b:1,I:Math.PI,lab:'∫₀¹ 4/(1 + x²) dx = π',py:'4/(1 + x**2)',A:'0',B:'1'},
+ sq:{f:Math.sqrt,a:0,b:1,I:2/3,lab:'∫₀¹ √x dx = 2/3',py:'np.sqrt(x)',A:'0',B:'1'},
+ per:{f:x=>1/(2+Math.cos(x)),a:0,b:2*Math.PI,I:2*Math.PI/Math.sqrt(3),lab:'∫₀^2π dx/(2 + cos x) = 2π/√3',py:'1/(2 + np.cos(x))',A:'0',B:'2*np.pi'}};
+const trap=(f,a,b,n)=>{const h=(b-a)/n;let s=(f(a)+f(b))/2;for(let i=1;i<n;i++)s+=f(a+i*h);return s*h};
+const simpN=(f,a,b,n)=>{if(n%2)n++;const h=(b-a)/n;let s=f(a)+f(b);for(let i=1;i<n;i++)s+=(i%2?4:2)*f(a+i*h);return s*h/3};
+const GL={};function gl(n){if(GL[n])return GL[n];const x=[],w=[];for(let i=1;i<=n;i++){let z=Math.cos(Math.PI*(i-0.25)/(n+0.5)),pp=0;for(let it=0;it<100;it++){let p1=1,p2=0;for(let j=1;j<=n;j++){const p3=p2;p2=p1;p1=((2*j-1)*z*p2-(j-1)*p3)/j}pp=n*(z*p1-p2)/(z*z-1);const dz=p1/pp;z-=dz;if(Math.abs(dz)<1e-15)break}x.push(z);w.push(2/((1-z*z)*pp*pp))}return GL[n]={x,w}}
+const gauss=(f,a,b,n)=>{const G=gl(n);let s=0;for(let i=0;i<n;i++)s+=G.w[i]*f((b-a)/2*G.x[i]+(a+b)/2);return s*(b-a)/2};
+function draw(){const C=Cs(),key=$('s3').value,lN=+$('i3N').value,N=Math.round(Math.pow(2,lN)),G=FN[key];setv('o3N',N);
+ const Ns=[];for(let k=1;k<=14;k++)Ns.push(Math.pow(2,k));const e=g=>Ns.map(n=>Math.max(Math.abs(g(G.f,G.a,G.b,n)-G.I),1e-17));
+ const Ng=Ns.filter(n=>n<=128),eg=Ng.map(n=>Math.max(Math.abs(gauss(G.f,G.a,G.b,n)-G.I),1e-17));
+ P1.axes(2,16384,1e-17,10).line(Ns.map(n=>n+1),e(trap),C.r,3).dots(Ns.map(n=>n+1),e(trap),C.r,4).line(Ns.map(n=>n+1),e(simpN),C.a,3).dots(Ns.map(n=>n+1),e(simpN),C.a,4).line(Ng,eg,C.t,3).dots(Ng,eg,C.t,4).vline(N+1,C.m,[3,4]).legend([['trapezoid  ~ N^-2',C.r],['Simpson  ~ N^-4',C.a],['Gauss–Legendre (N points)',C.t]],'right');
+ const xs=lin(G.a,G.b,400),ys=xs.map(G.f),n2=Math.min(N,64),h=(G.b-G.a)/n2,px=lin(G.a,G.b,n2+1);
+ P2.axes(G.a,G.b,0,Math.max(...ys)*1.15);for(let i=0;i<n2;i++)P2.fill([px[i],px[i+1]],[G.f(px[i]),G.f(px[i+1])],0,C.fa);P2.line(xs,ys,C.a,3.5).dots(px,px.map(G.f),C.r,n2>32?2:4).legend([['f(x)',C.a],['trapezoid panels ('+n2+')',C.fa,null,'bar']],'right');
+ const t=trap(G.f,G.a,G.b,N),s=simpN(G.f,G.a,G.b,N),g=gauss(G.f,G.a,G.b,Math.min(N,128));
+ setv('r3a',F(G.I,15));setv('r3b',F(Math.abs(t-G.I),2)+'  /  '+F(Math.abs(s-G.I),2)+'  /  '+F(Math.abs(g-G.I),2));
+ setv('r3c',key==='sq'?'√x has an infinite slope at 0: all methods slow down (~ N^-1.5)':key==='per'?'periodic integrand: the trapezoid rule converges exponentially':'smooth integrand: expected orders 2 and 4');
+ setv('py3',`import numpy as np
+from scipy import integrate
+
+f = lambda x: ${G.py}
+a, b, N = ${G.A}, ${G.B}, ${N}            # N intervals (N + 1 points)
+
+x = np.linspace(a, b, N + 1)
+h = (b - a) / N
+trap = h * (np.sum(f(x)) - (f(a) + f(b)) / 2)
+simp = integrate.simpson(f(x), x=x)
+
+xg, wg = np.polynomial.legendre.leggauss(${Math.min(N,128)})
+gauss = (b - a)/2 * np.sum(wg * f((b - a)/2 * xg + (a + b)/2))
+
+print(trap, simp, gauss, integrate.quad(f, a, b))`);
+ window.CHECK3={t:Math.abs(t-G.I),s:Math.abs(s-G.I),g:Math.abs(g-G.I)}}
+bind(['s3','i3N'],draw);LABS.t3=draw;})();
+
+/* ---------- 4. Minimization and maximization ---------- */
+(function(){
+const P1=Plot('c4a',{xlab:'x',ylab:'f(x)',title:'Golden-section search: the bracket shrinks around the extremum'});
+const P2=Plot('c4b',{ylog:true,xlab:'iteration',ylab:'bracket width  and  |x − x*|',title:'Golden section (×0.618 per step) against successive parabolic interpolation'});
+const FN={lj:{f:r=>4*(Math.pow(r,-12)-Math.pow(r,-6)),a:0.95,b:2.2,x:Math.pow(2,1/6),s:1,lab:'Lennard-Jones V(r) = 4(r^-12 − r^-6): minimum',py:'4*(x**-12 - x**-6)',ylab:'V(r)'},
+ mo:{f:r=>Math.pow(1-Math.exp(-1.5*(r-1)),2)-1,a:0.6,b:3,x:1,s:1,lab:'Morse V(r): minimum at r = 1',py:'(1 - np.exp(-1.5*(x - 1)))**2 - 1',ylab:'V(r)'},
+ wien:{f:x=>x*x*x/(Math.exp(x)-1),a:0.5,b:8,x:2.8214393721220787,s:-1,lab:'Planck x³/(eˣ − 1): maximum (Wien’s law)',py:'x**3/(np.exp(x) - 1)',ylab:'x³/(eˣ − 1)'}};
+function draw(){const C=Cs(),key=$('s4').value,n=+$('i4n').value,G=FN[key],g=x=>G.s*G.f(x);setv('o4n',n);
+ const R=(Math.sqrt(5)-1)/2;let a=G.a,b=G.b,c=b-R*(b-a),d=a+R*(b-a),fc=g(c),fd=g(d);const wid=[],err=[],brk=[[a,b]];
+ for(let i=0;i<60;i++){wid.push(b-a);err.push(Math.abs((a+b)/2-G.x));if(fc<fd){b=d;d=c;fd=fc;c=b-R*(b-a);fc=g(c)}else{a=c;c=d;fc=fd;d=a+R*(b-a);fd=g(d)}brk.push([a,b])}
+ /* successive parabolic interpolation */let p=[G.a+0.3*(G.b-G.a),G.a+0.5*(G.b-G.a),G.a+0.7*(G.b-G.a)];const ep=[];
+ for(let i=0;i<60;i++){const [x1,x2,x3]=p,f1=g(x1),f2=g(x2),f3=g(x3),num=(x2-x1)**2*(f2-f3)-(x2-x3)**2*(f2-f1),den=(x2-x1)*(f2-f3)-(x2-x3)*(f2-f1);if(den===0)break;const xn=x2-0.5*num/den;ep.push(Math.max(Math.abs(xn-G.x),1e-17));if(!isFinite(xn)||Math.abs(xn-x2)<1e-15)break;p=[x2,x3,xn]}
+ const xs=lin(G.a,G.b,400),ys=xs.map(G.f),lo=Math.min(...ys),hi=Math.max(...ys),pad=(hi-lo)*0.1;const [A,B]=brk[n];
+ P1.axes(G.a,G.b,lo-pad,hi+pad).fill([A,B],[hi+pad,hi+pad],lo-pad,C.ft).line(xs,ys,C.a,3.5).vline(A,C.t,[]).vline(B,C.t,[]).vline(G.x,C.r,[3,4]).legend([['f(x)',C.a],['bracket after '+n+' steps',C.t],['exact extremum',C.r,[3,4]]],'right');
+ const ix=v=>v.map((_,i)=>i);P2.axes(0,60,1e-17,10).line(ix(wid),wid,C.t,3).line(ix(err),err.map(e=>Math.max(e,1e-17)),C.a,2.5,[8,5]).line(ix(ep),ep,C.p,3).dots(ix(ep),ep,C.p,4).vline(n,C.m,[3,4]).legend([['golden-section bracket width',C.t],['golden-section |x − x*|',C.a,[8,5]],['parabolic interpolation |x − x*|',C.p]],'right');
+ const est=(A+B)/2;setv('r4a',F(est,10)+'  /  '+F(G.x,10));setv('r4b',F(B-A,3)+'  (= '+F((G.b-G.a)*Math.pow(R,n),3)+')');setv('r4c',F(G.f(est),8));
+ setv('r4d','stalls near √ε ≈ 10^-8 in x: f is flat at the extremum');
+ setv('py4',`import numpy as np
+from scipy.optimize import minimize_scalar
+
+f = lambda x: ${G.s<0?'-':''}(${G.py})     # ${G.s<0?'maximize f  =  minimize −f':'minimize f'}
+a, b = ${G.a}, ${G.b}
+R = (np.sqrt(5) - 1) / 2
+
+c, d = b - R*(b - a), a + R*(b - a)
+for i in range(${n}):
+    if f(c) < f(d):
+        b, d = d, c
+        c = b - R*(b - a)
+    else:
+        a, c = c, d
+        d = a + R*(b - a)
+print((a + b)/2, b - a)
+
+print(minimize_scalar(f, bracket=(${G.a}, ${(G.a+G.b)/2}, ${G.b}), method="brent").x)`);
+ window.CHECK4={est,ex:G.x,w:B-A}}
+bind(['s4','i4n'],draw);LABS.t4=draw;})();
+
+initTabs();
+})();
+</script><script>(function(){document.documentElement.classList.add("vl-solo");function s(){try{parent.postMessage({__vlh:Math.ceil(document.body.getBoundingClientRect().height+24),id:"f2"},"*")}catch(e){}}addEventListener("load",s);addEventListener("click",function(){setTimeout(s,50);setTimeout(s,400)},true);if(window.ResizeObserver)new ResizeObserver(s).observe(document.body||document.documentElement);setInterval(s,1200);s();})()</script><script src="/assets/report.js" defer></script>
+</body></html>

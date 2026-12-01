@@ -172,6 +172,13 @@ footer .wrap{padding-top:18px;padding-bottom:24px;font-size:13px;color:var(--mut
 <script>
 const UNITS = ['الكهربية والمغناطيسية','الفيزياء الحديثة','الميكانيكا الكلاسيكية (1)','تطبيقات المعادلات التفاضلية للفيزياء','الميكانيكا الكلاسيكية (2)','فيزياء الحالة الصلبة (1)','الفيزياء الرياضية (1)','فيزياء الكم (1)','الإلكترونيات','الفيزياء الإحصائية','النظرية الكهرومغناطيسية','الفيزياء الرياضية (2)','فيزياء الحالة الصلبة (2)','الفيزياء النووية','الفيزياء الإشعاعية','فيزياء الكم (2)'];
 const LABS = [
+{"c":"Computational Physics (ماجستير)","n":1,"t":"Chapter 1: Python Basics","u":"cp/1.html","d":"2026-12-01","x":"2 محاكيات تفاعلية · Variables and numbers: floating point and round-off · Control structures and functions: a series to a tolerance"},
+{"c":"Computational Physics (ماجستير)","n":2,"t":"Chapter 2: Basic Numerical Tools","u":"cp/2.html","d":"2026-12-01","x":"4 محاكيات تفاعلية · Numeric solution: roots of f(x) = 0 · Numerical differentiation · Numerical integration · Minimization and maximization of functions"},
+{"c":"Computational Physics (ماجستير)","n":3,"t":"Chapter 3: NumPy, SciPy and Matplotlib","u":"cp/3.html","d":"2026-12-01","x":"3 محاكيات تفاعلية · NumPy linear algebra: normal modes of a chain · SciPy curve fitting · The fast Fourier transform: spectra and aliasing"},
+{"c":"Computational Physics (ماجستير)","n":4,"t":"Chapter 4: Ordinary Differential Equations","u":"cp/4.html","d":"2026-12-01","x":"3 محاكيات تفاعلية · Euler, Euler–Cromer and Runge–Kutta · Order of accuracy of ODE methods · Projectile with air resistance (adaptive step)"},
+{"c":"Computational Physics (ماجستير)","n":5,"t":"Chapter 5: Chaos","u":"cp/5.html","d":"2026-12-01","x":"3 محاكيات تفاعلية · The real pendulum · Phase space of the damped, driven pendulum · Poincaré plot and sensitivity to initial conditions"},
+{"c":"Computational Physics (ماجستير)","n":6,"t":"Chapter 6: Monte Carlo Methods","u":"cp/6.html","d":"2026-12-01","x":"3 محاكيات تفاعلية · Random numbers · Monte Carlo integration · Applications: random walks and diffusion"},
+{"c":"Computational Physics (ماجستير)","n":7,"t":"Chapter 7: Partial Differential Equations","u":"cp/7.html","d":"2026-12-01","x":"4 محاكيات تفاعلية · Laplace’s equation by relaxation · The wave equation · Numerical methods for classical Hamiltonian systems · Schrödinger’s equation: the shooting method"},
 {"c":"Advanced Quantum Mechanics (ماجستير)","n":1,"t":"Chapter 1: Review of Undergraduate Quantum Mechanics","u":"aqm/1.html","d":"2026-12-01","x":"2 محاكيات تفاعلية · Tunnelling through a barrier · Spreading of a free wave packet"},
 {"c":"Advanced Quantum Mechanics (ماجستير)","n":2,"t":"Chapter 2: Angular Momentum","u":"aqm/2.html","d":"2026-12-01","x":"3 محاكيات تفاعلية · Spherical harmonics and the vector model · Addition of angular momenta: Clebsch–Gordan coefficients · Two or more electrons: LS terms and Hund’s rules"},
 {"c":"Advanced Quantum Mechanics (ماجستير)","n":3,"t":"Chapter 3: Problems in Three Dimensions","u":"aqm/3.html","d":"2026-12-01","x":"3 محاكيات تفاعلية · The hydrogen atom and the two-particle problem · The free particle: spherical Bessel functions and partial waves · Charged particle in a magnetic field: Landau levels"},
@@ -203,6 +210,7 @@ PLANREF["Advanced Mathematical Physics (ماجستير)"]={k:"Advanced Mathemati
 PLANREF["Advanced Classical Mechanics (ماجستير)"]={k:"Advanced Classical Mechanics (ماجستير)",name:"Advanced Classical Mechanics",col:"#101A33",en:true};
 PLANREF["Electrodynamics (ماجستير)"]={k:"Electrodynamics (ماجستير)",name:"Electrodynamics",col:"#0B2027",en:true};
 PLANREF["Advanced Quantum Mechanics (ماجستير)"]={k:"Advanced Quantum Mechanics (ماجستير)",name:"Advanced Quantum Mechanics",col:"#1B2430",en:true};
+PLANREF["Computational Physics (ماجستير)"]={k:"Computational Physics (ماجستير)",name:"Computational Physics",col:"#1A1423",en:true};
 Object.assign(byKey, PLANREF);
 
 const $ = s => document.querySelector(s);
@@ -212,7 +220,7 @@ const norm = s => String(s).toLowerCase()
   .replace(/[أإآ]/g,'ا').replace(/ى/g,'ي').replace(/ة/g,'ه');
 
 /* stats: all computed from the data; NEXP (simulated experiments = tabs in all lab pages) is written by tools/update_counts.py */
-const NEXP = 912;
+const NEXP = 934;
 const NCRS = new Set([...COURSES.map(c=>c.k),...LABS.map(l=>l.c)]).size, NPRAC = COURSES.reduce((s,c)=>s+c.lab,0);
 $('#tagline').textContent = 'أكثر من '+Math.floor(NEXP/100)*100+' تجربة تفاعلية في '+LABS.length+' معملًا عبر '+NCRS+' مقررًا، من الفيزياء العامة إلى الماجستير. جرّبها بيدك من أي جهاز.';
 $('#stats').innerHTML =
@@ -344,7 +352,7 @@ const PLAN = [
   {lv:"m1", ms:true, k:"Advanced Classical Mechanics (ماجستير)", name:"Advanced Classical Mechanics", code:"203523-2", href:"acm/index.html", col:"#101A33", acc:"#FF9F43"},
   {lv:"m1", ms:true, k:"Electrodynamics (ماجستير)", name:"Electrodynamics", code:"203515-3", href:"ed/index.html", col:"#0B2027", acc:"#FF7B54"},
   {lv:"m1", ms:true, k:"Advanced Quantum Mechanics (ماجستير)", name:"Advanced Quantum Mechanics", code:"203521-3", href:"aqm/index.html", col:"#1B2430", acc:"#B6F09C"},
-  {lv:"m2", ms:true, k:"Computational Physics (ماجستير)", name:"Computational Physics", code:"203626-3"},
+  {lv:"m2", ms:true, k:"Computational Physics (ماجستير)", name:"Computational Physics", code:"203626-3", href:"cp/index.html", col:"#1A1423", acc:"#F7768E"},
   {lv:"m2", ms:true, k:"Advanced Solid State Physics (ماجستير)", name:"Advanced Solid State Physics", code:"203628-3"},
   {lv:"m2", ms:true, k:"Superconductivity (ماجستير)", name:"Superconductivity", code:"203655-3"},
   {lv:"m2", ms:true, k:"Thin Films (ماجستير)", name:"Thin Films", code:"203629-3"},
