@@ -1,0 +1,237 @@
+<!DOCTYPE html>
+<html lang="en" dir="ltr"><head><meta charset="utf-8"><script src="../../typo.js"></script>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>The Nonsteady and Heterogeneous Nuclear Reactor · Reactor Physics</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Arabic:wght@400;500;700&display=swap">
+<style>:root{--bg:#F4F7FA;--panel:#FFFFFF;--ink:#0A1A2F;--muted:#4E5D6E;--line:#D6DEE7;--a:#0E7490;--t:#E36414;--r:#C62828;--p:#2E7D32;--plot:#FBFCFD;--grid:#E5EBF1;--chip:#EAF1F6;--fa:rgba(14,116,144,.22);--ft:rgba(227,100,20,.22);--hd:#0A1A2F;--hdk:#4CC9F0}.py{margin-top:12px;border:1px solid var(--line);border-radius:10px;background:var(--chip)}.py summary{cursor:pointer;padding:7px 10px;font-size:14px;color:var(--ink);font-weight:bold}.py pre{margin:0;padding:10px 12px;background:#101820;color:#E6EDF3;font:12.5px/1.45 Consolas,"Courier New",monospace;border-radius:0 0 10px 10px;overflow-x:auto;white-space:pre;direction:ltr;text-align:left;max-height:420px}
+@media (prefers-color-scheme: dark){:root{--bg:#081321;--panel:#0F1E31;--ink:#E4EDF6;--muted:#9AAFC4;--line:#1E3048;--a:#4CC9F0;--t:#FF9F43;--r:#FF7B7B;--p:#7BD389;--plot:#0C192A;--grid:#172A40;--chip:#13243A;--fa:rgba(76,201,240,.25);--ft:rgba(255,159,67,.25);--hd:#050D18}}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:Calibri,'Segoe UI',Arial,sans-serif;line-height:1.55}
+header.top{background:var(--hd);color:#F2F4F3;padding:14px 18px;border-bottom:3px solid var(--hdk)}
+header.top small{color:var(--hdk);font-weight:bold;letter-spacing:.5px}
+header.top h1{margin:4px 0 2px;font-family:Cambria,Georgia,serif;font-size:23px;font-weight:normal}
+header.top p{margin:0;color:#C9CED3;font-size:15px;max-width:80ch}
+.wrap{max-width:1120px;margin:0 auto;padding:14px 16px 26px}
+.tabs{display:flex;gap:6px;flex-wrap:wrap;margin:4px 0 12px}
+.tabs button{font:inherit;font-size:15px;border:1px solid var(--line);background:var(--panel);color:var(--ink);padding:7px 14px;border-radius:999px;cursor:pointer}
+.tabs button[aria-selected="true"]{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+button:focus-visible,input:focus-visible,select:focus-visible{outline:3px solid var(--t);outline-offset:2px}
+.lab{display:none}
+.lab.on{display:grid;grid-template-columns:minmax(0,1fr) 320px;gap:14px}
+@media (max-width:860px){.lab.on{grid-template-columns:1fr}}
+.plots canvas{width:100%;height:auto;display:block;border:1px solid var(--line);border-radius:10px;margin-bottom:10px;background:var(--plot)}
+.ctrl{background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:12px 14px;align-self:start}
+.ctrl label{display:flex;justify-content:space-between;gap:8px;font-size:14px;color:var(--muted);margin-top:10px}
+.ctrl label b{color:var(--ink);font-family:Cambria,Georgia,serif;font-weight:normal;font-size:16px;white-space:nowrap}
+input[type=range]{width:100%;accent-color:var(--a)}
+select{font:inherit;font-size:14px;padding:4px 6px;border:1px solid var(--line);border-radius:6px;background:var(--panel);color:var(--ink);max-width:100%}
+.btn{font:inherit;font-size:14px;border:1px solid var(--a);background:var(--panel);color:var(--a);border-radius:8px;padding:6px 12px;cursor:pointer;margin:10px 6px 0 0}
+.btn.main{background:var(--a);color:#fff}
+.eq{font-family:Cambria,'STIX Two Text',Georgia,serif;background:var(--chip);border-radius:8px;padding:8px 10px;text-align:center;line-height:1.7;font-size:16px}
+.ro{display:grid;grid-template-columns:1fr;gap:5px;margin-top:12px}
+.ro div{background:var(--chip);border-radius:8px;padding:5px 9px;display:flex;justify-content:space-between;gap:8px;align-items:baseline}
+.ro span{font-size:13px;color:var(--muted)}.ro b{font-family:Cambria,Georgia,serif;font-weight:normal;font-size:16px;text-align:right}
+.ar{direction:rtl;text-align:right;background:var(--chip);border-right:4px solid var(--t);border-radius:8px;padding:9px 11px;margin-top:12px;font-family:'IBM Plex Sans Arabic',Tahoma,Arial,sans-serif;font-size:14.5px;line-height:1.8}
+.task{font-size:14px;color:var(--muted);border-top:1px solid var(--line);margin-top:12px;padding-top:8px}.task b{color:var(--a)}
+footer{text-align:center;color:var(--muted);font-size:12.5px;padding:4px 0 14px}
+.plots canvas[width="600"]{max-width:520px;margin:0 auto 10px}
+.sq{width:100%;height:auto;border-radius:8px;display:block;margin-top:10px;border:1px solid var(--line)}</style><style id="vlMobCss">
+#vlFS{position:fixed;top:8px;right:8px;z-index:9999;background:#14284b;color:#fff;border:1px solid #fff6;
+  border-radius:8px;padding:5px 10px;font:600 13px system-ui,Tahoma,sans-serif;cursor:pointer;opacity:.9;box-shadow:0 2px 8px #0004}
+#vlFS:hover{opacity:1}
+html.vl-solo #vlFS,html.vl-solo #vlLaunch{display:none!important}
+#vlLaunch{display:none}
+@media (max-width:600px){
+  html.vl-framed #vlLaunch{display:block;margin:10px;padding:14px;border-radius:14px;text-align:center;
+    background:linear-gradient(135deg,#14284b,#1f4e8c);color:#fff;font-family:system-ui,Tahoma,sans-serif}
+  #vlLaunch b{display:block;font-size:17px;margin-bottom:4px}
+  #vlLaunch p{margin:0 0 10px;font-size:13px;color:#d3e0f2}
+  #vlLaunch button{width:100%;padding:12px;border:0;border-radius:10px;background:#e8742a;color:#fff;font:700 16px system-ui,Tahoma,sans-serif}
+  #vlLaunch small{display:block;margin-top:8px;color:#d3e0f2}
+  html.vl-framed #vlFS{display:none}
+  /* compact layout */
+  body{font-size:15px;line-height:1.6}
+  header{padding:12px 10px 8px!important}
+  h1{font-size:20px!important}
+  h2{font-size:18px} h3{font-size:16px}
+  .wrap,.container,main{padding:8px!important}
+  .card,section,.panel{padding:10px!important}
+  .grid,.row,.cols{grid-template-columns:1fr!important;flex-direction:column}
+  nav button{flex:1 1 45%!important;padding:7px 4px!important;font-size:13px!important}
+  canvas,svg,img,video{max-width:100%!important;height:auto!important}
+  table{display:block;overflow-x:auto;font-size:13px!important}
+  input,select,button{font-size:15px}
+  .eq.big{font-size:17px!important}
+}
+</style>
+<script id="vlGA" async src="https://www.googletagmanager.com/gtag/js?id=G-7Z27Z6GK0C"></script>
+<script id="vlGAcfg">window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments)}gtag("js",new Date());(function(){var t=(document.title||"lab").trim(),solo=!!window.__vlSolo;gtag("config","G-7Z27Z6GK0C",{page_title:"Lab: "+t,page_location:location.href.split("#")[0],cookie_flags:"SameSite=None;Secure"});document.addEventListener("click",function(e){var b=e.target&&e.target.closest&&e.target.closest("button,[role=tab]");if(b)gtag("event","lab_click",{lab:t,control:(b.textContent||"").trim().slice(0,40)})},true);})();</script>
+</head><body>
+<header class="top"><small>REACTOR PHYSICS 203627-3 · CHAPTER 10</small><h1>Interactive lab · The Nonsteady and Heterogeneous Nuclear Reactor</h1><p>Point kinetics with one delayed group · the inhour equation · lumping the fuel in a heterogeneous lattice.</p></header>
+<div class="wrap"><nav class="tabs" role="tablist" aria-label="Simulators"><button role="tab" aria-selected="true" data-t="t1">1. Point kinetics (one delayed group)</button><button role="tab" aria-selected="false" data-t="t2">2. The inhour equation</button><button role="tab" aria-selected="false" data-t="t3">3. Heterogeneous reactor: lumping the fuel</button></nav>
+<section class="lab on" id="t1" role="tabpanel"><div class="plots"><canvas id="c1a" width="1000" height="370" aria-label="Power after a step"></canvas><canvas id="c1b" width="1000" height="320" aria-label="Prompt jump"></canvas></div><div class="ctrl"><div class="eq">dn/dt = [(ρ − β)/Λ] n + λC ,  dC/dt = (β/Λ) n − λC<br>prompt jump: n₁/n₀ = β/(β − ρ) ,  period T ≈ (β − ρ)/(λρ)</div><label><span>Reactivity step ρ ($)</span> <b id="o1r"></b></label><input type="range" id="i1r" min="-1" max="1.5" step="0.01" value="0.3" aria-label="Reactivity step ρ ($)"><label><span>Generation time Λ (s, logarithmic slider)</span> <b id="o1L"></b></label><input type="range" id="i1L" min="-6" max="-3" step="0.1" value="-4" aria-label="Generation time Λ (s, logarithmic slider)"><details class="py"><summary>Python code for this simulator</summary><pre id="py1"></pre></details><div class="ro"><div><span>roots</span><b id="r1a">—</b></div><div><span>stable period</span><b id="r1b">—</b></div><div><span>prompt jump</span><b id="r1c">—</b></div><div><span>prompt-jump period</span><b id="r1d">—</b></div></div><div class="ar">بعد إدخال تفاعلية موجبة يقفز الفيض فورًا قفزة صغيرة ثم يرتفع ببطء بزمن دوري تحدده النيوترونات المتأخرة. وإذا تجاوزت التفاعلية قيمة β يصبح المفاعل حرجًا فوريًا وينمو الفيض بسرعة كبيرة.</div><div class="task"><b>Try:</b> (1) Find the period for ρ = 0.1 $. (2) Compare 0.9 $ and 1.1 $. (3) Does Λ matter below prompt criticality?</div></div></section><section class="lab" id="t2" role="tabpanel"><div class="plots"><canvas id="c2a" width="1000" height="380" aria-label="Reactivity against period"></canvas><canvas id="c2b" width="1000" height="340" aria-label="Roots of the equation"></canvas></div><div class="ctrl"><div class="eq">ρ = ωΛ + Σ<sub>i</sub> β<sub>i</sub> ω/(ω + λ<sub>i</sub>) ,  T = 1/ω<br>six groups of U-235: β = 0.0065</div><label><span>Reactivity ρ ($)</span> <b id="o2r"></b></label><input type="range" id="i2r" min="0.01" max="1.5" step="0.01" value="0.2" aria-label="Reactivity ρ ($)"><label><span>Generation time Λ (s, logarithmic slider)</span> <b id="o2L"></b></label><input type="range" id="i2L" min="-6" max="-3" step="0.1" value="-4" aria-label="Generation time Λ (s, logarithmic slider)"><details class="py"><summary>Python code for this simulator</summary><pre id="py2"></pre></details><div class="ro"><div><span>stable period</span><b id="r2a">—</b></div><div><span>doubling time</span><b id="r2b">—</b></div><div><span>β</span><b id="r2c">—</b></div><div><span>small-ρ estimate</span><b id="r2d">—</b></div></div><div class="ar">معادلة الإنهاور تربط التفاعلية بالزمن الدوري المستقر، ولها سبعة جذور يحدد أكبرها السلوك بعد زوال الحدود العابرة. وتستخدم لمعايرة قضبان التحكم بقياس الزمن الدوري.</div><div class="task"><b>Try:</b> (1) Find the period for 0.1 $ and 0.5 $. (2) Why do the curves for different Λ coincide at small ρ? (3) Calibrate a rod that gives a 60 s period.</div></div></section><section class="lab" id="t3" role="tabpanel"><div class="plots"><canvas id="c3a" width="1000" height="380" aria-label="Resonance escape"></canvas><canvas id="c3b" width="1000" height="340" aria-label="Resonance integral"></canvas></div><div class="ctrl"><div class="eq">p = exp[−N<sub>F</sub>V<sub>F</sub> I/(ξΣ<sub>s</sub>V<sub>M</sub>)] ,  S/M = 2/(ρa) for a rod<br>Hellstrand: I = 2.95 + 25.8 (S/M)<sup>1/2</sup> b (U metal)</div><label><span>Rod radius a (cm)</span> <b id="o3a"></b></label><input type="range" id="i3a" min="0.2" max="5" step="0.05" value="1.5" aria-label="Rod radius a (cm)"><label><span>Volume ratio V<sub>M</sub>/V<sub>F</sub></span> <b id="o3r"></b></label><input type="range" id="i3r" min="10" max="150" step="1" value="50" aria-label="Volume ratio VM/VF"><details class="py"><summary>Python code for this simulator</summary><pre id="py3"></pre></details><div class="ro"><div><span>S/M</span><b id="r3a">—</b></div><div><span>resonance integral</span><b id="r3b">—</b></div><div><span>resonance escape p</span><b id="r3c">—</b></div><div><span>reason</span><b id="r3d">—</b></div></div><div class="ar">عندما يوضع الوقود في قضبان منفصلة داخل المهدئ تحجب الطبقة الخارجية للقضيب النيوترونات الرنينية عن داخله، فينخفض التكامل الرنيني الفعال ويزداد احتمال الإفلات من الرنين. وهذا ما سمح لفيرمي ببناء أول مفاعل من اليورانيوم الطبيعي والجرافيت.</div><div class="task"><b>Try:</b> (1) Compare p for lumped and homogeneous fuel. (2) Why does a thicker rod raise p? (3) Why can the rods not be made very thick?</div></div></section></div>
+<footer>Built with AI under the supervision of Prof. Najm Al-Hosiny · Physics Department, Taif University</footer>
+<script>
+(function(){
+const $=id=>document.getElementById(id);
+const css=n=>getComputedStyle(document.documentElement).getPropertyValue(n).trim();
+const Cs=()=>({ink:css('--ink'),a:css('--a'),t:css('--t'),r:css('--r'),p:css('--p'),m:css('--muted'),g:css('--grid'),bg:css('--plot'),line:css('--line'),fa:css('--fa'),ft:css('--ft')});
+const K={kB:1.380649e-23,h:6.62607015e-34,c:299792458,e:1.602176634e-19,u:1.66053906660e-27,me:9.1093837015e-31,muB:9.2740100783e-24,mu0:1.25663706212e-6,NA:6.02214076e23,R:8.314462618};K.hb=K.h/2/Math.PI;
+const Z32=2.6123753486854883,Z52=1.3414872572509171,Z12=-1.4603545088095868,Zm12=-0.20788622497735457,Zm32=-0.025485201889833036,Zm52=0.008516928777551,Z3=1.2020569031595942;
+function niceStep(r){const p=Math.pow(10,Math.floor(Math.log10(r)));const f=r/p;return (f<1.5?1:f<3?2:f<7?5:10)*p}
+function tk(v){const a=Math.abs(v);if(v===0)return'0';if(a>=1e4||a<1e-3)return v.toExponential(0);return String(+v.toPrecision(4))}
+/* number for read-outs: plain, or a×10^n (typo.js draws the exponent) */
+function F(v,d){d=d||3;if(v===undefined||v===null||isNaN(v))return'—';if(!isFinite(v))return'∞';const a=Math.abs(v);if(v===0)return'0';if(a>=1e5||a<1e-3){const e=Math.floor(Math.log10(a));let m=v/Math.pow(10,e);m=+m.toPrecision(d);return(m===1?'':m===-1?'−':String(m).replace('-','−')+'×')+'10^'+e}return String(+v.toPrecision(d)).replace('-','−')}
+function Plot(id,o){const cv=$(id),c=cv.getContext('2d'),W=cv.width,H=cv.height,L=o.left||96,R=24,T=44,B=66;const P={c,W,H,o,L,R,T,B};
+ P.axes=function(x0,x1,y0,y1){const C=Cs();P.C=C;if(P.clipped){c.restore();P.clipped=false}Object.assign(P,{x0,x1,y0,y1});
+  c.clearRect(0,0,W,H);c.fillStyle=C.bg;c.fillRect(0,0,W,H);const lx=o.xlog,ly=o.ylog,f=(v,l)=>l?Math.log10(Math.max(v,1e-300)):v;
+  P.X=x=>L+(f(x,lx)-f(x0,lx))/(f(x1,lx)-f(x0,lx))*(W-L-R);P.Y=y=>H-B-(f(y,ly)-f(y0,ly))/(f(y1,ly)-f(y0,ly))*(H-B-T);
+  c.font='21px Calibri,Arial,sans-serif';c.lineWidth=1;
+  const ticks=(a,b,log)=>{const t=[];if(log){for(let e=Math.ceil(Math.log10(a)-1e-9);e<=Math.log10(b)+1e-9;e++)t.push(Math.pow(10,e));return t.length>7?t.filter((v,i)=>i%2==0):t}const s=niceStep((b-a)/6);for(let v=Math.ceil(a/s-1e-9)*s;v<=b+s*1e-6;v+=s)t.push(Math.abs(v)<s*1e-9?0:v);return t};
+  const lab=(v,log)=>log?'10^'+Math.round(Math.log10(v)):tk(v);
+  ticks(x0,x1,lx).forEach(v=>{const X=P.X(v);c.strokeStyle=C.g;c.beginPath();c.moveTo(X,T);c.lineTo(X,H-B);c.stroke();c.fillStyle=C.m;c.textAlign='center';c.fillText(lab(v,lx),X,H-B+26)});
+  ticks(y0,y1,ly).forEach(v=>{const Y=P.Y(v);c.strokeStyle=C.g;c.beginPath();c.moveTo(L,Y);c.lineTo(W-R,Y);c.stroke();c.fillStyle=C.m;c.textAlign='right';c.fillText(lab(v,ly),L-8,Y+7)});
+  c.strokeStyle=C.ink;c.lineWidth=1.5;c.beginPath();c.moveTo(L,T);c.lineTo(L,H-B);c.lineTo(W-R,H-B);c.stroke();
+  if(!ly&&y0<0&&y1>0){c.strokeStyle=C.m;c.beginPath();c.moveTo(L,P.Y(0));c.lineTo(W-R,P.Y(0));c.stroke()}
+  c.fillStyle=C.ink;c.textAlign='center';c.fillText(o.xlab||'',L+(W-L-R)/2,H-8);
+  c.save();c.translate(20,T+(H-B-T)/2);c.rotate(-Math.PI/2);c.fillText(o.ylab||'',0,0);c.restore();
+  if(o.title){c.textAlign='left';c.font='bold 21px Calibri,Arial,sans-serif';c.fillText(o.title,L,28);c.font='21px Calibri,Arial,sans-serif'}
+  c.save();c.beginPath();c.rect(L,T,W-L-R,H-B-T);c.clip();P.clipped=true;return P};
+ P.line=function(xs,ys,col,w,dash){c.strokeStyle=col;c.lineWidth=w||3;c.setLineDash(dash||[]);c.beginPath();let s=false;
+  for(let i=0;i<xs.length;i++){const y=ys[i],x=xs[i];if(!isFinite(y)||!isFinite(x)||(o.ylog&&y<=0)||(o.xlog&&x<=0)){s=false;continue}const X=P.X(x),Y=Math.max(-1e5,Math.min(1e5,P.Y(y)));s?c.lineTo(X,Y):c.moveTo(X,Y);s=true}c.stroke();c.setLineDash([]);return P};
+ P.fill=function(xs,ys,base,col){c.fillStyle=col;c.beginPath();c.moveTo(P.X(xs[0]),P.Y(base));for(let i=0;i<xs.length;i++)c.lineTo(P.X(xs[i]),P.Y(ys[i]));c.lineTo(P.X(xs[xs.length-1]),P.Y(base));c.closePath();c.fill();return P};
+ P.dots=function(xs,ys,col,r){c.fillStyle=col;r=r||4;for(let i=0;i<xs.length;i++){if(!isFinite(ys[i]))continue;c.beginPath();c.arc(P.X(xs[i]),P.Y(ys[i]),r,0,7);c.fill()}return P};
+ P.vline=function(x,col,dash,w){c.strokeStyle=col;c.lineWidth=w||2;c.setLineDash(dash===undefined?[7,6]:dash);c.beginPath();c.moveTo(P.X(x),T);c.lineTo(P.X(x),H-B);c.stroke();c.setLineDash([]);return P};
+ P.hline=function(y,col,dash,w){c.strokeStyle=col;c.lineWidth=w||2;c.setLineDash(dash===undefined?[7,6]:dash);c.beginPath();c.moveTo(L,P.Y(y));c.lineTo(W-R,P.Y(y));c.stroke();c.setLineDash([]);return P};
+ P.bars=function(xs,ys,w,col,base){c.fillStyle=col;const b0=base===undefined?(o.ylog?P.y0:0):base;for(let i=0;i<xs.length;i++){if(!isFinite(ys[i]))continue;const a=P.X(xs[i]-w/2),b=P.X(xs[i]+w/2);c.fillRect(a,P.Y(ys[i]),Math.max(1,b-a),P.Y(b0)-P.Y(ys[i]))}return P};
+ P.text=function(t,x,y,col,al){c.fillStyle=col||P.C.ink;c.textAlign=al||'left';c.fillText(t,P.X(x),P.Y(y));return P};
+ P.legend=function(items,pos){if(P.clipped){c.restore();P.clipped=false}c.font='20px Calibri,Arial,sans-serif';const w=Math.max(...items.map(it=>c.measureText(it[0]).width))+62,h=items.length*26+12;
+  const x=pos==='left'?L+12:W-R-w-10,y=T+8;c.fillStyle=P.C.bg;c.globalAlpha=.88;c.fillRect(x,y,w,h);c.globalAlpha=1;c.strokeStyle=P.C.line;c.lineWidth=1;c.strokeRect(x,y,w,h);
+  items.forEach((it,i)=>{const yy=y+22+i*26;c.strokeStyle=it[1];c.fillStyle=it[1];if(it[3]==='bar'){c.fillRect(x+10,yy-12,34,14)}else if(it[3]==='dot'){c.beginPath();c.arc(x+27,yy-5,6,0,7);c.fill()}else{c.lineWidth=3.5;c.setLineDash(it[2]||[]);c.beginPath();c.moveTo(x+10,yy-5);c.lineTo(x+44,yy-5);c.stroke();c.setLineDash([])}
+   c.fillStyle=P.C.ink;c.textAlign='left';c.fillText(it[0],x+52,yy)});return P};
+ P.image=function(f,nx,ny){const a=P.X(P.x0),b=P.X(P.x1),c0=P.Y(P.y1),d=P.Y(P.y0);const oc=document.createElement('canvas');oc.width=nx;oc.height=ny;const g=oc.getContext('2d'),im=g.createImageData(nx,ny);
+  for(let j=0;j<ny;j++){const y=P.y1-(j+0.5)/ny*(P.y1-P.y0);for(let i=0;i<nx;i++){const x=P.x0+(i+0.5)/nx*(P.x1-P.x0),v=f(x,y),k=4*(j*nx+i);im.data[k]=v[0];im.data[k+1]=v[1];im.data[k+2]=v[2];im.data[k+3]=v[3]===undefined?255:v[3]}}
+  g.putImageData(im,0,0);c.imageSmoothingEnabled=true;c.drawImage(oc,a,c0,b-a,d-c0);return P};
+ P.arrow=function(x,y,dx,dy,col,w){const X0=P.X(x),Y0=P.Y(y),X1=P.X(x+dx),Y1=P.Y(y+dy),L=Math.hypot(X1-X0,Y1-Y0);if(L<2)return P;c.strokeStyle=col;c.fillStyle=col;c.lineWidth=w||2;c.beginPath();c.moveTo(X0,Y0);c.lineTo(X1,Y1);c.stroke();
+  const a=Math.atan2(Y1-Y0,X1-X0),h=Math.min(12,L*0.45);c.beginPath();c.moveTo(X1,Y1);c.lineTo(X1-h*Math.cos(a-0.4),Y1-h*Math.sin(a-0.4));c.lineTo(X1-h*Math.cos(a+0.4),Y1-h*Math.sin(a+0.4));c.closePath();c.fill();return P};
+ P.circle=function(x,y,r,col,w,dash){c.strokeStyle=col;c.lineWidth=w||2;c.setLineDash(dash||[]);c.beginPath();for(let k=0;k<=200;k++){const t=2*Math.PI*k/200,X=P.X(x+r*Math.cos(t)),Y=P.Y(y+r*Math.sin(t));k?c.lineTo(X,Y):c.moveTo(X,Y)}c.stroke();c.setLineDash([]);return P};
+ return P}
+function lin(a,b,n){const r=new Array(n);for(let i=0;i<n;i++)r[i]=a+(b-a)*i/(n-1);return r}
+function logsp(a,b,n){return lin(Math.log10(a),Math.log10(b),n).map(v=>Math.pow(10,v))}
+function simp(f,a,b,n){n=n||400;if(n%2)n++;const h=(b-a)/n;let s=f(a)+f(b);for(let i=1;i<n;i++)s+=(i%2?4:2)*f(a+i*h);return s*h/3}
+function lgam(x){const g=7,p=[0.99999999999980993,676.5203681218851,-1259.1392167224028,771.32342877765313,-176.61502916214059,12.507343278686905,-0.13857109526572012,9.9843695780195716e-6,1.5056327351493116e-7];
+ if(x<0.5)return Math.log(Math.PI/Math.abs(Math.sin(Math.PI*x)))-lgam(1-x);x-=1;let a=p[0];const t=x+g+0.5;for(let i=1;i<9;i++)a+=p[i]/(x+i);return 0.5*Math.log(2*Math.PI)+(x+0.5)*Math.log(t)-t+Math.log(a)}
+function bisect(f,a,b,n){let fa=f(a);for(let i=0;i<(n||100);i++){const m=(a+b)/2,fm=f(m);if((fm>0)===(fa>0)){a=m;fa=fm}else b=m}return (a+b)/2}
+let _seed=1;function srand(s){_seed=s>>>0||1}function rnd(){_seed^=_seed<<13;_seed>>>=0;_seed^=_seed>>>17;_seed^=_seed<<5;_seed>>>=0;return (_seed+0.5)/4294967296}
+function gauss(){return Math.sqrt(-2*Math.log(rnd()))*Math.cos(2*Math.PI*rnd())}
+function hist(v,a,b,n){const h=new Array(n).fill(0),w=(b-a)/n;v.forEach(x=>{const k=Math.floor((x-a)/w);if(k>=0&&k<n)h[k]++});const c=lin(a+w/2,b-w/2,n);return{c,h,w}}
+function setv(id,t){const e=$(id);if(e)e.textContent=t}
+function bind(ids,f){ids.forEach(id=>{const e=$(id);if(e){e.addEventListener('input',f);if(e.tagName==='SELECT')e.addEventListener('change',f)}})}
+const LABS={};let active='t1';const ready={};
+function show(k){document.querySelectorAll('.tabs button').forEach(b=>b.setAttribute('aria-selected',b.dataset.t===k));document.querySelectorAll('.lab').forEach(s=>s.classList.toggle('on',s.id===k));active=k;if(LABS[k]){try{LABS[k]()}catch(e){console.error(e)}}}
+function initTabs(){document.querySelectorAll('.tabs button').forEach(b=>b.addEventListener('click',()=>show(b.dataset.t)));
+ try{matchMedia('(prefers-color-scheme: dark)').addEventListener('change',()=>show(active))}catch(e){}show('t1')}
+
+function hex2rgb(h){h=h.replace('#','');if(h.length===3)h=h.split('').map(x=>x+x).join('');return[parseInt(h.slice(0,2),16),parseInt(h.slice(2,4),16),parseInt(h.slice(4,6),16)]}
+function mixc(a,b,t){return[a[0]+(b[0]-a[0])*t,a[1]+(b[1]-a[1])*t,a[2]+(b[2]-a[2])*t]}
+function hsl(h,s,l){h=((h%1)+1)%1;const q=l<.5?l*(1+s):l+s-l*s,p=2*l-q,f=t=>{t=((t%1)+1)%1;return t<1/6?p+(q-p)*6*t:t<.5?q:t<2/3?p+(q-p)*(2/3-t)*6:p};return[255*f(h+1/3),255*f(h),255*f(h-1/3)]}
+/* complex numbers as [re, im] */
+const cx={add:(a,b)=>[a[0]+b[0],a[1]+b[1]],sub:(a,b)=>[a[0]-b[0],a[1]-b[1]],mul:(a,b)=>[a[0]*b[0]-a[1]*b[1],a[0]*b[1]+a[1]*b[0]],
+ div:(a,b)=>{const d=b[0]*b[0]+b[1]*b[1];return[(a[0]*b[0]+a[1]*b[1])/d,(a[1]*b[0]-a[0]*b[1])/d]},exp:a=>{const e=Math.exp(a[0]);return[e*Math.cos(a[1]),e*Math.sin(a[1])]},
+ abs:a=>Math.hypot(a[0],a[1]),arg:a=>Math.atan2(a[1],a[0]),log:a=>[Math.log(Math.hypot(a[0],a[1])),Math.atan2(a[1],a[0])],
+ sin:a=>[Math.sin(a[0])*Math.cosh(a[1]),Math.cos(a[0])*Math.sinh(a[1])],cos:a=>[Math.cos(a[0])*Math.cosh(a[1]),-Math.sin(a[0])*Math.sinh(a[1])],sc:(a,s)=>[a[0]*s,a[1]*s]};
+function cfmt(z,d){d=d||4;const re=F(z[0],d),im=F(Math.abs(z[1]),d);return re+(z[1]<0?' − ':' + ')+im+' i'}
+/* in-place radix-2 FFT on Float64Arrays re, im (length 2^k); inv = true for the inverse (scaled) */
+function fft(re,im,inv){const n=re.length;for(let i=1,j=0;i<n;i++){let b=n>>1;for(;j&b;b>>=1)j^=b;j^=b;if(i<j){[re[i],re[j]]=[re[j],re[i]];[im[i],im[j]]=[im[j],im[i]]}}
+ for(let len=2;len<=n;len<<=1){const a=(inv?2:-2)*Math.PI/len,wr=Math.cos(a),wi=Math.sin(a);for(let i=0;i<n;i+=len){let ur=1,ui=0;for(let k=0;k<len/2;k++){const p=i+k,q=p+len/2,tr=re[q]*ur-im[q]*ui,ti=re[q]*ui+im[q]*ur;re[q]=re[p]-tr;im[q]=im[p]-ti;re[p]+=tr;im[p]+=ti;const t=ur*wr-ui*wi;ui=ur*wi+ui*wr;ur=t}}}
+ if(inv)for(let i=0;i<n;i++){re[i]/=n;im[i]/=n}}
+/* symmetric tridiagonal eigenproblem (diagonal d, off-diagonal e): lowest K eigenvalues by Sturm bisection, vectors by inverse iteration */
+function triEig(d,e,K){const n=d.length;let lo=Infinity,hi=-Infinity;for(let i=0;i<n;i++){const r=(i>0?Math.abs(e[i-1]):0)+(i<n-1?Math.abs(e[i]):0);lo=Math.min(lo,d[i]-r);hi=Math.max(hi,d[i]+r)}
+ const cnt=x=>{let c=0,q=d[0]-x;if(q<0)c++;for(let i=1;i<n;i++){q=d[i]-x-e[i-1]*e[i-1]/(q===0?1e-300:q);if(q<0)c++}return c};
+ const vals=[],vecs=[];for(let k=0;k<K;k++){let a=lo,b=hi;for(let it=0;it<100;it++){const m=(a+b)/2;if(cnt(m)>k)b=m;else a=m}vals.push((a+b)/2)}
+ vals.forEach(lam=>{const s=lam+1e-10*(Math.abs(lam)+1);let v=new Float64Array(n).fill(1);for(let it=0;it<3;it++){const cc=new Float64Array(n),dd=new Float64Array(n),x=new Float64Array(n);
+   let bb=d[0]-s;cc[0]=(n>1?e[0]:0)/bb;dd[0]=v[0]/bb;for(let i=1;i<n;i++){bb=d[i]-s-e[i-1]*cc[i-1];if(bb===0)bb=1e-300;cc[i]=i<n-1?e[i]/bb:0;dd[i]=(v[i]-e[i-1]*dd[i-1])/bb}
+   x[n-1]=dd[n-1];for(let i=n-2;i>=0;i--)x[i]=dd[i]-cc[i]*x[i+1];let nm=0;for(let i=0;i<n;i++)nm+=x[i]*x[i];nm=Math.sqrt(nm);for(let i=0;i<n;i++)v[i]=x[i]/nm}vecs.push(v)});return{vals,vecs}}
+/* full symmetric eigenproblem (small matrices), cyclic Jacobi; returns sorted values and column vectors */
+function jacobiEig(A0){const n=A0.length,A=A0.map(r=>r.slice()),V=A0.map((r,i)=>r.map((_,j)=>i===j?1:0));for(let sw=0;sw<60;sw++){let off=0;for(let p=0;p<n;p++)for(let q=p+1;q<n;q++)off+=A[p][q]*A[p][q];if(off<1e-22)break;
+ for(let p=0;p<n;p++)for(let q=p+1;q<n;q++){if(Math.abs(A[p][q])<1e-300)continue;const th=(A[q][q]-A[p][p])/(2*A[p][q]),t=Math.sign(th||1)/(Math.abs(th)+Math.sqrt(th*th+1)),c=1/Math.sqrt(t*t+1),s=t*c;
+  for(let k=0;k<n;k++){const akp=A[k][p],akq=A[k][q];A[k][p]=c*akp-s*akq;A[k][q]=s*akp+c*akq}for(let k=0;k<n;k++){const apk=A[p][k],aqk=A[q][k];A[p][k]=c*apk-s*aqk;A[q][k]=s*apk+c*aqk}
+  for(let k=0;k<n;k++){const vkp=V[k][p],vkq=V[k][q];V[k][p]=c*vkp-s*vkq;V[k][q]=s*vkp+c*vkq}}}
+ const idx=[...Array(n).keys()].sort((a,b)=>A[a][a]-A[b][b]);return{vals:idx.map(i=>A[i][i]),vecs:idx.map(i=>V.map(r=>r[i]))}}
+
+/* Reactor Physics · Chapter 10 · The nonsteady and heterogeneous nuclear reactor */
+const BL=[[0.000215,0.0124],[0.001424,0.0305],[0.001274,0.111],[0.002568,0.301],[0.000748,1.14],[0.000273,3.01]],BETA=BL.reduce((s,b)=>s+b[0],0);
+/* ---------- 1. Point kinetics with one delayed group ---------- */
+(function(){
+const P1=Plot('c1a',{ylog:true,xlab:'time after the reactivity step  t  (s)',ylab:'n(t) / n₀',title:'Exact solution of the one-group point-kinetics equations'});
+const P2=Plot('c1b',{xlab:'time  t  (s)',ylab:'n(t) / n₀',title:'The first 0.2 s: prompt jump to β/(β − ρ)'});
+const b=0.0065,lam=0.08;
+function draw(){const C=Cs(),rd=+$('i1r').value,L=Math.pow(10,+$('i1L').value),r=rd*b;setv('o1r',F(rd,3)+' $  ('+F(r*1e5,4)+' pcm)');setv('o1L',F(L,3)+' s');
+ const B1=lam+(b-r)/L,s1=(-B1+Math.sqrt(B1*B1+4*lam*r/L))/2,s2=(-B1-Math.sqrt(B1*B1+4*lam*r/L))/2,A1=(r/L-s2)/(s1-s2),A2=1-A1,n=t=>A1*Math.exp(s1*t)+A2*Math.exp(s2*t);
+ const pj=t=>b/(b-r)*Math.exp(lam*r*t/(b-r)),tm=rd>=1?Math.min(10,20/s1):60,ts=lin(0,tm,400);
+ const ny=ts.map(n);P1.axes(0,tm,Math.min(0.1,Math.min(...ny)*0.8),Math.max(10,Math.max(...ny)*1.5)).line(ts,ny,C.a,3);if(rd<1)P1.line(ts,ts.map(pj),C.r,2,[6,5]);P1.legend([['exact (two exponentials)',C.a]].concat(rd<1?[['prompt-jump approximation',C.r,[6,5]]]:[]),'left');
+ const t2=lin(0,0.2,300),n2=t2.map(n);P2.axes(0,0.2,Math.min(...n2)*0.95,Math.max(...n2)*1.05).line(t2,n2,C.a,3);if(rd<1)P2.hline(b/(b-r),C.r,[6,5]);
+ setv('r1a','s₁ = '+F(s1,5)+' s⁻¹,  s₂ = '+F(s2,5)+' s⁻¹');setv('r1b',F(1/s1,5)+' s');setv('r1c',rd<1?F(b/(b-r),5):'prompt critical: no plateau');setv('r1d',rd<1?F((b-r)/(lam*r),5)+' s':'≈ Λ/(ρ − β) = '+F(L/(r-b),4)+' s');
+ setv('py1',`import numpy as np
+from scipy.integrate import solve_ivp
+
+beta, lam, Lam, rho = 0.0065, 0.08, ${L.toExponential(3)}, ${F(r,5)}
+def rhs(t, y):
+    n, c = y
+    return [(rho - beta)/Lam*n + lam*c, beta/Lam*n - lam*c]
+y0 = [1.0, beta/(lam*Lam)]                         # equilibrium precursors
+sol = solve_ivp(rhs, [0, ${F(tm,4)}], y0, method="Radau", rtol=1e-8, dense_output=True)
+B = lam + (beta - rho)/Lam
+s1 = (-B + np.sqrt(B**2 + 4*lam*rho/Lam))/2
+print("n(end) =", sol.y[0, -1], "  stable period =", 1/s1, "s")`);
+ window.CHECK1={s1,s2,T:1/s1,n1:n(1),jump:b/(b-r)}}
+bind(['i1r','i1L'],draw);LABS.t1=draw;})();
+
+/* ---------- 2. The inhour equation (six delayed groups) ---------- */
+(function(){
+const P1=Plot('c2a',{xlog:true,xlab:'stable reactor period  T  (s)',ylab:'reactivity  ρ  (dollars)',title:'Inhour equation  ρ = ωΛ + Σ β_i ω/(ω + λ_i),  ω = 1/T'});
+const P2=Plot('c2b',{xlab:'root ω  (s⁻¹)',ylab:'right-hand side  (dollars)',title:'Seven roots for one ρ: the largest one gives the stable period'});
+const rhs=(w,L)=>(w*L+BL.reduce((s,b)=>s+b[0]*w/(w+b[1]),0))/BETA;
+function draw(){const C=Cs(),rd=+$('i2r').value,L=Math.pow(10,+$('i2L').value);setv('o2r',F(rd,3)+' $');setv('o2L',F(L,3)+' s');
+ const Ts=logsp(0.01,1e4,300),cols=[C.m,C.t,C.p];P1.axes(0.01,1e4,0,1.6);[1e-6,1e-5,1e-3].forEach((LL,i)=>P1.line(Ts,Ts.map(T=>rhs(1/T,LL)),cols[i],2,[6,5]));P1.line(Ts,Ts.map(T=>rhs(1/T,L)),C.a,3.5).hline(rd,C.r,[3,4]);
+ const w=bisect(x=>rhs(x,L)-rd,1e-8,1e5,200),T=1/w;P1.dots([T],[rd],C.r,8).legend([['Λ = 10⁻⁶ s',C.m,[6,5]],['Λ = 10⁻⁵ s',C.t,[6,5]],['Λ = 10⁻³ s',C.p,[6,5]],['this Λ',C.a]],'right');
+ const xs=lin(-4,1,2000);P2.axes(-4,1,-3,3).hline(0,C.m,[],1).hline(rd,C.r,[6,5]);let seg=[];const flush=()=>{if(seg.length>1)P2.line(seg.map(p=>p[0]),seg.map(p=>p[1]),C.a,2.5);seg=[]};let px=null;xs.forEach(x=>{const y=rhs(x,L);if(px!==null&&BL.some(b=>-b[1]>px&&-b[1]<=x))flush();seg.push([x,Math.max(-50,Math.min(50,y))]);px=x});flush();BL.forEach(b=>P2.vline(-b[1],C.m,[2,4],1));
+ const tc=0.6931*T;setv('r2a',F(T,5)+' s  (ω = '+F(w,5)+' s⁻¹)');setv('r2b',F(tc,5)+' s');setv('r2c',F(BETA,4)+'  (Σβ_i)');const tau=BL.reduce((s,b)=>s+b[0]/b[1],0)/BETA;setv('r2d','Σ(β_i/λ_i)/β = '+F(tau,4)+' s  ⇒  small-ρ estimate T ≈ '+F(tau/rd,4)+' s');
+ setv('py2',`import numpy as np
+from scipy.optimize import brentq
+
+beta = np.array([0.000215, 0.001424, 0.001274, 0.002568, 0.000748, 0.000273])
+lam  = np.array([0.0124, 0.0305, 0.111, 0.301, 1.14, 3.01])
+Lam, rho = ${L.toExponential(3)}, ${rd}*beta.sum()
+f = lambda w: w*Lam + np.sum(beta*w/(w + lam)) - rho
+w = brentq(f, 1e-8, 1e5)
+print("stable period T =", 1/w, "s")`);
+ window.CHECK2={T,w}}
+bind(['i2r','i2L'],draw);LABS.t2=draw;})();
+
+/* ---------- 3. The heterogeneous reactor: lumping the fuel ---------- */
+(function(){
+const P1=Plot('c3a',{xlab:'fuel rod radius  a  (cm)',ylab:'resonance escape probability  p',title:'Natural uranium metal rods in graphite:  p = exp[−N_F V_F I / (ξΣ_s V_M)]'});
+const P2=Plot('c3b',{xlab:'fuel rod radius  a  (cm)',ylab:'effective resonance integral  I  (b)',title:'Hellstrand correlation  I = 2.95 + 25.8√(S/M)  (U metal, cold)'});
+const rho=19.0,NF=19.0*0.602214/238.03,xi=0.158,Ss=0.385;
+function draw(){const C=Cs(),a=+$('i3a').value,r=+$('i3r').value;setv('o3a',F(a,3)+' cm');setv('o3r',r);
+ const Ih=aa=>2.95+25.8*Math.sqrt(2/(rho*aa)),ph=(aa,rr)=>Math.exp(-NF*Ih(aa)/(xi*Ss*rr)),Ihom=rr=>3.9*Math.pow(Ss*rr/NF,0.415),phom=rr=>Math.exp(-NF*Ihom(rr)/(xi*Ss*rr)),as=lin(0.2,5,200),cols=[C.m,C.t,C.p];
+ P1.axes(0,5,0,1);[20,50,100].forEach((rr,i)=>P1.line(as,as.map(x=>ph(x,rr)),cols[i],2,[6,5]));P1.line(as,as.map(x=>ph(x,r)),C.a,3.5).hline(phom(r),C.r,[3,4],2.5).dots([a],[ph(a,r)],C.r,8).legend([['V_M/V_F = 20',C.m,[6,5]],['V_M/V_F = 50',C.t,[6,5]],['V_M/V_F = 100',C.p,[6,5]],['this lattice',C.a],['same atoms mixed homogeneously',C.r,[3,4]]],'right');
+ P2.axes(0,5,0,Math.max(Ihom(r)*1.15,30)).line(as,as.map(Ih),C.a,3).hline(Ihom(r),C.r,[3,4]).dots([a],[Ih(a)],C.r,8).legend([['lumped (Hellstrand)',C.a],['homogeneous 3.9(Σ_s/N)^{0.415}',C.r,[3,4]]],'right');
+ setv('r3a',F(2/(rho*a),4)+' cm²/g');setv('r3b',F(Ih(a),4)+' b (lumped),  '+F(Ihom(r),4)+' b (homogeneous)');setv('r3c',F(ph(a,r),4)+' (lumped),  '+F(phom(r),4)+' (homogeneous)');setv('r3d','self-shielding: the rod interior sees few resonance neutrons');
+ setv('py3',`import numpy as np
+
+rho, NF = 19.0, 19.0*0.602214/238.03       # g/cm^3, 1e24 atoms/cm^3 (U metal)
+xi, Ss = 0.158, 0.385                       # graphite
+a, r = ${a}, ${r}                           # rod radius (cm), V_M/V_F
+I_het = 2.95 + 25.8*np.sqrt(2/(rho*a))      # Hellstrand, b
+I_hom = 3.9*(Ss*r/NF)**0.415                 # homogeneous mixture, b
+p = lambda I: np.exp(-NF*I/(xi*Ss*r))
+print("p lumped =", p(I_het), "  p homogeneous =", p(I_hom))`);
+ window.CHECK3={Ih:Ih(a),Ihom:Ihom(r),ph:ph(a,r),phom:phom(r)}}
+bind(['i3a','i3r'],draw);LABS.t3=draw;})();
+
+initTabs();
+})();
+</script><script>(function(){document.documentElement.classList.add("vl-solo");function s(){try{parent.postMessage({__vlh:Math.ceil(document.body.getBoundingClientRect().height+24),id:"f2"},"*")}catch(e){}}addEventListener("load",s);addEventListener("click",function(){setTimeout(s,50);setTimeout(s,400)},true);if(window.ResizeObserver)new ResizeObserver(s).observe(document.body||document.documentElement);setInterval(s,1200);s();})()</script><script src="/assets/report.js" defer></script>
+</body></html>
