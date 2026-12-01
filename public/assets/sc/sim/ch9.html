@@ -79,7 +79,7 @@ const Cs=()=>({ink:css('--ink'),a:css('--a'),t:css('--t'),r:css('--r'),p:css('--
 const K={kB:1.380649e-23,h:6.62607015e-34,c:299792458,e:1.602176634e-19,u:1.66053906660e-27,me:9.1093837015e-31,muB:9.2740100783e-24,mu0:1.25663706212e-6,NA:6.02214076e23,R:8.314462618};K.hb=K.h/2/Math.PI;
 const Z32=2.6123753486854883,Z52=1.3414872572509171,Z12=-1.4603545088095868,Zm12=-0.20788622497735457,Zm32=-0.025485201889833036,Zm52=0.008516928777551,Z3=1.2020569031595942;
 function niceStep(r){const p=Math.pow(10,Math.floor(Math.log10(r)));const f=r/p;return (f<1.5?1:f<3?2:f<7?5:10)*p}
-function tk(v){const a=Math.abs(v);if(v===0)return'0';if(a>=1e4||a<1e-3)return v.toExponential(0);return String(+v.toPrecision(4))}
+function tk(v){const a=Math.abs(v);if(v===0)return'0';if(a>=1e4||a<1e-3){const e=Math.floor(Math.log10(a)+1e-9),m=+(v/Math.pow(10,e)).toPrecision(3);return m+'e'+e}return String(+v.toPrecision(4))}
 /* number for read-outs: plain, or a×10^n (typo.js draws the exponent) */
 function F(v,d){d=d||3;if(v===undefined||v===null||isNaN(v))return'—';if(!isFinite(v))return'∞';const a=Math.abs(v);if(v===0)return'0';if(a>=1e5||a<1e-3){const e=Math.floor(Math.log10(a));let m=v/Math.pow(10,e);m=+m.toPrecision(d);return(m===1?'':m===-1?'−':String(m).replace('-','−')+'×')+'10^'+e}return String(+v.toPrecision(d)).replace('-','−')}
 function Plot(id,o){const cv=$(id),c=cv.getContext('2d'),W=cv.width,H=cv.height,L=o.left||96,R=24,T=44,B=66;const P={c,W,H,o,L,R,T,B};
@@ -190,13 +190,13 @@ phis = ${sym==='d'?'(np.arange(24) + 0.5)*np.pi/48     # d-wave: Delta(phi) = D 
 def gaps(phi): return D*np.cos(2*phi) if ${sym==='d'?'True':'False'} else D
 # Knight shift (Yosida function)
 xi = np.linspace(0, 40*t, 4001)
-Y = np.mean([np.trapz(1/np.cosh(np.hypot(xi, gaps(p))/(2*t))**2, xi)/(2*t) for p in phis])
+Y = np.mean([np.trapezoid(1/np.cosh(np.hypot(xi, gaps(p))/(2*t))**2, xi)/(2*t) for p in phis])
 # relaxation rate with coherence factor (N^2 + M^2)
 E = np.linspace(1e-6, 40*t, 30001) + 1j*G
 N = np.mean([np.real(E/np.sqrt(E**2 - gaps(p)**2)) for p in phis], axis=0)
 M = np.mean([np.real(gaps(p)/np.sqrt(E**2 - gaps(p)**2)) for p in phis], axis=0)
 f = 1/(np.exp(E.real/t) + 1)
-print("Ks/Kn =", Y, "  T1n/T1s =", 2/t*np.trapz((N**2 + M**2)*f*(1 - f), E.real))`);
+print("Ks/Kn =", Y, "  T1n/T1s =", 2/t*np.trapezoid((N**2 + M**2)*f*(1 - f), E.real))`);
  window.CHECK1={Y:Y(t,sym),pk}}
 bind(['s1','i1G','i1t'],draw);LABS.t1=draw;})();
 
@@ -225,7 +225,7 @@ E = np.arange(-6, 6, 0.002)
 T_E = np.array([1 + a - b for a, b in map(AB, E)])
 def G(V):                          # normalized conductance G/G_N
     w = 1/(4*kT*np.cosh((E - V)/(2*kT))**2)
-    return np.trapz(T_E*w, E)/np.trapz(w, E)*(1 + Z**2)
+    return np.trapezoid(T_E*w, E)/np.trapezoid(w, E)*(1 + Z**2)
 print([round(G(v), 3) for v in (0, 0.5, 1, 2)])`);
  window.CHECK2={G0:G(0,Z,t)}}
 bind(['i2Z','i2t'],draw);LABS.t2=draw;})();

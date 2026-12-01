@@ -79,7 +79,7 @@ const Cs=()=>({ink:css('--ink'),a:css('--a'),t:css('--t'),r:css('--r'),p:css('--
 const K={kB:1.380649e-23,h:6.62607015e-34,c:299792458,e:1.602176634e-19,u:1.66053906660e-27,me:9.1093837015e-31,muB:9.2740100783e-24,mu0:1.25663706212e-6,NA:6.02214076e23,R:8.314462618};K.hb=K.h/2/Math.PI;
 const Z32=2.6123753486854883,Z52=1.3414872572509171,Z12=-1.4603545088095868,Zm12=-0.20788622497735457,Zm32=-0.025485201889833036,Zm52=0.008516928777551,Z3=1.2020569031595942;
 function niceStep(r){const p=Math.pow(10,Math.floor(Math.log10(r)));const f=r/p;return (f<1.5?1:f<3?2:f<7?5:10)*p}
-function tk(v){const a=Math.abs(v);if(v===0)return'0';if(a>=1e4||a<1e-3)return v.toExponential(0);return String(+v.toPrecision(4))}
+function tk(v){const a=Math.abs(v);if(v===0)return'0';if(a>=1e4||a<1e-3){const e=Math.floor(Math.log10(a)+1e-9),m=+(v/Math.pow(10,e)).toPrecision(3);return m+'e'+e}return String(+v.toPrecision(4))}
 /* number for read-outs: plain, or a×10^n (typo.js draws the exponent) */
 function F(v,d){d=d||3;if(v===undefined||v===null||isNaN(v))return'—';if(!isFinite(v))return'∞';const a=Math.abs(v);if(v===0)return'0';if(a>=1e5||a<1e-3){const e=Math.floor(Math.log10(a));let m=v/Math.pow(10,e);m=+m.toPrecision(d);return(m===1?'':m===-1?'−':String(m).replace('-','−')+'×')+'10^'+e}return String(+v.toPrecision(d)).replace('-','−')}
 function Plot(id,o){const cv=$(id),c=cv.getContext('2d'),W=cv.width,H=cv.height,L=o.left||96,R=24,T=44,B=66;const P={c,W,H,o,L,R,T,B};
@@ -175,7 +175,7 @@ function draw(){const C=Cs(),e0=+$('i1e').value,ei=+$('i1i').value,g=+$('i1g').v
  const wL=Math.sqrt(E0/ei),R=E.map(e=>{const n=Math.sqrt((Math.hypot(e[0],e[1])+e[0])/2),k=Math.sqrt((Math.hypot(e[0],e[1])-e[0])/2);return((n-1)**2+k*k)/((n+1)**2+k*k)});
  P2.axes(0,2.5,0,1.05).fill([1,wL],[1.05,1.05],0,C.fa).line(ws,R,C.a,3).vline(1,C.m,[3,4]).vline(wL,C.r,[3,4]).legend([['R(ω)',C.a],['ω_T',C.m,[3,4]],['ω_L = ω_T √(ε(0)/ε(∞))',C.r,[3,4]]],'right');
  const err=Math.max(...kk.map(p=>Math.abs(p[1]-eps(p[0],E0,ei,g)[0])));
- setv('r1a',F(wL,5)+' ω_T');setv('r1b',F(Math.max(...R),4));setv('r1c',F(err,2));setv('r1d',F((Math.pow(Math.sqrt(ei)-1,2))/Math.pow(Math.sqrt(ei)+1,2),3)+'  /  '+F(Math.pow(Math.sqrt(E0)-1,2)/Math.pow(Math.sqrt(E0)+1,2),3));
+ setv('r1a',F(wL,5)+' ω_T');setv('r1b',F(Math.max(...R),4));setv('r1c',F(err,2));setv('r1d',F(Math.pow(Math.sqrt(E0)-1,2)/Math.pow(Math.sqrt(E0)+1,2),3)+'  /  '+F((Math.pow(Math.sqrt(ei)-1,2))/Math.pow(Math.sqrt(ei)+1,2),3));
  setv('py1',`import numpy as np
 
 e0, einf, g = ${E0}, ${ei}, ${g}          # eps(0), eps(inf), damping / omega_T
@@ -191,7 +191,7 @@ wL = np.sqrt(e0/einf)                      # Lyddane-Sachs-Teller
 x = np.linspace(1e-4, 60, 200001); e2 = eps(x).imag
 def kk(w0):
     f = (x*e2 - w0*eps(w0).imag)/(x**2 - w0**2)
-    return einf + 2/np.pi*(np.trapz(f, x) + w0*eps(w0).imag*np.log(abs((60 - w0)/(60 + w0)))/(2*w0))
+    return einf + 2/np.pi*(np.trapezoid(f, x) + w0*eps(w0).imag*np.log(abs((60 - w0)/(60 + w0)))/(2*w0))
 print(wL, R.max(), kk(0.5), eps(0.5).real)`);
  window.CHECK1={err,wL}}
 bind(['i1e','i1i','i1g'],draw);LABS.t1=draw;})();
@@ -208,7 +208,7 @@ function draw(){const C=Cs(),type=$('s2').value,Eg=+$('i2g').value,T=+$('i2T').v
  /* linear fit on the upper part of the curve */const sel=Es.map((E,i)=>[E,tau[i]]).filter(p=>type==='d'?p[0]>Eg+0.05&&p[0]<Eg+0.3:p[0]>Eg+Ep+0.05&&p[0]<Eg+0.35);
  const n=sel.length,sx=sel.reduce((s,p)=>s+p[0],0),sy=sel.reduce((s,p)=>s+p[1],0),sxx=sel.reduce((s,p)=>s+p[0]*p[0],0),sxy=sel.reduce((s,p)=>s+p[0]*p[1],0),b=(n*sxy-sx*sy)/(n*sxx-sx*sx),a=(sy-b*sx)/n,x0=-a/b;
  P2.axes(Eg-0.15,Eg+0.4,0,Math.max(...tau)*1.1).line(Es,tau,C.a,3).line([x0,Eg+0.4],[0,a+b*(Eg+0.4)],C.r,2,[8,5]).dots([x0],[0],C.r,7).legend([[type==='d'?'(αħω)²':'(αħω)^{1/2}',C.a],['straight-line fit',C.r,[8,5]]],'left');
- setv('r2a',F(x0,5)+' eV');setv('r2b',type==='d'?F(Eg,5)+' eV (E_g)':F(Eg+Ep,5)+' eV (E_g + ħΩ, emission branch)');setv('r2c',type==='d'?'direct: α rises steeply (~10⁴ cm⁻¹)':'indirect: phonon needed, α weak (~10² cm⁻¹)');setv('r2d',type==='i'?'phonon occupation n = '+F(1/(Math.exp(Ep/(kB*T))-1),3):'—');
+ setv('r2a',F(x0,5)+' eV');setv('r2b',type==='d'?F(Eg,5)+' eV (E_g)':F(Eg+Ep,5)+' eV (E_g + ħΩ); at high T the single-line fit lies lower because both phonon branches contribute');setv('r2c',type==='d'?'direct: α rises steeply (~10⁴ cm⁻¹)':'indirect: phonon needed, α weak (~10² cm⁻¹)');setv('r2d',type==='i'?'phonon occupation n = '+F(1/(Math.exp(Ep/(kB*T))-1),3):'—');
  setv('py2',`import numpy as np
 
 Eg, T, Ep, kB = ${Eg}, ${T}, 0.058, 8.617333e-5     # eV, K, phonon energy

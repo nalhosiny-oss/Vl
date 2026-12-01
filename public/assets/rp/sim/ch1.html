@@ -79,7 +79,7 @@ const Cs=()=>({ink:css('--ink'),a:css('--a'),t:css('--t'),r:css('--r'),p:css('--
 const K={kB:1.380649e-23,h:6.62607015e-34,c:299792458,e:1.602176634e-19,u:1.66053906660e-27,me:9.1093837015e-31,muB:9.2740100783e-24,mu0:1.25663706212e-6,NA:6.02214076e23,R:8.314462618};K.hb=K.h/2/Math.PI;
 const Z32=2.6123753486854883,Z52=1.3414872572509171,Z12=-1.4603545088095868,Zm12=-0.20788622497735457,Zm32=-0.025485201889833036,Zm52=0.008516928777551,Z3=1.2020569031595942;
 function niceStep(r){const p=Math.pow(10,Math.floor(Math.log10(r)));const f=r/p;return (f<1.5?1:f<3?2:f<7?5:10)*p}
-function tk(v){const a=Math.abs(v);if(v===0)return'0';if(a>=1e4||a<1e-3)return v.toExponential(0);return String(+v.toPrecision(4))}
+function tk(v){const a=Math.abs(v);if(v===0)return'0';if(a>=1e4||a<1e-3){const e=Math.floor(Math.log10(a)+1e-9),m=+(v/Math.pow(10,e)).toPrecision(3);return m+'e'+e}return String(+v.toPrecision(4))}
 /* number for read-outs: plain, or a×10^n (typo.js draws the exponent) */
 function F(v,d){d=d||3;if(v===undefined||v===null||isNaN(v))return'—';if(!isFinite(v))return'∞';const a=Math.abs(v);if(v===0)return'0';if(a>=1e5||a<1e-3){const e=Math.floor(Math.log10(a));let m=v/Math.pow(10,e);m=+m.toPrecision(d);return(m===1?'':m===-1?'−':String(m).replace('-','−')+'×')+'10^'+e}return String(+v.toPrecision(d)).replace('-','−')}
 function Plot(id,o){const cv=$(id),c=cv.getContext('2d'),W=cv.width,H=cv.height,L=o.left||96,R=24,T=44,B=66;const P={c,W,H,o,L,R,T,B};
@@ -172,13 +172,13 @@ const muLin=(k,E)=>muRho(k,E)*MUT[k].r;
 /* ---------- 1. Radioactive decay chains and equilibrium ---------- */
 (function(){
 const P1=Plot('c1a',{ylog:true,xlab:'time  (units of the daughter half-life)',ylab:'activity  (relative)',title:'Parent → daughter: Bateman solution (daughter initially absent)'});
-const P2=Plot('c1b',{xlab:'time  (units of the daughter half-life)',ylab:'A_daughter / A_parent',title:'Activity ratio: secular, transient or no equilibrium'});
-const PAIR={mo:{T1:65.94,T2:6.007,u:'h',lab:'⁹⁹Mo → ⁹⁹ᵐTc (generator)'},sr:{T1:28.79*365.25*24,T2:64.0,u:'h',lab:'⁹⁰Sr → ⁹⁰Y'},cu:{T1:0,T2:0,u:'',lab:'custom ratio'}};
+const P2=Plot('c1b',{xlab:'time  (units of the daughter half-life)',ylab:'daughter activity / parent activity',title:'Activity ratio: secular, transient or no equilibrium'});
+const PAIR={mo:{T1:65.94,T2:6.007,u:'h',lab:'⁹⁹Mo → ⁹⁹ᵐTc (generator, 87.6 % branch)',br:0.876},sr:{T1:28.79*365.25*24,T2:64.0,u:'h',lab:'⁹⁰Sr → ⁹⁰Y',br:1},cu:{T1:0,T2:0,u:'',lab:'custom ratio',br:1}};
 function draw(){const C=Cs(),key=$('s1').value,rr=+$('i1r').value;setv('o1r',F(rr,3));
  const P=PAIR[key],r=key==='cu'?rr:P.T1/P.T2,l2=Math.LN2,l1=l2/r,ts=lin(0,15,500);
- const A1=t=>Math.exp(-l1*t),A2=t=>Math.abs(l2-l1)<1e-12?l2*t*Math.exp(-l2*t):l2/(l2-l1)*(Math.exp(-l1*t)-Math.exp(-l2*t));
+ const A1=t=>Math.exp(-l1*t),A2=t=>P.br*(Math.abs(l2-l1)<1e-12?l2*t*Math.exp(-l2*t):l2/(l2-l1)*(Math.exp(-l1*t)-Math.exp(-l2*t)));
  P1.axes(0,15,1e-3,2).line(ts,ts.map(A1),C.a,3).line(ts,ts.map(A2),C.t,3).legend([['parent',C.a],['daughter',C.t]],'right');
- const rat=ts.map(t=>t>0?A2(t)/A1(t):0),eq=r>1?l2/(l2-l1):NaN;P2.axes(0,15,0,Math.min(Math.max(...rat.filter(isFinite))*1.1,5)).line(ts,rat,C.a,3);if(isFinite(eq))P2.hline(eq,C.r,[6,5]);
+ const rat=ts.map(t=>t>0?A2(t)/A1(t):0),eq=r>1?P.br*l2/(l2-l1):NaN;P2.axes(0,15,0,Math.min(Math.max(...rat.filter(isFinite))*1.1,5)).line(ts,rat,C.a,3);if(isFinite(eq))P2.hline(eq,C.r,[6,5]);
  const tm=Math.abs(l2-l1)<1e-12?1/l2:Math.log(l2/l1)/(l2-l1);P1.vline(tm,C.m,[3,4]);
  setv('r1a',F(r,4)+(key!=='cu'?'  ('+P.lab+')':''));setv('r1b',r>100?'secular equilibrium (A_d → A_p)':r>1?'transient equilibrium (A_d/A_p → '+F(eq,4)+')':'no equilibrium (daughter outlives the parent)');setv('r1c',F(tm,4)+' daughter half-lives'+(key==='mo'?' = '+F(tm*P.T2,4)+' h':''));setv('r1d',isFinite(eq)?F(eq,5):'—');
  setv('py1',`import numpy as np
@@ -187,9 +187,10 @@ T1, T2 = ${key==='cu'?rr+', 1.0':P.T1+', '+P.T2}            # half-lives (same u
 l1, l2 = np.log(2)/T1, np.log(2)/T2
 t = np.linspace(0, 15*T2, 500)
 A1 = np.exp(-l1*t)                                     # parent activity (A1(0) = 1)
-A2 = l2/(l2 - l1)*(np.exp(-l1*t) - np.exp(-l2*t))      # Bateman, daughter
+br = ${P.br}                                           # branching fraction to the daughter
+A2 = br*l2/(l2 - l1)*(np.exp(-l1*t) - np.exp(-l2*t))   # Bateman, daughter
 t_max = np.log(l2/l1)/(l2 - l1)                        # daughter activity maximum
-print("t_max =", t_max, "  equilibrium ratio =", l2/(l2 - l1) if l1 < l2 else None)`);
+print("t_max =", t_max, "  equilibrium ratio =", br*l2/(l2 - l1) if l1 < l2 else None)`);
  window.CHECK1={tm,eq,peak:A2(tm)/A1(tm)}}
 bind(['s1','i1r'],draw);LABS.t1=draw;})();
 

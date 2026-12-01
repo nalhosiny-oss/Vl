@@ -79,7 +79,7 @@ const Cs=()=>({ink:css('--ink'),a:css('--a'),t:css('--t'),r:css('--r'),p:css('--
 const K={kB:1.380649e-23,h:6.62607015e-34,c:299792458,e:1.602176634e-19,u:1.66053906660e-27,me:9.1093837015e-31,muB:9.2740100783e-24,mu0:1.25663706212e-6,NA:6.02214076e23,R:8.314462618};K.hb=K.h/2/Math.PI;
 const Z32=2.6123753486854883,Z52=1.3414872572509171,Z12=-1.4603545088095868,Zm12=-0.20788622497735457,Zm32=-0.025485201889833036,Zm52=0.008516928777551,Z3=1.2020569031595942;
 function niceStep(r){const p=Math.pow(10,Math.floor(Math.log10(r)));const f=r/p;return (f<1.5?1:f<3?2:f<7?5:10)*p}
-function tk(v){const a=Math.abs(v);if(v===0)return'0';if(a>=1e4||a<1e-3)return v.toExponential(0);return String(+v.toPrecision(4))}
+function tk(v){const a=Math.abs(v);if(v===0)return'0';if(a>=1e4||a<1e-3){const e=Math.floor(Math.log10(a)+1e-9),m=+(v/Math.pow(10,e)).toPrecision(3);return m+'e'+e}return String(+v.toPrecision(4))}
 /* number for read-outs: plain, or a×10^n (typo.js draws the exponent) */
 function F(v,d){d=d||3;if(v===undefined||v===null||isNaN(v))return'—';if(!isFinite(v))return'∞';const a=Math.abs(v);if(v===0)return'0';if(a>=1e5||a<1e-3){const e=Math.floor(Math.log10(a));let m=v/Math.pow(10,e);m=+m.toPrecision(d);return(m===1?'':m===-1?'−':String(m).replace('-','−')+'×')+'10^'+e}return String(+v.toPrecision(d)).replace('-','−')}
 function Plot(id,o){const cv=$(id),c=cv.getContext('2d'),W=cv.width,H=cv.height,L=o.left||96,R=24,T=44,B=66;const P={c,W,H,o,L,R,T,B};
@@ -163,7 +163,7 @@ function jacobiEig(A0){const n=A0.length,A=A0.map(r=>r.slice()),V=A0.map((r,i)=>
 /* ---------- 1. The cuprate phase diagram ---------- */
 (function(){
 const P1=Plot('c1a',{xlab:'hole doping  p  (holes per CuO₂ unit)',ylab:'temperature  (K)',title:'Generic (schematic) phase diagram of hole-doped cuprates'});
-const P2=Plot('c1b',{xlab:'hole doping  p',ylab:'T_c / T_c,max',title:'Universal dome: T_c/T_c,max = 1 − 82.6 (p − 0.16)²'});
+const P2=Plot('c1b',{xlab:'hole doping  p',ylab:'T_c / T_{c,max}',title:'Universal dome: T_c/T_{c,max} = 1 − 82.6 (p − 0.16)²'});
 const MAT={y:{Tm:93,lab:'YBa₂Cu₃O₇₋δ'},l:{Tm:38,lab:'La₂₋ₓSrₓCuO₄'},b:{Tm:95,lab:'Bi₂Sr₂CaCu₂O₈'},h:{Tm:135,lab:'HgBa₂Ca₂Cu₃O₈'}};
 const dome=p=>Math.max(0,1-82.6*Math.pow(p-0.16,2)),TN=p=>p<0.03?320*(1-Math.pow(p/0.03,2)):0,Tst=p=>p<0.19?420*(0.19-p)/0.14:NaN;
 function draw(){const C=Cs(),key=$('s1').value,p=+$('i1p').value,M=MAT[key];setv('o1p',F(p,3));
@@ -188,11 +188,11 @@ bind(['s1','i1p'],draw);LABS.t1=draw;})();
 const P1=Plot('c2a',{xlog:true,ylog:true,xlab:'upper critical field  μ₀H_c2  (T)',ylab:'coherence length  ξ  (nm)',title:'ξ = √(Φ₀ / 2π μ₀H_c2): high-T_c materials have very short ξ'});
 const P2=Plot('c2b',{xlab:'material',ylab:'κ = λ/ξ  (log scale)',ylog:true,title:'GL parameter: conventional against high-T_c (typical values)'});
 const Phi0=2.067833848e-15;
-const DAT=[['Al',1.2,0.0105,50,'conv'],['Nb',9.2,0.4,40,'conv'],['Nb₃Sn',18,30,80,'conv'],['MgB₂ (H∥c)',39,3.5,100,'mg'],['Ba(Fe,Co)₂As₂',23,50,200,'fe'],['YBa₂Cu₃O₇ (H∥c)',93,120,150,'cu'],['Bi-2212 (H∥c)',90,100,250,'cu']];
+/* Al is type I: no Hc2; its κ uses literature ξ₀ ≈ 1600 nm and λ_L ≈ 16 nm */const DAT=[['Al (type I)',1.2,null,16,'conv',1600],['Nb',9.2,0.4,40,'conv'],['Nb₃Sn',18,30,80,'conv'],['MgB₂ (H∥c)',39,3.5,100,'mg'],['Ba(Fe,Co)₂As₂',23,50,200,'fe'],['YBa₂Cu₃O₇ (H∥c)',93,120,150,'cu'],['Bi-2212 (H∥c)',90,100,250,'cu']];
 function draw(){const C=Cs(),H=+$('i2H').value,lam=+$('i2l').value;setv('o2H',F(H,3)+' T');setv('o2l',F(lam,3)+' nm');
  const xi=h=>Math.sqrt(Phi0/(2*Math.PI*h))*1e9,hs=logsp(0.005,300,200),col={conv:C.m,mg:C.t,fe:C.p,cu:C.r};
- P1.axes(0.005,300,0.5,500).line(hs,hs.map(xi),C.a,2.5);DAT.forEach(d=>{P1.dots([d[2]],[xi(d[2])],col[d[4]],7).text(d[0],d[2]*1.15,xi(d[2])*1.15,C.ink)});P1.dots([H],[xi(H)],C.ink,9);
- P2.axes(0.4,DAT.length+0.6,0.5,500);DAT.forEach((d,i)=>{const k=d[3]/xi(d[2]);P2.bars([i+1],[k],0.6,col[d[4]],0.5).text(d[0].split(' ')[0],i+1,0.7,C.ink,'center')});P2.hline(1/Math.SQRT2,C.m,[4,4]);
+ P1.axes(0.005,300,0.5,500).line(hs,hs.map(xi),C.a,2.5);DAT.forEach(d=>{if(d[2]===null)return;P1.dots([d[2]],[xi(d[2])],col[d[4]],7).text(d[0],d[2]*1.15,xi(d[2])*1.15,C.ink)});P1.dots([H],[xi(H)],C.ink,9);
+ P2.axes(0.4,DAT.length+0.6,0.005,500);DAT.forEach((d,i)=>{const k=d[3]/(d[2]===null?d[5]:xi(d[2]));P2.bars([i+1],[k],0.6,col[d[4]],0.005).text(d[0].split(' ')[0],i+1,0.008,C.ink,'center')});P2.hline(1/Math.SQRT2,C.m,[4,4]);
  const k=lam/xi(H);setv('r2a',F(xi(H),4)+' nm');setv('r2b',F(k,4)+'  →  '+(k>1/Math.SQRT2?'type II':'type I'));setv('r2c',F(H/(Math.SQRT2*k),4)+' T  (μ₀H_c = μ₀H_c2/√2κ)');setv('r2d','ξ ~ unit-cell size in cuprates: strong fluctuations, sensitive to defects and grain boundaries');
  setv('py2',`import numpy as np
 

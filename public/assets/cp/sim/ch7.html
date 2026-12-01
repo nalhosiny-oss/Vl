@@ -79,7 +79,7 @@ const Cs=()=>({ink:css('--ink'),a:css('--a'),t:css('--t'),r:css('--r'),p:css('--
 const K={kB:1.380649e-23,h:6.62607015e-34,c:299792458,e:1.602176634e-19,u:1.66053906660e-27,me:9.1093837015e-31,muB:9.2740100783e-24,mu0:1.25663706212e-6,NA:6.02214076e23,R:8.314462618};K.hb=K.h/2/Math.PI;
 const Z32=2.6123753486854883,Z52=1.3414872572509171,Z12=-1.4603545088095868,Zm12=-0.20788622497735457,Zm32=-0.025485201889833036,Zm52=0.008516928777551,Z3=1.2020569031595942;
 function niceStep(r){const p=Math.pow(10,Math.floor(Math.log10(r)));const f=r/p;return (f<1.5?1:f<3?2:f<7?5:10)*p}
-function tk(v){const a=Math.abs(v);if(v===0)return'0';if(a>=1e4||a<1e-3)return v.toExponential(0);return String(+v.toPrecision(4))}
+function tk(v){const a=Math.abs(v);if(v===0)return'0';if(a>=1e4||a<1e-3){const e=Math.floor(Math.log10(a)+1e-9),m=+(v/Math.pow(10,e)).toPrecision(3);return m+'e'+e}return String(+v.toPrecision(4))}
 /* number for read-outs: plain, or a×10^n (typo.js draws the exponent) */
 function F(v,d){d=d||3;if(v===undefined||v===null||isNaN(v))return'—';if(!isFinite(v))return'∞';const a=Math.abs(v);if(v===0)return'0';if(a>=1e5||a<1e-3){const e=Math.floor(Math.log10(a));let m=v/Math.pow(10,e);m=+m.toPrecision(d);return(m===1?'':m===-1?'−':String(m).replace('-','−')+'×')+'10^'+e}return String(+v.toPrecision(d)).replace('-','−')}
 function Plot(id,o){const cv=$(id),c=cv.getContext('2d'),W=cv.width,H=cv.height,L=o.left||96,R=24,T=44,B=66;const P={c,W,H,o,L,R,T,B};
@@ -199,7 +199,7 @@ bind(['i1N','i1w','i1t'],draw);LABS.t1=draw;})();
 /* ---------- 2. The wave equation ---------- */
 (function(){
 const P1=Plot('c2a',{xlab:'x / L',ylab:'u(x, t)',title:'Plucked string: finite differences against the exact d’Alembert solution'});
-const P2=Plot('c2b',{ylog:true,xlab:'time  t  (units L/c)',ylab:'max |u − u_exact|',title:'Error against time: stable for r = cΔt/Δx ≤ 1'});
+const P2=Plot('c2b',{ylog:true,xlab:'time  t  (units L/c)',ylab:'max |u − u_{exact}|',title:'Error against time: stable for r = cΔt/Δx ≤ 1'});
 const NX=100;
 function u0(kind,x){if(kind==='tri')return x<0.3?x/0.3:(1-x)/0.7;return Math.exp(-Math.pow((x-0.3)/0.05,2))-0*x}
 function ext(kind,x){/* odd 2-periodic extension */x=((x%2)+2)%2;return x<=1?u0(kind,x):-u0(kind,2-x)}
@@ -284,7 +284,7 @@ function draw(){const C=Cs(),key=$('s4').value,G=POT[key];const Et=+$('i4E').val
  P1.axes(-G.L,G.L,-2.2,2.2).line(xs,xs.map(x=>Math.min(2.1,G.V(x)/G.E1*2)),C.m,1.5,[4,4]).line(xs,S.ps.map(v=>Math.max(-3,Math.min(3,v/sc))),C.r,2.5);
  if(near!==null){const Q=shoot(G.V,G.L,near),qs=Math.max(...Q.ps.map(Math.abs));P1.line(Q.xs,Q.ps.map(v=>v/qs),C.a,3)}
  P1.legend([['trial E = '+F(Et,4)+' (diverges unless E is an eigenvalue)',C.r],['nearest eigenfunction, E = '+(near===null?'—':F(near,6)),C.a],['V(x) (scaled)',C.m,[4,4]]],'left');
- const sgn=ends.map(v=>Math.sign(v)*Math.log10(1+Math.abs(v)/1e-6));P2.axes(0,G.E1,Math.min(...sgn)*1.1,Math.max(...sgn)*1.1).line(Es,sgn,C.a,2.5).hline(0,C.m,[],1).vline(Et,C.r);eig.forEach(v=>P2.dots([v],[0],C.t,6));P2.legend([['sign · log(1 + |ψ_end|/ψ_start)',C.a],['eigenvalues found by bisection',C.t,null,'dot']],'left');
+ const sgn=ends.map(v=>Math.sign(v)*Math.log10(1+Math.abs(v)/1e-6));P2.axes(0,G.E1,Math.min(...sgn)*1.1,Math.max(...sgn)*1.1).line(Es,sgn,C.a,2.5).hline(0,C.m,[],1).vline(Et,C.r);eig.forEach(v=>P2.dots([v],[0],C.t,6));P2.legend([['sign(ψ_{end}) · log₁₀(1 + |ψ_{end}|/10⁻⁶)',C.a],['eigenvalues found by bisection',C.t,null,'dot']],'left');
  const exact=key==='ho'?eig.map((_,n)=>n+0.5):key==='well'?wellExact():[0.6679862591,2.3936440164,4.6967953862,7.3357301572,10.2443080];
  setv('r4a',eig.map(v=>F(v,7)).join(', '));setv('r4b',exact.slice(0,eig.length).map(v=>F(v,7)).join(', ')+(key==='ho'?'  (n + ½)':key==='quart'?'  (literature)':'  (transcendental equation)'));
  setv('r4c',F(Math.max(...eig.map((v,i)=>Math.abs(v-exact[i]))),2));setv('r4d','eigenfunction n has n nodes');

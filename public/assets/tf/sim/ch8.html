@@ -79,7 +79,7 @@ const Cs=()=>({ink:css('--ink'),a:css('--a'),t:css('--t'),r:css('--r'),p:css('--
 const K={kB:1.380649e-23,h:6.62607015e-34,c:299792458,e:1.602176634e-19,u:1.66053906660e-27,me:9.1093837015e-31,muB:9.2740100783e-24,mu0:1.25663706212e-6,NA:6.02214076e23,R:8.314462618};K.hb=K.h/2/Math.PI;
 const Z32=2.6123753486854883,Z52=1.3414872572509171,Z12=-1.4603545088095868,Zm12=-0.20788622497735457,Zm32=-0.025485201889833036,Zm52=0.008516928777551,Z3=1.2020569031595942;
 function niceStep(r){const p=Math.pow(10,Math.floor(Math.log10(r)));const f=r/p;return (f<1.5?1:f<3?2:f<7?5:10)*p}
-function tk(v){const a=Math.abs(v);if(v===0)return'0';if(a>=1e4||a<1e-3)return v.toExponential(0);return String(+v.toPrecision(4))}
+function tk(v){const a=Math.abs(v);if(v===0)return'0';if(a>=1e4||a<1e-3){const e=Math.floor(Math.log10(a)+1e-9),m=+(v/Math.pow(10,e)).toPrecision(3);return m+'e'+e}return String(+v.toPrecision(4))}
 /* number for read-outs: plain, or a×10^n (typo.js draws the exponent) */
 function F(v,d){d=d||3;if(v===undefined||v===null||isNaN(v))return'—';if(!isFinite(v))return'∞';const a=Math.abs(v);if(v===0)return'0';if(a>=1e5||a<1e-3){const e=Math.floor(Math.log10(a));let m=v/Math.pow(10,e);m=+m.toPrecision(d);return(m===1?'':m===-1?'−':String(m).replace('-','−')+'×')+'10^'+e}return String(+v.toPrecision(d)).replace('-','−')}
 function Plot(id,o){const cv=$(id),c=cv.getContext('2d'),W=cv.width,H=cv.height,L=o.left||96,R=24,T=44,B=66;const P={c,W,H,o,L,R,T,B};
@@ -178,7 +178,7 @@ function stack(layers,lam,n0,ns,th0,pol){th0=th0||0;pol=pol||'s';const s0=n0[0]*
 (function(){
 const P1=Plot('c1a',{ylog:true,xlab:'incidence angle  θ  (degrees)',ylab:'reflectivity  R',title:'X-ray reflectivity (Cu Kα, Parratt recursion with Névot–Croce roughness)'});
 const P2=Plot('c1b',{xlab:'fringe order  m',ylab:'q_z inside the film  (nm⁻¹)',title:'Kiessig fringes: spacing Δq_z = 2π/d gives the thickness'});
-const FM={au:{d:4.66e-5,b:4.9e-6,lab:'gold'},ni:{d:2.47e-5,b:3.5e-6,lab:'nickel'},sio2:{d:7.1e-6,b:9e-8,lab:'SiO₂'}},SI={d:7.6e-6,b:1.75e-7},lam=0.15406;
+const FM={au:{d:4.66e-5,b:4.9e-6,lab:'gold'},ni:{d:2.47e-5,b:5.3e-7,lab:'nickel'},sio2:{d:7.1e-6,b:9e-8,lab:'SiO₂'}},SI={d:7.6e-6,b:1.75e-7},lam=0.15406;
 function xrr(th,film,dd,dens,s1,s2){/* layers: air / film / Si */const k=2*Math.PI/lam,sn=Math.sin(th*Math.PI/180);const L=[{d:0,b:0},{d:film.d*dens,b:film.b*dens},SI];
  const kz=L.map(l=>cx.sc(csq([sn*sn-2*l.d,2*l.b]),k)),sig=[s1,s2];let X=[0,0];
  for(let j=1;j>=0;j--){const num=cx.sub(kz[j],kz[j+1]),den=cx.add(kz[j],kz[j+1]);let r=cx.div(num,den);r=cx.mul(r,cx.exp(cx.sc(cx.mul(kz[j],kz[j+1]),-2*sig[j]*sig[j])));
