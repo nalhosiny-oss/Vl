@@ -1,0 +1,235 @@
+<!DOCTYPE html>
+<html lang="en" dir="ltr"><head><meta charset="utf-8"><script src="../../typo.js"></script>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Symmetry in Three Dimensions · Crystallography</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Arabic:wght@400;500;700&display=swap">
+<style>:root{--bg:#FAF6F1;--panel:#FFFFFF;--ink:#2A1E14;--muted:#6B5A4A;--line:#E4D9CC;--a:#C2611F;--t:#1F7A8C;--r:#C62828;--p:#2E7D32;--plot:#FDFBF8;--grid:#EFE6DB;--chip:#F5ECE1;--fa:rgba(194,97,31,.22);--ft:rgba(31,122,140,.22);--hd:#16120E;--hdk:#F4A261}.py{margin-top:12px;border:1px solid var(--line);border-radius:10px;background:var(--chip)}.py summary{cursor:pointer;padding:7px 10px;font-size:14px;color:var(--ink);font-weight:bold}.py pre{margin:0;padding:10px 12px;background:#101820;color:#E6EDF3;font:12.5px/1.45 Consolas,"Courier New",monospace;border-radius:0 0 10px 10px;overflow-x:auto;white-space:pre;direction:ltr;text-align:left;max-height:420px}
+@media (prefers-color-scheme: dark){:root{--bg:#16120E;--panel:#211A14;--ink:#F3EADF;--muted:#B9A794;--line:#3A2E24;--a:#F4A261;--t:#5EC4D6;--r:#FF7B7B;--p:#7BD389;--plot:#1B1510;--grid:#2E241B;--chip:#2A2119;--fa:rgba(244,162,97,.25);--ft:rgba(94,196,214,.25);--hd:#0E0B08}}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:Calibri,'Segoe UI',Arial,sans-serif;line-height:1.55}
+header.top{background:var(--hd);color:#F2F4F3;padding:14px 18px;border-bottom:3px solid var(--hdk)}
+header.top small{color:var(--hdk);font-weight:bold;letter-spacing:.5px}
+header.top h1{margin:4px 0 2px;font-family:Cambria,Georgia,serif;font-size:23px;font-weight:normal}
+header.top p{margin:0;color:#C9CED3;font-size:15px;max-width:80ch}
+.wrap{max-width:1120px;margin:0 auto;padding:14px 16px 26px}
+.tabs{display:flex;gap:6px;flex-wrap:wrap;margin:4px 0 12px}
+.tabs button{font:inherit;font-size:15px;border:1px solid var(--line);background:var(--panel);color:var(--ink);padding:7px 14px;border-radius:999px;cursor:pointer}
+.tabs button[aria-selected="true"]{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+button:focus-visible,input:focus-visible,select:focus-visible{outline:3px solid var(--t);outline-offset:2px}
+.lab{display:none}
+.lab.on{display:grid;grid-template-columns:minmax(0,1fr) 320px;gap:14px}
+@media (max-width:860px){.lab.on{grid-template-columns:1fr}}
+.plots canvas{width:100%;height:auto;display:block;border:1px solid var(--line);border-radius:10px;margin-bottom:10px;background:var(--plot)}
+.ctrl{background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:12px 14px;align-self:start}
+.ctrl label{display:flex;justify-content:space-between;gap:8px;font-size:14px;color:var(--muted);margin-top:10px}
+.ctrl label b{color:var(--ink);font-family:Cambria,Georgia,serif;font-weight:normal;font-size:16px;white-space:nowrap}
+input[type=range]{width:100%;accent-color:var(--a)}
+select{font:inherit;font-size:14px;padding:4px 6px;border:1px solid var(--line);border-radius:6px;background:var(--panel);color:var(--ink);max-width:100%}
+.btn{font:inherit;font-size:14px;border:1px solid var(--a);background:var(--panel);color:var(--a);border-radius:8px;padding:6px 12px;cursor:pointer;margin:10px 6px 0 0}
+.btn.main{background:var(--a);color:#fff}
+.eq{font-family:Cambria,'STIX Two Text',Georgia,serif;background:var(--chip);border-radius:8px;padding:8px 10px;text-align:center;line-height:1.7;font-size:16px}
+.ro{display:grid;grid-template-columns:1fr;gap:5px;margin-top:12px}
+.ro div{background:var(--chip);border-radius:8px;padding:5px 9px;display:flex;justify-content:space-between;gap:8px;align-items:baseline}
+.ro span{font-size:13px;color:var(--muted)}.ro b{font-family:Cambria,Georgia,serif;font-weight:normal;font-size:16px;text-align:right}
+.ar{direction:rtl;text-align:right;background:var(--chip);border-right:4px solid var(--t);border-radius:8px;padding:9px 11px;margin-top:12px;font-family:'IBM Plex Sans Arabic',Tahoma,Arial,sans-serif;font-size:14.5px;line-height:1.8}
+.task{font-size:14px;color:var(--muted);border-top:1px solid var(--line);margin-top:12px;padding-top:8px}.task b{color:var(--a)}
+footer{text-align:center;color:var(--muted);font-size:12.5px;padding:4px 0 14px}
+.plots canvas[width="600"]{max-width:520px;margin:0 auto 10px}
+.sq{width:100%;height:auto;border-radius:8px;display:block;margin-top:10px;border:1px solid var(--line)}</style><style id="vlMobCss">
+#vlFS{position:fixed;top:8px;right:8px;z-index:9999;background:#14284b;color:#fff;border:1px solid #fff6;
+  border-radius:8px;padding:5px 10px;font:600 13px system-ui,Tahoma,sans-serif;cursor:pointer;opacity:.9;box-shadow:0 2px 8px #0004}
+#vlFS:hover{opacity:1}
+html.vl-solo #vlFS,html.vl-solo #vlLaunch{display:none!important}
+#vlLaunch{display:none}
+@media (max-width:600px){
+  html.vl-framed #vlLaunch{display:block;margin:10px;padding:14px;border-radius:14px;text-align:center;
+    background:linear-gradient(135deg,#14284b,#1f4e8c);color:#fff;font-family:system-ui,Tahoma,sans-serif}
+  #vlLaunch b{display:block;font-size:17px;margin-bottom:4px}
+  #vlLaunch p{margin:0 0 10px;font-size:13px;color:#d3e0f2}
+  #vlLaunch button{width:100%;padding:12px;border:0;border-radius:10px;background:#e8742a;color:#fff;font:700 16px system-ui,Tahoma,sans-serif}
+  #vlLaunch small{display:block;margin-top:8px;color:#d3e0f2}
+  html.vl-framed #vlFS{display:none}
+  /* compact layout */
+  body{font-size:15px;line-height:1.6}
+  header{padding:12px 10px 8px!important}
+  h1{font-size:20px!important}
+  h2{font-size:18px} h3{font-size:16px}
+  .wrap,.container,main{padding:8px!important}
+  .card,section,.panel{padding:10px!important}
+  .grid,.row,.cols{grid-template-columns:1fr!important;flex-direction:column}
+  nav button{flex:1 1 45%!important;padding:7px 4px!important;font-size:13px!important}
+  canvas,svg,img,video{max-width:100%!important;height:auto!important}
+  table{display:block;overflow-x:auto;font-size:13px!important}
+  input,select,button{font-size:15px}
+  .eq.big{font-size:17px!important}
+}
+</style>
+<script id="vlGA" async src="https://www.googletagmanager.com/gtag/js?id=G-7Z27Z6GK0C"></script>
+<script id="vlGAcfg">window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments)}gtag("js",new Date());(function(){var t=(document.title||"lab").trim(),solo=!!window.__vlSolo;gtag("config","G-7Z27Z6GK0C",{page_title:"Lab: "+t,page_location:location.href.split("#")[0],cookie_flags:"SameSite=None;Secure"});document.addEventListener("click",function(e){var b=e.target&&e.target.closest&&e.target.closest("button,[role=tab]");if(b)gtag("event","lab_click",{lab:t,control:(b.textContent||"").trim().slice(0,40)})},true);})();</script>
+</head><body>
+<header class="top"><small>CRYSTALLOGRAPHY 203653-3 · CHAPTER 3</small><h1>Interactive lab · Symmetry in Three Dimensions</h1><p>Screw axes and glide planes · the unit cell and crystallographic conventions.</p></header>
+<div class="wrap"><nav class="tabs" role="tablist" aria-label="Simulators"><button role="tab" aria-selected="true" data-t="t1">1. Screw axes and glide planes</button><button role="tab" aria-selected="false" data-t="t2">2. The unit cell and its volume</button></nav>
+<section class="lab on" id="t1" role="tabpanel"><div class="plots"><canvas id="c1a" width="1000" height="360" aria-label="Side view of the screw axis"></canvas><canvas id="c1b" width="1000" height="360" aria-label="Projection along the axis"></canvas></div><div class="ctrl"><div class="eq">n<sub>m</sub>: rotation by 2π/n followed by translation (m/n)c<br>glide plane: reflection followed by translation of ½ a lattice vector</div><label for="s1"><span>Axis order n</span></label><select id="s1"><option value="4" selected>4</option><option value="2">2</option><option value="3">3</option><option value="6">6</option></select><label><span>Screw component m</span> <b id="o1m"></b></label><input type="range" id="i1m" min="0" max="5" step="1" value="1" aria-label="Screw component m"><details class="py"><summary>Python code for this simulator</summary><pre id="py1"></pre></details><div class="ro"><div><span>symbol</span><b id="r1a">—</b></div><div><span>translation</span><b id="r1b">—</b></div><div><span>handedness</span><b id="r1c">—</b></div><div><span>glide planes</span><b id="r1d">—</b></div></div><div class="ar">في الأبعاد الثلاثة تظهر عمليات تماثل جديدة تجمع بين الدوران أو الانعكاس والانتقال الجزئي: محور اللولب يدور ثم ينتقل بكسر من متجه الشبيكة، ومستوي الانزلاق يعكس ثم ينتقل بنصف متجه. وهذه العمليات مع مجموعات النقطة والشبيكات تعطي <bdi dir="ltr">230</bdi> مجموعة فراغية.</div><div class="task"><b>Try:</b> (1) Compare the heights of 4₁ and 4₃. (2) Why is 2₁ not handed? (3) How many distinct positions does 6₂ produce per cell?</div></div></section><section class="lab" id="t2" role="tabpanel"><div class="plots"><canvas id="c2a" width="1000" height="360" aria-label="Volume against γ"></canvas><canvas id="c2b" width="1000" height="340" aria-label="Crystal systems"></canvas></div><div class="ctrl"><div class="eq">V = abc(1 − cos²α − cos²β − cos²γ + 2cosα cosβ cosγ)<sup>1/2</sup><br>ρ = ZM/(N<sub>A</sub>V)</div><label><span>a (Å)</span> <b id="o2a"></b></label><input type="range" id="i2a" min="2" max="20" step="0.01" value="5.64" aria-label="a (Å)"><label><span>b (Å)</span> <b id="o2b"></b></label><input type="range" id="i2b" min="2" max="20" step="0.01" value="5.64" aria-label="b (Å)"><label><span>c (Å)</span> <b id="o2c"></b></label><input type="range" id="i2c" min="2" max="20" step="0.01" value="5.64" aria-label="c (Å)"><label><span>α (°)</span> <b id="o2al"></b></label><input type="range" id="i2al" min="60" max="120" step="0.5" value="90" aria-label="α (°)"><label><span>β (°)</span> <b id="o2be"></b></label><input type="range" id="i2be" min="60" max="120" step="0.5" value="90" aria-label="β (°)"><label><span>γ (°)</span> <b id="o2ga"></b></label><input type="range" id="i2ga" min="60" max="150" step="0.5" value="90" aria-label="γ (°)"><label><span>Formula units per cell Z</span> <b id="o2Z"></b></label><input type="range" id="i2Z" min="1" max="16" step="1" value="4" aria-label="Formula units per cell Z"><label><span>Molar mass M (g/mol)</span> <b id="o2M"></b></label><input type="range" id="i2M" min="10" max="500" step="0.01" value="58.44" aria-label="Molar mass M (g/mol)"><details class="py"><summary>Python code for this simulator</summary><pre id="py2"></pre></details><div class="ro"><div><span>cell volume</span><b id="r2a">—</b></div><div><span>metric of the cell</span><b id="r2b">—</b></div><div><span>density</span><b id="r2c">—</b></div><div><span>compare</span><b id="r2d">—</b></div></div><div class="ar">تُوصف خلية الوحدة بستة معاملات: ثلاثة أطوال وثلاث زوايا، وتقلل قيود التماثل عددها المستقل من ستة في النظام الثلاثي الميل إلى واحد في النظام المكعب. ويعطي حجم الخلية مع عدد وحدات الصيغة والكتلة المولية كثافة البلورة، وهي اختبار سريع لصحة الخلية.</div><div class="task"><b>Try:</b> (1) Find the density of NaCl (a = 5.64 Å, Z = 4). (2) Set a = b, γ = 120°: which system is it? (3) For which γ is the volume largest?</div></div></section></div>
+<footer>Built with AI under the supervision of Prof. Najm Al-Hosiny · Physics Department, Taif University</footer>
+<script>
+(function(){
+const $=id=>document.getElementById(id);
+const css=n=>getComputedStyle(document.documentElement).getPropertyValue(n).trim();
+const Cs=()=>({ink:css('--ink'),a:css('--a'),t:css('--t'),r:css('--r'),p:css('--p'),m:css('--muted'),g:css('--grid'),bg:css('--plot'),line:css('--line'),fa:css('--fa'),ft:css('--ft')});
+const K={kB:1.380649e-23,h:6.62607015e-34,c:299792458,e:1.602176634e-19,u:1.66053906660e-27,me:9.1093837015e-31,muB:9.2740100783e-24,mu0:1.25663706212e-6,NA:6.02214076e23,R:8.314462618};K.hb=K.h/2/Math.PI;
+const Z32=2.6123753486854883,Z52=1.3414872572509171,Z12=-1.4603545088095868,Zm12=-0.20788622497735457,Zm32=-0.025485201889833036,Zm52=0.008516928777551,Z3=1.2020569031595942;
+function niceStep(r){const p=Math.pow(10,Math.floor(Math.log10(r)));const f=r/p;return (f<1.5?1:f<3?2:f<7?5:10)*p}
+function tk(v){const a=Math.abs(v);if(v===0)return'0';if(a>=1e4||a<1e-3){const e=Math.floor(Math.log10(a)+1e-9),m=+(v/Math.pow(10,e)).toPrecision(3);return m+'e'+e}return String(+v.toPrecision(4))}
+/* number for read-outs: plain, or a×10^n (typo.js draws the exponent) */
+function F(v,d){d=d||3;if(v===undefined||v===null||isNaN(v))return'—';if(!isFinite(v))return'∞';const a=Math.abs(v);if(v===0)return'0';if(a>=1e5||a<1e-3){const e=Math.floor(Math.log10(a));let m=v/Math.pow(10,e);m=+m.toPrecision(d);return(m===1?'':m===-1?'−':String(m).replace('-','−')+'×')+'10^'+e}return String(+v.toPrecision(d)).replace('-','−')}
+function Plot(id,o){const cv=$(id),c=cv.getContext('2d'),W=cv.width,H=cv.height,L=o.left||96,R=24,T=44,B=66;const P={c,W,H,o,L,R,T,B};
+ P.axes=function(x0,x1,y0,y1){const C=Cs();P.C=C;if(P.clipped){c.restore();P.clipped=false}Object.assign(P,{x0,x1,y0,y1});
+  c.clearRect(0,0,W,H);c.fillStyle=C.bg;c.fillRect(0,0,W,H);const lx=o.xlog,ly=o.ylog,f=(v,l)=>l?Math.log10(Math.max(v,1e-300)):v;
+  P.X=x=>L+(f(x,lx)-f(x0,lx))/(f(x1,lx)-f(x0,lx))*(W-L-R);P.Y=y=>H-B-(f(y,ly)-f(y0,ly))/(f(y1,ly)-f(y0,ly))*(H-B-T);
+  c.font='21px Calibri,Arial,sans-serif';c.lineWidth=1;
+  const ticks=(a,b,log)=>{const t=[];if(log){for(let e=Math.ceil(Math.log10(a)-1e-9);e<=Math.log10(b)+1e-9;e++)t.push(Math.pow(10,e));return t.length>7?t.filter((v,i)=>i%2==0):t}const s=niceStep((b-a)/6);for(let v=Math.ceil(a/s-1e-9)*s;v<=b+s*1e-6;v+=s)t.push(Math.abs(v)<s*1e-9?0:v);return t};
+  const lab=(v,log)=>log?'10^'+Math.round(Math.log10(v)):tk(v);
+  if(!o.cat)ticks(x0,x1,lx).forEach(v=>{const X=P.X(v);c.strokeStyle=C.g;c.beginPath();c.moveTo(X,T);c.lineTo(X,H-B);c.stroke();c.fillStyle=C.m;c.textAlign='center';c.fillText(lab(v,lx),X,H-B+26)});
+  ticks(y0,y1,ly).forEach(v=>{const Y=P.Y(v);c.strokeStyle=C.g;c.beginPath();c.moveTo(L,Y);c.lineTo(W-R,Y);c.stroke();c.fillStyle=C.m;c.textAlign='right';c.fillText(lab(v,ly),L-8,Y+7)});
+  c.strokeStyle=C.ink;c.lineWidth=1.5;c.beginPath();c.moveTo(L,T);c.lineTo(L,H-B);c.lineTo(W-R,H-B);c.stroke();
+  if(!ly&&y0<0&&y1>0){c.strokeStyle=C.m;c.beginPath();c.moveTo(L,P.Y(0));c.lineTo(W-R,P.Y(0));c.stroke()}
+  c.fillStyle=C.ink;c.textAlign='center';c.fillText(o.xlab||'',L+(W-L-R)/2,H-8);
+  c.save();c.translate(20,T+(H-B-T)/2);c.rotate(-Math.PI/2);c.fillText(o.ylab||'',0,0);c.restore();
+  if(o.title){c.textAlign='left';c.font='bold 21px Calibri,Arial,sans-serif';c.fillText(o.title,L,28);c.font='21px Calibri,Arial,sans-serif'}
+  c.save();c.beginPath();c.rect(L,T,W-L-R,H-B-T);c.clip();P.clipped=true;P.pts=[];return P};
+ P.rec=function(X,Y){if(P.pts&&X>=L&&X<=W-R&&Y>=T&&Y<=H-B)P.pts.push([X,Y])};
+ P.line=function(xs,ys,col,w,dash){c.strokeStyle=col;c.lineWidth=w||3;c.setLineDash(dash||[]);c.beginPath();let s=false;
+  for(let i=0;i<xs.length;i++){const y=ys[i],x=xs[i];if(!isFinite(y)||!isFinite(x)||(o.ylog&&y<=0)||(o.xlog&&x<=0)){s=false;continue}const X=P.X(x),Y=Math.max(-1e5,Math.min(1e5,P.Y(y)));if(s&&P.pts){const px=P.px,py=P.py,n=Math.min(20,Math.ceil(Math.hypot(X-px,Y-py)/8));for(let k=1;k<=n;k++)P.rec(px+(X-px)*k/n,py+(Y-py)*k/n)}P.rec(X,Y);P.px=X;P.py=Y;s?c.lineTo(X,Y):c.moveTo(X,Y);s=true}c.stroke();c.setLineDash([]);return P};
+ P.fill=function(xs,ys,base,col){c.fillStyle=col;c.beginPath();c.moveTo(P.X(xs[0]),P.Y(base));for(let i=0;i<xs.length;i++)c.lineTo(P.X(xs[i]),P.Y(ys[i]));c.lineTo(P.X(xs[xs.length-1]),P.Y(base));c.closePath();c.fill();return P};
+ P.dots=function(xs,ys,col,r){c.fillStyle=col;r=r||4;for(let i=0;i<xs.length;i++){if(!isFinite(ys[i]))continue;P.rec(P.X(xs[i]),P.Y(ys[i]));c.beginPath();c.arc(P.X(xs[i]),P.Y(ys[i]),r,0,7);c.fill()}return P};
+ P.vline=function(x,col,dash,w){c.strokeStyle=col;c.lineWidth=w||2;c.setLineDash(dash===undefined?[7,6]:dash);c.beginPath();c.moveTo(P.X(x),T);c.lineTo(P.X(x),H-B);c.stroke();c.setLineDash([]);return P};
+ P.hline=function(y,col,dash,w){c.strokeStyle=col;c.lineWidth=w||2;c.setLineDash(dash===undefined?[7,6]:dash);c.beginPath();c.moveTo(L,P.Y(y));c.lineTo(W-R,P.Y(y));c.stroke();c.setLineDash([]);return P};
+ P.bars=function(xs,ys,w,col,base){c.fillStyle=col;const b0=base===undefined?(o.ylog?P.y0:0):base;for(let i=0;i<xs.length;i++){if(!isFinite(ys[i]))continue;const a=P.X(xs[i]-w/2),b=P.X(xs[i]+w/2);c.fillRect(a,P.Y(ys[i]),Math.max(1,b-a),P.Y(b0)-P.Y(ys[i]));const y0=Math.min(P.Y(ys[i]),P.Y(b0)),y1=Math.max(P.Y(ys[i]),P.Y(b0));for(let yy=y0;yy<=y1;yy+=10)for(let xx=a;xx<=b;xx+=10)P.rec(xx,yy)}return P};
+ P.text=function(t,x,y,col,al){c.fillStyle=col||P.C.ink;c.textAlign=al||'left';c.fillText(t,P.X(x),P.Y(y));const w=c.measureText(String(t)).width,X0=P.X(x)-(al==='center'?w/2:al==='right'?w:0);for(let xx=X0;xx<=X0+w;xx+=8){P.rec(xx,P.Y(y)-6)}return P};
+ P.legend=function(items,pos){if(P.clipped){c.restore();P.clipped=false}c.font='20px Calibri,Arial,sans-serif';const w=Math.max(...items.map(it=>c.measureText(it[0]).width))+62,h=items.length*26+12;
+  let x=pos==='left'?L+12:W-R-w-10,y=T+8;if(P.pts&&P.pts.length){const cand=[[x,T+8],[pos==='left'?W-R-w-10:L+12,T+8],[x,H-B-h-8],[pos==='left'?W-R-w-10:L+12,H-B-h-8]];let best=1e9;cand.forEach((q,k)=>{const n=P.pts.filter(p=>p[0]>=q[0]-4&&p[0]<=q[0]+w+4&&p[1]>=q[1]-4&&p[1]<=q[1]+h+4).length+k*0.5;if(n<best){best=n;x=q[0];y=q[1]}})}c.fillStyle=P.C.bg;c.globalAlpha=.88;c.fillRect(x,y,w,h);c.globalAlpha=1;c.strokeStyle=P.C.line;c.lineWidth=1;c.strokeRect(x,y,w,h);
+  items.forEach((it,i)=>{const yy=y+22+i*26;c.strokeStyle=it[1];c.fillStyle=it[1];if(it[3]==='bar'){c.fillRect(x+10,yy-12,34,14)}else if(it[3]==='dot'){c.beginPath();c.arc(x+27,yy-5,6,0,7);c.fill()}else{c.lineWidth=3.5;c.setLineDash(it[2]||[]);c.beginPath();c.moveTo(x+10,yy-5);c.lineTo(x+44,yy-5);c.stroke();c.setLineDash([])}
+   c.fillStyle=P.C.ink;c.textAlign='left';c.fillText(it[0],x+52,yy)});return P};
+ P.image=function(f,nx,ny){const a=P.X(P.x0),b=P.X(P.x1),c0=P.Y(P.y1),d=P.Y(P.y0);const oc=document.createElement('canvas');oc.width=nx;oc.height=ny;const g=oc.getContext('2d'),im=g.createImageData(nx,ny);
+  for(let j=0;j<ny;j++){const y=P.y1-(j+0.5)/ny*(P.y1-P.y0);for(let i=0;i<nx;i++){const x=P.x0+(i+0.5)/nx*(P.x1-P.x0),v=f(x,y),k=4*(j*nx+i);im.data[k]=v[0];im.data[k+1]=v[1];im.data[k+2]=v[2];im.data[k+3]=v[3]===undefined?255:v[3]}}
+  g.putImageData(im,0,0);c.imageSmoothingEnabled=true;c.drawImage(oc,a,c0,b-a,d-c0);return P};
+ P.arrow=function(x,y,dx,dy,col,w){const X0=P.X(x),Y0=P.Y(y),X1=P.X(x+dx),Y1=P.Y(y+dy),L=Math.hypot(X1-X0,Y1-Y0);if(L<2)return P;c.strokeStyle=col;c.fillStyle=col;c.lineWidth=w||2;c.beginPath();c.moveTo(X0,Y0);c.lineTo(X1,Y1);c.stroke();
+  const a=Math.atan2(Y1-Y0,X1-X0),h=Math.min(12,L*0.45);c.beginPath();c.moveTo(X1,Y1);c.lineTo(X1-h*Math.cos(a-0.4),Y1-h*Math.sin(a-0.4));c.lineTo(X1-h*Math.cos(a+0.4),Y1-h*Math.sin(a+0.4));c.closePath();c.fill();return P};
+ P.circle=function(x,y,r,col,w,dash){c.strokeStyle=col;c.lineWidth=w||2;c.setLineDash(dash||[]);c.beginPath();for(let k=0;k<=200;k++){const t=2*Math.PI*k/200,X=P.X(x+r*Math.cos(t)),Y=P.Y(y+r*Math.sin(t));k?c.lineTo(X,Y):c.moveTo(X,Y)}c.stroke();c.setLineDash([]);return P};
+ return P}
+function lin(a,b,n){const r=new Array(n);for(let i=0;i<n;i++)r[i]=a+(b-a)*i/(n-1);return r}
+function logsp(a,b,n){return lin(Math.log10(a),Math.log10(b),n).map(v=>Math.pow(10,v))}
+function simp(f,a,b,n){n=n||400;if(n%2)n++;const h=(b-a)/n;let s=f(a)+f(b);for(let i=1;i<n;i++)s+=(i%2?4:2)*f(a+i*h);return s*h/3}
+function lgam(x){const g=7,p=[0.99999999999980993,676.5203681218851,-1259.1392167224028,771.32342877765313,-176.61502916214059,12.507343278686905,-0.13857109526572012,9.9843695780195716e-6,1.5056327351493116e-7];
+ if(x<0.5)return Math.log(Math.PI/Math.abs(Math.sin(Math.PI*x)))-lgam(1-x);x-=1;let a=p[0];const t=x+g+0.5;for(let i=1;i<9;i++)a+=p[i]/(x+i);return 0.5*Math.log(2*Math.PI)+(x+0.5)*Math.log(t)-t+Math.log(a)}
+function bisect(f,a,b,n){let fa=f(a);for(let i=0;i<(n||100);i++){const m=(a+b)/2,fm=f(m);if((fm>0)===(fa>0)){a=m;fa=fm}else b=m}return (a+b)/2}
+let _seed=1;function srand(s){_seed=s>>>0||1}function rnd(){_seed^=_seed<<13;_seed>>>=0;_seed^=_seed>>>17;_seed^=_seed<<5;_seed>>>=0;return (_seed+0.5)/4294967296}
+function gauss(){return Math.sqrt(-2*Math.log(rnd()))*Math.cos(2*Math.PI*rnd())}
+function hist(v,a,b,n){const h=new Array(n).fill(0),w=(b-a)/n;v.forEach(x=>{const k=Math.floor((x-a)/w);if(k>=0&&k<n)h[k]++});const c=lin(a+w/2,b-w/2,n);return{c,h,w}}
+function setv(id,t){const e=$(id);if(e)e.textContent=t}
+function bind(ids,f){ids.forEach(id=>{const e=$(id);if(e){e.addEventListener('input',f);if(e.tagName==='SELECT')e.addEventListener('change',f)}})}
+const LABS={};let active='t1';const ready={};
+function show(k){document.querySelectorAll('.tabs button').forEach(b=>b.setAttribute('aria-selected',b.dataset.t===k));document.querySelectorAll('.lab').forEach(s=>s.classList.toggle('on',s.id===k));active=k;if(LABS[k]){try{LABS[k]()}catch(e){console.error(e)}}}
+function initTabs(){document.querySelectorAll('.tabs button').forEach(b=>b.addEventListener('click',()=>show(b.dataset.t)));
+ try{matchMedia('(prefers-color-scheme: dark)').addEventListener('change',()=>show(active))}catch(e){}show('t1')}
+
+function hex2rgb(h){h=h.replace('#','');if(h.length===3)h=h.split('').map(x=>x+x).join('');return[parseInt(h.slice(0,2),16),parseInt(h.slice(2,4),16),parseInt(h.slice(4,6),16)]}
+function mixc(a,b,t){return[a[0]+(b[0]-a[0])*t,a[1]+(b[1]-a[1])*t,a[2]+(b[2]-a[2])*t]}
+function hsl(h,s,l){h=((h%1)+1)%1;const q=l<.5?l*(1+s):l+s-l*s,p=2*l-q,f=t=>{t=((t%1)+1)%1;return t<1/6?p+(q-p)*6*t:t<.5?q:t<2/3?p+(q-p)*(2/3-t)*6:p};return[255*f(h+1/3),255*f(h),255*f(h-1/3)]}
+/* complex numbers as [re, im] */
+const cx={add:(a,b)=>[a[0]+b[0],a[1]+b[1]],sub:(a,b)=>[a[0]-b[0],a[1]-b[1]],mul:(a,b)=>[a[0]*b[0]-a[1]*b[1],a[0]*b[1]+a[1]*b[0]],
+ div:(a,b)=>{const d=b[0]*b[0]+b[1]*b[1];return[(a[0]*b[0]+a[1]*b[1])/d,(a[1]*b[0]-a[0]*b[1])/d]},exp:a=>{const e=Math.exp(a[0]);return[e*Math.cos(a[1]),e*Math.sin(a[1])]},
+ abs:a=>Math.hypot(a[0],a[1]),arg:a=>Math.atan2(a[1],a[0]),log:a=>[Math.log(Math.hypot(a[0],a[1])),Math.atan2(a[1],a[0])],
+ sin:a=>[Math.sin(a[0])*Math.cosh(a[1]),Math.cos(a[0])*Math.sinh(a[1])],cos:a=>[Math.cos(a[0])*Math.cosh(a[1]),-Math.sin(a[0])*Math.sinh(a[1])],sc:(a,s)=>[a[0]*s,a[1]*s]};
+function cfmt(z,d){d=d||4;const re=F(z[0],d),im=F(Math.abs(z[1]),d);return re+(z[1]<0?' − ':' + ')+im+' i'}
+/* in-place radix-2 FFT on Float64Arrays re, im (length 2^k); inv = true for the inverse (scaled) */
+function fft(re,im,inv){const n=re.length;for(let i=1,j=0;i<n;i++){let b=n>>1;for(;j&b;b>>=1)j^=b;j^=b;if(i<j){[re[i],re[j]]=[re[j],re[i]];[im[i],im[j]]=[im[j],im[i]]}}
+ for(let len=2;len<=n;len<<=1){const a=(inv?2:-2)*Math.PI/len,wr=Math.cos(a),wi=Math.sin(a);for(let i=0;i<n;i+=len){let ur=1,ui=0;for(let k=0;k<len/2;k++){const p=i+k,q=p+len/2,tr=re[q]*ur-im[q]*ui,ti=re[q]*ui+im[q]*ur;re[q]=re[p]-tr;im[q]=im[p]-ti;re[p]+=tr;im[p]+=ti;const t=ur*wr-ui*wi;ui=ur*wi+ui*wr;ur=t}}}
+ if(inv)for(let i=0;i<n;i++){re[i]/=n;im[i]/=n}}
+/* symmetric tridiagonal eigenproblem (diagonal d, off-diagonal e): lowest K eigenvalues by Sturm bisection, vectors by inverse iteration */
+function triEig(d,e,K){const n=d.length;let lo=Infinity,hi=-Infinity;for(let i=0;i<n;i++){const r=(i>0?Math.abs(e[i-1]):0)+(i<n-1?Math.abs(e[i]):0);lo=Math.min(lo,d[i]-r);hi=Math.max(hi,d[i]+r)}
+ const cnt=x=>{let c=0,q=d[0]-x;if(q<0)c++;for(let i=1;i<n;i++){q=d[i]-x-e[i-1]*e[i-1]/(q===0?1e-300:q);if(q<0)c++}return c};
+ const vals=[],vecs=[];for(let k=0;k<K;k++){let a=lo,b=hi;for(let it=0;it<100;it++){const m=(a+b)/2;if(cnt(m)>k)b=m;else a=m}vals.push((a+b)/2)}
+ vals.forEach(lam=>{const s=lam+1e-10*(Math.abs(lam)+1);let v=new Float64Array(n).fill(1);for(let it=0;it<3;it++){const cc=new Float64Array(n),dd=new Float64Array(n),x=new Float64Array(n);
+   let bb=d[0]-s;cc[0]=(n>1?e[0]:0)/bb;dd[0]=v[0]/bb;for(let i=1;i<n;i++){bb=d[i]-s-e[i-1]*cc[i-1];if(bb===0)bb=1e-300;cc[i]=i<n-1?e[i]/bb:0;dd[i]=(v[i]-e[i-1]*dd[i-1])/bb}
+   x[n-1]=dd[n-1];for(let i=n-2;i>=0;i--)x[i]=dd[i]-cc[i]*x[i+1];let nm=0;for(let i=0;i<n;i++)nm+=x[i]*x[i];nm=Math.sqrt(nm);for(let i=0;i<n;i++)v[i]=x[i]/nm}vecs.push(v)});return{vals,vecs}}
+/* full symmetric eigenproblem (small matrices), cyclic Jacobi; returns sorted values and column vectors */
+function jacobiEig(A0){const n=A0.length,A=A0.map(r=>r.slice()),V=A0.map((r,i)=>r.map((_,j)=>i===j?1:0));for(let sw=0;sw<60;sw++){let off=0;for(let p=0;p<n;p++)for(let q=p+1;q<n;q++)off+=A[p][q]*A[p][q];if(off<1e-22)break;
+ for(let p=0;p<n;p++)for(let q=p+1;q<n;q++){if(Math.abs(A[p][q])<1e-300)continue;const th=(A[q][q]-A[p][p])/(2*A[p][q]),t=Math.sign(th||1)/(Math.abs(th)+Math.sqrt(th*th+1)),c=1/Math.sqrt(t*t+1),s=t*c;
+  for(let k=0;k<n;k++){const akp=A[k][p],akq=A[k][q];A[k][p]=c*akp-s*akq;A[k][q]=s*akp+c*akq}for(let k=0;k<n;k++){const apk=A[p][k],aqk=A[q][k];A[p][k]=c*apk-s*aqk;A[q][k]=s*apk+c*aqk}
+  for(let k=0;k<n;k++){const vkp=V[k][p],vkq=V[k][q];V[k][p]=c*vkp-s*vkq;V[k][q]=s*vkp+c*vkq}}}
+ const idx=[...Array(n).keys()].sort((a,b)=>A[a][a]-A[b][b]);return{vals:idx.map(i=>A[i][i]),vecs:idx.map(i=>V.map(r=>r[i]))}}
+
+/* Crystallography · Chapter 3 · Symmetry in three dimensions */
+/* Crystallography helpers: Slater-orbital form factors, complex sums, Cu Kα */
+const LCU=1.5406,A0=0.529177;
+const CFG={H:[[1,0,1]],C:[[1,0,2],[2,0,2],[2,1,2]],N:[[1,0,2],[2,0,2],[2,1,3]],O:[[1,0,2],[2,0,2],[2,1,4]],'Na⁺':[[1,0,2],[2,0,2],[2,1,6]],Na:[[1,0,2],[2,0,2],[2,1,6],[3,0,1]],Si:[[1,0,2],[2,0,2],[2,1,6],[3,0,2],[3,1,2]],'Cl⁻':[[1,0,2],[2,0,2],[2,1,6],[3,0,2],[3,1,6]],Cl:[[1,0,2],[2,0,2],[2,1,6],[3,0,2],[3,1,5]],'Cs⁺':[[1,0,2],[2,0,2],[2,1,6],[3,0,2],[3,1,6],[3,2,10],[4,0,2],[4,1,6],[4,2,10],[5,0,2],[5,1,6]],Cu:[[1,0,2],[2,0,2],[2,1,6],[3,0,2],[3,1,6],[3,2,10],[4,0,1]],Zn:[[1,0,2],[2,0,2],[2,1,6],[3,0,2],[3,1,6],[3,2,10],[4,0,2]],Se:[[1,0,2],[2,0,2],[2,1,6],[3,0,2],[3,1,6],[3,2,10],[4,0,2],[4,1,4]],Fe:[[1,0,2],[2,0,2],[2,1,6],[3,0,2],[3,1,6],[3,2,6],[4,0,2]]};
+const ZOF={H:1,C:6,N:7,O:8,'Na⁺':11,Na:11,Si:14,'Cl⁻':17,Cl:17,'Cs⁺':55,Cu:29,Zn:30,Se:34,Fe:26};
+/* Slater rules. Groups: 1s | 2s2p | 3s3p | 3d | 4s4p | 4d | 4f | 5s5p | 5d | 6s6p */
+const grp=(n,l)=>{const key=l<2?n+'sp':n+'l'+l;return {'1sp':0,'2sp':1,'3sp':2,'3l2':3,'4sp':4,'4l2':5,'4l3':6,'5sp':7,'5l2':8,'6sp':9}[key]};
+const NSTAR=[0,1,2,3,3.7,4.0,4.2];
+function shells(el){const cf=CFG[el],Z=ZOF[el],out=[];cf.forEach(([n,l,c])=>{const g=grp(n,l);let S=0;
+  cf.forEach(([n2,l2,c2])=>{const g2=grp(n2,l2);if(g2===g){S+=(c2-(n2===n&&l2===l?1:0))*(n===1?0.30:0.35)}else if(g2<g){if(l>=2)S+=c2;else S+=c2*(n2===n-1?0.85:n2<n-1?1.0:0)}});
+  out.push({n:NSTAR[n],z:(Z-S)/NSTAR[n],c})});return out}
+const FCACHE={};
+function ffac(el,s){/* s = sinθ/λ in Å⁻¹ ; numerical Fourier transform of Slater-orbital densities */
+ if(!FCACHE[el]){const sh=shells(el),N=1200,R=12,h=R/N,ss=lin(0,2,201),tab=ss.map(()=>0);
+  sh.forEach(o=>{const zz=o.z/A0;let nrm=0;const rho=[];for(let i=1;i<=N;i++){const r=i*h,v=Math.pow(r,2*o.n-2)*Math.exp(-2*zz*r)*r*r;rho.push(v);nrm+=v*h}
+   ss.forEach((sv,k)=>{const q=4*Math.PI*sv;let a=0;for(let i=1;i<=N;i++){const r=i*h,x=q*r;a+=rho[i-1]*(x<1e-8?1:Math.sin(x)/x)*h}tab[k]+=o.c*a/nrm})});FCACHE[el]={ss,tab}}
+ const T=FCACHE[el],k=Math.min(199,Math.floor(s/0.01)),t=(s-k*0.01)/0.01;return T.tab[k]*(1-t)+T.tab[k+1]*t}
+const cadd=(a,b)=>[a[0]+b[0],a[1]+b[1]],cexp=p=>[Math.cos(p),Math.sin(p)],cmul=(a,b)=>[a[0]*b[0]-a[1]*b[1],a[0]*b[1]+a[1]*b[0]],cabs=a=>Math.hypot(a[0],a[1]);
+/* structure factor of a cubic structure: atoms [el, x, y, z] */
+function Fhkl(atoms,h,k,l,a,B){const d=a/Math.sqrt(h*h+k*k+l*l),s=1/(2*d);let F=[0,0];atoms.forEach(at=>{const f=ffac(at[0],s)*Math.exp(-B*s*s);F=cadd(F,cmul([f,0],cexp(2*Math.PI*(h*at[1]+k*at[2]+l*at[3]))))});return F}
+/* general structure factor: atoms [el, x, y, z, occ]; s = sinθ/λ given; an = {el:[f′, f″]} optional anomalous terms */
+function Fs(atoms,h,k,l,s,B,an){let F=[0,0];atoms.forEach(at=>{const o=at[4]===undefined?1:at[4],d=an&&an[at[0]]?an[at[0]]:[0,0],w=Math.exp(-B*s*s)*o,f=[(ffac(at[0],s)+d[0])*w,d[1]*w];F=cadd(F,cmul(f,cexp(2*Math.PI*(h*at[1]+k*at[2]+l*at[3]))))});return F}
+
+/* plain number for Python code panels (no Unicode minus, no ×10^) */
+const PN=(v,d)=>{if(!isFinite(v))return 'float("nan")';return String(Number((+v).toPrecision(Math.max(d||6,6))))};
+
+/* ---------- 1. Screw axes and glide planes ---------- */
+(function(){
+const P1=Plot('c1a',{xlab:'rotation angle about the axis  (degrees)',ylab:'height  z  (fractions of c)',title:'Screw axis n_m: rotate by 360°/n, then translate by (m/n)c'});
+const P2=Plot('c1b',{xlab:'x  (Å)',ylab:'y  (Å)',title:'Projection down the axis: the screw axis looks like an n-fold rotation axis'});
+function draw(){const C=Cs(),n=+$('s1').value,m=Math.min(+$('i1m').value,n-1);setv('o1m',m);
+ const pts=[];for(let k=0;k<3*n;k++){pts.push([k*360/n,k*m/n])}
+ P1.axes(-10,3*360+10,-0.05,3.05);for(let z=0;z<=3;z++)P1.hline(z,C.m,[4,4],1);const ang=pts.map(p=>p[0]),z=pts.map(p=>p[1]);
+ if(m>0){P1.line(ang,z,C.a,2,[5,4])}P1.dots(ang,z,C.r,8);pts.forEach(p=>P1.text((p[1]%1).toFixed(2),p[0]+14,p[1]+0.1,C.ink));
+ const ar=(P2.H-110)/(P2.W-120),X=2.4,Y=X*ar;P2.axes(-X,X,-Y,Y);const r=0.45;for(let k=0;k<n;k++){const t=2*Math.PI*k/n,zf=(k*m/n)%1;P2.dots([r*Math.cos(t)],[r*Math.sin(t)],C.a,10).text('z = '+zf.toFixed(2),r*Math.cos(t)+0.08,r*Math.sin(t)+0.06,C.ink)}P2.dots([0],[0],C.ink,5);
+ const nm=n+(m?['','₁','₂','₃','₄','₅'][m]:'');const hand=m===0?'pure rotation':(2*m===n?'non-handed (m = n/2)':(m<n/2?'right-handed':'left-handed'));
+ setv('r1a',nm);setv('r1b','translation per step = '+m+'/'+n+' c = '+F(m/n,3)+' c');setv('r1c',hand+(m&&2*m!==n?'; '+n+['','₁','₂','₃','₄','₅'][n-m]+' is its enantiomorph':''));setv('r1d','a glide plane does the same with a mirror + translation of ½ a lattice vector');
+ setv('py1',`import numpy as np
+n, m = ${n}, ${m}                     # screw axis n_m
+for k in range(n):
+    t = 2*np.pi*k/n
+    print(k, "angle =", round(np.degrees(t), 1), " z =", (k*m/n) % 1)`);
+ window.CHECK1={n,m,step:m/n}}
+bind(['s1','i1m'],draw);LABS.t1=draw;})();
+
+/* ---------- 2. Unit-cell conventions and volume ---------- */
+(function(){
+const P1=Plot('c2a',{xlab:'angle  γ  (degrees)',ylab:'cell volume  V  (Å³)',title:'V = abc (1 − cos²α − cos²β − cos²γ + 2 cosα cosβ cosγ)^{1/2}'});
+const P2=Plot('c2b',{cat:true,xlab:'crystal system',ylab:'free cell parameters',title:'The seven crystal systems and the number of independent cell parameters'});
+const SYS=[['triclinic',6],['monoclinic',4],['orthorhombic',3],['tetragonal',2],['trigonal (R)',2],['hexagonal',2],['cubic',1]];
+const vol=(a,b,c,al,be,ga)=>{const r=Math.PI/180,ca=Math.cos(al*r),cb=Math.cos(be*r),cg=Math.cos(ga*r),q=1-ca*ca-cb*cb-cg*cg+2*ca*cb*cg;return q>0?a*b*c*Math.sqrt(q):NaN};
+function cls(a,b,c,al,be,ga){const e=(x,y)=>Math.abs(x-y)<0.005*Math.max(x,y,1),r=(x)=>Math.abs(x-90)<0.05;
+ if(e(a,b)&&e(b,c)&&r(al)&&r(be)&&r(ga))return 6;if(e(a,b)&&r(al)&&r(be)&&Math.abs(ga-120)<0.05)return 5;if(e(a,b)&&e(b,c)&&e(al,be)&&e(be,ga))return 4;if(e(a,b)&&r(al)&&r(be)&&r(ga))return 3;if(r(al)&&r(be)&&r(ga))return 2;if(r(al)&&r(ga))return 1;return 0}
+function draw(){const C=Cs(),a=+$('i2a').value,b=+$('i2b').value,c=+$('i2c').value,al=+$('i2al').value,be=+$('i2be').value,ga=+$('i2ga').value,Z=+$('i2Z').value,M=+$('i2M').value;
+ setv('o2a',F(a,4)+' Å');setv('o2b',F(b,4)+' Å');setv('o2c',F(c,4)+' Å');setv('o2al',al+'°');setv('o2be',be+'°');setv('o2ga',ga+'°');setv('o2Z',Z);setv('o2M',M+' g/mol');
+ const V=vol(a,b,c,al,be,ga),gs=lin(30,150,300),Vs=gs.map(g=>vol(a,b,c,al,be,g)),vm=Math.max(...Vs.filter(isFinite));
+ P1.axes(30,150,0,vm*1.1).line(gs,Vs,C.a,3).dots([ga],[V],C.r,8).vline(90,C.m,[4,4],1).vline(120,C.m,[4,4],1);
+ const k=cls(a,b,c,al,be,ga);P2.axes(0.4,7.6,0,7);SYS.forEach((s,i)=>{P2.bars([i+1],[s[1]],0.6,i===k?C.r:C.a).text(s[0],i+1,s[1]+0.3,C.ink,'center')});
+ const rho=Z*M/(6.02214076e23*V*1e-24);
+ setv('r2a',F(V,5)+' Å³');setv('r2b',SYS[k][0]+' metric');setv('r2c',F(rho,4)+' g/cm³');setv('r2d','abc = '+F(a*b*c,5)+' Å³ (the volume of the orthogonal box)');
+ setv('py2',`import numpy as np
+a, b, c = ${a}, ${b}, ${c}                         # Angstrom
+al, be, ga = np.radians([${al}, ${be}, ${ga}])
+V = a*b*c*np.sqrt(1 - np.cos(al)**2 - np.cos(be)**2 - np.cos(ga)**2 + 2*np.cos(al)*np.cos(be)*np.cos(ga))
+Z, M = ${Z}, ${M}                                   # formula units per cell, g/mol
+print("V =", V, "A^3   density =", Z*M/(6.02214076e23*V*1e-24), "g/cm^3")`);
+ window.CHECK2={V,rho,sys:SYS[k][0]}}
+bind(['i2a','i2b','i2c','i2al','i2be','i2ga','i2Z','i2M'],draw);LABS.t2=draw;})();
+
+initTabs();
+})();
+</script><script>(function(){document.documentElement.classList.add("vl-solo");function s(){try{parent.postMessage({__vlh:Math.ceil(document.body.getBoundingClientRect().height+24),id:"f2"},"*")}catch(e){}}addEventListener("load",s);addEventListener("click",function(){setTimeout(s,50);setTimeout(s,400)},true);if(window.ResizeObserver)new ResizeObserver(s).observe(document.body||document.documentElement);setInterval(s,1200);s();})()</script><script src="/assets/report.js" defer></script>
+</body></html>

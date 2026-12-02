@@ -1,0 +1,240 @@
+<!DOCTYPE html>
+<html lang="en" dir="ltr"><head><meta charset="utf-8"><script src="../../typo.js"></script>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>X-Ray Imaging and Computed Tomography · Applications of Medical Radiation</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Arabic:wght@400;500;700&display=swap">
+<style>:root{--bg:#F3F8F8;--panel:#FFFFFF;--ink:#0B1A1E;--muted:#4D6266;--line:#D3E1E2;--a:#14897D;--t:#D9622B;--r:#C62828;--p:#5E4FA2;--plot:#FBFDFD;--grid:#E3ECED;--chip:#E6F1F1;--fa:rgba(20,137,125,.22);--ft:rgba(217,98,43,.22);--hd:#0B1A1E;--hdk:#2EC4B6}.py{margin-top:12px;border:1px solid var(--line);border-radius:10px;background:var(--chip)}.py summary{cursor:pointer;padding:7px 10px;font-size:14px;color:var(--ink);font-weight:bold}.py pre{margin:0;padding:10px 12px;background:#101820;color:#E6EDF3;font:12.5px/1.45 Consolas,"Courier New",monospace;border-radius:0 0 10px 10px;overflow-x:auto;white-space:pre;direction:ltr;text-align:left;max-height:420px}
+@media (prefers-color-scheme: dark){:root{--bg:#0B1A1E;--panel:#11252A;--ink:#E3F0F0;--muted:#9BB4B6;--line:#1F383E;--a:#2EC4B6;--t:#FF9F5A;--r:#FF7B7B;--p:#B39DDB;--plot:#0E2025;--grid:#183037;--chip:#152C32;--fa:rgba(46,196,182,.25);--ft:rgba(255,159,90,.25);--hd:#061013}}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:Calibri,'Segoe UI',Arial,sans-serif;line-height:1.55}
+header.top{background:var(--hd);color:#F2F4F3;padding:14px 18px;border-bottom:3px solid var(--hdk)}
+header.top small{color:var(--hdk);font-weight:bold;letter-spacing:.5px}
+header.top h1{margin:4px 0 2px;font-family:Cambria,Georgia,serif;font-size:23px;font-weight:normal}
+header.top p{margin:0;color:#C9CED3;font-size:15px;max-width:80ch}
+.wrap{max-width:1120px;margin:0 auto;padding:14px 16px 26px}
+.tabs{display:flex;gap:6px;flex-wrap:wrap;margin:4px 0 12px}
+.tabs button{font:inherit;font-size:15px;border:1px solid var(--line);background:var(--panel);color:var(--ink);padding:7px 14px;border-radius:999px;cursor:pointer}
+.tabs button[aria-selected="true"]{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+button:focus-visible,input:focus-visible,select:focus-visible{outline:3px solid var(--t);outline-offset:2px}
+.lab{display:none}
+.lab.on{display:grid;grid-template-columns:minmax(0,1fr) 320px;gap:14px}
+@media (max-width:860px){.lab.on{grid-template-columns:1fr}}
+.plots canvas{width:100%;height:auto;display:block;border:1px solid var(--line);border-radius:10px;margin-bottom:10px;background:var(--plot)}
+.ctrl{background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:12px 14px;align-self:start}
+.ctrl label{display:flex;justify-content:space-between;gap:8px;font-size:14px;color:var(--muted);margin-top:10px}
+.ctrl label b{color:var(--ink);font-family:Cambria,Georgia,serif;font-weight:normal;font-size:16px;white-space:nowrap}
+input[type=range]{width:100%;accent-color:var(--a)}
+select{font:inherit;font-size:14px;padding:4px 6px;border:1px solid var(--line);border-radius:6px;background:var(--panel);color:var(--ink);max-width:100%}
+.btn{font:inherit;font-size:14px;border:1px solid var(--a);background:var(--panel);color:var(--a);border-radius:8px;padding:6px 12px;cursor:pointer;margin:10px 6px 0 0}
+.btn.main{background:var(--a);color:#fff}
+.eq{font-family:Cambria,'STIX Two Text',Georgia,serif;background:var(--chip);border-radius:8px;padding:8px 10px;text-align:center;line-height:1.7;font-size:16px}
+.ro{display:grid;grid-template-columns:1fr;gap:5px;margin-top:12px}
+.ro div{background:var(--chip);border-radius:8px;padding:5px 9px;display:flex;justify-content:space-between;gap:8px;align-items:baseline}
+.ro span{font-size:13px;color:var(--muted)}.ro b{font-family:Cambria,Georgia,serif;font-weight:normal;font-size:16px;text-align:right}
+.ar{direction:rtl;text-align:right;background:var(--chip);border-right:4px solid var(--t);border-radius:8px;padding:9px 11px;margin-top:12px;font-family:'IBM Plex Sans Arabic',Tahoma,Arial,sans-serif;font-size:14.5px;line-height:1.8}
+.task{font-size:14px;color:var(--muted);border-top:1px solid var(--line);margin-top:12px;padding-top:8px}.task b{color:var(--a)}
+footer{text-align:center;color:var(--muted);font-size:12.5px;padding:4px 0 14px}
+.plots canvas[width="600"]{max-width:520px;margin:0 auto 10px}
+.sq{width:100%;height:auto;border-radius:8px;display:block;margin-top:10px;border:1px solid var(--line)}</style><style id="vlMobCss">
+#vlFS{position:fixed;top:8px;right:8px;z-index:9999;background:#14284b;color:#fff;border:1px solid #fff6;
+  border-radius:8px;padding:5px 10px;font:600 13px system-ui,Tahoma,sans-serif;cursor:pointer;opacity:.9;box-shadow:0 2px 8px #0004}
+#vlFS:hover{opacity:1}
+html.vl-solo #vlFS,html.vl-solo #vlLaunch{display:none!important}
+#vlLaunch{display:none}
+@media (max-width:600px){
+  html.vl-framed #vlLaunch{display:block;margin:10px;padding:14px;border-radius:14px;text-align:center;
+    background:linear-gradient(135deg,#14284b,#1f4e8c);color:#fff;font-family:system-ui,Tahoma,sans-serif}
+  #vlLaunch b{display:block;font-size:17px;margin-bottom:4px}
+  #vlLaunch p{margin:0 0 10px;font-size:13px;color:#d3e0f2}
+  #vlLaunch button{width:100%;padding:12px;border:0;border-radius:10px;background:#e8742a;color:#fff;font:700 16px system-ui,Tahoma,sans-serif}
+  #vlLaunch small{display:block;margin-top:8px;color:#d3e0f2}
+  html.vl-framed #vlFS{display:none}
+  /* compact layout */
+  body{font-size:15px;line-height:1.6}
+  header{padding:12px 10px 8px!important}
+  h1{font-size:20px!important}
+  h2{font-size:18px} h3{font-size:16px}
+  .wrap,.container,main{padding:8px!important}
+  .card,section,.panel{padding:10px!important}
+  .grid,.row,.cols{grid-template-columns:1fr!important;flex-direction:column}
+  nav button{flex:1 1 45%!important;padding:7px 4px!important;font-size:13px!important}
+  canvas,svg,img,video{max-width:100%!important;height:auto!important}
+  table{display:block;overflow-x:auto;font-size:13px!important}
+  input,select,button{font-size:15px}
+  .eq.big{font-size:17px!important}
+}
+</style>
+<script id="vlGA" async src="https://www.googletagmanager.com/gtag/js?id=G-7Z27Z6GK0C"></script>
+<script id="vlGAcfg">window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments)}gtag("js",new Date());(function(){var t=(document.title||"lab").trim(),solo=!!window.__vlSolo;gtag("config","G-7Z27Z6GK0C",{page_title:"Lab: "+t,page_location:location.href.split("#")[0],cookie_flags:"SameSite=None;Secure"});document.addEventListener("click",function(e){var b=e.target&&e.target.closest&&e.target.closest("button,[role=tab]");if(b)gtag("event","lab_click",{lab:t,control:(b.textContent||"").trim().slice(0,40)})},true);})();</script>
+</head><body>
+<header class="top"><small>APPLICATIONS OF MEDICAL RADIATION 203662-3 · CHAPTER 6</small><h1>Interactive lab · X-Ray Imaging and Computed Tomography</h1><p>The filtered X-ray spectrum and half-value layer · CT projections, filtered back-projection and Hounsfield units.</p></header>
+<div class="wrap"><nav class="tabs" role="tablist" aria-label="Simulators"><button role="tab" aria-selected="true" data-t="t1">1. Spectrum, filtration and HVL</button><button role="tab" aria-selected="false" data-t="t2">2. CT reconstruction and Hounsfield units</button></nav>
+<section class="lab on" id="t1" role="tabpanel"><div class="plots"><canvas id="c1a" width="1000" height="380" aria-label="Spectrum"></canvas><canvas id="c1b" width="1000" height="330" aria-label="Transmission through Al"></canvas></div><div class="ctrl"><div class="eq">N(E) ∝ (E₀ − E)/E · e<sup>−μ<sub>Al</sub>(E)x</sup>  (Kramers, filtered)<br>HVL: thickness of Al that halves the air kerma</div><label><span>Tube voltage (kV)</span> <b id="o1k"></b></label><input type="range" id="i1k" min="50" max="150" step="1" value="80" aria-label="Tube voltage (kV)"><label><span>Total Al filtration (mm)</span> <b id="o1a"></b></label><input type="range" id="i1a" min="0" max="6" step="0.1" value="2.5" aria-label="Total Al filtration (mm)"><details class="py"><summary>Python code for this simulator</summary><pre id="py1"></pre></details><div class="ro"><div><span>mean energy</span><b id="r1a">—</b></div><div><span>first HVL</span><b id="r1b">—</b></div><div><span>homogeneity</span><b id="r1c">—</b></div><div><span>purpose</span><b id="r1d">—</b></div></div><div class="ar">يحتوي طيف الأنبوب على فوتونات منخفضة الطاقة تُمتص في جلد المريض دون أن تسهم في الصورة، لذلك تُضاف مرشحات من الألومنيوم تزيل هذه الفوتونات وترفع متوسط الطاقة، وهذا ما يسمى تصليب الحزمة. وتُقاس جودة الحزمة بسمك نصف القيمة.</div><div class="task"><b>Try:</b> (1) Find the HVL at 80 kV with 2.5 mm Al. (2) How does filtration change the mean energy? (3) Why is HVL₂ larger than HVL₁?</div></div></section><section class="lab" id="t2" role="tabpanel"><div class="plots"><canvas id="c2a" width="1000" height="380" aria-label="Sinogram"></canvas><canvas id="c2b" width="1000" height="420" aria-label="Reconstruction"></canvas></div><div class="ctrl"><div class="eq">p(s, θ) = ∫μ(x, y) dl  (Radon transform)<br>μ(x, y) = ∫₀<sup>π</sup> [p * h](x cosθ + y sinθ, θ) dθ ,  HU = 1000(μ − μ<sub>w</sub>)/μ<sub>w</sub></div><label><span>Number of projections</span> <b id="o2n"></b></label><input type="range" id="i2n" min="4" max="180" step="1" value="90" aria-label="Number of projections"><label for="s2"><span>Reconstruction</span></label><select id="s2"><option value="ramp" selected>filtered back-projection (ramp filter)</option><option value="none">simple back-projection</option></select><details class="py"><summary>Python code for this simulator</summary><pre id="py2"></pre></details><div class="ro"><div><span>water</span><b id="r2a">—</b></div><div><span>bone insert</span><b id="r2b">—</b></div><div><span>fat insert and air</span><b id="r2c">—</b></div><div><span>definition</span><b id="r2d">—</b></div></div><div class="ar">يقيس جهاز التصوير المقطعي مجموع معامل التوهين على امتداد خطوط كثيرة من زوايا مختلفة، ثم يعيد بناء الشريحة بالإسقاط الخلفي المرشح. ويُعرض معامل التوهين بوحدات هاونسفيلد حيث يساوي الماء صفرًا والهواء نحو <bdi dir="ltr">−1000</bdi>.</div><div class="task"><b>Try:</b> (1) Compare simple and filtered back-projection. (2) Reduce the number of projections: what artefacts appear? (3) What HU does the bone insert get?</div></div></section></div>
+<footer>Built with AI under the supervision of Prof. Najm Al-Hosiny · Physics Department, Taif University</footer>
+<script>
+(function(){
+const $=id=>document.getElementById(id);
+const css=n=>getComputedStyle(document.documentElement).getPropertyValue(n).trim();
+const Cs=()=>({ink:css('--ink'),a:css('--a'),t:css('--t'),r:css('--r'),p:css('--p'),m:css('--muted'),g:css('--grid'),bg:css('--plot'),line:css('--line'),fa:css('--fa'),ft:css('--ft')});
+const K={kB:1.380649e-23,h:6.62607015e-34,c:299792458,e:1.602176634e-19,u:1.66053906660e-27,me:9.1093837015e-31,muB:9.2740100783e-24,mu0:1.25663706212e-6,NA:6.02214076e23,R:8.314462618};K.hb=K.h/2/Math.PI;
+const Z32=2.6123753486854883,Z52=1.3414872572509171,Z12=-1.4603545088095868,Zm12=-0.20788622497735457,Zm32=-0.025485201889833036,Zm52=0.008516928777551,Z3=1.2020569031595942;
+function niceStep(r){const p=Math.pow(10,Math.floor(Math.log10(r)));const f=r/p;return (f<1.5?1:f<3?2:f<7?5:10)*p}
+function tk(v){const a=Math.abs(v);if(v===0)return'0';if(a>=1e4||a<1e-3){const e=Math.floor(Math.log10(a)+1e-9),m=+(v/Math.pow(10,e)).toPrecision(3);return m+'e'+e}return String(+v.toPrecision(4))}
+/* number for read-outs: plain, or a×10^n (typo.js draws the exponent) */
+function F(v,d){d=d||3;if(v===undefined||v===null||isNaN(v))return'—';if(!isFinite(v))return'∞';const a=Math.abs(v);if(v===0)return'0';if(a>=1e5||a<1e-3){const e=Math.floor(Math.log10(a));let m=v/Math.pow(10,e);m=+m.toPrecision(d);return(m===1?'':m===-1?'−':String(m).replace('-','−')+'×')+'10^'+e}return String(+v.toPrecision(d)).replace('-','−')}
+function Plot(id,o){const cv=$(id),c=cv.getContext('2d'),W=cv.width,H=cv.height,L=o.left||96,R=24,T=44,B=66;const P={c,W,H,o,L,R,T,B};
+ P.axes=function(x0,x1,y0,y1){const C=Cs();P.C=C;if(P.clipped){c.restore();P.clipped=false}Object.assign(P,{x0,x1,y0,y1});
+  c.clearRect(0,0,W,H);c.fillStyle=C.bg;c.fillRect(0,0,W,H);const lx=o.xlog,ly=o.ylog,f=(v,l)=>l?Math.log10(Math.max(v,1e-300)):v;
+  P.X=x=>L+(f(x,lx)-f(x0,lx))/(f(x1,lx)-f(x0,lx))*(W-L-R);P.Y=y=>H-B-(f(y,ly)-f(y0,ly))/(f(y1,ly)-f(y0,ly))*(H-B-T);
+  c.font='21px Calibri,Arial,sans-serif';c.lineWidth=1;
+  const ticks=(a,b,log)=>{const t=[];if(log){for(let e=Math.ceil(Math.log10(a)-1e-9);e<=Math.log10(b)+1e-9;e++)t.push(Math.pow(10,e));return t.length>7?t.filter((v,i)=>i%2==0):t}const s=niceStep((b-a)/6);for(let v=Math.ceil(a/s-1e-9)*s;v<=b+s*1e-6;v+=s)t.push(Math.abs(v)<s*1e-9?0:v);return t};
+  const lab=(v,log)=>log?'10^'+Math.round(Math.log10(v)):tk(v);
+  if(!o.cat)ticks(x0,x1,lx).forEach(v=>{const X=P.X(v);c.strokeStyle=C.g;c.beginPath();c.moveTo(X,T);c.lineTo(X,H-B);c.stroke();c.fillStyle=C.m;c.textAlign='center';c.fillText(lab(v,lx),X,H-B+26)});
+  ticks(y0,y1,ly).forEach(v=>{const Y=P.Y(v);c.strokeStyle=C.g;c.beginPath();c.moveTo(L,Y);c.lineTo(W-R,Y);c.stroke();c.fillStyle=C.m;c.textAlign='right';c.fillText(lab(v,ly),L-8,Y+7)});
+  c.strokeStyle=C.ink;c.lineWidth=1.5;c.beginPath();c.moveTo(L,T);c.lineTo(L,H-B);c.lineTo(W-R,H-B);c.stroke();
+  if(!ly&&y0<0&&y1>0){c.strokeStyle=C.m;c.beginPath();c.moveTo(L,P.Y(0));c.lineTo(W-R,P.Y(0));c.stroke()}
+  c.fillStyle=C.ink;c.textAlign='center';c.fillText(o.xlab||'',L+(W-L-R)/2,H-8);
+  c.save();c.translate(20,T+(H-B-T)/2);c.rotate(-Math.PI/2);c.fillText(o.ylab||'',0,0);c.restore();
+  if(o.title){c.textAlign='left';c.font='bold 21px Calibri,Arial,sans-serif';c.fillText(o.title,L,28);c.font='21px Calibri,Arial,sans-serif'}
+  c.save();c.beginPath();c.rect(L,T,W-L-R,H-B-T);c.clip();P.clipped=true;P.pts=[];return P};
+ P.rec=function(X,Y){if(P.pts&&X>=L&&X<=W-R&&Y>=T&&Y<=H-B)P.pts.push([X,Y])};
+ P.line=function(xs,ys,col,w,dash){c.strokeStyle=col;c.lineWidth=w||3;c.setLineDash(dash||[]);c.beginPath();let s=false;
+  for(let i=0;i<xs.length;i++){const y=ys[i],x=xs[i];if(!isFinite(y)||!isFinite(x)||(o.ylog&&y<=0)||(o.xlog&&x<=0)){s=false;continue}const X=P.X(x),Y=Math.max(-1e5,Math.min(1e5,P.Y(y)));if(s&&P.pts){const px=P.px,py=P.py,n=Math.min(20,Math.ceil(Math.hypot(X-px,Y-py)/8));for(let k=1;k<=n;k++)P.rec(px+(X-px)*k/n,py+(Y-py)*k/n)}P.rec(X,Y);P.px=X;P.py=Y;s?c.lineTo(X,Y):c.moveTo(X,Y);s=true}c.stroke();c.setLineDash([]);return P};
+ P.fill=function(xs,ys,base,col){c.fillStyle=col;c.beginPath();c.moveTo(P.X(xs[0]),P.Y(base));for(let i=0;i<xs.length;i++)c.lineTo(P.X(xs[i]),P.Y(ys[i]));c.lineTo(P.X(xs[xs.length-1]),P.Y(base));c.closePath();c.fill();return P};
+ P.dots=function(xs,ys,col,r){c.fillStyle=col;r=r||4;for(let i=0;i<xs.length;i++){if(!isFinite(ys[i]))continue;P.rec(P.X(xs[i]),P.Y(ys[i]));c.beginPath();c.arc(P.X(xs[i]),P.Y(ys[i]),r,0,7);c.fill()}return P};
+ P.vline=function(x,col,dash,w){c.strokeStyle=col;c.lineWidth=w||2;c.setLineDash(dash===undefined?[7,6]:dash);c.beginPath();c.moveTo(P.X(x),T);c.lineTo(P.X(x),H-B);c.stroke();c.setLineDash([]);return P};
+ P.hline=function(y,col,dash,w){c.strokeStyle=col;c.lineWidth=w||2;c.setLineDash(dash===undefined?[7,6]:dash);c.beginPath();c.moveTo(L,P.Y(y));c.lineTo(W-R,P.Y(y));c.stroke();c.setLineDash([]);return P};
+ P.bars=function(xs,ys,w,col,base){c.fillStyle=col;const b0=base===undefined?(o.ylog?P.y0:0):base;for(let i=0;i<xs.length;i++){if(!isFinite(ys[i]))continue;const a=P.X(xs[i]-w/2),b=P.X(xs[i]+w/2);c.fillRect(a,P.Y(ys[i]),Math.max(1,b-a),P.Y(b0)-P.Y(ys[i]));const y0=Math.min(P.Y(ys[i]),P.Y(b0)),y1=Math.max(P.Y(ys[i]),P.Y(b0));for(let yy=y0;yy<=y1;yy+=10)for(let xx=a;xx<=b;xx+=10)P.rec(xx,yy)}return P};
+ P.text=function(t,x,y,col,al){c.fillStyle=col||P.C.ink;c.textAlign=al||'left';c.fillText(t,P.X(x),P.Y(y));const w=c.measureText(String(t)).width,X0=P.X(x)-(al==='center'?w/2:al==='right'?w:0);for(let xx=X0;xx<=X0+w;xx+=8){P.rec(xx,P.Y(y)-6)}return P};
+ P.legend=function(items,pos){if(P.clipped){c.restore();P.clipped=false}c.font='20px Calibri,Arial,sans-serif';const w=Math.max(...items.map(it=>c.measureText(it[0]).width))+62,h=items.length*26+12;
+  let x=pos==='left'?L+12:W-R-w-10,y=T+8;if(P.pts&&P.pts.length){const cand=[[x,T+8],[pos==='left'?W-R-w-10:L+12,T+8],[x,H-B-h-8],[pos==='left'?W-R-w-10:L+12,H-B-h-8]];let best=1e9;cand.forEach((q,k)=>{const n=P.pts.filter(p=>p[0]>=q[0]-4&&p[0]<=q[0]+w+4&&p[1]>=q[1]-4&&p[1]<=q[1]+h+4).length+k*0.5;if(n<best){best=n;x=q[0];y=q[1]}})}c.fillStyle=P.C.bg;c.globalAlpha=.88;c.fillRect(x,y,w,h);c.globalAlpha=1;c.strokeStyle=P.C.line;c.lineWidth=1;c.strokeRect(x,y,w,h);
+  items.forEach((it,i)=>{const yy=y+22+i*26;c.strokeStyle=it[1];c.fillStyle=it[1];if(it[3]==='bar'){c.fillRect(x+10,yy-12,34,14)}else if(it[3]==='dot'){c.beginPath();c.arc(x+27,yy-5,6,0,7);c.fill()}else{c.lineWidth=3.5;c.setLineDash(it[2]||[]);c.beginPath();c.moveTo(x+10,yy-5);c.lineTo(x+44,yy-5);c.stroke();c.setLineDash([])}
+   c.fillStyle=P.C.ink;c.textAlign='left';c.fillText(it[0],x+52,yy)});return P};
+ P.image=function(f,nx,ny){const a=P.X(P.x0),b=P.X(P.x1),c0=P.Y(P.y1),d=P.Y(P.y0);const oc=document.createElement('canvas');oc.width=nx;oc.height=ny;const g=oc.getContext('2d'),im=g.createImageData(nx,ny);
+  for(let j=0;j<ny;j++){const y=P.y1-(j+0.5)/ny*(P.y1-P.y0);for(let i=0;i<nx;i++){const x=P.x0+(i+0.5)/nx*(P.x1-P.x0),v=f(x,y),k=4*(j*nx+i);im.data[k]=v[0];im.data[k+1]=v[1];im.data[k+2]=v[2];im.data[k+3]=v[3]===undefined?255:v[3]}}
+  g.putImageData(im,0,0);c.imageSmoothingEnabled=true;c.drawImage(oc,a,c0,b-a,d-c0);return P};
+ P.arrow=function(x,y,dx,dy,col,w){const X0=P.X(x),Y0=P.Y(y),X1=P.X(x+dx),Y1=P.Y(y+dy),L=Math.hypot(X1-X0,Y1-Y0);if(L<2)return P;c.strokeStyle=col;c.fillStyle=col;c.lineWidth=w||2;c.beginPath();c.moveTo(X0,Y0);c.lineTo(X1,Y1);c.stroke();
+  const a=Math.atan2(Y1-Y0,X1-X0),h=Math.min(12,L*0.45);c.beginPath();c.moveTo(X1,Y1);c.lineTo(X1-h*Math.cos(a-0.4),Y1-h*Math.sin(a-0.4));c.lineTo(X1-h*Math.cos(a+0.4),Y1-h*Math.sin(a+0.4));c.closePath();c.fill();return P};
+ P.circle=function(x,y,r,col,w,dash){c.strokeStyle=col;c.lineWidth=w||2;c.setLineDash(dash||[]);c.beginPath();for(let k=0;k<=200;k++){const t=2*Math.PI*k/200,X=P.X(x+r*Math.cos(t)),Y=P.Y(y+r*Math.sin(t));k?c.lineTo(X,Y):c.moveTo(X,Y)}c.stroke();c.setLineDash([]);return P};
+ return P}
+function lin(a,b,n){const r=new Array(n);for(let i=0;i<n;i++)r[i]=a+(b-a)*i/(n-1);return r}
+function logsp(a,b,n){return lin(Math.log10(a),Math.log10(b),n).map(v=>Math.pow(10,v))}
+function simp(f,a,b,n){n=n||400;if(n%2)n++;const h=(b-a)/n;let s=f(a)+f(b);for(let i=1;i<n;i++)s+=(i%2?4:2)*f(a+i*h);return s*h/3}
+function lgam(x){const g=7,p=[0.99999999999980993,676.5203681218851,-1259.1392167224028,771.32342877765313,-176.61502916214059,12.507343278686905,-0.13857109526572012,9.9843695780195716e-6,1.5056327351493116e-7];
+ if(x<0.5)return Math.log(Math.PI/Math.abs(Math.sin(Math.PI*x)))-lgam(1-x);x-=1;let a=p[0];const t=x+g+0.5;for(let i=1;i<9;i++)a+=p[i]/(x+i);return 0.5*Math.log(2*Math.PI)+(x+0.5)*Math.log(t)-t+Math.log(a)}
+function bisect(f,a,b,n){let fa=f(a);for(let i=0;i<(n||100);i++){const m=(a+b)/2,fm=f(m);if((fm>0)===(fa>0)){a=m;fa=fm}else b=m}return (a+b)/2}
+let _seed=1;function srand(s){_seed=s>>>0||1}function rnd(){_seed^=_seed<<13;_seed>>>=0;_seed^=_seed>>>17;_seed^=_seed<<5;_seed>>>=0;return (_seed+0.5)/4294967296}
+function gauss(){return Math.sqrt(-2*Math.log(rnd()))*Math.cos(2*Math.PI*rnd())}
+function hist(v,a,b,n){const h=new Array(n).fill(0),w=(b-a)/n;v.forEach(x=>{const k=Math.floor((x-a)/w);if(k>=0&&k<n)h[k]++});const c=lin(a+w/2,b-w/2,n);return{c,h,w}}
+function setv(id,t){const e=$(id);if(e)e.textContent=t}
+function bind(ids,f){ids.forEach(id=>{const e=$(id);if(e){e.addEventListener('input',f);if(e.tagName==='SELECT')e.addEventListener('change',f)}})}
+const LABS={};let active='t1';const ready={};
+function show(k){document.querySelectorAll('.tabs button').forEach(b=>b.setAttribute('aria-selected',b.dataset.t===k));document.querySelectorAll('.lab').forEach(s=>s.classList.toggle('on',s.id===k));active=k;if(LABS[k]){try{LABS[k]()}catch(e){console.error(e)}}}
+function initTabs(){document.querySelectorAll('.tabs button').forEach(b=>b.addEventListener('click',()=>show(b.dataset.t)));
+ try{matchMedia('(prefers-color-scheme: dark)').addEventListener('change',()=>show(active))}catch(e){}show('t1')}
+
+function hex2rgb(h){h=h.replace('#','');if(h.length===3)h=h.split('').map(x=>x+x).join('');return[parseInt(h.slice(0,2),16),parseInt(h.slice(2,4),16),parseInt(h.slice(4,6),16)]}
+function mixc(a,b,t){return[a[0]+(b[0]-a[0])*t,a[1]+(b[1]-a[1])*t,a[2]+(b[2]-a[2])*t]}
+function hsl(h,s,l){h=((h%1)+1)%1;const q=l<.5?l*(1+s):l+s-l*s,p=2*l-q,f=t=>{t=((t%1)+1)%1;return t<1/6?p+(q-p)*6*t:t<.5?q:t<2/3?p+(q-p)*(2/3-t)*6:p};return[255*f(h+1/3),255*f(h),255*f(h-1/3)]}
+/* complex numbers as [re, im] */
+const cx={add:(a,b)=>[a[0]+b[0],a[1]+b[1]],sub:(a,b)=>[a[0]-b[0],a[1]-b[1]],mul:(a,b)=>[a[0]*b[0]-a[1]*b[1],a[0]*b[1]+a[1]*b[0]],
+ div:(a,b)=>{const d=b[0]*b[0]+b[1]*b[1];return[(a[0]*b[0]+a[1]*b[1])/d,(a[1]*b[0]-a[0]*b[1])/d]},exp:a=>{const e=Math.exp(a[0]);return[e*Math.cos(a[1]),e*Math.sin(a[1])]},
+ abs:a=>Math.hypot(a[0],a[1]),arg:a=>Math.atan2(a[1],a[0]),log:a=>[Math.log(Math.hypot(a[0],a[1])),Math.atan2(a[1],a[0])],
+ sin:a=>[Math.sin(a[0])*Math.cosh(a[1]),Math.cos(a[0])*Math.sinh(a[1])],cos:a=>[Math.cos(a[0])*Math.cosh(a[1]),-Math.sin(a[0])*Math.sinh(a[1])],sc:(a,s)=>[a[0]*s,a[1]*s]};
+function cfmt(z,d){d=d||4;const re=F(z[0],d),im=F(Math.abs(z[1]),d);return re+(z[1]<0?' − ':' + ')+im+' i'}
+/* in-place radix-2 FFT on Float64Arrays re, im (length 2^k); inv = true for the inverse (scaled) */
+function fft(re,im,inv){const n=re.length;for(let i=1,j=0;i<n;i++){let b=n>>1;for(;j&b;b>>=1)j^=b;j^=b;if(i<j){[re[i],re[j]]=[re[j],re[i]];[im[i],im[j]]=[im[j],im[i]]}}
+ for(let len=2;len<=n;len<<=1){const a=(inv?2:-2)*Math.PI/len,wr=Math.cos(a),wi=Math.sin(a);for(let i=0;i<n;i+=len){let ur=1,ui=0;for(let k=0;k<len/2;k++){const p=i+k,q=p+len/2,tr=re[q]*ur-im[q]*ui,ti=re[q]*ui+im[q]*ur;re[q]=re[p]-tr;im[q]=im[p]-ti;re[p]+=tr;im[p]+=ti;const t=ur*wr-ui*wi;ui=ur*wi+ui*wr;ur=t}}}
+ if(inv)for(let i=0;i<n;i++){re[i]/=n;im[i]/=n}}
+/* symmetric tridiagonal eigenproblem (diagonal d, off-diagonal e): lowest K eigenvalues by Sturm bisection, vectors by inverse iteration */
+function triEig(d,e,K){const n=d.length;let lo=Infinity,hi=-Infinity;for(let i=0;i<n;i++){const r=(i>0?Math.abs(e[i-1]):0)+(i<n-1?Math.abs(e[i]):0);lo=Math.min(lo,d[i]-r);hi=Math.max(hi,d[i]+r)}
+ const cnt=x=>{let c=0,q=d[0]-x;if(q<0)c++;for(let i=1;i<n;i++){q=d[i]-x-e[i-1]*e[i-1]/(q===0?1e-300:q);if(q<0)c++}return c};
+ const vals=[],vecs=[];for(let k=0;k<K;k++){let a=lo,b=hi;for(let it=0;it<100;it++){const m=(a+b)/2;if(cnt(m)>k)b=m;else a=m}vals.push((a+b)/2)}
+ vals.forEach(lam=>{const s=lam+1e-10*(Math.abs(lam)+1);let v=new Float64Array(n).fill(1);for(let it=0;it<3;it++){const cc=new Float64Array(n),dd=new Float64Array(n),x=new Float64Array(n);
+   let bb=d[0]-s;cc[0]=(n>1?e[0]:0)/bb;dd[0]=v[0]/bb;for(let i=1;i<n;i++){bb=d[i]-s-e[i-1]*cc[i-1];if(bb===0)bb=1e-300;cc[i]=i<n-1?e[i]/bb:0;dd[i]=(v[i]-e[i-1]*dd[i-1])/bb}
+   x[n-1]=dd[n-1];for(let i=n-2;i>=0;i--)x[i]=dd[i]-cc[i]*x[i+1];let nm=0;for(let i=0;i<n;i++)nm+=x[i]*x[i];nm=Math.sqrt(nm);for(let i=0;i<n;i++)v[i]=x[i]/nm}vecs.push(v)});return{vals,vecs}}
+/* full symmetric eigenproblem (small matrices), cyclic Jacobi; returns sorted values and column vectors */
+function jacobiEig(A0){const n=A0.length,A=A0.map(r=>r.slice()),V=A0.map((r,i)=>r.map((_,j)=>i===j?1:0));for(let sw=0;sw<60;sw++){let off=0;for(let p=0;p<n;p++)for(let q=p+1;q<n;q++)off+=A[p][q]*A[p][q];if(off<1e-22)break;
+ for(let p=0;p<n;p++)for(let q=p+1;q<n;q++){if(Math.abs(A[p][q])<1e-300)continue;const th=(A[q][q]-A[p][p])/(2*A[p][q]),t=Math.sign(th||1)/(Math.abs(th)+Math.sqrt(th*th+1)),c=1/Math.sqrt(t*t+1),s=t*c;
+  for(let k=0;k<n;k++){const akp=A[k][p],akq=A[k][q];A[k][p]=c*akp-s*akq;A[k][q]=s*akp+c*akq}for(let k=0;k<n;k++){const apk=A[p][k],aqk=A[q][k];A[p][k]=c*apk-s*aqk;A[q][k]=s*apk+c*aqk}
+  for(let k=0;k<n;k++){const vkp=V[k][p],vkq=V[k][q];V[k][p]=c*vkp-s*vkq;V[k][q]=s*vkp+c*vkq}}}
+ const idx=[...Array(n).keys()].sort((a,b)=>A[a][a]-A[b][b]);return{vals:idx.map(i=>A[i][i]),vecs:idx.map(i=>V.map(r=>r[i]))}}
+
+/* Applications of Medical Radiation · Chapter 6 · X-ray imaging and computed tomography */
+/* Medical radiation helpers: NIST mass attenuation coefficients (cm²/g), log–log interpolation */
+const MU_E=[10,15,20,30,40,50,60,80,100,150,200,300,500,1000,2000,5000,10000];/* keV */
+const MU_W=[5.33,1.67,0.809,0.376,0.268,0.227,0.206,0.184,0.171,0.150,0.137,0.119,0.0969,0.0707,0.0494,0.0303,0.0222];/* water (NIST XCOM) */
+const MU_B=[28.51,9.032,4.001,1.331,0.6655,0.4242,0.3148,0.2229,0.1855,0.1480,0.1309,0.1113,0.09032,0.06566,0.04593,0.03024,0.02355];/* cortical bone (ICRU), approximate */
+const MU_AL_E=[10,15,20,30,40,50,60,80,100,150],MU_AL=[26.2,7.96,3.44,1.13,0.569,0.368,0.278,0.202,0.170,0.138];
+function lli(xs,ys,x){if(x<=xs[0])return ys[0]*Math.pow(x/xs[0],Math.log(ys[1]/ys[0])/Math.log(xs[1]/xs[0]));let i=1;while(i<xs.length-1&&xs[i]<x)i++;const t=Math.log(x/xs[i-1])/Math.log(xs[i]/xs[i-1]);return Math.exp(Math.log(ys[i-1])+t*Math.log(ys[i]/ys[i-1]))}
+const MU_EN_AIR=[4.742,1.334,0.5389,0.1537,0.06833,0.04098,0.03041,0.02407,0.02325,0.02496];/* μ_en/ρ of air at MU_AL_E (NIST) */
+const muEnAir=E=>lli(MU_AL_E,MU_EN_AIR,E);
+const muW=E=>lli(MU_E,MU_W,E),muB=E=>lli(MU_E,MU_B,E),muAl=E=>lli(MU_AL_E,MU_AL,E);
+/* proton CSDA range in water (Bragg–Kleeman), cm, E in MeV */
+const BKa=0.0022,BKp=1.77,Rp=E=>BKa*Math.pow(E,BKp),Ep=R=>Math.pow(R/BKa,1/BKp);
+const LN2=Math.LN2;
+
+/* plain number for Python code panels (no Unicode minus, no ×10^) */
+const PN=(v,d)=>{if(!isFinite(v))return 'float("nan")';return String(Number((+v).toPrecision(Math.max(d||6,6))))};
+
+/* ---------- 1. The filtered X-ray spectrum and the half-value layer ---------- */
+(function(){
+const P1=Plot('c1a',{xlab:'photon energy  E  (keV)',ylab:'photons per keV  (relative)',title:'W-anode spectrum: Kramers bremsstrahlung × exp(−μ_{Al} x) (+ W K lines above 69.5 kV)'});
+const P2=Plot('c1b',{xlab:'added aluminium  (mm)',ylab:'air-kerma transmission',title:'Measuring the half-value layer (HVL) of the beam with aluminium sheets'});
+const KL=[[59.32,1],[57.98,0.58],[67.24,0.35]];
+function spec(kv,al){const Es=lin(10,kv,Math.round((kv-10)*4)+1),N=Es.map(E=>{let n=(kv-E)/E;if(kv>69.5)KL.forEach(q=>{n+=q[1]*2.0*(kv-69.5)/kv*Math.exp(-0.5*((E-q[0])/0.4)**2)});return n*Math.exp(-muAl(E)*2.699*al/10)});return{Es,N}}
+function kerma(s,al){/* air kerma ∝ Σ N E (μ_en/ρ)_air */let k=0;s.Es.forEach((E,i)=>{k+=s.N[i]*Math.exp(-muAl(E)*2.699*al/10)*E*muEnAir(E)});return k}
+function draw(){const C=Cs(),kv=+$('i1k').value,al=+$('i1a').value;setv('o1k',kv+' kV');setv('o1a',F(al,3)+' mm Al');
+ const s0=spec(kv,0),s=spec(kv,al),m=Math.max(...s0.N);P1.axes(0,150,0,1.05).line(s0.Es,s0.N.map(v=>v/m),C.m,2,[6,5]).line(s.Es,s.N.map(v=>v/m),C.a,3);P1.legend([['no filter',C.m,[6,5]],[F(al,3)+' mm Al',C.a]],'right');
+ const K0=kerma(s,0),xs=lin(0,12,121),T=xs.map(x=>kerma(s,x)/K0);let h1=bisect(x=>kerma(s,x)/K0-0.5,0,40),h2=bisect(x=>kerma(s,x)/K0-0.25,0,80);
+ P2.axes(0,12,0,1.02).line(xs,T,C.a,3).hline(0.5,C.m,[4,4]).hline(0.25,C.m,[4,4]).vline(h1,C.r,[5,4]);
+ const Em=s.Es.reduce((a,E,i)=>a+E*s.N[i],0)/s.N.reduce((a,v)=>a+v,0);
+ setv('r1a','mean energy = '+F(Em,4)+' keV');setv('r1b','HVL₁ ≈ '+F(h1,3)+' mm Al (model)');setv('r1c','homogeneity coefficient HVL₁/HVL₂ = '+F(h1/(h2-h1),3));setv('r1d','filtration removes low-energy photons that only add patient dose (beam hardening)');
+ setv('py1',`import numpy as np
+kV, al = ${kv}, ${al}                                     # tube voltage, added Al (mm)
+E_al = np.array([10,15,20,30,40,50,60,80,100,150]); mu_al = np.array([26.2,7.96,3.44,1.13,0.569,0.368,0.278,0.202,0.170,0.138])
+mu = lambda E: np.exp(np.interp(np.log(E), np.log(E_al), np.log(mu_al)))*2.699/10     # 1/mm
+E = np.linspace(10, kV, 400)
+N = (kV - E)/E*np.exp(-mu(E)*al)                         # Kramers x filter (K lines omitted)
+print("mean energy =", np.sum(E*N)/np.sum(N), "keV")`);
+ window.CHECK1={Em,h1}}
+bind(['i1k','i1a'],draw);LABS.t1=draw;})();
+
+/* ---------- 2. Computed tomography: sinogram, filtered back-projection and Hounsfield units ---------- */
+(function(){
+const P1=Plot('c2a',{xlab:'detector position  s',ylab:'projection angle  θ  (degrees)',title:'Sinogram p(s, θ) = ∫ μ(x, y) dl  of the phantom'});
+const P2=Plot('c2b',{xlab:'x',ylab:'y',title:'Reconstruction by (filtered) back-projection, grey scale in Hounsfield units'});
+/* phantom: water disc r = 0.9 (μ = 0.19 /cm), bone insert, fat insert, air hole; [x, y, r, Δμ] */
+const MW=0.19,PH=[[0,0,0.9,MW],[0.4,0.2,0.18,0.18],[-0.4,0.25,0.18,-0.02],[0,-0.45,0.13,-MW]];
+const n=64,ns=64;
+function proj(th){const c=Math.cos(th),s=Math.sin(th),p=[];for(let i=0;i<ns;i++){const sp=-1+(i+0.5)*2/ns;let v=0;PH.forEach(([x,y,r,m])=>{const d=sp-(x*c+y*s);if(Math.abs(d)<r)v+=m*2*Math.sqrt(r*r-d*d)});p.push(v)}return p}
+function draw(){const C=Cs(),na=+$('i2n').value,flt=$('s2').value;setv('o2n',na);
+ const th=lin(0,Math.PI*(1-1/na),na),sino=th.map(proj),ds=2/ns;
+ /* Ram-Lak filter in the spatial domain */
+ const h=k=>k===0?1/(4*ds*ds):(k%2?-1/(Math.PI*Math.PI*k*k*ds*ds):0);
+ const fs=sino.map(p=>flt==='none'?p:p.map((_,i)=>{let v=0;for(let j=0;j<ns;j++)v+=p[j]*h(i-j);return v*ds}));
+ const img=new Float64Array(n*n);for(let a=0;a<na;a++){const c=Math.cos(th[a]),s=Math.sin(th[a]);for(let j=0;j<n;j++){const y=1-(j+0.5)*2/n;for(let i=0;i<n;i++){const x=-1+(i+0.5)*2/n,t=(x*c+y*s+1)/ds-0.5,k=Math.floor(t),f=t-k;if(k>=0&&k<ns-1)img[j*n+i]+=fs[a][k]*(1-f)+fs[a][k+1]*f}}}
+ const sc=flt==='none'?1/na:Math.PI/na;for(let i=0;i<img.length;i++)img[i]*=sc;
+ const sm=Math.max(...sino.flat());P1.axes(-1,1,0,180);P1.image((x,y)=>{const a=Math.min(na-1,Math.floor(y/180*na)),i=Math.min(ns-1,Math.floor((x+1)/2*ns)),v=Math.max(0,sino[a][i]/sm)*255;return[v,v,v]},ns,na);
+ const ar=(P2.H-110)/(P2.W-120);P2.axes(-1/ar,1/ar,-1,1);const HU=mu=>1000*(mu-MW)/MW,win=[-1000,1500];
+ const val=(x,y)=>{const i=Math.floor((x+1)/2*n),j=Math.floor((1-y)/2*n);return i>=0&&i<n&&j>=0&&j<n?img[j*n+i]:0};
+ if(flt==='none'){const mx=Math.max(...img);P2.image((x,y)=>{const v=Math.max(0,val(x,y)/mx)*255;return[v,v,v]},Math.round(n/ar),n)}else P2.image((x,y)=>{const v=Math.min(255,Math.max(0,(HU(val(x,y))-win[0])/(win[1]-win[0])*255));return[v,v,v]},Math.round(n/ar),n);
+ const mean=(cx,cy,r)=>{let s=0,k=0;for(let j=0;j<n;j++)for(let i=0;i<n;i++){const x=-1+(i+0.5)*2/n,y=1-(j+0.5)*2/n;if((x-cx)**2+(y-cy)**2<r*r){s+=img[j*n+i];k++}}return s/k};
+ const hw=HU(mean(0,0.55,0.12)),hb=HU(mean(0.4,0.2,0.1)),hf=HU(mean(-0.4,0.25,0.1)),ha=HU(mean(0,-0.45,0.07));
+ setv('r2a',flt==='none'?'plain back-projection: blurred (1/r), HU meaningless':'water: '+F(hw,3)+' HU (true 0)');setv('r2b',flt==='none'?'—':'bone insert: '+F(hb,4)+' HU (true '+F(HU(MW+0.18),4)+')');setv('r2c',flt==='none'?'—':'fat-like insert: '+F(hf,3)+' HU (true '+F(HU(MW-0.02),3)+'), air: '+F(ha,4)+' HU');setv('r2d','HU = 1000(μ − μ_{water})/μ_{water}');
+ setv('py2',`import numpy as np
+from skimage.transform import radon, iradon            # pip install scikit-image
+n = 64; y, x = np.mgrid[1:-1:n*1j, -1:1:n*1j]
+mu = 0.19*(x**2 + y**2 < 0.81) + 0.18*((x-0.4)**2 + (y-0.2)**2 < 0.0324) - 0.02*((x+0.4)**2 + (y-0.25)**2 < 0.0324) - 0.19*(x**2 + (y+0.45)**2 < 0.0169)
+theta = np.linspace(0, 180, ${na}, endpoint=False)
+sino = radon(mu, theta)
+rec = iradon(sino, theta, filter_name=${flt==='none'?'None':'"ramp"'})
+HU = 1000*(rec - 0.19)/0.19
+print("HU at the centre of the bone insert:", HU[n*2//5, int(n*0.7)])`);
+ window.CHECK2={hw,hb,hf,ha}}
+bind(['i2n','s2'],draw);LABS.t2=draw;})();
+
+initTabs();
+})();
+</script><script>(function(){document.documentElement.classList.add("vl-solo");function s(){try{parent.postMessage({__vlh:Math.ceil(document.body.getBoundingClientRect().height+24),id:"f2"},"*")}catch(e){}}addEventListener("load",s);addEventListener("click",function(){setTimeout(s,50);setTimeout(s,400)},true);if(window.ResizeObserver)new ResizeObserver(s).observe(document.body||document.documentElement);setInterval(s,1200);s();})()</script><script src="/assets/report.js" defer></script>
+</body></html>
