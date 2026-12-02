@@ -18,8 +18,8 @@
     send: "إرسال", cancel: "إلغاء", sending: "جارٍ الإرسال…", ok: "شكرًا لك! وصل بلاغك إلى أستاذ المقرر.",
     err: "تعذّر الإرسال. حاول مرة أخرى لاحقًا.", many: "أرسلتَ بلاغات كثيرة من هذا الجهاز. حاول بعد ساعة.", short: "اكتب وصفًا قصيرًا للخطأ."
   };
-  var css = ".vlr-b{position:fixed;bottom:12px;" + (en ? "right" : "left") + ":12px;z-index:9998;font:600 13px Tahoma,Arial,sans-serif;padding:7px 12px;border-radius:999px;border:1px solid rgba(0,0,0,.18);background:#fff;color:#8a3b12;box-shadow:0 2px 8px rgba(0,0,0,.15);cursor:pointer;opacity:.9}" +
-    ".vlr-b:hover{opacity:1}.vlr-w{position:fixed;inset:0;z-index:9999;background:rgba(0,0,0,.4);display:flex;align-items:center;justify-content:center;padding:14px}" +
+  var css = ".vlr-b{position:fixed;bottom:12px;" + (en ? "right" : "left") + ":12px;z-index:9998;font:600 13px Tahoma,Arial,sans-serif;padding:0;min-width:34px;height:34px;border-radius:999px;border:1px solid rgba(0,0,0,.18);background:#fff;color:#8a3b12;box-shadow:0 2px 8px rgba(0,0,0,.15);cursor:pointer;opacity:.75;display:flex;align-items:center;justify-content:center;gap:6px}" +
+    ".vlr-b .vlr-t{display:none}.vlr-b:hover,.vlr-b:focus-visible{opacity:1;padding:0 12px}.vlr-b:hover .vlr-t,.vlr-b:focus-visible .vlr-t{display:inline}body{padding-bottom:52px}.vlr-w{position:fixed;inset:0;z-index:9999;background:rgba(0,0,0,.4);display:flex;align-items:center;justify-content:center;padding:14px}" +
     ".vlr-d{background:#fff;color:#222;max-width:460px;width:100%;border-radius:14px;padding:18px;font:14px/1.6 Tahoma,Arial,sans-serif;box-shadow:0 10px 30px rgba(0,0,0,.3)}" +
     ".vlr-d h3{margin:0 0 6px;font-size:16px}.vlr-d p{margin:0 0 10px;color:#666;font-size:12.5px}.vlr-d textarea,.vlr-d input{width:100%;box-sizing:border-box;border:1px solid #ccc;border-radius:8px;padding:8px;font:14px Tahoma,Arial,sans-serif;margin:4px 0 10px}" +
     ".vlr-d textarea{min-height:96px;resize:vertical}.vlr-r{display:flex;gap:8px;justify-content:flex-end}.vlr-r button{font:600 14px Tahoma,Arial,sans-serif;padding:7px 16px;border-radius:8px;border:1px solid #bbb;background:#f3f3f3;cursor:pointer}" +
@@ -41,7 +41,7 @@
   }
   ready(function () {
     var st = document.createElement("style"); st.textContent = css; document.head.appendChild(st);
-    var b = document.createElement("button"); b.type = "button"; b.className = "vlr-b"; b.textContent = T.btn; b.setAttribute("dir", en ? "ltr" : "rtl");
+    var b = document.createElement("button"); b.type = "button"; b.className = "vlr-b"; var lab = T.btn.replace(/^⚠\s*/, ""); b.innerHTML = '<span aria-hidden="true">⚠</span><span class="vlr-t"></span>'; b.lastChild.textContent = lab; b.setAttribute("aria-label", lab); b.title = lab; b.setAttribute("dir", en ? "ltr" : "rtl");
     document.body.appendChild(b);
     b.onclick = function () {
       var w = document.createElement("div"); w.className = "vlr-w";

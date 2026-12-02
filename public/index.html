@@ -183,7 +183,7 @@ const UNITS = ['الكهربية والمغناطيسية','الفيزياء ا�
 const arCh=n=>n===1?'فصل واحد':n===2?'فصلان':n<=10?n+' فصول':n+' فصلاً';
 const arUnit=n=>n===1?'وحدة واحدة':n===2?'وحدتان':n<=10?n+' وحدات':n+' وحدةً';
 const LABS = [
-{"c":"Crystallography (ماجستير)","n":1,"t":"Chapter 1: X-rays, Diffraction and Bragg’s Law","u":"cr/1.html","d":"2026-12-02","x":"3 محاكيات تفاعلية · X-ray generation: the tube spectrum · Diffraction by an optical grating · Bragg’s law and Miller indices"},
+{"c":"Crystallography (ماجستير)","n":1,"t":"Chapter 1: X-rays, Diffraction and Bragg’s Law","u":"cr/1.html","d":"2026-12-02","x":"4 محاكيات تفاعلية · X-ray generation: the tube spectrum · Diffraction by an optical grating · Bragg’s law and Miller indices · Phase identification with a diffraction database"},
 {"c":"Crystallography (ماجستير)","n":2,"t":"Chapter 2: Symmetry in Two Dimensions","u":"cr/2.html","d":"2026-12-02","x":"محاكيان تفاعليان · Rotations compatible with a lattice · Point groups and plane groups"},
 {"c":"Crystallography (ماجستير)","n":3,"t":"Chapter 3: Symmetry in Three Dimensions","u":"cr/3.html","d":"2026-12-02","x":"محاكيان تفاعليان · Screw axes and glide planes · The unit cell and its volume"},
 {"c":"Crystallography (ماجستير)","n":4,"t":"Chapter 4: The Geometry of Diffraction","u":"cr/4.html","d":"2026-12-02","x":"محاكيان تفاعليان · Real and reciprocal lattices · The Ewald construction"},
@@ -321,7 +321,7 @@ const norm = s => String(s).toLowerCase()
   .replace(/[أإآ]/g,'ا').replace(/ى/g,'ي').replace(/ة/g,'ه');
 
 /* stats: all computed from the data; NEXP (simulated experiments = tabs in all lab pages) is written by tools/update_counts.py */
-const NEXP = 1151;
+const NEXP = 1152;
 const NCRS = new Set([...COURSES.map(c=>c.k),...LABS.map(l=>l.c)]).size, NPRAC = COURSES.reduce((s,c)=>s+c.lab,0);
 $('#tagline').textContent = 'أكثر من '+Math.floor(NEXP/100)*100+' تجربة تفاعلية في '+LABS.length+' معملًا عبر '+NCRS+' مقررًا، من الفيزياء العامة إلى الماجستير. جرّبها بيدك من أي جهاز.';
 $('#stats').innerHTML =
