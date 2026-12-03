@@ -54,12 +54,12 @@ html.vl-solo #vlFS,html.vl-solo #vlLaunch{display:none!important}
 </head><body>
 <header><small>ADVANCED LASER PHYSICS 203670-3 · CHAPTER 1 · SIMULATOR 1</small><h1>Experiment 1 — Temporal coherence: from linewidth to coherence length</h1></header>
 <div class="wrap"><div class="grid"><div class="card">
- <div class="eq">γ(τ) = ∫S(ν) e<sup>−i2πντ</sup>dν / ∫S(ν)dν ,  V = |γ(τ)| ,  ΔL = cτ<br>τ<sub>c</sub> = 1/Δν ,  l<sub>c</sub> = c/Δν</div>
+ <div class="eq">γ(τ) = ∫S(ν) e<sup>−i2πντ</sup>dν / ∫S(ν)dν ,  V = |γ(τ)| ,  ΔL = cτ<br>τ<sub>c</sub> ≈ 1/Δν ,  l<sub>c</sub> ≈ c/Δν  (order-of-magnitude convention; the exact 1/e point depends on the line shape, e.g. c/(πΔν) for a Lorentzian)</div>
  <label>Spectrum <select id="shape"><option value="L">Lorentzian (homogeneous)</option><option value="G">Gaussian (Doppler)</option><option value="M">Multimode laser (N lines)</option></select></label>
  <label>Linewidth Δν (of each line): <span class="val" id="v1"></span></label><input type="range" id="dnu" min="3" max="13" step="0.05" value="6">
  <label>Number of longitudinal modes N: <span class="val" id="v2"></span></label><input type="range" id="N" min="1" max="9" step="1" value="3">
  <label>Mode spacing c/2L (MHz): <span class="val" id="v3"></span></label><input type="range" id="fsr" min="100" max="1000" step="10" value="500">
- <div class="stats"><div class="s"><span>coherence time τ<sub>c</sub></span><b id="s1">—</b></div><div class="s"><span>coherence length l<sub>c</sub></span><b id="s2">—</b></div>
+ <div class="stats"><div class="s"><span>coherence time τ<sub>c</sub> ≈ 1/Δν (convention)</span><b id="s1">—</b></div><div class="s"><span>coherence length l<sub>c</sub> ≈ c/Δν (convention)</span><b id="s2">—</b></div>
  <div class="s"><span>ΔL where V = 1/e (numerical)</span><b id="s3">—</b></div><div class="s"><span>revival period 2L (multimode)</span><b id="s4">—</b></div></div>
  <div class="ar">كلما ضاق الخط الطيفي طال زمن التماسك؛ فالليزر أحادي التردد يبقى متماسكاً عبر مئات الأمتار، بينما يفقد مصباح الصوديوم تماسكه خلال ملليمترات. في الليزر متعدد الأنماط تعود الرؤية للظهور كلما ساوى فرق المسار طول المرنان المزدوج <bdi dir="ltr">2L</bdi>.</div>
  <div class="task"><b>Try:</b> (1) Check that V = 1/e at ΔL = l<sub>c</sub>/π for the Lorentzian. (2) Switch to 3 modes: why does the visibility revive at ΔL = 2L?</div>
