@@ -76,7 +76,7 @@ function bidi(s){return esc(s).replace(/([A-Za-z0-9ΔλθβΩμ₀₁₂¹²³�
 function call(b){b.key=key;return fetch(API+'admin',{method:'POST',headers:{'content-type':'application/json'},body:JSON.stringify(b)}).then(function(r){if(r.status===403)throw 'key';return r.json()})}
 function askKey(msg){
   root.innerHTML='<div class="key"><h2>لوحة المعلم</h2><div>أدخل مفتاح اللوحة</div><input id="k" type="password" autocomplete="current-password"><div class="err">'+(msg||'')+'</div><button id="kb">دخول</button></div>';
-  var go=function(){key=document.getElementById('k').value.trim();try{localStorage.setItem('vote_key',key)}catch(e){};load()};
+  var go=function(){key=document.getElementById('k').value.trim();try{localStorage.setItem('vote_key',key)}catch(e){};if(pendingFirst){var f=pendingFirst;pendingFirst=null;f()}else load()};
   document.getElementById('kb').onclick=go;document.getElementById('k').onkeydown=function(e){if(e.key==='Enter')go()};
 }
 var lastSig='';
@@ -138,10 +138,23 @@ function render(){
   document.getElementById('newRun').onclick=function(){var l=prompt('اسم الجلسة الجديدة (مثل: شعبة 1 · الأحد)','');if(l===null)return;act('newrun',{label:l})};
   if(!live)Array.prototype.forEach.call(root.querySelectorAll('.qb'),function(b){b.disabled=false;b.onclick=function(){showQ=b.getAttribute('data-q');render()}});
 }
-var showQ='';
+var showQ='',pendingFirst=null;
 fetch('/vote/data/'+C+'-'+N+'.json',{cache:'no-store'}).then(function(r){return r.json()}).then(function(d){
   data=d;d.questions.forEach(function(q){qs[q.id]=q});
-  if(!key)askKey('');else load();
+  // Link from a PowerPoint slide: /teacher?q=s2&open=1 → show that question and open voting.
+  var P=new URLSearchParams(location.search),wantQ=P.get('q'),wantOpen=P.get('open')==='1';
+  if(wantQ&&!qs[wantQ])wantQ=null;
+  if(wantQ)history.replaceState(null,'',location.pathname);
+  var first=function(){
+    if(!wantQ){load();return}
+    call({action:'report'}).then(function(r){
+      var st=r.state,q=wantQ;wantQ=null;
+      if(st.q===q){rep=r;render();return}          // already on this question: leave it as it is
+      call({action:'set',q:q}).then(function(){return wantOpen?call({action:'open'}):null}).then(function(){load()});
+    }).catch(function(e){if(e==='key'){pendingFirst=first;askKey(key?'المفتاح غير صحيح':'')}});
+  };
+  pendingFirst=first;
+  if(!key)askKey('');else first();
   setInterval(function(){if(rep&&!document.hidden&&(!view||view===rep.state.run))load()},2000);
 });
 })();
