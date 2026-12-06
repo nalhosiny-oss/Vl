@@ -18,3 +18,9 @@
 ```
 python tools/update_counts.py
 ```
+
+## التصويت المباشر في المحاضرة (التعلّم النشط)
+
+- صفحة الطالب: `/vote/<المقرر>/<الفصل>` مثل `/vote/laser/2` (رمز QR في `public/vote/qr/`).
+- لوحة المعلم للعرض على شاشة القاعة: `/vote/laser/2/teacher` — تطلب مفتاح `VOTE_KEY`، أو مفتاح `REPORT_KEY` نفسه إن لم يُضف `VOTE_KEY`.
+- الأسئلة في `public/vote/data/<المقرر>-<الفصل>.json`، والأصوات محفوظة في Durable Object واحد لكل فصل (SQLite)، مع «جلسة» مستقلة لكل شعبة أو محاضرة.

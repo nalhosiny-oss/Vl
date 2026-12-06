@@ -132,6 +132,131 @@ async function handleAdmin(request, env, url) {
   return new Response(html, { headers: { "content-type": "text/html; charset=utf-8", "cache-control": "no-store" } });
 }
 
+// ---------------------------------------------------------------------------
+// Live classroom voting ("التعلّم النشط"): /vote/<course>/<chapter>
+//   students:  /vote/laser/2          teacher (projector): /vote/laser/2/teacher
+// Questions live in public/vote/data/<course>-<chapter>.json.
+// One Durable Object (SQLite) per chapter keeps every vote of every session
+// ("run" = one class meeting / section), so results stay for later analysis.
+// Teacher actions need the key VOTE_KEY (or REPORT_KEY if VOTE_KEY is not set),
+// a secret in the Cloudflare dashboard, never in this repo.
+const VOTE_RE = /^\/vote\/([a-z0-9]{1,8})\/([0-9]{1,2})(\/teacher)?\/?$/;
+const API_VOTE_RE = /^\/api\/vote\/([a-z0-9]{1,8})\/([0-9]{1,2})\/(state|vote|text|admin)$/;
+
+export class Vote extends DurableObject {
+  constructor(ctx, env) {
+    super(ctx, env);
+    this.sql = ctx.storage.sql;
+    this.sql.exec(`CREATE TABLE IF NOT EXISTS st(k TEXT PRIMARY KEY, v TEXT)`);
+    this.sql.exec(`CREATE TABLE IF NOT EXISTS v(run INTEGER, q TEXT, round INTEGER, dev TEXT, ch INTEGER, t INTEGER, PRIMARY KEY(run,q,round,dev))`);
+    this.sql.exec(`CREATE TABLE IF NOT EXISTS tx(run INTEGER, q TEXT, dev TEXT, a1 TEXT, a2 TEXT, t INTEGER, PRIMARY KEY(run,q,dev))`);
+    this.sql.exec(`CREATE TABLE IF NOT EXISTS runs(run INTEGER PRIMARY KEY, label TEXT, t INTEGER)`);
+  }
+  _get() {
+    const st = { run: 1, q: "", round: 1, open: 0, show: 0, reveal: 0 };
+    for (const r of this.sql.exec("SELECT k,v FROM st").toArray()) st[r.k] = r.k === "q" ? r.v : +r.v;
+    return st;
+  }
+  _set(o) { for (const [k, v] of Object.entries(o)) this.sql.exec("INSERT OR REPLACE INTO st(k,v) VALUES (?,?)", k, String(v)); }
+  _counts(run, q) {
+    const out = {};
+    for (const r of this.sql.exec("SELECT round, ch, COUNT(*) AS n FROM v WHERE run=? AND q=? GROUP BY round, ch", run, q).toArray())
+      (out[r.round] = out[r.round] || {})[r.ch] = r.n;
+    return out;
+  }
+  async state(dev) {
+    const st = this._get();
+    const out = { ...st };
+    if (st.q) {
+      if (st.show) out.counts = this._counts(st.run, st.q);
+      if (dev) {
+        const m = this.sql.exec("SELECT ch FROM v WHERE run=? AND q=? AND round=? AND dev=?", st.run, st.q, st.round, dev).toArray();
+        out.mine = m.length ? m[0].ch : null;
+        out.sent = this.sql.exec("SELECT COUNT(*) AS n FROM tx WHERE run=? AND q=? AND dev=?", st.run, st.q, dev).one().n > 0;
+      }
+      out.total = this.sql.exec("SELECT COUNT(*) AS n FROM v WHERE run=? AND q=? AND round=?", st.run, st.q, st.round).one().n;
+    }
+    return out;
+  }
+  async vote(dev, q, round, ch) {
+    const st = this._get();
+    if (!st.open || st.q !== q || st.round !== round) return { ok: false, error: "closed" };
+    this.sql.exec("INSERT OR REPLACE INTO v(run,q,round,dev,ch,t) VALUES (?,?,?,?,?,?)", st.run, q, round, dev, ch, Date.now());
+    return { ok: true };
+  }
+  async text(dev, q, a1, a2) {
+    const st = this._get();
+    if (!st.open || st.q !== q) return { ok: false, error: "closed" };
+    this.sql.exec("INSERT OR REPLACE INTO tx(run,q,dev,a1,a2,t) VALUES (?,?,?,?,?,?)", st.run, q, dev, a1, a2, Date.now());
+    return { ok: true };
+  }
+  async admin(a) {
+    const st = this._get();
+    if (a.action === "set") this._set({ q: a.q || "", round: 1, open: 0, show: 0, reveal: 0 });
+    else if (a.action === "open") this._set({ open: 1, show: 0, reveal: 0 });
+    else if (a.action === "close") this._set({ open: 0 });
+    else if (a.action === "show") this._set({ open: 0, show: 1 });
+    else if (a.action === "hide") this._set({ show: 0, reveal: 0 });
+    else if (a.action === "reveal") this._set({ open: 0, show: 1, reveal: 1 });
+    else if (a.action === "round2") this._set({ round: 2, open: 1, show: 0, reveal: 0 });
+    else if (a.action === "newrun") {
+      const run = st.run + 1;
+      this.sql.exec("INSERT OR REPLACE INTO runs(run,label,t) VALUES (?,?,?)", run, String(a.label || "").slice(0, 80), Date.now());
+      this._set({ run, q: "", round: 1, open: 0, show: 0, reveal: 0 });
+    }
+    return this.report(this._get().run);
+  }
+  async report(run) {
+    const st = this._get();
+    run = run || st.run;
+    const counts = {};
+    for (const r of this.sql.exec("SELECT q, round, ch, COUNT(*) AS n FROM v WHERE run=? GROUP BY q, round, ch", run).toArray())
+      ((counts[r.q] = counts[r.q] || {})[r.round] = counts[r.q][r.round] || {})[r.ch] = r.n;
+    const texts = {};
+    for (const r of this.sql.exec("SELECT q, a1, a2, t FROM tx WHERE run=? ORDER BY t", run).toArray())
+      (texts[r.q] = texts[r.q] || []).push({ a1: r.a1, a2: r.a2 });
+    const runs = this.sql.exec("SELECT run, label, t FROM runs ORDER BY run").toArray();
+    return { state: st, run, counts, texts, runs };
+  }
+}
+
+async function handleVoteApi(request, env, m) {
+  const name = m[1] + "/" + m[2], kind = m[3];
+  const stub = env.VOTE.get(env.VOTE.idFromName(name));
+  const url = new URL(request.url);
+  const nocache = { "cache-control": "no-store" };
+  const dev = clip(url.searchParams.get("d"), 40);
+  if (kind === "state") return Response.json(await stub.state(dev), { headers: nocache });
+  if (request.method !== "POST") return new Response("method not allowed", { status: 405 });
+  const b = await request.json().catch(() => ({}));
+  const devB = clip(b.d, 40);
+  if (kind === "vote") {
+    const ch = +b.ch, round = +b.round;
+    if (!devB || !(ch >= 0 && ch < 6) || !(round === 1 || round === 2)) return Response.json({ ok: false }, { status: 400 });
+    return Response.json(await stub.vote(devB, clip(b.q, 20), round, ch), { headers: nocache });
+  }
+  if (kind === "text") {
+    if (!devB) return Response.json({ ok: false }, { status: 400 });
+    return Response.json(await stub.text(devB, clip(b.q, 20), clip(b.a1, 600), clip(b.a2, 600)), { headers: nocache });
+  }
+  // admin
+  const key = env.VOTE_KEY || env.REPORT_KEY;
+  if (!key || b.key !== key) return Response.json({ ok: false, error: "key" }, { status: 403 });
+  if (b.action === "report") return Response.json(await stub.report(+b.run || 0), { headers: nocache });
+  return Response.json(await stub.admin({ action: clip(b.action, 20), q: clip(b.q, 20), label: b.label }), { headers: nocache });
+}
+
+async function serveVotePage(request, env, m) {
+  const u = new URL(request.url);
+  u.pathname = m[3] ? "/vote/teacher" : "/vote/student";
+  u.search = "";
+  let res = await env.ASSETS.fetch(new Request(u.toString(), { headers: request.headers }));
+  if (res.status >= 300 && res.status < 400 && res.headers.get("location")) {
+    res = await env.ASSETS.fetch(new Request(new URL(res.headers.get("location"), u).toString()));
+  }
+  return new Response(res.body, { status: res.status, headers: { "content-type": "text/html; charset=utf-8", "cache-control": "no-store" } });
+}
+
 // Script added to every page: counts the visit, then shows a small line in the
 // footer (all pages except home) and a "visitors to this course" badge in the
 // header of each course's main page.
@@ -165,6 +290,11 @@ export default {
 
     if (url.pathname === "/api/report") return handleReport(request, env, ctx, url);
     if (url.pathname === "/admin/reports") return handleAdmin(request, env, url);
+
+    let vm = url.pathname.match(API_VOTE_RE);
+    if (vm) return handleVoteApi(request, env, vm);
+    vm = url.pathname.match(VOTE_RE);
+    if (vm) return serveVotePage(request, env, vm);
 
     if (url.pathname === "/api/hit" || url.pathname === "/api/stats") {
       try {

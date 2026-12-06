@@ -1,0 +1,125 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#140B0D">
+<title>تصويت المحاضرة</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Arabic:wght@400;500;700&display=swap">
+<style>
+:root{--bg:#140B0D;--panel:#1E1215;--card:#2B1A0E;--line:#3A2428;--ink:#F3ECE6;--muted:#BCA9A4;--red:#E0303A;--gold:#E8B04A;--ok:#3FB37F}
+*{box-sizing:border-box}
+html,body{margin:0;background:var(--bg);color:var(--ink);font-family:'IBM Plex Sans Arabic',Tahoma,Arial,sans-serif;line-height:1.6;-webkit-text-size-adjust:100%}
+.wrap{max-width:560px;margin:0 auto;padding:16px 16px calc(28px + env(safe-area-inset-bottom))}
+header{display:flex;align-items:center;gap:10px;margin-bottom:14px}
+.dot{width:16px;height:16px;border-radius:50%;background:var(--red);box-shadow:0 0 0 3px rgba(232,176,74,.35);flex:none}
+header h1{font-size:1rem;margin:0;font-weight:700}
+header small{display:block;color:var(--muted);font-size:.78rem;font-weight:400}
+.badge{display:inline-block;background:var(--gold);color:#3A2604;font-weight:700;border-radius:999px;padding:2px 14px;font-size:.9rem}
+.kind{color:var(--gold);font-size:.85rem;margin-inline-start:8px}
+.q{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:16px;margin:12px 0 14px;font-size:1.12rem}
+.opts{display:grid;gap:10px}
+.opt{display:flex;align-items:center;gap:12px;width:100%;text-align:right;background:var(--panel);color:var(--ink);border:1.5px solid var(--line);border-radius:14px;padding:14px;font:inherit;font-size:1.05rem;cursor:pointer;position:relative;overflow:hidden;min-height:58px}
+.opt:disabled{cursor:default}
+.opt .l{flex:none;width:34px;height:34px;border-radius:50%;background:var(--red);color:#fff;display:grid;place-items:center;font-weight:700;z-index:1}
+.opt .t{z-index:1;flex:1}
+.opt.mine{border-color:var(--gold);box-shadow:0 0 0 2px rgba(232,176,74,.35)}
+.opt.correct{border-color:var(--ok)}
+.opt .bar{position:absolute;inset:0 0 0 auto;background:rgba(232,176,74,.16);width:0;transition:width .5s}
+.opt .bar2{position:absolute;bottom:0;right:0;height:5px;background:var(--red);width:0;transition:width .5s;z-index:1}
+.opt .pc{z-index:1;font-weight:700;color:var(--gold);min-width:3.2em;text-align:left;direction:ltr}
+.opt .pc span{display:block;font-size:.72rem;color:#f08a90;font-weight:500}
+.msg{margin-top:14px;padding:12px 14px;border-radius:12px;background:var(--panel);border:1px dashed var(--line);color:var(--muted);font-size:.95rem}
+.msg.ok{color:var(--ink);border-style:solid;border-color:var(--gold)}
+.wait{text-align:center;padding:48px 10px;color:var(--muted)}
+.wait .big{font-size:1.25rem;color:var(--ink);margin-bottom:6px}
+.pulse{width:14px;height:14px;border-radius:50%;background:var(--red);margin:0 auto 18px;animation:p 1.4s infinite}
+@keyframes p{0%{box-shadow:0 0 0 0 rgba(224,48,58,.6)}100%{box-shadow:0 0 0 22px rgba(224,48,58,0)}}
+label{display:block;margin:14px 0 6px;font-weight:700}
+textarea{width:100%;min-height:96px;background:var(--panel);color:var(--ink);border:1.5px solid var(--line);border-radius:12px;padding:12px;font:inherit;font-size:1rem;resize:vertical}
+textarea:focus{outline:none;border-color:var(--gold)}
+.send{margin-top:14px;width:100%;background:var(--gold);color:#3A2604;border:0;border-radius:12px;padding:14px;font:inherit;font-weight:700;font-size:1.05rem;cursor:pointer}
+.legend{display:flex;gap:14px;color:var(--muted);font-size:.8rem;margin-top:10px}
+.legend i{display:inline-block;width:12px;height:12px;border-radius:3px;vertical-align:-2px;margin-inline-end:5px}
+.ltr{direction:ltr;unicode-bidi:isolate}
+footer{margin-top:24px;color:var(--muted);font-size:.75rem;text-align:center}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header><span class="dot"></span><div><h1 id="title">تصويت المحاضرة</h1><small>بلا أسماء ولا درجات · المهم أن تفكّر قبل أن تختار</small></div></header>
+  <main id="app"><div class="wait"><div class="pulse"></div><div class="big">جارٍ الاتصال…</div></div></main>
+  <footer>أ.د. نجم الحصيني · جامعة الطائف</footer>
+</div>
+<script>
+(function(){
+var m=location.pathname.match(/^\/vote\/([a-z0-9]+)\/([0-9]+)/);
+if(!m){document.getElementById('app').innerHTML='<div class="wait"><div class="big">رابط غير صحيح</div></div>';return}
+var C=m[1],N=m[2],API='/api/vote/'+C+'/'+N+'/',LET=['أ','ب','ج','د','هـ','و'];
+var dev;try{dev=localStorage.getItem('vote_dev');if(!dev){dev=Math.random().toString(36).slice(2)+Date.now().toString(36);localStorage.setItem('vote_dev',dev)}}catch(e){dev='x'+Math.random().toString(36).slice(2)}
+var data=null,qs={},st=null,sig='',app=document.getElementById('app'),busy=false;
+function esc(s){return String(s).replace(/[&<>"]/g,function(c){return{'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]})}
+// keep Latin/math runs left-to-right inside Arabic text
+function bidi(s){return esc(s).replace(/([A-Za-z0-9ΔλθβΩμ₀₁₂¹²³⁻⁰-⁹][A-Za-z0-9ΔλθβΩμ₀₁₂¹²³⁻⁰-⁹ .,:\/=≈×+−\-()]*[A-Za-z0-9ΔλθβΩμ₀₁₂¹²³⁻⁰-⁹)]|[A-Za-z0-9ΔλθβΩμ₀₁₂¹²³⁻⁰-⁹])/g,'<span class="ltr">$1</span>')}
+function post(kind,b){return fetch(API+kind,{method:'POST',headers:{'content-type':'application/json'},body:JSON.stringify(b)}).then(function(r){return r.json()})}
+function pct(n,t){return t?Math.round(100*n/t):0}
+function render(){
+  if(!st)return;
+  var q=qs[st.q];
+  if(!st.q||!q){app.innerHTML='<div class="wait"><div class="pulse"></div><div class="big">أنت متصل ✓</div>انتظر حتى يفتح المعلم السؤال التالي. لا تغلق الصفحة.</div>';return}
+  var h='<div><span class="badge">'+esc(q.label)+'</span><span class="kind">'+esc(q.kind)+(q.type!=='text'&&st.round===2?' · الجولة الثانية':'')+'</span></div>';
+  if(q.type==='text'){
+    if(document.getElementById('a1')&&app.getAttribute('data-q')===q.id){ // don't wipe what the student is typing
+      var b=document.getElementById('sendb');if(b)b.disabled=!st.open;
+      var mm=document.getElementById('tmsg');if(mm)mm.innerHTML=st.open?(st.sent?'وصلت إجابتك ✓ يمكنك تعديلها وإرسالها مجددًا.':''):'أُغلق استقبال الإجابات. شكرًا لك.';
+      return}
+    h+='<div class="q">'+bidi(q.text)+'</div>';
+    h+='<label for="a1">1. '+esc(q.q1)+'</label><textarea id="a1" maxlength="600"></textarea>';
+    h+='<label for="a2">2. '+esc(q.q2)+'</label><textarea id="a2" maxlength="600"></textarea>';
+    h+='<button class="send" id="sendb"'+(st.open?'':' disabled')+'>إرسال</button><div class="msg" id="tmsg">'+(st.open?(st.sent?'وصلت إجابتك ✓ يمكنك تعديلها وإرسالها مجددًا.':'الإجابات بلا أسماء، ونبدأ المحاضرة القادمة بأكثر النقاط تكرارًا.'):'لم يُفتح استقبال الإجابات بعد.')+'</div>';
+    app.innerHTML=h;app.setAttribute('data-q',q.id);
+    document.getElementById('sendb').onclick=function(){
+      var a1=document.getElementById('a1').value.trim(),a2=document.getElementById('a2').value.trim();
+      if(!a1&&!a2){document.getElementById('tmsg').textContent='اكتب إجابة واحدة على الأقل.';return}
+      this.disabled=true;var me=this;
+      post('text',{d:dev,q:q.id,a1:a1,a2:a2}).then(function(r){me.disabled=false;document.getElementById('tmsg').innerHTML=r.ok?'وصلت إجابتك ✓ شكرًا لك.':'أُغلق استقبال الإجابات.'}).catch(function(){me.disabled=false;document.getElementById('tmsg').textContent='تعذّر الإرسال، حاول مجددًا.'})};
+    return}
+  app.setAttribute('data-q','');
+  h+='<div class="q">'+bidi(q.text)+'</div><div class="opts">';
+  var c=st.counts||{},r1=c[1]||{},r2=c[2]||{},t1=0,t2=0,i;
+  for(i in r1)t1+=r1[i];for(i in r2)t2+=r2[i];
+  var showing=!!st.show, two=t2>0;
+  q.options.forEach(function(o,k){
+    var cls='opt'+(st.mine===k?' mine':'')+(st.reveal&&q.correct===k?' correct':'');
+    h+='<button class="'+cls+'" data-k="'+k+'"'+(st.open?'':' disabled')+'>';
+    if(showing){var p1=pct(r1[k]||0,t1),p2=pct(r2[k]||0,t2);
+      h+='<span class="bar" style="width:'+(two?p2:p1)+'%"></span>'+(two?'<span class="bar2" style="width:'+p1+'%"></span>':'');}
+    h+='<span class="l">'+(q.type==='tf'?(k===0?'✓':'✗'):LET[k])+'</span><span class="t">'+bidi(o)+(st.reveal&&q.correct===k?' ✔':'')+'</span>';
+    if(showing)h+='<span class="pc">'+(two?pct(r2[k]||0,t2):pct(r1[k]||0,t1))+'%'+(two?'<span dir="rtl">قبل: <bdi>'+pct(r1[k]||0,t1)+'%</bdi></span>':'')+'</span>';
+    h+='</button>'});
+  h+='</div>';
+  if(showing&&two)h+='<div class="legend"><span><i style="background:rgba(232,176,74,.5)"></i>الجولة الثانية</span><span><i style="background:var(--red)"></i>الجولة الأولى</span></div>';
+  if(st.open)h+='<div class="msg'+(st.mine!=null?' ok':'')+'">'+(st.mine!=null?'سُجّل صوتك ✓ يمكنك تغييره حتى يُغلق التصويت.':(st.round===2?'ناقش زميلك، ثم صوّت مجددًا.':'فكّر وحدك، ثم اختر إجابة واحدة.'))+'</div>';
+  else if(showing)h+='<div class="msg">'+(st.reveal?'ظهرت الإجابة الصحيحة. ناقشها مع زميلك.':'هذه نتيجة التصويت. لم تظهر الإجابة الصحيحة بعد.')+'</div>';
+  else h+='<div class="msg">'+((st.total||0)===0&&st.round===1?'انتظر حتى يفتح المعلم التصويت.':'أُغلق التصويت. انتظر المعلم.')+'</div>';
+  app.innerHTML=h;
+  Array.prototype.forEach.call(app.querySelectorAll('.opt'),function(b){b.onclick=function(){
+    if(!st.open||busy)return;busy=true;var k=+b.getAttribute('data-k');
+    st.mine=k;render();
+    post('vote',{d:dev,q:st.q,round:st.round,ch:k}).then(function(){busy=false;tick()}).catch(function(){busy=false})}});
+}
+function tick(){
+  if(document.hidden)return;
+  fetch(API+'state?d='+encodeURIComponent(dev),{cache:'no-store'}).then(function(r){return r.json()}).then(function(s){
+    var g=JSON.stringify([s.run,s.q,s.round,s.open,s.show,s.reveal,s.mine,s.sent,s.counts]);
+    st=s;if(g!==sig){sig=g;render()}}).catch(function(){});
+}
+fetch('/vote/data/'+C+'-'+N+'.json',{cache:'no-store'}).then(function(r){return r.json()}).then(function(d){
+  data=d;d.questions.forEach(function(q){qs[q.id]=q});document.getElementById('title').textContent=d.title;
+  tick();setInterval(tick,2000);document.addEventListener('visibilitychange',tick);
+}).catch(function(){app.innerHTML='<div class="wait"><div class="big">تعذّر تحميل الأسئلة</div>أعد تحميل الصفحة.</div>'});
+})();
+</script>
+</body>
+</html>

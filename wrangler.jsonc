@@ -7,8 +7,8 @@
     "binding": "ASSETS",
     "run_worker_first": ["/*", "!/assets/*", "!/deck-img/*"]
   },
-  "durable_objects": { "bindings": [{ "name": "COUNTER", "class_name": "Counter" }, { "name": "REPORTS", "class_name": "Reports" }] },
+  "durable_objects": { "bindings": [{ "name": "COUNTER", "class_name": "Counter" }, { "name": "REPORTS", "class_name": "Reports" }, { "name": "VOTE", "class_name": "Vote" }] },
   "send_email": [{ "name": "MAIL", "destination_address": "nalhosiny@gmail.com" }],
-  "migrations": [{ "tag": "v1", "new_sqlite_classes": ["Counter"] }, { "tag": "v2", "new_sqlite_classes": ["Reports"] }],
+  "migrations": [{ "tag": "v1", "new_sqlite_classes": ["Counter"] }, { "tag": "v2", "new_sqlite_classes": ["Reports"] }, { "tag": "v3", "new_sqlite_classes": ["Vote"] }],
   "routes": [{ "pattern": "vl.najmalhosiny.com", "custom_domain": true }]
 }
