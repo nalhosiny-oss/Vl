@@ -206,6 +206,18 @@ export class Vote extends DurableObject {
     }
     return this.report(this._get().run);
   }
+  // "_config" instance only: teacher key (stored as SHA-256) + failed-attempt limit
+  async cfgCheck(hash, ip, initial) {
+    this.sql.exec(`CREATE TABLE IF NOT EXISTS fails(ip TEXT, t INTEGER)`);
+    const now = Date.now();
+    this.sql.exec("DELETE FROM fails WHERE t < ?", now - 600e3);
+    if (this.sql.exec("SELECT COUNT(*) AS n FROM fails WHERE ip = ?", ip).one().n >= 10) return "locked";
+    const row = this.sql.exec("SELECT v FROM st WHERE k = 'keyhash'").toArray();
+    const saved = row.length ? row[0].v : initial;
+    if (saved === hash) return "ok";
+    this.sql.exec("INSERT INTO fails(ip,t) VALUES (?,?)", ip, now);
+    return "bad";
+  }
   async report(run) {
     const st = this._get();
     run = run || st.run;
@@ -218,6 +230,19 @@ export class Vote extends DurableObject {
     const runs = this.sql.exec("SELECT run, label, t FROM runs ORDER BY run").toArray();
     return { state: st, run, counts, texts, runs };
   }
+}
+
+// Teacher key: VOTE_KEY or REPORT_KEY (Cloudflare secrets), or the board key whose
+// SHA-256 is below (10 wrong tries per IP locks for 10 minutes).
+const VOTE_KEY_HASH = "d3bc45ae8749003d580205ce4af43a5ddc524b33a1fbdc61a25745b239b524a2";
+async function teacherOk(env, request, key) {
+  key = typeof key === "string" ? key : "";
+  if (!key || key.length > 64) return false;
+  if ((env.VOTE_KEY && key === env.VOTE_KEY) || (env.REPORT_KEY && key === env.REPORT_KEY)) return true;
+  const d = await crypto.subtle.digest("SHA-256", new TextEncoder().encode("vl-vote:" + key));
+  const hash = [...new Uint8Array(d)].map((x) => x.toString(16).padStart(2, "0")).join("");
+  const cfg = env.VOTE.get(env.VOTE.idFromName("_config"));
+  return (await cfg.cfgCheck(hash, request.headers.get("cf-connecting-ip") || "", VOTE_KEY_HASH)) === "ok";
 }
 
 async function handleVoteApi(request, env, m) {
@@ -240,8 +265,7 @@ async function handleVoteApi(request, env, m) {
     return Response.json(await stub.text(devB, clip(b.q, 20), clip(b.a1, 600), clip(b.a2, 600)), { headers: nocache });
   }
   // admin
-  const key = env.VOTE_KEY || env.REPORT_KEY;
-  if (!key || b.key !== key) return Response.json({ ok: false, error: "key" }, { status: 403 });
+  if (!(await teacherOk(env, request, b.key))) return Response.json({ ok: false, error: "key" }, { status: 403 });
   if (b.action === "report") return Response.json(await stub.report(+b.run || 0), { headers: nocache });
   return Response.json(await stub.admin({ action: clip(b.action, 20), q: clip(b.q, 20), label: b.label }), { headers: nocache });
 }
