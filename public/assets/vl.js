@@ -11,5 +11,8 @@ function show(id,scroll){var ok=false;tabs.forEach(function(b){var on=b.dataset.
  if(scroll){var t=document.querySelector(".tabs");window.scrollTo({top:t.offsetTop,behavior:"smooth"});}}
 tabs.forEach(function(b){b.addEventListener("click",function(){show(b.dataset.p,true)});});
 document.querySelectorAll("[data-go]").forEach(function(b){b.addEventListener("click",function(){show(b.dataset.go,true)});});
-if(tabs.length){var h=(location.hash||"").slice(1);show(["pre","lab","post"].indexOf(h)>=0?h:"pre",false);}
+var xm=(location.hash||"").match(/^#lab-(\d+)$/);
+if(xm){var lf=document.querySelector('iframe[title="lab"]');if(lf&&lf.dataset.src){lf.dataset.src=lf.dataset.src.split("#")[0]+"#exp"+xm[1];
+ lf.addEventListener("load",function(){setTimeout(function(){window.scrollTo({top:lf.getBoundingClientRect().top+window.scrollY-10,behavior:"smooth"});},300);});}}
+if(tabs.length){var h=xm?"lab":(location.hash||"").slice(1);show(["pre","lab","post"].indexOf(h)>=0?h:"pre",false);}
 window.addEventListener("hashchange",function(){var h=location.hash.slice(1);if(["pre","lab","post"].indexOf(h)>=0)show(h,false);});
