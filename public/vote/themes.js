@@ -9,7 +9,7 @@
     spec:   {bg:'#FBF8F1', panel:'#FFFFFF', card:'#FBF4E2', line:'#E6DFCF', ink:'#2B2926', muted:'#6B6457', red:'#C62828', gold:'#B8901F', ok:'#2E7D32', ongold:'#FFFFFF', errink:'#C62828', okink:'#1B5E20', qrbg:'#FFFFFF'},
     vib:    {bg:'#FBF5EE', panel:'#FFFFFF', card:'#FBEEE4', line:'#E8D9CB', ink:'#2B2420', muted:'#6E5F55', red:'#C0392B', gold:'#B5562B', ok:'#2E7D32', ongold:'#FFFFFF', errink:'#C0392B', okink:'#1B5E20', qrbg:'#FFFFFF'},
     ca1:    {bg:'#F3F7F6', panel:'#FFFFFF', card:'#E6F2EF', line:'#D3E2DE', ink:'#17302B', muted:'#5B6E69', red:'#C0392B', gold:'#0F7B6C', ok:'#2E7D32', ongold:'#FFFFFF', errink:'#C0392B', okink:'#1B5E20', qrbg:'#FFFFFF'},
-    ca2:    {bg:'#F3F7F6', panel:'#FFFFFF', card:'#E6F2EF', line:'#D3E2DE', ink:'#17302B', muted:'#5B6E69', red:'#C0392B', gold:'#0F7B6C', ok:'#2E7D32', ongold:'#FFFFFF', errink:'#C0392B', okink:'#1B5E20', qrbg:'#FFFFFF'}
+    ca2:    {bg:'#F5F7FB', panel:'#FFFFFF', card:'#E7EEF8', line:'#D5DEEC', ink:'#1B2640', muted:'#5C6780', red:'#C0392B', gold:'#306EA8', ok:'#2E7D32', ongold:'#FFFFFF', errink:'#C0392B', okink:'#1B5E20', qrbg:'#FFFFFF'}
   };
   var m = location.pathname.match(/^\/vote\/([a-z0-9]+)\//);
   var t = T[m && m[1]] || T.laser, s = document.documentElement.style;
