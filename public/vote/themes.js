@@ -5,7 +5,8 @@
     optics: {bg:'#F3F6FB', panel:'#FFFFFF', card:'#FFF5EA', line:'#D3DAE5', ink:'#1B2B44', muted:'#5F6B7A', red:'#D9443A', gold:'#E07B1F', ok:'#2E9D6A', ongold:'#FFFFFF', errink:'#C0392B', okink:'#1F7A50', qrbg:'#FFFFFF'},
     phys1:  {bg:'#F5F7FA', panel:'#FFFFFF', card:'#FDF3E1', line:'#D9DEE8', ink:'#1A1D2B', muted:'#5B6072', red:'#C8322F', gold:'#C25E00', ok:'#2F855A', ongold:'#FFFFFF', errink:'#C8322F', okink:'#276749', qrbg:'#FFFFFF'},
     gp1:    {bg:'#FAF3E8', panel:'#FFFDF8', card:'#FFF6EC', line:'#E3CDAE', ink:'#3E2A1E', muted:'#7A6A5C', red:'#C0392B', gold:'#C2552D', ok:'#2E8B57', ongold:'#FFFFFF', errink:'#B03A2E', okink:'#1F6E43', qrbg:'#FFFFFF'},
-    phys2:  {bg:'#0E1626', panel:'#16223A', card:'#2A2412', line:'#2B3A55', ink:'#F4F6FA', muted:'#B7C2D6', red:'#F87171', gold:'#F5B342', ok:'#4ADE80', ongold:'#0E1626', errink:'#FCA5A5', okink:'#86EFAC', qrbg:'#F4F6FA'}
+    phys2:  {bg:'#0E1626', panel:'#16223A', card:'#2A2412', line:'#2B3A55', ink:'#F4F6FA', muted:'#B7C2D6', red:'#F87171', gold:'#F5B342', ok:'#4ADE80', ongold:'#0E1626', errink:'#FCA5A5', okink:'#86EFAC', qrbg:'#F4F6FA'},
+    spec:   {bg:'#FBF8F1', panel:'#FFFFFF', card:'#FBF4E2', line:'#E6DFCF', ink:'#2B2926', muted:'#6B6457', red:'#C62828', gold:'#B8901F', ok:'#2E7D32', ongold:'#FFFFFF', errink:'#C62828', okink:'#1B5E20', qrbg:'#FFFFFF'}
   };
   var m = location.pathname.match(/^\/vote\/([a-z0-9]+)\//);
   var t = T[m && m[1]] || T.laser, s = document.documentElement.style;
