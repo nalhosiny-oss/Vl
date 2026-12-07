@@ -1,0 +1,117 @@
+{
+ "course": "phys2",
+ "chapter": 2,
+ "title": "Physics 2 · Unit 2: Electric Flux and Gauss's Law",
+ "questions": [
+  {
+   "id": "s1",
+   "label": "Q1",
+   "type": "mc",
+   "kind": "Predict",
+   "text": "A flat surface in a uniform field E is tilted until its normal makes 60° with E. What happens to the flux?",
+   "options": [
+    "It falls to half its maximum",
+    "It falls to zero",
+    "It stays the same",
+    "It doubles"
+   ],
+   "correct": 0
+  },
+  {
+   "id": "s2",
+   "label": "Q2",
+   "type": "tf",
+   "kind": "True or false",
+   "text": "Electric flux is a vector, because the electric field is a vector.",
+   "options": [
+    "True",
+    "False"
+   ],
+   "correct": 1
+  },
+  {
+   "id": "s3",
+   "label": "Q3",
+   "type": "mc",
+   "kind": "Bank question",
+   "text": "A charge +q sits at the center of a Gaussian sphere. We bring a charge −q and place it just outside the sphere. Does the net flux through the sphere change? Does the electric field on the sphere change?",
+   "options": [
+    "The flux stays the same; the field changes",
+    "Both change",
+    "Neither changes",
+    "The flux changes; the field does not"
+   ],
+   "correct": 0
+  },
+  {
+   "id": "s4",
+   "label": "Q4",
+   "type": "mc",
+   "kind": "Predict",
+   "text": "A charge +q is inside a closed surface. We make the surface twice as large (charge still inside). Net flux?",
+   "options": [
+    "It stays the same",
+    "It doubles",
+    "It falls to one quarter",
+    "It halves"
+   ],
+   "correct": 0
+  },
+  {
+   "id": "m1",
+   "label": "Muddiest point 1",
+   "type": "text",
+   "kind": "Before we leave",
+   "text": "End of the first lecture of this unit",
+   "q1": "What is the most important idea you learned today?",
+   "q2": "What is still the muddiest point for you?"
+  },
+  {
+   "id": "s5",
+   "label": "Q5",
+   "type": "tf",
+   "kind": "True or false",
+   "text": "A Gaussian surface must be a real surface, such as the surface of a conductor.",
+   "options": [
+    "True",
+    "False"
+   ],
+   "correct": 1
+  },
+  {
+   "id": "s6",
+   "label": "Q6",
+   "type": "tf",
+   "kind": "True or false",
+   "text": "Inside a uniformly charged solid sphere the field is zero, just like inside a charged shell.",
+   "options": [
+    "True",
+    "False"
+   ],
+   "correct": 1
+  },
+  {
+   "id": "s7",
+   "label": "Q7",
+   "type": "mc",
+   "kind": "Bank question",
+   "text": "Walk away from a very large charged sheet: 1 cm, 1 m, 10 m. A point charge gets weaker with distance. Why does the field of the sheet not get weaker at all?",
+   "options": [
+    "Its field lines never spread out",
+    "The sheet's charge grows with distance",
+    "Air screens the point charge",
+    "It does get weaker, but slowly"
+   ],
+   "correct": 0
+  },
+  {
+   "id": "m2",
+   "label": "Muddiest point 2",
+   "type": "text",
+   "kind": "Before we leave",
+   "text": "End of Unit 2",
+   "q1": "What is the most important idea you learned today?",
+   "q2": "What is still the muddiest point for you?"
+  }
+ ]
+}

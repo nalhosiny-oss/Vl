@@ -1,0 +1,131 @@
+{
+ "course": "phys2",
+ "chapter": 3,
+ "title": "Physics 2 · Unit 3: Magnetic Fields",
+ "questions": [
+  {
+   "id": "s1",
+   "label": "Q1",
+   "type": "tf",
+   "kind": "True or false",
+   "text": "The magnetic force on a moving charge points along the magnetic field lines, as the electric force points along E.",
+   "options": [
+    "True",
+    "False"
+   ],
+   "correct": 1
+  },
+  {
+   "id": "s2",
+   "label": "Q2",
+   "type": "mc",
+   "kind": "Predict",
+   "text": "A proton moves east; a uniform magnetic field points north (horizontal). Which way is the magnetic force?",
+   "options": [
+    "Upward",
+    "Downward",
+    "North",
+    "West"
+   ],
+   "correct": 0
+  },
+  {
+   "id": "s3",
+   "label": "Q3",
+   "type": "mc",
+   "kind": "Predict",
+   "text": "A current-carrying wire in a uniform B is turned until it lies parallel to B. What is the force now?",
+   "options": [
+    "Zero",
+    "Maximum",
+    "Half as large",
+    "The same, but reversed"
+   ],
+   "correct": 0
+  },
+  {
+   "id": "m1",
+   "label": "Muddiest point 1",
+   "type": "text",
+   "kind": "Before we leave",
+   "text": "End of the first lecture of this unit",
+   "q1": "What is the most important idea you learned today?",
+   "q2": "What is still the muddiest point for you?"
+  },
+  {
+   "id": "s4",
+   "label": "Q4",
+   "type": "tf",
+   "kind": "True or false",
+   "text": "A current loop in a uniform magnetic field is pushed along the field by a net force.",
+   "options": [
+    "True",
+    "False"
+   ],
+   "correct": 1
+  },
+  {
+   "id": "s5",
+   "label": "Q5",
+   "type": "mc",
+   "kind": "Bank question",
+   "text": "You have a wire of fixed length L. You bend it once into a circle and once into a square, and send the same current through it in the same magnetic field. Which shape can feel the larger maximum torque?",
+   "options": [
+    "The circle",
+    "The square",
+    "Both the same",
+    "It depends on the current"
+   ],
+   "correct": 0
+  },
+  {
+   "id": "s6",
+   "label": "Q6",
+   "type": "mc",
+   "kind": "Bank question",
+   "text": "A proton and an electron enter the same uniform magnetic field with the same speed, both moving perpendicular to the field. Which one moves on the larger circle? Do they go around in the same direction?",
+   "options": [
+    "The proton; they circle in opposite directions",
+    "The electron; in the same direction",
+    "The proton; in the same direction",
+    "Both circles are the same size"
+   ],
+   "correct": 0
+  },
+  {
+   "id": "s7",
+   "label": "Q7",
+   "type": "tf",
+   "kind": "True or false",
+   "text": "A velocity selector lets through only particles of a particular charge or mass.",
+   "options": [
+    "True",
+    "False"
+   ],
+   "correct": 1
+  },
+  {
+   "id": "s8",
+   "label": "Q8",
+   "type": "mc",
+   "kind": "Predict",
+   "text": "A velocity selector has E = 1000 V/m and B = 0.010 T, crossed. Which particles pass straight through?",
+   "options": [
+    "Those with v = 1.0 × 10⁵ m/s",
+    "Those with v = 10 m/s",
+    "Those with v = 1.0 × 10⁻⁵ m/s",
+    "All particles, whatever their speed"
+   ],
+   "correct": 0
+  },
+  {
+   "id": "m2",
+   "label": "Muddiest point 2",
+   "type": "text",
+   "kind": "Before we leave",
+   "text": "End of Unit 3",
+   "q1": "What is the most important idea you learned today?",
+   "q2": "What is still the muddiest point for you?"
+  }
+ ]
+}
