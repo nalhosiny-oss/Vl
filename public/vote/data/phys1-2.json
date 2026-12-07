@@ -1,0 +1,131 @@
+{
+ "course": "phys1",
+ "chapter": 2,
+ "title": "Physics 1 · Chapter 2: Motion in One Dimension",
+ "questions": [
+  {
+   "id": "s1",
+   "label": "Q1",
+   "type": "mc",
+   "kind": "Predict",
+   "text": "A car moves from x = 0 to x = 50 m, then turns back to x = 20 m. Distance and displacement?",
+   "options": [
+    "d = 80 m, Δx = +20 m",
+    "d = 20 m, Δx = +80 m",
+    "d = 70 m, Δx = +70 m",
+    "d = 80 m, Δx = −30 m"
+   ],
+   "correct": 0
+  },
+  {
+   "id": "s2",
+   "label": "Q2",
+   "type": "mc",
+   "kind": "Predict",
+   "text": "We shrink Δt around one instant. What happens to the average velocity?",
+   "options": [
+    "It approaches a fixed value: the instantaneous velocity",
+    "It goes to zero",
+    "It grows without limit",
+    "It jumps around randomly"
+   ],
+   "correct": 0
+  },
+  {
+   "id": "m1",
+   "label": "Muddiest point 1",
+   "type": "text",
+   "kind": "Before we leave",
+   "text": "End of the first lecture of this chapter",
+   "q1": "What is the most important idea you learned today?",
+   "q2": "What is still the muddiest point for you?"
+  },
+  {
+   "id": "s3",
+   "label": "Q3",
+   "type": "tf",
+   "kind": "True or false",
+   "text": "A negative acceleration always means the object is slowing down.",
+   "options": [
+    "True",
+    "False"
+   ],
+   "correct": 1
+  },
+  {
+   "id": "s4",
+   "label": "Q4",
+   "type": "tf",
+   "kind": "True or false",
+   "text": "The x–t graph shows the path the object follows.",
+   "options": [
+    "True",
+    "False"
+   ],
+   "correct": 1
+  },
+  {
+   "id": "s5",
+   "label": "Q5",
+   "type": "mc",
+   "kind": "Bank question",
+   "text": "The position–time graph of a car is a parabola that opens downward. Is there any time at which the car's speed is increasing?",
+   "options": [
+    "Yes: after the top of the curve",
+    "No: a falling curve always means slowing down",
+    "Only at the very top",
+    "No: the speed is constant"
+   ],
+   "correct": 0
+  },
+  {
+   "id": "s6",
+   "label": "Q6",
+   "type": "tf",
+   "kind": "True or false",
+   "text": "In free fall a heavier object falls faster than a lighter one.",
+   "options": [
+    "True",
+    "False"
+   ],
+   "correct": 1
+  },
+  {
+   "id": "s7",
+   "label": "Q7",
+   "type": "mc",
+   "kind": "Bank question",
+   "text": "A stone dropped from rest takes a time t to fall a height h. How long does it take to fall the first half of the height, h/2? Is it t/2?",
+   "options": [
+    "No: t/√2 ≈ 0.71 t",
+    "Yes: exactly t/2",
+    "No: t/4",
+    "No: about 0.29 t"
+   ],
+   "correct": 0
+  },
+  {
+   "id": "s8",
+   "label": "Q8",
+   "type": "mc",
+   "kind": "Predict",
+   "text": "A ball is thrown up at 20 m/s, then at 40 m/s. What happens to the maximum height?",
+   "options": [
+    "It becomes four times larger",
+    "It doubles",
+    "It does not change",
+    "It halves"
+   ],
+   "correct": 0
+  },
+  {
+   "id": "m2",
+   "label": "Muddiest point 2",
+   "type": "text",
+   "kind": "Before we leave",
+   "text": "End of Chapter 2",
+   "q1": "What is the most important idea you learned today?",
+   "q2": "What is still the muddiest point for you?"
+  }
+ ]
+}
