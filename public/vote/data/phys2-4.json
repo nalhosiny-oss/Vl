@@ -1,0 +1,117 @@
+{
+ "course": "phys2",
+ "chapter": 4,
+ "title": "Physics 2 · Unit 4: Sources of the Magnetic Field",
+ "questions": [
+  {
+   "id": "s1",
+   "label": "Q1",
+   "type": "tf",
+   "kind": "True or false",
+   "text": "The magnetic field lines of a straight current point away from the wire, like E lines from a charge.",
+   "options": [
+    "True",
+    "False"
+   ],
+   "correct": 1
+  },
+  {
+   "id": "s2",
+   "label": "Q2",
+   "type": "mc",
+   "kind": "Predict",
+   "text": "A long straight wire carries current I; at distance r the field is B. What is the field at 2r?",
+   "options": [
+    "B/2",
+    "B/4",
+    "B",
+    "2B"
+   ],
+   "correct": 0
+  },
+  {
+   "id": "s3",
+   "label": "Q3",
+   "type": "tf",
+   "kind": "True or false",
+   "text": "Two wires carrying currents in the same direction repel each other, as like charges do.",
+   "options": [
+    "True",
+    "False"
+   ],
+   "correct": 1
+  },
+  {
+   "id": "s4",
+   "label": "Q4",
+   "type": "mc",
+   "kind": "Bank question",
+   "text": "A very long straight wire lies along the axis of a circular loop. Both carry currents.  What is the magnetic force of the wire on the loop?",
+   "options": [
+    "Zero",
+    "It pulls the loop toward the wire",
+    "It pushes the loop away",
+    "It twists the loop"
+   ],
+   "correct": 0
+  },
+  {
+   "id": "m1",
+   "label": "Muddiest point 1",
+   "type": "text",
+   "kind": "Before we leave",
+   "text": "End of the first lecture of this unit",
+   "q1": "What is the most important idea you learned today?",
+   "q2": "What is still the muddiest point for you?"
+  },
+  {
+   "id": "s5",
+   "label": "Q5",
+   "type": "mc",
+   "kind": "Predict",
+   "text": "A thick wire of radius R carries a uniform current. How does B at r = R/2 compare with B at the surface?",
+   "options": [
+    "Half as large",
+    "The same",
+    "One quarter",
+    "Zero"
+   ],
+   "correct": 0
+  },
+  {
+   "id": "s6",
+   "label": "Q6",
+   "type": "mc",
+   "kind": "Bank question",
+   "text": "A long solenoid carries a current I. (a) We stretch it to twice its length, keeping the same number of turns and the same current. (b) Instead, we cut the original solenoid into two halves.  What happens to the field inside in each case?",
+   "options": [
+    "(a) B halves   (b) B unchanged",
+    "(a) B unchanged   (b) B halves",
+    "(a) B doubles   (b) B halves",
+    "(a) B halves   (b) B doubles"
+   ],
+   "correct": 0
+  },
+  {
+   "id": "s7",
+   "label": "Q7",
+   "type": "tf",
+   "kind": "True or false",
+   "text": "If you cut a bar magnet in half, you get a separate N pole and a separate S pole.",
+   "options": [
+    "True",
+    "False"
+   ],
+   "correct": 1
+  },
+  {
+   "id": "m2",
+   "label": "Muddiest point 2",
+   "type": "text",
+   "kind": "Before we leave",
+   "text": "End of Unit 4",
+   "q1": "What is the most important idea you learned today?",
+   "q2": "What is still the muddiest point for you?"
+  }
+ ]
+}
