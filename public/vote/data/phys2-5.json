@@ -1,0 +1,131 @@
+{
+ "course": "phys2",
+ "chapter": 5,
+ "title": "Physics 2 · Unit 5: Induced EMF",
+ "questions": [
+  {
+   "id": "s1",
+   "label": "Q1",
+   "type": "tf",
+   "kind": "True or false",
+   "text": "A loop that moves through a uniform magnetic field always has an emf induced in it.",
+   "options": [
+    "True",
+    "False"
+   ],
+   "correct": 1
+  },
+  {
+   "id": "s2",
+   "label": "Q2",
+   "type": "mc",
+   "kind": "Predict",
+   "text": "A strong magnet is held at rest inside a coil connected to a sensitive meter. What does the meter read?",
+   "options": [
+    "Zero",
+    "A steady current",
+    "A current that keeps growing",
+    "A current that reverses"
+   ],
+   "correct": 0
+  },
+  {
+   "id": "s3",
+   "label": "Q3",
+   "type": "mc",
+   "kind": "Bank question",
+   "text": "Two identical loops. Loop A sits in a very strong field of 5 T that never changes. Loop B sits in a weak field of only 0.01 T, but the field doubles every second. In which loop is an emf induced? Why?",
+   "options": [
+    "Only in loop B",
+    "Only in loop A",
+    "In both loops",
+    "In neither loop"
+   ],
+   "correct": 0
+  },
+  {
+   "id": "s4",
+   "label": "Q4",
+   "type": "mc",
+   "kind": "Predict",
+   "text": "A bar slides at speed v on rails in a uniform B. We double its speed. What happens to the emf?",
+   "options": [
+    "It doubles",
+    "It stays the same",
+    "It quadruples",
+    "It halves"
+   ],
+   "correct": 0
+  },
+  {
+   "id": "s5",
+   "label": "Q5",
+   "type": "tf",
+   "kind": "True or false",
+   "text": "A transformer also works with a steady (DC) current.",
+   "options": [
+    "True",
+    "False"
+   ],
+   "correct": 1
+  },
+  {
+   "id": "m1",
+   "label": "Muddiest point 1",
+   "type": "text",
+   "kind": "Before we leave",
+   "text": "End of the first lecture of this unit",
+   "q1": "What is the most important idea you learned today?",
+   "q2": "What is still the muddiest point for you?"
+  },
+  {
+   "id": "s6",
+   "label": "Q6",
+   "type": "tf",
+   "kind": "True or false",
+   "text": "The induced magnetic field always points opposite to the magnet's field.",
+   "options": [
+    "True",
+    "False"
+   ],
+   "correct": 1
+  },
+  {
+   "id": "s7",
+   "label": "Q7",
+   "type": "mc",
+   "kind": "Predict",
+   "text": "A bar magnet falls through a horizontal copper ring. While it passes, how does its acceleration compare with g?",
+   "options": [
+    "Less than g",
+    "Equal to g",
+    "Greater than g",
+    "Zero"
+   ],
+   "correct": 0
+  },
+  {
+   "id": "s8",
+   "label": "Q8",
+   "type": "mc",
+   "kind": "Bank question",
+   "text": "The same strong magnet is dropped from the same height through two vertical pipes of the same size. One pipe is copper, the other is plastic. Neither material is magnetic. Which magnet reaches the bottom first? Explain using Lenz's law.",
+   "options": [
+    "The magnet in the plastic pipe",
+    "The magnet in the copper pipe",
+    "Both at the same time",
+    "It depends on which pole is down"
+   ],
+   "correct": 0
+  },
+  {
+   "id": "m2",
+   "label": "Muddiest point 2",
+   "type": "text",
+   "kind": "Before we leave",
+   "text": "End of Unit 5",
+   "q1": "What is the most important idea you learned today?",
+   "q2": "What is still the muddiest point for you?"
+  }
+ ]
+}

@@ -1,0 +1,131 @@
+{
+ "course": "phys2",
+ "chapter": 6,
+ "title": "Physics 2 · Unit 6: AC Circuits",
+ "questions": [
+  {
+   "id": "s1",
+   "label": "Q1",
+   "type": "tf",
+   "kind": "True or false",
+   "text": "The average AC current over one cycle is zero, so an AC current delivers no energy.",
+   "options": [
+    "True",
+    "False"
+   ],
+   "correct": 1
+  },
+  {
+   "id": "s2",
+   "label": "Q2",
+   "type": "tf",
+   "kind": "True or false",
+   "text": "A capacitor blocks AC current, just as it blocks a steady DC current.",
+   "options": [
+    "True",
+    "False"
+   ],
+   "correct": 1
+  },
+  {
+   "id": "s3",
+   "label": "Q3",
+   "type": "mc",
+   "kind": "Predict",
+   "text": "A capacitor is connected to an AC source of fixed voltage. We raise the frequency. What happens to the current?",
+   "options": [
+    "It rises",
+    "It falls",
+    "It stays the same",
+    "It drops to zero"
+   ],
+   "correct": 0
+  },
+  {
+   "id": "s4",
+   "label": "Q4",
+   "type": "mc",
+   "kind": "Bank question",
+   "text": "Two identical bulbs glow on the same AC source: one in series with a coil, the other in series with a capacitor.   We now replace the AC source in each circuit with a battery whose voltage equals the rms voltage of the source. What happens to the brightness of each bulb? Why?",
+   "options": [
+    "Coil bulb brighter; capacitor bulb goes out",
+    "Both get brighter",
+    "Coil bulb goes out; capacitor bulb brighter",
+    "No change in either"
+   ],
+   "correct": 0
+  },
+  {
+   "id": "m1",
+   "label": "Muddiest point 1",
+   "type": "text",
+   "kind": "Before we leave",
+   "text": "End of the first lecture of this unit",
+   "q1": "What is the most important idea you learned today?",
+   "q2": "What is still the muddiest point for you?"
+  },
+  {
+   "id": "s5",
+   "label": "Q5",
+   "type": "mc",
+   "kind": "Predict",
+   "text": "In a series RLC circuit XL > XC. How is the current related in phase to the source voltage?",
+   "options": [
+    "The current lags the voltage",
+    "The current leads the voltage",
+    "They are in phase",
+    "The current is zero"
+   ],
+   "correct": 0
+  },
+  {
+   "id": "s6",
+   "label": "Q6",
+   "type": "tf",
+   "kind": "True or false",
+   "text": "In an RLC circuit the inductor and the capacitor use up energy, just like the resistor.",
+   "options": [
+    "True",
+    "False"
+   ],
+   "correct": 1
+  },
+  {
+   "id": "s7",
+   "label": "Q7",
+   "type": "mc",
+   "kind": "Predict",
+   "text": "A series RLC circuit resonates at ω₀. We double L and keep C. What happens to ω₀?",
+   "options": [
+    "It falls to 1/√2 of its value",
+    "It halves",
+    "It doubles",
+    "It does not change"
+   ],
+   "correct": 0
+  },
+  {
+   "id": "s8",
+   "label": "Q8",
+   "type": "mc",
+   "kind": "Bank question",
+   "text": "In a series RLC circuit, a student measures the voltage across each element with an AC voltmeter: R: 20 V    L: 120 V    C: 120 V What does the voltmeter read across the source? Is it 260 V?",
+   "options": [
+    "Only 20 V: VL and VC cancel",
+    "260 V",
+    "140 V",
+    "0 V"
+   ],
+   "correct": 0
+  },
+  {
+   "id": "m2",
+   "label": "Muddiest point 2",
+   "type": "text",
+   "kind": "Before we leave",
+   "text": "End of Unit 6",
+   "q1": "What is the most important idea you learned today?",
+   "q2": "What is still the muddiest point for you?"
+  }
+ ]
+}
