@@ -140,6 +140,7 @@ async function handleAdmin(request, env, url) {
 // ("run" = one class meeting / section), so results stay for later analysis.
 // Teacher actions need the key VOTE_KEY (or REPORT_KEY if VOTE_KEY is not set),
 // a secret in the Cloudflare dashboard, never in this repo.
+const VOTE_EN = new Set(["phys1", "phys2"]);   // English-language courses get English vote pages
 const VOTE_RE = /^\/vote\/([a-z0-9]{1,8})\/([0-9]{1,2})(\/teacher)?\/?$/;
 const API_VOTE_RE = /^\/api\/vote\/([a-z0-9]{1,8})\/([0-9]{1,2})\/(state|vote|text|admin)$/;
 
@@ -272,7 +273,8 @@ async function handleVoteApi(request, env, m) {
 
 async function serveVotePage(request, env, m) {
   const u = new URL(request.url);
-  u.pathname = m[3] ? "/vote/teacher" : "/vote/student";
+  const en = VOTE_EN.has(m[1]) ? "-en" : "";
+  u.pathname = (m[3] ? "/vote/teacher" : "/vote/student") + en;
   u.search = "";
   let res = await env.ASSETS.fetch(new Request(u.toString(), { headers: request.headers }));
   if (res.status >= 300 && res.status < 400 && res.headers.get("location")) {

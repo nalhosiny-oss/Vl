@@ -1,0 +1,131 @@
+{
+ "course": "phys1",
+ "chapter": 1,
+ "title": "Physics 1 · Chapter 1: Vectors",
+ "questions": [
+  {
+   "id": "s1",
+   "label": "Q1",
+   "type": "mc",
+   "kind": "Predict",
+   "text": "A point has Cartesian coordinates (−2.0, 3.0) m. What is its polar angle θ, measured from the +x axis?",
+   "options": [
+    "123.7°",
+    "−56.3°",
+    "56.3°",
+    "236.3°"
+   ],
+   "correct": 0
+  },
+  {
+   "id": "s2",
+   "label": "Q2",
+   "type": "tf",
+   "kind": "True or false",
+   "text": "A temperature of −10 °C is a vector because it has a sign.",
+   "options": [
+    "True",
+    "False"
+   ],
+   "correct": 1
+  },
+  {
+   "id": "s3",
+   "label": "Q3",
+   "type": "tf",
+   "kind": "True or false",
+   "text": "A − B and B − A are the same vector.",
+   "options": [
+    "True",
+    "False"
+   ],
+   "correct": 1
+  },
+  {
+   "id": "s4",
+   "label": "Q4",
+   "type": "mc",
+   "kind": "Predict",
+   "text": "A vector A is multiplied by the scalar m = −2. How does −2A compare with A?",
+   "options": [
+    "Twice as long, opposite direction",
+    "Twice as long, same direction",
+    "Half as long, opposite direction",
+    "Same length, opposite direction"
+   ],
+   "correct": 0
+  },
+  {
+   "id": "s5",
+   "label": "Q5",
+   "type": "mc",
+   "kind": "Bank question",
+   "text": "Three vectors have magnitudes 3, 4 and 8 units. Can you arrange their directions so that their sum is zero?",
+   "options": [
+    "No: 3 + 4 = 7 is less than 8",
+    "Yes: arrange them in a triangle",
+    "Yes: if all three are parallel",
+    "Only if two of them are equal"
+   ],
+   "correct": 0
+  },
+  {
+   "id": "m1",
+   "label": "Muddiest point 1",
+   "type": "text",
+   "kind": "Before we leave",
+   "text": "End of the first lecture of this chapter",
+   "q1": "What is the most important idea you learned today?",
+   "q2": "What is still the muddiest point for you?"
+  },
+  {
+   "id": "s6",
+   "label": "Q6",
+   "type": "mc",
+   "kind": "Predict",
+   "text": "A vector makes an angle of 210° with the +x axis. What are the signs of its components?",
+   "options": [
+    "Ax negative, Ay negative",
+    "Ax positive, Ay negative",
+    "Ax negative, Ay positive",
+    "Both positive"
+   ],
+   "correct": 0
+  },
+  {
+   "id": "s7",
+   "label": "Q7",
+   "type": "tf",
+   "kind": "True or false",
+   "text": "The unit vector î is measured in metres.",
+   "options": [
+    "True",
+    "False"
+   ],
+   "correct": 1
+  },
+  {
+   "id": "s8",
+   "label": "Q8",
+   "type": "mc",
+   "kind": "Bank question",
+   "text": "Two non-zero vectors satisfy |A + B| = |A − B|. What is the angle between A and B?",
+   "options": [
+    "90°: the vectors are perpendicular",
+    "0°: the vectors are parallel",
+    "180°: opposite directions",
+    "45°"
+   ],
+   "correct": 0
+  },
+  {
+   "id": "m2",
+   "label": "Muddiest point 2",
+   "type": "text",
+   "kind": "Before we leave",
+   "text": "End of Chapter 1",
+   "q1": "What is the most important idea you learned today?",
+   "q2": "What is still the muddiest point for you?"
+  }
+ ]
+}

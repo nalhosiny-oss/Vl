@@ -3,6 +3,7 @@
   var T = {
     laser:  {bg:'#140B0D', panel:'#1E1215', card:'#2B1A0E', line:'#3A2428', ink:'#F3ECE6', muted:'#BCA9A4', red:'#E0303A', gold:'#E8B04A', ok:'#3FB37F', ongold:'#3A2604', errink:'#F08A90', okink:'#9BE3C0', qrbg:'#F3ECE6'},
     optics: {bg:'#F3F6FB', panel:'#FFFFFF', card:'#FFF5EA', line:'#D3DAE5', ink:'#1B2B44', muted:'#5F6B7A', red:'#D9443A', gold:'#E07B1F', ok:'#2E9D6A', ongold:'#FFFFFF', errink:'#C0392B', okink:'#1F7A50', qrbg:'#FFFFFF'},
+    phys1:  {bg:'#F5F7FA', panel:'#FFFFFF', card:'#FDF3E1', line:'#D9DEE8', ink:'#1A1D2B', muted:'#5B6072', red:'#C8322F', gold:'#C25E00', ok:'#2F855A', ongold:'#FFFFFF', errink:'#C8322F', okink:'#276749', qrbg:'#FFFFFF'},
     gp1:    {bg:'#FAF3E8', panel:'#FFFDF8', card:'#FFF6EC', line:'#E3CDAE', ink:'#3E2A1E', muted:'#7A6A5C', red:'#C0392B', gold:'#C2552D', ok:'#2E8B57', ongold:'#FFFFFF', errink:'#B03A2E', okink:'#1F6E43', qrbg:'#FFFFFF'}
   };
   var m = location.pathname.match(/^\/vote\/([a-z0-9]+)\//);
