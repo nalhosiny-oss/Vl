@@ -8,15 +8,15 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Arabic:wght@400;500;700&display=swap">
 <style>
-:root{--bg:#140B0D;--panel:#1E1215;--card:#2B1A0E;--line:#3A2428;--ink:#F3ECE6;--muted:#BCA9A4;--red:#E0303A;--gold:#E8B04A;--ok:#3FB37F}
+:root{--bg:#140B0D;--panel:#1E1215;--card:#2B1A0E;--line:#3A2428;--ink:#F3ECE6;--muted:#BCA9A4;--red:#E0303A;--gold:#E8B04A;--ok:#3FB37F;--ongold:#3A2604;--errink:#F08A90;--okink:#9BE3C0;--qrbg:#F3ECE6}
 *{box-sizing:border-box}
 html,body{margin:0;background:var(--bg);color:var(--ink);font-family:'IBM Plex Sans Arabic',Tahoma,Arial,sans-serif;line-height:1.6;-webkit-text-size-adjust:100%}
 .wrap{max-width:560px;margin:0 auto;padding:16px 16px calc(28px + env(safe-area-inset-bottom))}
 header{display:flex;align-items:center;gap:10px;margin-bottom:14px}
-.dot{width:16px;height:16px;border-radius:50%;background:var(--red);box-shadow:0 0 0 3px rgba(232,176,74,.35);flex:none}
+.dot{width:16px;height:16px;border-radius:50%;background:var(--red);box-shadow:0 0 0 3px color-mix(in srgb,var(--gold) 35%,transparent);flex:none}
 header h1{font-size:1rem;margin:0;font-weight:700}
 header small{display:block;color:var(--muted);font-size:.78rem;font-weight:400}
-.badge{display:inline-block;background:var(--gold);color:#3A2604;font-weight:700;border-radius:999px;padding:2px 14px;font-size:.9rem}
+.badge{display:inline-block;background:var(--gold);color:var(--ongold);font-weight:700;border-radius:999px;padding:2px 14px;font-size:.9rem}
 .kind{color:var(--gold);font-size:.85rem;margin-inline-start:8px}
 .q{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:16px;margin:12px 0 14px;font-size:1.12rem}
 .opts{display:grid;gap:10px}
@@ -24,27 +24,28 @@ header small{display:block;color:var(--muted);font-size:.78rem;font-weight:400}
 .opt:disabled{cursor:default}
 .opt .l{flex:none;width:34px;height:34px;border-radius:50%;background:var(--red);color:#fff;display:grid;place-items:center;font-weight:700;z-index:1}
 .opt .t{z-index:1;flex:1}
-.opt.mine{border-color:var(--gold);box-shadow:0 0 0 2px rgba(232,176,74,.35)}
+.opt.mine{border-color:var(--gold);box-shadow:0 0 0 2px color-mix(in srgb,var(--gold) 35%,transparent)}
 .opt.correct{border-color:var(--ok)}
-.opt .bar{position:absolute;inset:0 0 0 auto;background:rgba(232,176,74,.16);width:0;transition:width .5s}
+.opt .bar{position:absolute;inset:0 0 0 auto;background:color-mix(in srgb,var(--gold) 16%,transparent);width:0;transition:width .5s}
 .opt .bar2{position:absolute;bottom:0;right:0;height:5px;background:var(--red);width:0;transition:width .5s;z-index:1}
 .opt .pc{z-index:1;font-weight:700;color:var(--gold);min-width:3.2em;text-align:left;direction:ltr}
-.opt .pc span{display:block;font-size:.72rem;color:#f08a90;font-weight:500}
+.opt .pc span{display:block;font-size:.72rem;color:var(--errink);font-weight:500}
 .msg{margin-top:14px;padding:12px 14px;border-radius:12px;background:var(--panel);border:1px dashed var(--line);color:var(--muted);font-size:.95rem}
 .msg.ok{color:var(--ink);border-style:solid;border-color:var(--gold)}
 .wait{text-align:center;padding:48px 10px;color:var(--muted)}
 .wait .big{font-size:1.25rem;color:var(--ink);margin-bottom:6px}
 .pulse{width:14px;height:14px;border-radius:50%;background:var(--red);margin:0 auto 18px;animation:p 1.4s infinite}
-@keyframes p{0%{box-shadow:0 0 0 0 rgba(224,48,58,.6)}100%{box-shadow:0 0 0 22px rgba(224,48,58,0)}}
+@keyframes p{0%{box-shadow:0 0 0 0 color-mix(in srgb,var(--red) 60%,transparent)}100%{box-shadow:0 0 0 22px color-mix(in srgb,var(--red) 0%,transparent)}}
 label{display:block;margin:14px 0 6px;font-weight:700}
 textarea{width:100%;min-height:96px;background:var(--panel);color:var(--ink);border:1.5px solid var(--line);border-radius:12px;padding:12px;font:inherit;font-size:1rem;resize:vertical}
 textarea:focus{outline:none;border-color:var(--gold)}
-.send{margin-top:14px;width:100%;background:var(--gold);color:#3A2604;border:0;border-radius:12px;padding:14px;font:inherit;font-weight:700;font-size:1.05rem;cursor:pointer}
+.send{margin-top:14px;width:100%;background:var(--gold);color:var(--ongold);border:0;border-radius:12px;padding:14px;font:inherit;font-weight:700;font-size:1.05rem;cursor:pointer}
 .legend{display:flex;gap:14px;color:var(--muted);font-size:.8rem;margin-top:10px}
 .legend i{display:inline-block;width:12px;height:12px;border-radius:3px;vertical-align:-2px;margin-inline-end:5px}
 .ltr{direction:ltr;unicode-bidi:isolate}
 footer{margin-top:24px;color:var(--muted);font-size:.75rem;text-align:center}
 </style>
+<script src="/vote/themes.js"></script>
 </head>
 <body>
 <div class="wrap">
@@ -99,7 +100,7 @@ function render(){
     if(showing)h+='<span class="pc">'+(two?pct(r2[k]||0,t2):pct(r1[k]||0,t1))+'%'+(two?'<span dir="rtl">قبل: <bdi>'+pct(r1[k]||0,t1)+'%</bdi></span>':'')+'</span>';
     h+='</button>'});
   h+='</div>';
-  if(showing&&two)h+='<div class="legend"><span><i style="background:rgba(232,176,74,.5)"></i>الجولة الثانية</span><span><i style="background:var(--red)"></i>الجولة الأولى</span></div>';
+  if(showing&&two)h+='<div class="legend"><span><i style="background:color-mix(in srgb,var(--gold) 50%,transparent)"></i>الجولة الثانية</span><span><i style="background:var(--red)"></i>الجولة الأولى</span></div>';
   if(st.open)h+='<div class="msg'+(st.mine!=null?' ok':'')+'">'+(st.mine!=null?'سُجّل صوتك ✓ يمكنك تغييره حتى يُغلق التصويت.':(st.round===2?'ناقش زميلك، ثم صوّت مجددًا.':'فكّر وحدك، ثم اختر إجابة واحدة.'))+'</div>';
   else if(showing)h+='<div class="msg">'+(st.reveal?'ظهرت الإجابة الصحيحة. ناقشها مع زميلك.':'هذه نتيجة التصويت. لم تظهر الإجابة الصحيحة بعد.')+'</div>';
   else h+='<div class="msg">'+((st.total||0)===0&&st.round===1?'انتظر حتى يفتح المعلم التصويت.':'أُغلق التصويت. انتظر المعلم.')+'</div>';
