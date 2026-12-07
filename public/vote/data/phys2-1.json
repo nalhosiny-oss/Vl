@@ -1,0 +1,117 @@
+{
+ "course": "phys2",
+ "chapter": 1,
+ "title": "Physics 2 · Unit 1: Electric Fields",
+ "questions": [
+  {
+   "id": "s1",
+   "label": "Q1",
+   "type": "mc",
+   "kind": "Predict",
+   "text": "A rod of length ℓ carries charge Q. Point P is on its axis at a distance d ≫ ℓ. What is the field at P, approximately?",
+   "options": [
+    "kₑQ/d², like a point charge",
+    "Zero",
+    "kₑQ/(dℓ)",
+    "kₑQ/ℓ²"
+   ],
+   "correct": 0
+  },
+  {
+   "id": "s2",
+   "label": "Q2",
+   "type": "mc",
+   "kind": "Bank question",
+   "text": "At the centre of a charged ring the field is zero. Very far along the axis it is almost zero too. So somewhere on the axis the field must be largest. Is that point closer to the ring than its radius a, at a, or farther than a?",
+   "options": [
+    "Closer than a",
+    "Exactly at a",
+    "Farther than a",
+    "At the centre"
+   ],
+   "correct": 0
+  },
+  {
+   "id": "s3",
+   "label": "Q3",
+   "type": "tf",
+   "kind": "True or false",
+   "text": "The field of a large charged plate gets weaker as 1/r² when you move away from it.",
+   "options": [
+    "True",
+    "False"
+   ],
+   "correct": 1
+  },
+  {
+   "id": "m1",
+   "label": "Muddiest point 1",
+   "type": "text",
+   "kind": "Before we leave",
+   "text": "End of the first lecture of this unit",
+   "q1": "What is the most important idea you learned today?",
+   "q2": "What is still the muddiest point for you?"
+  },
+  {
+   "id": "s4",
+   "label": "Q4",
+   "type": "tf",
+   "kind": "True or false",
+   "text": "A charge released in an electric field always moves along the field line.",
+   "options": [
+    "True",
+    "False"
+   ],
+   "correct": 1
+  },
+  {
+   "id": "s5",
+   "label": "Q5",
+   "type": "tf",
+   "kind": "True or false",
+   "text": "An electron entering between two charged plates moves along a circular arc.",
+   "options": [
+    "True",
+    "False"
+   ],
+   "correct": 1
+  },
+  {
+   "id": "s6",
+   "label": "Q6",
+   "type": "mc",
+   "kind": "Bank question",
+   "text": "An electron and a proton enter the same pair of plates moving parallel to them, with the same kinetic energy K. The proton is 1836 times heavier. Which one is deflected more when it leaves the plates?",
+   "options": [
+    "Neither: the deflections are equal",
+    "The electron",
+    "The proton",
+    "Neither is deflected"
+   ],
+   "correct": 0
+  },
+  {
+   "id": "s7",
+   "label": "Q7",
+   "type": "mc",
+   "kind": "Predict",
+   "text": "An electron is released from rest between parallel plates; the upper plate is positive. How does it move?",
+   "options": [
+    "Straight up toward the + plate, speeding up",
+    "Straight down toward the − plate",
+    "Along a parabola",
+    "It stays at rest"
+   ],
+   "correct": 0
+  },
+  {
+   "id": "m2",
+   "label": "Muddiest point 2",
+   "type": "text",
+   "kind": "Before we leave",
+   "text": "End of Unit 1",
+   "q1": "What is the most important idea you learned today?",
+   "q2": "What is still the muddiest point for you?"
+  }
+ ]
+}
