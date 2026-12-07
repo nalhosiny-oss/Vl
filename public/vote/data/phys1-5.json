@@ -1,0 +1,117 @@
+{
+ "course": "phys1",
+ "chapter": 5,
+ "title": "Physics 1 · Chapter 5: Temperature",
+ "questions": [
+  {
+   "id": "s1",
+   "label": "Q1",
+   "type": "mc",
+   "kind": "Predict",
+   "text": "Equal masses of water at 80 °C and 20 °C are mixed in an insulated cup. Final temperature?",
+   "options": [
+    "50 °C",
+    "80 °C",
+    "20 °C",
+    "100 °C"
+   ],
+   "correct": 0
+  },
+  {
+   "id": "s2",
+   "label": "Q2",
+   "type": "tf",
+   "kind": "True or false",
+   "text": "Heat and temperature are the same thing.",
+   "options": [
+    "True",
+    "False"
+   ],
+   "correct": 1
+  },
+  {
+   "id": "s3",
+   "label": "Q3",
+   "type": "tf",
+   "kind": "True or false",
+   "text": "20 °C is twice as hot as 10 °C.",
+   "options": [
+    "True",
+    "False"
+   ],
+   "correct": 1
+  },
+  {
+   "id": "m1",
+   "label": "Muddiest point 1",
+   "type": "text",
+   "kind": "Before we leave",
+   "text": "End of the first lecture of this chapter",
+   "q1": "What is the most important idea you learned today?",
+   "q2": "What is still the muddiest point for you?"
+  },
+  {
+   "id": "s4",
+   "label": "Q4",
+   "type": "mc",
+   "kind": "Bank question",
+   "text": "A steel ring has a narrow cut, leaving a small gap. When the ring is heated, does the gap get wider or narrower?",
+   "options": [
+    "Wider",
+    "Narrower",
+    "Unchanged",
+    "It closes completely"
+   ],
+   "correct": 0
+  },
+  {
+   "id": "s5",
+   "label": "Q5",
+   "type": "mc",
+   "kind": "Bank question",
+   "text": "A metal lid is stuck tight on a glass jar. Running hot water over the lid usually loosens it. Why? Use Table 19.1.",
+   "options": [
+    "The metal lid expands more than the glass",
+    "The glass expands more than the lid",
+    "Hot water makes the lid lighter",
+    "Hot water lubricates the thread"
+   ],
+   "correct": 0
+  },
+  {
+   "id": "s6",
+   "label": "Q6",
+   "type": "tf",
+   "kind": "True or false",
+   "text": "Water is densest at 0 °C, like other liquids that contract as they cool.",
+   "options": [
+    "True",
+    "False"
+   ],
+   "correct": 1
+  },
+  {
+   "id": "s7",
+   "label": "Q7",
+   "type": "mc",
+   "kind": "Predict",
+   "text": "Each side of a metal cube gets 0.1% longer when heated. By what percentage does its volume grow?",
+   "options": [
+    "About 0.3%",
+    "About 0.1%",
+    "About 0.2%",
+    "About 1%"
+   ],
+   "correct": 0
+  },
+  {
+   "id": "m2",
+   "label": "Muddiest point 2",
+   "type": "text",
+   "kind": "Before we leave",
+   "text": "End of Chapter 5",
+   "q1": "What is the most important idea you learned today?",
+   "q2": "What is still the muddiest point for you?"
+  }
+ ]
+}

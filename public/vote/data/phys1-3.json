@@ -1,0 +1,131 @@
+{
+ "course": "phys1",
+ "chapter": 3,
+ "title": "Physics 1 · Chapter 3: The Laws of Motion",
+ "questions": [
+  {
+   "id": "s1",
+   "label": "Q1",
+   "type": "mc",
+   "kind": "Predict",
+   "text": "A puck slides at 3 m/s on frictionless ice; no horizontal force acts. What happens to its speed?",
+   "options": [
+    "It stays the same",
+    "It decreases until the puck stops",
+    "It slowly increases",
+    "It decreases, then levels off"
+   ],
+   "correct": 0
+  },
+  {
+   "id": "s2",
+   "label": "Q2",
+   "type": "tf",
+   "kind": "True or false",
+   "text": "A force is needed to keep an object moving, so F = mv.",
+   "options": [
+    "True",
+    "False"
+   ],
+   "correct": 1
+  },
+  {
+   "id": "s3",
+   "label": "Q3",
+   "type": "mc",
+   "kind": "Predict",
+   "text": "We double the net force on an object and halve its mass. What happens to its acceleration?",
+   "options": [
+    "It becomes four times larger",
+    "It doubles",
+    "It does not change",
+    "It halves"
+   ],
+   "correct": 0
+  },
+  {
+   "id": "m1",
+   "label": "Muddiest point 1",
+   "type": "text",
+   "kind": "Before we leave",
+   "text": "End of the first lecture of this chapter",
+   "q1": "What is the most important idea you learned today?",
+   "q2": "What is still the muddiest point for you?"
+  },
+  {
+   "id": "s4",
+   "label": "Q4",
+   "type": "mc",
+   "kind": "Bank question",
+   "text": "Two students pull on the two ends of a spring scale, each with a force of 100 N. The scale does not move. What does the scale read: 0 N, 100 N or 200 N?",
+   "options": [
+    "100 N",
+    "200 N",
+    "0 N",
+    "50 N"
+   ],
+   "correct": 0
+  },
+  {
+   "id": "s5",
+   "label": "Q5",
+   "type": "mc",
+   "kind": "Bank question",
+   "text": "A bird stands in a closed, airtight box that sits on a scale. The bird takes off and hovers at a fixed height inside the box. Does the scale reading go up, go down or stay the same?",
+   "options": [
+    "It stays the same",
+    "It goes up",
+    "It goes down",
+    "It drops by the bird's weight"
+   ],
+   "correct": 0
+  },
+  {
+   "id": "s6",
+   "label": "Q6",
+   "type": "tf",
+   "kind": "True or false",
+   "text": "The normal force always equals mg.",
+   "options": [
+    "True",
+    "False"
+   ],
+   "correct": 1
+  },
+  {
+   "id": "s7",
+   "label": "Q7",
+   "type": "tf",
+   "kind": "True or false",
+   "text": "A larger contact area always gives a larger friction force.",
+   "options": [
+    "True",
+    "False"
+   ],
+   "correct": 1
+  },
+  {
+   "id": "s8",
+   "label": "Q8",
+   "type": "mc",
+   "kind": "Predict",
+   "text": "We increase the push F slowly on a resting box. How does friction change before it moves?",
+   "options": [
+    "It grows with F up to a maximum",
+    "It stays at its maximum value",
+    "It stays zero until the box moves",
+    "It decreases as F grows"
+   ],
+   "correct": 0
+  },
+  {
+   "id": "m2",
+   "label": "Muddiest point 2",
+   "type": "text",
+   "kind": "Before we leave",
+   "text": "End of Chapter 3",
+   "q1": "What is the most important idea you learned today?",
+   "q2": "What is still the muddiest point for you?"
+  }
+ ]
+}
