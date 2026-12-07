@@ -1,0 +1,117 @@
+{
+ "course": "phys1",
+ "chapter": 8,
+ "title": "Physics 1 · Chapter 8: Current and Resistance",
+ "questions": [
+  {
+   "id": "s1",
+   "label": "Q1",
+   "type": "tf",
+   "kind": "True or false",
+   "text": "A lamp uses up current, so less current returns to the battery.",
+   "options": [
+    "True",
+    "False"
+   ],
+   "correct": 1
+  },
+  {
+   "id": "s2",
+   "label": "Q2",
+   "type": "mc",
+   "kind": "Predict",
+   "text": "A copper wire carries a few amperes. Roughly how fast do the electrons drift?",
+   "options": [
+    "Less than a millimetre per second",
+    "About 1 m/s",
+    "About 1000 km/s",
+    "Near the speed of light"
+   ],
+   "correct": 0
+  },
+  {
+   "id": "s3",
+   "label": "Q3",
+   "type": "tf",
+   "kind": "True or false",
+   "text": "Resistance and resistivity mean the same thing.",
+   "options": [
+    "True",
+    "False"
+   ],
+   "correct": 1
+  },
+  {
+   "id": "s4",
+   "label": "Q4",
+   "type": "tf",
+   "kind": "True or false",
+   "text": "R = ΔV/I is Ohm's law, so every device obeys Ohm's law.",
+   "options": [
+    "True",
+    "False"
+   ],
+   "correct": 1
+  },
+  {
+   "id": "s5",
+   "label": "Q5",
+   "type": "mc",
+   "kind": "Bank question",
+   "text": "A copper wire is drawn out uniformly until its length is doubled. Its volume and resistivity do not change. By what factor does its resistance change?",
+   "options": [
+    "Four times larger",
+    "Twice as large",
+    "Unchanged",
+    "Halved"
+   ],
+   "correct": 0
+  },
+  {
+   "id": "m1",
+   "label": "Muddiest point 1",
+   "type": "text",
+   "kind": "Before we leave",
+   "text": "End of the first lecture of this chapter",
+   "q1": "What is the most important idea you learned today?",
+   "q2": "What is still the muddiest point for you?"
+  },
+  {
+   "id": "s6",
+   "label": "Q6",
+   "type": "mc",
+   "kind": "Predict",
+   "text": "Two identical bulbs are in parallel across a battery. We unscrew one. What happens to the other?",
+   "options": [
+    "Same brightness",
+    "It gets brighter",
+    "It gets dimmer",
+    "It goes out"
+   ],
+   "correct": 0
+  },
+  {
+   "id": "s7",
+   "label": "Q7",
+   "type": "mc",
+   "kind": "Bank question",
+   "text": "A 60 W bulb and a 100 W bulb, both rated for 120 V, are connected in series across a 120 V supply. Which one glows brighter? (Assume their resistances do not change.)",
+   "options": [
+    "The 60 W bulb",
+    "The 100 W bulb",
+    "Both the same",
+    "Neither lights"
+   ],
+   "correct": 0
+  },
+  {
+   "id": "m2",
+   "label": "Muddiest point 2",
+   "type": "text",
+   "kind": "Before we leave",
+   "text": "End of Chapter 8",
+   "q1": "What is the most important idea you learned today?",
+   "q2": "What is still the muddiest point for you?"
+  }
+ ]
+}

@@ -1,0 +1,117 @@
+{
+ "course": "phys1",
+ "chapter": 7,
+ "title": "Physics 1 · Chapter 7: Electric Potential",
+ "questions": [
+  {
+   "id": "s1",
+   "label": "Q1",
+   "type": "tf",
+   "kind": "True or false",
+   "text": "Electric potential and potential energy are the same thing.",
+   "options": [
+    "True",
+    "False"
+   ],
+   "correct": 1
+  },
+  {
+   "id": "s2",
+   "label": "Q2",
+   "type": "tf",
+   "kind": "True or false",
+   "text": "The electron volt (eV) is a unit of potential.",
+   "options": [
+    "True",
+    "False"
+   ],
+   "correct": 1
+  },
+  {
+   "id": "s3",
+   "label": "Q3",
+   "type": "tf",
+   "kind": "True or false",
+   "text": "A positive charge released in a field moves toward higher potential.",
+   "options": [
+    "True",
+    "False"
+   ],
+   "correct": 1
+  },
+  {
+   "id": "s4",
+   "label": "Q4",
+   "type": "mc",
+   "kind": "Predict",
+   "text": "Parallel plates are kept at a fixed ΔV. We double their separation d. What happens to the field E?",
+   "options": [
+    "It halves",
+    "It doubles",
+    "It stays the same",
+    "It falls to one quarter"
+   ],
+   "correct": 0
+  },
+  {
+   "id": "s5",
+   "label": "Q5",
+   "type": "mc",
+   "kind": "Bank question",
+   "text": "An electron and a proton are each accelerated from rest through the same potential difference of 100 V. Which one gains more kinetic energy? Which one ends up faster, and by what factor?",
+   "options": [
+    "Same K; the electron is about 43 times faster",
+    "The proton gains more K",
+    "Same K and same speed",
+    "The electron gains more K"
+   ],
+   "correct": 0
+  },
+  {
+   "id": "m1",
+   "label": "Muddiest point 1",
+   "type": "text",
+   "kind": "Before we leave",
+   "text": "End of the first lecture of this chapter",
+   "q1": "What is the most important idea you learned today?",
+   "q2": "What is still the muddiest point for you?"
+  },
+  {
+   "id": "s6",
+   "label": "Q6",
+   "type": "mc",
+   "kind": "Predict",
+   "text": "Charges +q and −q are a distance d apart. What is the electric potential at the midpoint?",
+   "options": [
+    "Zero",
+    "Twice the potential of one charge",
+    "Infinite",
+    "It depends on the test charge"
+   ],
+   "correct": 0
+  },
+  {
+   "id": "s7",
+   "label": "Q7",
+   "type": "mc",
+   "kind": "Bank question",
+   "text": "(a) Can the electric field be zero at a point where the potential is not zero? (b) Can the potential be zero at a point where the field is not zero? Give an example for each.",
+   "options": [
+    "(a) Yes   (b) Yes",
+    "(a) Yes   (b) No",
+    "(a) No   (b) Yes",
+    "(a) No   (b) No"
+   ],
+   "correct": 0
+  },
+  {
+   "id": "m2",
+   "label": "Muddiest point 2",
+   "type": "text",
+   "kind": "Before we leave",
+   "text": "End of Chapter 7",
+   "q1": "What is the most important idea you learned today?",
+   "q2": "What is still the muddiest point for you?"
+  }
+ ]
+}

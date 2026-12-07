@@ -1,0 +1,117 @@
+{
+ "course": "phys1",
+ "chapter": 9,
+ "title": "Physics 1 · Chapter 9: Light and Optics",
+ "questions": [
+  {
+   "id": "s1",
+   "label": "Q1",
+   "type": "tf",
+   "kind": "True or false",
+   "text": "The frequency of light changes when it enters glass.",
+   "options": [
+    "True",
+    "False"
+   ],
+   "correct": 1
+  },
+  {
+   "id": "s2",
+   "label": "Q2",
+   "type": "mc",
+   "kind": "Predict",
+   "text": "A ray passes from air into water (n = 1.33) at 40° to the normal. How does it bend?",
+   "options": [
+    "Toward the normal",
+    "Away from the normal",
+    "It does not bend",
+    "It reflects back completely"
+   ],
+   "correct": 0
+  },
+  {
+   "id": "s3",
+   "label": "Q3",
+   "type": "mc",
+   "kind": "Bank question",
+   "text": "Total internal reflection traps light inside water. (a) Can light travelling in air be totally reflected when it reaches the surface of a pond? (b) Light from a lamp at the bottom of a swimming pool reaches the surface at 60° to the normal. Does any of it come out?",
+   "options": [
+    "(a) No   (b) No: it is totally reflected",
+    "(a) Yes   (b) No",
+    "(a) No   (b) Yes: it refracts out",
+    "(a) Yes   (b) Yes"
+   ],
+   "correct": 0
+  },
+  {
+   "id": "s4",
+   "label": "Q4",
+   "type": "tf",
+   "kind": "True or false",
+   "text": "To see your whole body, you need a mirror as tall as you are.",
+   "options": [
+    "True",
+    "False"
+   ],
+   "correct": 1
+  },
+  {
+   "id": "m1",
+   "label": "Muddiest point 1",
+   "type": "text",
+   "kind": "Before we leave",
+   "text": "End of the first lecture of this chapter",
+   "q1": "What is the most important idea you learned today?",
+   "q2": "What is still the muddiest point for you?"
+  },
+  {
+   "id": "s5",
+   "label": "Q5",
+   "type": "mc",
+   "kind": "Predict",
+   "text": "An object is 5 cm in front of a concave mirror with f = 10 cm. What kind of image forms?",
+   "options": [
+    "Virtual, upright, enlarged",
+    "Real, inverted, reduced",
+    "Real, inverted, enlarged",
+    "No image forms"
+   ],
+   "correct": 0
+  },
+  {
+   "id": "s6",
+   "label": "Q6",
+   "type": "tf",
+   "kind": "True or false",
+   "text": "A converging lens always forms a real image.",
+   "options": [
+    "True",
+    "False"
+   ],
+   "correct": 1
+  },
+  {
+   "id": "s7",
+   "label": "Q7",
+   "type": "mc",
+   "kind": "Bank question",
+   "text": "A converging lens forms a sharp real image of a candle on a screen. Now the lower half of the lens is covered with black paper. What happens to the image on the screen?",
+   "options": [
+    "The whole image stays, but dimmer",
+    "The lower half disappears",
+    "The upper half disappears",
+    "The image blurs completely"
+   ],
+   "correct": 0
+  },
+  {
+   "id": "m2",
+   "label": "Muddiest point 2",
+   "type": "text",
+   "kind": "Before we leave",
+   "text": "End of Chapter 9",
+   "q1": "What is the most important idea you learned today?",
+   "q2": "What is still the muddiest point for you?"
+  }
+ ]
+}
