@@ -1,0 +1,117 @@
+{
+ "course": "phys1",
+ "chapter": 4,
+ "title": "Physics 1 · Chapter 4: Energy of a System",
+ "questions": [
+  {
+   "id": "s1",
+   "label": "Q1",
+   "type": "tf",
+   "kind": "True or false",
+   "text": "Work is a vector because force and displacement are vectors.",
+   "options": [
+    "True",
+    "False"
+   ],
+   "correct": 1
+  },
+  {
+   "id": "s2",
+   "label": "Q2",
+   "type": "mc",
+   "kind": "Predict",
+   "text": "A box is pulled a fixed distance by a force of fixed size. We raise the force's angle from 0° to 90°. What happens to the work?",
+   "options": [
+    "It decreases to zero",
+    "It increases",
+    "It stays the same",
+    "It decreases, then becomes negative"
+   ],
+   "correct": 0
+  },
+  {
+   "id": "m1",
+   "label": "Muddiest point 1",
+   "type": "text",
+   "kind": "Before we leave",
+   "text": "End of the first lecture of this chapter",
+   "q1": "What is the most important idea you learned today?",
+   "q2": "What is still the muddiest point for you?"
+  },
+  {
+   "id": "s3",
+   "label": "Q3",
+   "type": "tf",
+   "kind": "True or false",
+   "text": "K is negative when an object moves in the −x direction.",
+   "options": [
+    "True",
+    "False"
+   ],
+   "correct": 1
+  },
+  {
+   "id": "s4",
+   "label": "Q4",
+   "type": "mc",
+   "kind": "Bank question",
+   "text": "Which needs more work from the engine (ignore friction): speeding a car up from 0 to 50 km/h, or from 50 to 100 km/h? By what factor?",
+   "options": [
+    "From 50 to 100 km/h: three times as much",
+    "The same work for both",
+    "From 0 to 50 km/h",
+    "From 50 to 100 km/h: twice as much"
+   ],
+   "correct": 0
+  },
+  {
+   "id": "s5",
+   "label": "Q5",
+   "type": "mc",
+   "kind": "Predict",
+   "text": "A book is lifted 1.5 m, once straight up and once along a zigzag path. Which gives the larger change in Ug?",
+   "options": [
+    "They are equal",
+    "The zigzag path",
+    "The straight path",
+    "It depends on the lifting speed"
+   ],
+   "correct": 0
+  },
+  {
+   "id": "s6",
+   "label": "Q6",
+   "type": "tf",
+   "kind": "True or false",
+   "text": "Your electricity bill charges you for power, in kWh.",
+   "options": [
+    "True",
+    "False"
+   ],
+   "correct": 1
+  },
+  {
+   "id": "s7",
+   "label": "Q7",
+   "type": "mc",
+   "kind": "Bank question",
+   "text": "You lift a box 1 m, once slowly and once quickly. Both times it starts and ends at rest. Is the work you do the same? If so, what is different?",
+   "options": [
+    "Same work; different power",
+    "More work when fast",
+    "More work when slow",
+    "Same power; different work"
+   ],
+   "correct": 0
+  },
+  {
+   "id": "m2",
+   "label": "Muddiest point 2",
+   "type": "text",
+   "kind": "Before we leave",
+   "text": "End of Chapter 4",
+   "q1": "What is the most important idea you learned today?",
+   "q2": "What is still the muddiest point for you?"
+  }
+ ]
+}

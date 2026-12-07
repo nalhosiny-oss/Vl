@@ -1,0 +1,131 @@
+{
+ "course": "phys1",
+ "chapter": 6,
+ "title": "Physics 1 · Chapter 6: Electric Fields",
+ "questions": [
+  {
+   "id": "s1",
+   "label": "Q1",
+   "type": "tf",
+   "kind": "True or false",
+   "text": "Rubbing a balloon on hair creates electric charge.",
+   "options": [
+    "True",
+    "False"
+   ],
+   "correct": 1
+  },
+  {
+   "id": "s2",
+   "label": "Q2",
+   "type": "mc",
+   "kind": "Predict",
+   "text": "A negative rod is brought near a neutral sphere; the sphere is grounded, the wire removed, then the rod taken away. Final charge?",
+   "options": [
+    "Positive",
+    "Negative",
+    "Neutral",
+    "Half positive, half negative"
+   ],
+   "correct": 0
+  },
+  {
+   "id": "s3",
+   "label": "Q3",
+   "type": "tf",
+   "kind": "True or false",
+   "text": "A charged rod can attract only objects that are charged.",
+   "options": [
+    "True",
+    "False"
+   ],
+   "correct": 1
+  },
+  {
+   "id": "s4",
+   "label": "Q4",
+   "type": "mc",
+   "kind": "Predict",
+   "text": "Two charges exert a force F on each other. We double the distance between them. What happens to the force?",
+   "options": [
+    "It falls to one quarter",
+    "It halves",
+    "It doubles",
+    "It does not change"
+   ],
+   "correct": 0
+  },
+  {
+   "id": "s5",
+   "label": "Q5",
+   "type": "mc",
+   "kind": "Bank question",
+   "text": "Two equal positive charges +q sit 1.0 m apart. Where on the line between them can a third charge be placed so that the net electric force on it is zero? Does the answer change if the third charge is negative?",
+   "options": [
+    "At the midpoint, for either sign",
+    "At the midpoint, only if it is positive",
+    "Nowhere between them",
+    "Only outside the pair"
+   ],
+   "correct": 0
+  },
+  {
+   "id": "m1",
+   "label": "Muddiest point 1",
+   "type": "text",
+   "kind": "Before we leave",
+   "text": "End of the first lecture of this chapter",
+   "q1": "What is the most important idea you learned today?",
+   "q2": "What is still the muddiest point for you?"
+  },
+  {
+   "id": "s6",
+   "label": "Q6",
+   "type": "tf",
+   "kind": "True or false",
+   "text": "A charge released from rest moves along the field line.",
+   "options": [
+    "True",
+    "False"
+   ],
+   "correct": 1
+  },
+  {
+   "id": "s7",
+   "label": "Q7",
+   "type": "mc",
+   "kind": "Bank question",
+   "text": "An electron and a proton are released from rest in the same uniform electric field. Compare (a) the magnitudes of the forces on them, (b) the directions of the forces, and (c) the magnitudes of their accelerations.",
+   "options": [
+    "Same force size, opposite directions; the electron's a is 1836× larger",
+    "Same force and same acceleration",
+    "The proton feels the larger force",
+    "The electron feels the larger force"
+   ],
+   "correct": 0
+  },
+  {
+   "id": "s8",
+   "label": "Q8",
+   "type": "mc",
+   "kind": "Predict",
+   "text": "An electron enters horizontally between parallel plates; the upper plate is positive. Shape of its path?",
+   "options": [
+    "A parabola bending toward the positive plate",
+    "A straight line",
+    "A parabola bending toward the negative plate",
+    "A circle"
+   ],
+   "correct": 0
+  },
+  {
+   "id": "m2",
+   "label": "Muddiest point 2",
+   "type": "text",
+   "kind": "Before we leave",
+   "text": "End of Chapter 6",
+   "q1": "What is the most important idea you learned today?",
+   "q2": "What is still the muddiest point for you?"
+  }
+ ]
+}
