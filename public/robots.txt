@@ -2,6 +2,7 @@ User-agent: *
 Disallow: /admin/
 Disallow: /api/
 Disallow: /vote/
+Allow: /offline/concepts.json
 Disallow: /offline/
 Disallow: /usage-report
 
