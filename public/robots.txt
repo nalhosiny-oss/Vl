@@ -1,0 +1,8 @@
+User-agent: *
+Disallow: /admin/
+Disallow: /api/
+Disallow: /vote/
+Disallow: /offline/
+Disallow: /usage-report
+
+Sitemap: https://vl.najmalhosiny.com/sitemap.xml

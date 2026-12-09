@@ -1,0 +1,164 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<title>استخدام المعامل الافتراضية</title>
+<style>
+:root{--ink:#14213d;--mute:#6b7280;--line:#e4e7ef;--bg:#f6f7fb;--card:#fff;--navy:#0f1c3f;--gold:#f2b544;--red:#c8322f;--green:#2e7d4f}
+*{box-sizing:border-box}
+[hidden]{display:none!important}
+body{margin:0;font-family:"IBM Plex Sans Arabic",Tahoma,Arial,sans-serif;background:var(--bg);color:var(--ink);line-height:1.6}
+header{background:var(--navy);color:#fff;padding:18px max(16px,3vw)}
+header h1{margin:0;font-size:1.25rem}
+header p{margin:4px 0 0;color:#c9d1e6;font-size:.88rem}
+.wrap{max-width:1100px;margin:0 auto;padding:16px max(12px,2vw)}
+.bar{display:flex;flex-wrap:wrap;gap:10px;align-items:end;background:var(--card);border:1px solid var(--line);border-radius:12px;padding:12px;margin-bottom:14px}
+.bar label{display:flex;flex-direction:column;font-size:.82rem;color:var(--mute);gap:3px}
+select,input{font:inherit;font-size:.95rem;padding:6px 8px;border:1px solid var(--line);border-radius:8px;background:#fff;color:var(--ink)}
+.kpis{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:10px;margin-bottom:14px}
+.kpi{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:12px}
+.kpi b{display:block;font-size:1.5rem;direction:ltr;text-align:right}
+.kpi span{font-size:.82rem;color:var(--mute)}
+.card{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:12px 14px;margin-bottom:14px}
+.card h2{font-size:1.05rem;margin:2px 0 10px}
+.note{font-size:.82rem;color:var(--mute);margin:-4px 0 10px}
+.row{display:grid;grid-template-columns:minmax(0,1fr) 64px;gap:4px 10px;align-items:center;padding:5px 0;border-top:1px solid var(--line)}
+.row:first-of-type{border-top:0}
+.row .n{direction:ltr;text-align:left;font-variant-numeric:tabular-nums;font-weight:600}
+.row .name{font-size:.92rem;overflow-wrap:anywhere}
+.row .name small{color:var(--mute)}
+.track{grid-column:1/-1;height:7px;background:#eef0f5;border-radius:99px;overflow:hidden}
+.track i{display:block;height:100%;background:var(--navy);border-radius:99px}
+.row.low .track i{background:var(--gold)}
+.row.zero .name{color:var(--red)} .row.zero .n{color:var(--red)}
+.row a{color:inherit}
+.tabs{margin:4px 0 6px;padding:6px 10px;background:#fafbfd;border-radius:8px;border:1px dashed var(--line)}
+.tabs .row{grid-template-columns:minmax(0,1fr) 48px;padding:3px 0}
+.tabs .row .name{font-size:.84rem}
+.empty{color:var(--mute);text-align:center;padding:20px}
+.legend{display:flex;gap:14px;flex-wrap:wrap;font-size:.8rem;color:var(--mute);margin-bottom:8px}
+.legend i{display:inline-block;width:10px;height:10px;border-radius:3px;margin-left:4px;vertical-align:-1px}
+</style>
+</head>
+<body>
+<header><h1>استخدام المعامل الافتراضية</h1><p>أرقام مجهولة تمامًا: لا تُحفظ أسماء ولا عناوين ولا أي بيانات شخصية. صفحة خاصة لا يراها غيرك.</p></header>
+<div class="wrap">
+  <div class="bar">
+    <label>الفترة
+      <select id="per">
+        <option value="m0">هذا الشهر</option>
+        <option value="m2">آخر 3 أشهر</option>
+        <option value="m5">آخر 6 أشهر</option>
+        <option value="all" selected>منذ بدء العدّ</option>
+        <option value="custom">فترة محددة…</option>
+      </select>
+    </label>
+    <label id="cf" hidden>من <input type="month" id="from"></label>
+    <label id="ct" hidden>إلى <input type="month" id="to"></label>
+    <label>المقرر
+      <select id="crs"><option value="">كل المقررات</option></select>
+    </label>
+  </div>
+  <div class="kpis" id="kpis"></div>
+  <div id="out"></div>
+</div>
+<script>
+(function(){
+  var KEY = new URLSearchParams(location.search).get("key") || "";
+  var $ = function(id){ return document.getElementById(id); };
+  var meta = null, data = null;
+  var fmt = function(n){ return Number(n).toLocaleString("en-US"); };
+  var esc = function(s){ return String(s).replace(/[&<>"]/g, function(c){ return {"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]; }); };
+  var ym = function(d){ return d.toISOString().slice(0,7); };
+  function range(){
+    var v = $("per").value, now = new Date(Date.now() + 3*3600e3);
+    $("cf").hidden = $("ct").hidden = v !== "custom";
+    if (v === "all") return ["0000-00","9999-99"];
+    if (v === "custom") return [$("from").value || "0000-00", $("to").value || "9999-99"];
+    var k = +v.slice(1), d = new Date(Date.UTC(now.getUTCFullYear(), now.getUTCMonth() - k, 1));
+    return [ym(d), ym(now)];
+  }
+  function course(p){ var s = p.split("/").filter(Boolean); return s[0] === "assets" ? s[1] : s[0]; }
+  function title(p){ return (meta.titles[p] || meta.titles[p + "/"] || p); }
+  function rowHtml(name, n, max, cls, sub){
+    var w = max ? Math.max(n ? 2 : 0, Math.round(100 * n / max)) : 0;
+    return '<div class="row ' + (cls||"") + '"><div class="name">' + name + (sub ? ' <small>' + sub + '</small>' : '') + '</div><div class="n">' + fmt(n) + '</div><div class="track"><i style="width:' + w + '%"></i></div></div>';
+  }
+  function order(a, b){
+    var na = a.replace(/\d+/g, function(x){ return ("0000" + x).slice(-4); }), nb = b.replace(/\d+/g, function(x){ return ("0000" + x).slice(-4); });
+    return na < nb ? -1 : na > nb ? 1 : 0;
+  }
+  function render(){
+    var views = {}, tabs = {};
+    data.rows.forEach(function(r){
+      if (r.t) { (tabs[r.p] = tabs[r.p] || {})[r.t] = (tabs[r.p][r.t] || 0) + r.n; }
+      else views[r.p] = (views[r.p] || 0) + r.n;
+    });
+    var labels = {};
+    data.labels.forEach(function(r){ (labels[r.p] = labels[r.p] || {})[r.t] = r.l; });
+    var c = $("crs").value, out = "", k = "";
+    var totV = 0, totT = 0;
+    Object.keys(views).forEach(function(p){ if (!c || course(p) === c) totV += views[p]; });
+    Object.keys(tabs).forEach(function(p){ if (!c || course(p) === c) for (var t in tabs[p]) totT += tabs[p][t]; });
+    k += '<div class="kpi"><b>' + fmt(totV) + '</b><span>فتح صفحات المقرر' + (c ? '' : 'ات') + '</span></div>';
+    k += '<div class="kpi"><b>' + fmt(totT) + '</b><span>فتح تبويبات المعامل</span></div>';
+    if (!c) {
+      var per = meta.courses.map(function(x){ var n = 0; for (var p in views) if (course(p) === x) n += views[p]; return [x, n]; }).sort(function(a,b){ return b[1] - a[1]; });
+      var used = per.filter(function(x){ return x[1] > 0; }).length;
+      k += '<div class="kpi"><b>' + used + ' / ' + per.length + '</b><span>مقررات استُخدمت في الفترة</span></div>';
+      var max = per.length ? per[0][1] : 0, low = max * 0.15;
+      out += '<div class="card"><h2>المقررات من الأكثر إلى الأقل استخدامًا</h2><p class="note">اضغط اسم المقرر لترى فصوله وتبويبات معامله.</p>';
+      out += '<div class="legend"><span><i style="background:#0f1c3f"></i>استخدام جيد</span><span><i style="background:#f2b544"></i>أقل من 15% من الأعلى</span><span><i style="background:#c8322f"></i>لم يُفتح في الفترة</span></div>';
+      out += per.map(function(x){ return rowHtml('<a href="#" data-c="' + x[0] + '">' + esc(title("/" + x[0] + "/")) + '</a>', x[1], max, x[1] === 0 ? "zero" : (x[1] < low ? "low" : "")); }).join("");
+      out += '</div>';
+    } else {
+      var pages = Object.keys(meta.titles).filter(function(p){ return course(p) === c && p.indexOf("/assets/") !== 0; }).sort(order);
+      var max2 = 0; pages.forEach(function(p){ max2 = Math.max(max2, views[p] || 0); });
+      var theory = pages.filter(function(p){ return p.indexOf("/lab/") < 0 && !/\/lab$/.test(p); }), prac = pages.filter(function(p){ return theory.indexOf(p) < 0; });
+      var block = function(h, list){
+        if (!list.length) return "";
+        return '<div class="card"><h2>' + h + '</h2>' + list.map(function(p){
+          var n = views[p] || 0;
+          return rowHtml(esc(title(p)), n, max2, n === 0 ? "zero" : (n < max2 * 0.15 ? "low" : ""));
+        }).join("") + '</div>';
+      };
+      out += block("الجزء النظري — فتح الصفحات", theory) + block("الجزء العملي — فتح الصفحات", prac);
+      var sims = Object.keys(meta.tabs).filter(function(p){ return course(p) === c; }).sort(order);
+      if (sims.length) {
+        out += '<div class="card"><h2>تبويبات المعامل</h2><p class="note">كم مرة فُتح كل تبويب داخل المعامل (مرة لكل طالب في كل زيارة). الأحمر: لم يفتحه أحد في الفترة.</p>';
+        sims.forEach(function(p){
+          var tl = meta.tabs[p], m = 0;
+          tl.forEach(function(t){ m = Math.max(m, (tabs[p] || {})[t[0]] || 0); });
+          out += '<div style="margin-top:10px;font-weight:600;font-size:.92rem">' + esc(title(p)) + '</div><div class="tabs">' +
+            tl.map(function(t){ var n = (tabs[p] || {})[t[0]] || 0; return rowHtml(esc((labels[p] || {})[t[0]] || t[1]), n, m, n === 0 ? "zero" : ""); }).join("") + '</div>';
+        });
+        out += '</div>';
+      }
+    }
+    $("kpis").innerHTML = k;
+    $("out").innerHTML = out || '<div class="empty">لا توجد أرقام بعد.</div>';
+  }
+  function load(){
+    var r = range();
+    $("out").innerHTML = '<div class="empty">جارٍ التحميل…</div>';
+    fetch("/admin/usage?data=1&key=" + encodeURIComponent(KEY) + "&from=" + r[0] + "&to=" + r[1], { cache: "no-store" })
+      .then(function(x){ return x.json(); }).then(function(d){ data = d; render(); })
+      .catch(function(){ $("out").innerHTML = '<div class="empty">تعذّر تحميل الأرقام.</div>'; });
+  }
+  fetch("/offline/titles.json", { cache: "no-store" }).then(function(x){ return x.json(); }).then(function(m){
+    meta = m;
+    $("crs").innerHTML += m.courses.map(function(c){ return '<option value="' + c + '">' + esc(m.titles["/" + c + "/"] || c) + '</option>'; }).join("");
+    load();
+  });
+  $("per").onchange = load; $("from").onchange = load; $("to").onchange = load;
+  $("crs").onchange = function(){ if (data) render(); };
+  document.addEventListener("click", function(e){
+    var a = e.target.closest("[data-c]"); if (!a) return;
+    e.preventDefault(); $("crs").value = a.getAttribute("data-c"); render(); window.scrollTo(0, 0);
+  });
+})();
+</script>
+</body>
+</html>

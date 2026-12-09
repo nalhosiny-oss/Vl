@@ -310,12 +310,82 @@ k.textContent=en?("👥 Visitors to this course: "+f(d.course.visitors)):("👥 
 }).catch(function(){});
 }catch(e){}})();</script>`;
 
+// ---------------------------------------------------------------------------
+// Anonymous usage counts (no IP, no cookies, nothing personal), per month:
+//  • page views of every course page, counted here when a page is opened;
+//  • lab tabs opened inside the simulators, sent by public/assets/report.js.
+// Private report for the instructor: /admin/usage?key=<REPORT_KEY>
+export class Usage extends DurableObject {
+  constructor(ctx, env) {
+    super(ctx, env);
+    this.sql = ctx.storage.sql;
+    this.sql.exec(`CREATE TABLE IF NOT EXISTS u(m TEXT, p TEXT, t TEXT, n INTEGER, PRIMARY KEY(m,p,t))`);
+    this.sql.exec(`CREATE TABLE IF NOT EXISTS lbl(p TEXT, t TEXT, l TEXT, PRIMARY KEY(p,t))`);
+  }
+  async hit(m, p, t, l) {
+    this.sql.exec("INSERT INTO u(m,p,t,n) VALUES (?,?,?,1) ON CONFLICT(m,p,t) DO UPDATE SET n = n + 1", m, p, t);
+    if (t && l) this.sql.exec("INSERT OR REPLACE INTO lbl(p,t,l) VALUES (?,?,?)", p, t, l);
+  }
+  async rows(from, to) {
+    return {
+      rows: this.sql.exec("SELECT p, t, SUM(n) AS n FROM u WHERE m >= ? AND m <= ? GROUP BY p, t", from, to).toArray(),
+      labels: this.sql.exec("SELECT p, t, l FROM lbl").toArray(),
+      months: this.sql.exec("SELECT DISTINCT m FROM u ORDER BY m").toArray().map((r) => r.m),
+    };
+  }
+}
+
+const BOT_RE = /bot|crawl|spider|slurp|preview|facebookexternalhit|whatsapp|telegram|curl|wget|python|headless|lighthouse/i;
+const PAGE_RE = /^\/[a-z0-9]{1,8}(\/lab)?\/([a-z0-9_]+)?$/;            // /laser/ , /laser/2 , /laser/lab/3
+const SIM_RE = /^\/assets\/[a-z0-9]{1,8}\/(sim|lab|pp)\/[a-z0-9_]+$/;   // pages inside the course pages
+const month = () => new Date(Date.now() + 3 * 3600e3).toISOString().slice(0, 7);   // Riyadh month
+const usageStub = (env) => env.USAGE.get(env.USAGE.idFromName("usage"));
+
+function countPage(request, env, ctx, url) {
+  if (!env.USAGE || request.method !== "GET" || request.headers.get("sec-fetch-mode") !== "navigate") return;
+  if (BOT_RE.test(request.headers.get("user-agent") || "")) return;
+  const p = url.pathname.replace(/\/index(\.html)?$/, "/").replace(/\.html$/, "");
+  if (!PAGE_RE.test(p) || p.startsWith("/vote/") || p.startsWith("/admin/") || p.startsWith("/offline/")) return;
+  ctx.waitUntil(usageStub(env).hit(month(), p, "", "").catch(() => {}));
+}
+
+async function handleUse(request, env) {
+  if (request.method !== "POST" || !env.USAGE) return new Response(null, { status: 204 });
+  if (BOT_RE.test(request.headers.get("user-agent") || "")) return new Response(null, { status: 204 });
+  const b = await request.json().catch(() => null);
+  if (!b) return new Response(null, { status: 204 });
+  const p = clip(b.p, 120).replace(/\.html$/, ""), t = clip(b.t, 24);
+  if (!SIM_RE.test(p) || !/^[A-Za-z0-9_-]{1,24}$/.test(t)) return new Response(null, { status: 204 });
+  await usageStub(env).hit(month(), p, t, clip(b.l, 80));
+  return new Response(null, { status: 204 });
+}
+
+async function handleUsageAdmin(request, env, url) {
+  const key = url.searchParams.get("key") || "";
+  if (!env.REPORT_KEY || key !== env.REPORT_KEY)
+    return new Response("<!doctype html><meta charset=utf-8><body dir=rtl style='font-family:Tahoma;padding:2em'>أضف مفتاح الصفحة إلى الرابط: /admin/usage?key=…</body>", { status: 403, headers: { "content-type": "text/html; charset=utf-8" } });
+  if (url.searchParams.get("data") === "1") {
+    const from = /^\d{4}-\d{2}$/.test(url.searchParams.get("from") || "") ? url.searchParams.get("from") : "0000-00";
+    const to = /^\d{4}-\d{2}$/.test(url.searchParams.get("to") || "") ? url.searchParams.get("to") : "9999-99";
+    return Response.json(await usageStub(env).rows(from, to), { headers: { "cache-control": "no-store" } });
+  }
+  const u = new URL(url); u.pathname = "/usage-report"; u.search = "";
+  const res = await env.ASSETS.fetch(new Request(u.toString()));
+  return new Response(res.body, { status: res.status, headers: { "content-type": "text/html; charset=utf-8", "cache-control": "no-store", "x-robots-tag": "noindex" } });
+}
+
+// Offline support: registers /sw.js and adds the «حمّل المقرر» button (public/assets/offline.js).
+const OFFLINE = `<script src="/assets/offline.js" defer></script>`;
+
 export default {
   async fetch(request, env, ctx) {
     const url = new URL(request.url);
 
     if (url.pathname === "/api/report") return handleReport(request, env, ctx, url);
     if (url.pathname === "/admin/reports") return handleAdmin(request, env, url);
+    if (url.pathname === "/admin/usage") return handleUsageAdmin(request, env, url);
+    if (url.pathname === "/api/use") return handleUse(request, env);
+    if (url.pathname === "/usage-report" || url.pathname === "/usage-report.html") return new Response("not found", { status: 404 });
 
     let vm = url.pathname.match(API_VOTE_RE);
     if (vm) return handleVoteApi(request, env, vm);
@@ -339,11 +409,27 @@ export default {
       }
     }
 
+    countPage(request, env, ctx, url);
     const res = await env.ASSETS.fetch(request);
     const type = res.headers.get("content-type") || "";
     if (!type.includes("text/html")) return res;
     try {
-      return new HTMLRewriter().on("body", { element(el) { el.append(SCRIPT, { html: true }); } }).transform(res);
+      // search engines: every page gets a short description built from its own title (if it has none)
+      let title = "", lang = "ar", hasDesc = false;
+      return new HTMLRewriter()
+        .on("html", { element(el) { lang = el.getAttribute("lang") || "ar"; } })
+        .on("title", { text(t) { title += t.text; } })
+        .on('meta[name="description"]', { element() { hasDesc = true; } })
+        .on("head", { element(el) { el.onEndTag((end) => {
+          const tt = title.replace(/\s+/g, " ").trim();
+          if (hasDesc || !tt) return;
+          const d = lang.startsWith("en")
+            ? tt + " — interactive virtual physics lab by Prof. Najm Al-Hosiny, Taif University."
+            : tt + " — معمل فيزياء افتراضي تفاعلي من معامل أ.د. نجم الحصيني، جامعة الطائف.";
+          end.before(`<meta name="description" content="${esc(d)}">`, { html: true });
+        }); } })
+        .on("body", { element(el) { el.append(SCRIPT + OFFLINE, { html: true }); } })
+        .transform(res);
     } catch (e) {
       return res;
     }

@@ -29,7 +29,7 @@ with sync_playwright() as p:
     errs = []
     page.on("pageerror", lambda e: errs.append("JS: " + str(e)[:200]))
     page.on("response", lambda r: errs.append(f"HTTP {r.status}: {r.url}")
-            if r.status >= 400 and r.url.startswith(BASE) else None)
+            if r.status >= 400 and r.url.startswith(BASE) and "/api/" not in r.url else None)   # /api/ is answered by the worker, not the static server
     for f in files:
         rel = os.path.relpath(f, ROOT).replace(os.sep, "/")
         errs.clear()

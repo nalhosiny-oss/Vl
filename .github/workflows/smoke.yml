@@ -3,7 +3,7 @@ name: اختبار المعامل
 on:
   push:
     branches: [main]
-    paths: ["public/**", "tests/**", ".github/workflows/smoke.yml"]
+    paths: ["public/**", "tests/**", "tools/**", ".github/workflows/smoke.yml"]
   pull_request:
   workflow_dispatch:
 
@@ -16,6 +16,10 @@ jobs:
       - uses: actions/setup-python@v5
         with:
           python-version: "3.12"
+      - name: Check every link, image and embedded lab
+        run: python tests/links.py
+      - name: Check offline lists and sitemap are up to date
+        run: python tools/offline_manifest.py --check
       - name: Install Playwright
         run: |
           pip install playwright

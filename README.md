@@ -2,7 +2,21 @@
 
 موقع vl.najmalhosiny.com — ملفات الموقع في مجلد public، وينشره Cloudflare تلقائياً عند كل تحديث.
 
-آخر تحديث: 2026-11-30
+آخر تحديث: 2026-12-09
+
+## بعد إضافة صفحات أو تعديلها
+
+```
+python tools/offline_manifest.py
+```
+
+يحدّث قوائم «حمّل المقرر» (`public/offline/<المقرر>.json`) وعناوين الصفحات لتقرير الاستخدام (`public/offline/titles.json`) وخريطة الموقع (`public/sitemap.xml`). الاختبار الآلي يفشل إن نُسي.
+
+- **العمل دون إنترنت:** `public/sw.js` يحفظ كل صفحة يفتحها الزائر ويجرّب الشبكة أولًا دائمًا. زر «حمّل المقرر» في رأس صفحة كل مقرر (`public/assets/offline.js`) يحفظ المقرر كاملًا؛ فيديوهات التجهيز لا تُحفظ لكبر حجمها.
+- **تقرير الاستخدام (خاص):** `/admin/usage?key=<REPORT_KEY>` — أرقام مجهولة شهرية لفتح الصفحات وتبويبات المعامل (التبويبات من `report.js`). لا عناوين IP ولا بيانات شخصية، ولا تُعدّ برامج الزحف. التخزين في Durable Object واحد (`Usage`).
+- **محركات البحث:** `public/robots.txt` و`public/sitemap.xml`، ووصف قصير لكل صفحة يضيفه `src/worker.js` من عنوانها.
+- **فحص الروابط:** `python tests/links.py` يفحص كل رابط وصورة ومعمل مضمّن، ويعمل تلقائيًا في GitHub.
+- **أشكال عملي فيزياء عامة 1:** `python tools/gp1_figures.py` يرسم الأشكال الخمسة عشر في `public/assets/gp1/lab/fig/`.
 
 عدّاد الزوار: src/worker.js (Durable Object واحد، لا يحتاج إعداداً في Cloudflare). الأرقام: /api/stats
 

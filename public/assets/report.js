@@ -39,6 +39,21 @@
     var h = document.querySelector("h1");
     return { page: location.pathname, title: (h ? h.textContent : document.title).trim(), tab: tabBtn ? tabBtn.textContent.trim() + " (" + tabBtn.getAttribute("data-t") + ")" : "", vals: vals.join(", ") };
   }
+  // anonymous usage count: which lab tabs are opened (once per tab per visit; no personal data)
+  function use(tab) {
+    try {
+      var k = "vl_u:" + location.pathname + ":" + tab.getAttribute("data-t");
+      if (sessionStorage.getItem(k)) return; sessionStorage.setItem(k, "1");
+      var body = JSON.stringify({ p: location.pathname, t: tab.getAttribute("data-t"), l: tab.textContent.trim().slice(0, 80) });
+      if (navigator.sendBeacon) navigator.sendBeacon("/api/use", new Blob([body], { type: "application/json" }));
+      else fetch("/api/use", { method: "POST", body: body, keepalive: true });
+    } catch (e) {}
+  }
+  ready(function () {
+    var first = document.querySelector('[data-t][aria-selected="true"]') || document.querySelector("[data-t]");
+    if (first) use(first);
+    document.addEventListener("click", function (e) { var t = e.target.closest && e.target.closest("[data-t]"); if (t) use(t); }, true);
+  });
   ready(function () {
     var st = document.createElement("style"); st.textContent = css; document.head.appendChild(st);
     var b = document.createElement("button"); b.type = "button"; b.className = "vlr-b"; var lab = T.btn.replace(/^⚠\s*/, ""); b.innerHTML = '<span aria-hidden="true">⚠</span><span class="vlr-t"></span>'; b.lastChild.textContent = lab; b.setAttribute("aria-label", lab); b.title = lab; b.setAttribute("dir", en ? "ltr" : "rtl");
