@@ -14,7 +14,8 @@ import sys
 PUB = os.path.normpath(os.path.join(os.path.dirname(os.path.abspath(__file__)), "..", "public"))
 OUT = os.path.join(PUB, "offline")
 SKIP_TOP = {"assets", "deck-img", "vote", "offline"}
-SHARED = ["index.html", "assets/vl.css", "assets/vl.js", "assets/typo.js", "assets/report.js", "assets/offline.js"]
+SHARED = ["index.html", "assets/vl.css", "assets/vl.js", "assets/typo.js", "assets/report.js", "assets/offline.js",
+          "assets/related.js", "concepts.html", "offline/concepts.json"]
 REF = re.compile(r'(?:href|src|data-src)\s*=\s*"([^"#]+)"')
 FONTS = re.compile(r'https://fonts\.googleapis\.com/css2\?[^"\']+')
 
@@ -67,14 +68,6 @@ def main():
     courses = sorted(d for d in os.listdir(PUB) if os.path.isdir(os.path.join(PUB, d)) and d not in SKIP_TOP
                      and os.path.isfile(os.path.join(PUB, d, "index.html")))
     changed = []
-    for c in courses:
-        data = json.dumps(course_files(c), ensure_ascii=False, separators=(",", ":"))
-        p = os.path.join(OUT, c + ".json")
-        old = open(p, encoding="utf-8").read() if os.path.exists(p) else None
-        if old != data:
-            changed.append(c)
-            if "--check" not in sys.argv:
-                open(p, "w", encoding="utf-8").write(data)
     # page titles for the private usage report (/admin/usage)
     titles, tabs = {}, {}
     for c in courses:
@@ -101,8 +94,23 @@ def main():
         changed.append("titles")
         if "--check" not in sys.argv:
             open(p, "w", encoding="utf-8").write(data)
+    # cross-course concept links (needs titles.json just written)
+    sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+    import concepts
+    if concepts.main(check="--check" in sys.argv)[2]:
+        changed.append("concepts")
+    # what «حمّل المقرر» saves for each course (after concepts.json, which every course uses)
+    for c in courses:
+        data = json.dumps(course_files(c), ensure_ascii=False, separators=(",", ":"))
+        p = os.path.join(OUT, c + ".json")
+        old = open(p, encoding="utf-8").read() if os.path.exists(p) else None
+        if old != data:
+            changed.append(c)
+            if "--check" not in sys.argv:
+                open(p, "w", encoding="utf-8").write(data)
+
     # sitemap for search engines: home + every course page (theory and practical)
-    pages = ["/"]
+    pages = ["/", "/concepts"]
     for c in courses:
         for d, _, fs in os.walk(os.path.join(PUB, c)):
             for f in fs:

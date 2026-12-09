@@ -13,7 +13,7 @@
   var c = seg[0];
   var isIdx = p === "/" + c + "/" || p === "/" + c || p === "/" + c + "/lab/" || p === "/" + c + "/lab";
   var hero = document.querySelector("header.hero");
-  if (!isIdx || !hero) return;
+  if (!isIdx || !hero || c === "concepts") return;
 
   var en = (document.documentElement.lang || "").indexOf("en") === 0;
   var T = en ? {

@@ -290,7 +290,7 @@ const SCRIPT = `<script>(function(){try{
 var p=location.pathname.replace(/\\/index(\\.html)?$/,"/").replace(/\\.html$/,"");
 var seg=p.split("/").filter(Boolean);var home=seg.length===0;
 var c=home?"":(seg[1]==="lab"?seg[0]+"/lab":seg[0]);
-var isIdx=!home&&(p===("/"+c+"/")||p===("/"+c));
+var isIdx=!home&&c!=="concepts"&&(p===("/"+c+"/")||p===("/"+c));
 var en=(document.documentElement.lang||"").indexOf("en")===0;
 var ss=sessionStorage,ls=localStorage,b={};
 if(!ss.getItem("vl_s")){ss.setItem("vl_s","1");b.site=1;if(!ls.getItem("vl_v")){ls.setItem("vl_v","1");b.siteNew=1}}

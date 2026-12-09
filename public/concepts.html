@@ -1,0 +1,118 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>فهرس المفاهيم · معامل الفيزياء الافتراضية</title>
+<meta name="description" content="كل مفهوم فيزيائي وأين تجده في معامل المقررات: من الفيزياء العامة حتى الماجستير — معامل أ.د. نجم الحصيني، جامعة الطائف.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Arabic:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+:root{--ink:#14213d;--ink2:#46506a;--mute:#7a8197;--line:#e4e7ef;--bg:#f6f7fb;--card:#fff;--hero:#0f1c3f;--gold:#f2b544}
+*{box-sizing:border-box}
+html,body{margin:0}
+body{font-family:"IBM Plex Sans Arabic",Tahoma,Arial,sans-serif;background:var(--bg);color:var(--ink);line-height:1.7;-webkit-text-size-adjust:100%}
+a{color:inherit;text-decoration:none}
+.wrap{max-width:1100px;margin:0 auto;padding:0 max(16px,3vw)}
+.hero{background:var(--hero);color:#fff}
+.hero .wrap{padding-top:22px;padding-bottom:26px}
+.crumbs{font-size:13.5px;color:#c9d3f0}.crumbs a:hover{color:var(--gold)}
+.hero h1{font-size:clamp(28px,3.6vw,44px);line-height:1.25;margin:10px 0 6px}
+.hero p{margin:0 0 16px;color:#c9d3f0;max-width:46em;font-size:clamp(14.5px,1.3vw,17px)}
+.search input{width:100%;height:50px;border-radius:14px;border:0;padding:0 16px;font:inherit;font-size:16px;color:var(--ink);background:#fff;outline:none}
+.search input:focus{box-shadow:0 0 0 3px rgba(242,181,68,.55)}
+.stats{margin-top:12px;font-size:14px;color:#c9d3f0}.stats b{color:var(--gold);font-size:17px}
+.groups{display:flex;flex-wrap:wrap;gap:8px;margin:18px 0 6px}
+.groups button{font:inherit;font-size:14px;padding:5px 14px;border-radius:999px;border:1px solid var(--line);background:#fff;color:var(--ink2);cursor:pointer}
+.groups button.on{background:var(--hero);border-color:var(--hero);color:#fff}
+h2{font-size:19px;margin:26px 0 10px;padding-inline-start:10px;border-inline-start:4px solid var(--gold)}
+.cards{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,330px),1fr));gap:12px}
+details{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:0;overflow:hidden;scroll-margin-top:12px}
+details[open]{grid-column:1/-1;box-shadow:0 6px 22px rgba(15,28,63,.08)}
+summary{list-style:none;cursor:pointer;padding:12px 14px}
+summary::-webkit-details-marker{display:none}
+summary .n{font-weight:700;font-size:16.5px}
+summary .en{display:block;color:var(--mute);font-size:13px;direction:ltr;text-align:right}
+summary .cs{display:flex;flex-wrap:wrap;gap:5px;margin-top:8px}
+summary .cs span{font-size:12px;padding:1px 9px;border-radius:999px;background:#eef1f8;color:var(--ink2)}
+summary .cnt{float:left;font-size:12.5px;color:var(--mute);margin-top:3px}
+.body{border-top:1px solid var(--line);padding:6px 14px 12px}
+.crs{padding:8px 0;border-top:1px dashed var(--line)}.crs:first-child{border-top:0}
+.crs b{display:block;font-size:14.5px;margin-bottom:3px}
+.crs a{display:inline-block;margin:3px 0 3px 6px;padding:2px 11px;border:1px solid var(--line);border-radius:999px;font-size:13.5px;background:#fafbfd}
+.crs a:hover{border-color:var(--gold);background:#fff8e8}
+.crs a small{color:var(--mute)}
+.empty{color:var(--mute);text-align:center;padding:30px}
+footer{color:var(--mute);font-size:13px;text-align:center;padding:30px 0 40px}
+</style>
+</head>
+<body>
+<header class="hero"><div class="wrap">
+  <div class="crumbs"><a href="/">معامل الفيزياء الافتراضية</a> › فهرس المفاهيم</div>
+  <h1>فهرس المفاهيم</h1>
+  <p>كل مفهوم فيزيائي، وأين تجده في معامل المقررات: من الفيزياء العامة حتى الماجستير. اختر مفهومًا لترى كيف يظهر في كل مقرر، وافتح المعمل مباشرة على التجربة نفسها.</p>
+  <div class="search"><input id="q" type="search" placeholder="ابحث عن مفهوم… مثل: الرنين، التداخل، Fermi" autocomplete="off" aria-label="ابحث عن مفهوم"></div>
+  <div class="stats" id="stats"></div>
+</div></header>
+<main class="wrap">
+  <div class="groups" id="groups" role="tablist"></div>
+  <div id="out"><div class="empty">جارٍ التحميل…</div></div>
+</main>
+<footer>بُني بالذكاء الاصطناعي تحت إشراف أ.د. نجم الحصيني · قسم الفيزياء، جامعة الطائف</footer>
+<script>
+(function(){
+  var MY=["laser","optics","gp1","p1","p2"], D=null, grp=-1;
+  var $=function(i){return document.getElementById(i)};
+  var esc=function(s){return String(s).replace(/[&<>"]/g,function(c){return{"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]})};
+  var norm=function(s){return String(s).toLowerCase().replace(/[ًٌٍَُِّْـ]/g,"").replace(/[أإآ]/g,"ا").replace(/ة/g,"ه").replace(/ى/g,"ي")};
+  var crs=function(sim){return sim.split("/")[2]};
+  function ord(a,b){var ia=MY.indexOf(a),ib=MY.indexOf(b);return (ia<0?99:ia)-(ib<0?99:ib)||(D.course[a]<D.course[b]?-1:1)}
+  function card(c){
+    var by={};c[3].forEach(function(m){var k=crs(m[0]);if(!D.host[m[0]])return;(by[k]=by[k]||[]).push(m)});
+    var ks=Object.keys(by).sort(ord);
+    var body=ks.map(function(k){
+      return '<div class="crs"><b>'+esc(D.course[k]||k)+'</b>'+by[k].map(function(m){
+        var href=D.host[m[0]]+"#lab-"+m[1]+"@"+m[0].split("/").pop();
+        return '<a href="'+esc(href)+'">'+esc(D.lab[m[0]+"|"+m[1]]||"")+' <small>· '+esc(D.chapter[m[0]]||"")+'</small></a>';
+      }).join("")+'</div>';
+    }).join("");
+    return '<details id="'+c[0]+'"><summary><span class="cnt">'+(ks.length===2?'مقرران':ks.length+(ks.length<11?' مقررات':' مقررًا'))+'</span><span class="n">'+esc(c[1])+'</span><span class="en">'+esc(c[2])+'</span>'+
+      '<span class="cs">'+ks.map(function(k){return '<span>'+esc(D.course[k]||k)+'</span>'}).join("")+'</span></summary><div class="body">'+body+'</div></details>';
+  }
+  function render(){
+    var q=norm($("q").value.trim()), byId={}, html="", shown=0;
+    D.concepts.forEach(function(c){byId[c[0]]=c});
+    D.groups.forEach(function(g,gi){
+      if(grp>=0&&gi!==grp)return;
+      var cs=g[2].map(function(id){return byId[id]}).filter(function(c){
+        if(!c)return false;
+        var cc={};c[3].forEach(function(m){if(D.host[m[0]])cc[crs(m[0])]=1});
+        if(Object.keys(cc).length<2)return false;           // a concept met in one course only is not a link between courses
+        if(!q)return true;
+        var hay=norm(c[1]+" "+c[2]+" "+c[3].map(function(m){return D.lab[m[0]+"|"+m[1]]}).join(" "));
+        return hay.indexOf(q)>=0;
+      });
+      if(!cs.length)return;
+      shown+=cs.length;
+      html+='<h2>'+esc(g[0])+'</h2><div class="cards">'+cs.map(card).join("")+'</div>';
+    });
+    $("out").innerHTML=html||'<div class="empty">لا يوجد مفهوم بهذا الاسم.</div>';
+    if(location.hash){var d=document.getElementById(location.hash.slice(1));if(d&&d.tagName==="DETAILS"){d.open=true;setTimeout(function(){d.scrollIntoView({behavior:"smooth"})},50)}}
+  }
+  fetch("/offline/concepts.json").then(function(r){return r.json()}).then(function(d){
+    D=d;
+    var n=0,links=0,cs={};
+    d.concepts.forEach(function(c){var cc={};c[3].forEach(function(m){if(d.host[m[0]]){cc[crs(m[0])]=1;cs[crs(m[0])]=1}});if(Object.keys(cc).length>1){n++;links+=c[3].length}});
+    $("stats").innerHTML="<b>"+n+"</b> مفهومًا مشتركًا · <b>"+links+"</b> تجربة · <b>"+Object.keys(cs).length+"</b> مقررًا";
+    $("groups").innerHTML='<button class="on" data-g="-1">الكل</button>'+d.groups.map(function(g,i){return '<button data-g="'+i+'">'+esc(g[0])+'</button>'}).join("");
+    render();
+  }).catch(function(){$("out").innerHTML='<div class="empty">تعذّر تحميل الفهرس.</div>'});
+  $("q").addEventListener("input",render);
+  $("groups").addEventListener("click",function(e){var b=e.target.closest("button");if(!b)return;grp=+b.dataset.g;
+    [].forEach.call(this.children,function(x){x.classList.toggle("on",x===b)});render()});
+  window.addEventListener("hashchange",render);
+})();
+</script>
+</body>
+</html>

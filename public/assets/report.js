@@ -4,6 +4,8 @@
    it to the instructor (see src/worker.js, /api/report). */
 (function () {
   if (window.__vlReport) return; window.__vlReport = 1;
+  // cross-course links under each lab tab (assets/related.js)
+  try { var rs = document.createElement("script"); rs.src = "/assets/related.js"; rs.defer = true; document.head.appendChild(rs); } catch (e) {}
   var en = (document.documentElement.lang || "").indexOf("en") === 0;
   var T = en ? {
     btn: "⚠ Report a problem", title: "Report a problem in this lab",

@@ -11,8 +11,11 @@ function show(id,scroll){var ok=false;tabs.forEach(function(b){var on=b.dataset.
  if(scroll){var t=document.querySelector(".tabs");window.scrollTo({top:t.offsetTop,behavior:"smooth"});}}
 tabs.forEach(function(b){b.addEventListener("click",function(){show(b.dataset.p,true)});});
 document.querySelectorAll("[data-go]").forEach(function(b){b.addEventListener("click",function(){show(b.dataset.go,true)});});
-var xm=(location.hash||"").match(/^#lab-(\d+)$/);
-if(xm){var lf=document.querySelector('iframe[title="lab"]');if(lf&&lf.dataset.src){lf.dataset.src=lf.dataset.src.split("#")[0]+"#exp"+xm[1];
+/* #lab-5 → lab tab, experiment 5;  #lab-t3@ch1_2 → lab tab, sim ch1_2, its tab t3 (links from other courses) */
+var xm=(location.hash||"").match(/^#lab-([A-Za-z0-9_-]+?)(?:@([A-Za-z0-9_]+))?$/);
+if(xm){var lfs=[].slice.call(document.querySelectorAll('iframe[title="lab"]')),lf=lfs[0];
+ if(xm[2])lfs.forEach(function(f){if((f.dataset.src||"").indexOf("/sim/"+xm[2]+".html")>=0)lf=f;});
+ if(lf&&lf.dataset.src){lf.dataset.src=lf.dataset.src.split("#")[0]+"#"+(/^\d+$/.test(xm[1])?"exp":"")+xm[1];if(lf.getAttribute("src"))lf.src=lf.dataset.src;
  lf.addEventListener("load",function(){setTimeout(function(){window.scrollTo({top:lf.getBoundingClientRect().top+window.scrollY-10,behavior:"smooth"});},300);});}}
 if(tabs.length){var h=xm?"lab":(location.hash||"").slice(1);show(["pre","lab","post"].indexOf(h)>=0?h:"pre",false);}
 window.addEventListener("hashchange",function(){var h=location.hash.slice(1);if(["pre","lab","post"].indexOf(h)>=0)show(h,false);});
