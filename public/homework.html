@@ -1,0 +1,82 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<title>واجبي · معامل الفيزياء الافتراضية</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Arabic:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+:root{--ink:#1d1416;--mute:#7a6a6c;--line:#eadfe0;--bg:#faf6f5;--card:#fff;--hero:#1D1013;--acc:#B3263A;--gold:#C9A227}
+*{box-sizing:border-box}html,body{margin:0}
+body{font-family:"IBM Plex Sans Arabic",Tahoma,Arial,sans-serif;background:var(--bg);color:var(--ink);line-height:1.8}
+a{color:var(--acc)}
+.wrap{max-width:760px;margin:0 auto;padding:0 16px}
+header{background:var(--hero);color:#fff;border-bottom:3px solid var(--gold)}
+header .wrap{padding:20px 16px 22px}
+.crumbs{font-size:13px;color:#d9c9c6}.crumbs a{color:#fff;text-decoration:none}
+h1{margin:8px 0 2px;font-size:clamp(22px,3vw,30px)}
+header p{margin:0;color:#d9c9c6;font-size:14.5px}
+.idbox{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:14px;margin:18px 0}
+.idbox label{display:block;font-weight:600;margin-bottom:6px}
+.row{display:flex;gap:8px}
+.row input{flex:1;min-width:0;height:46px;border:1px solid #d8cacb;border-radius:10px;padding:0 12px;font:inherit;font-size:18px;direction:ltr;text-align:center;letter-spacing:2px}
+.row button{height:46px;padding:0 18px;border:0;border-radius:10px;background:var(--acc);color:#fff;font:inherit;font-weight:600;cursor:pointer}
+.msg{color:var(--acc);font-size:13.5px;min-height:1.4em;margin-top:6px}
+.who{background:#fff8e6;border:1px solid #f0dca0;border-radius:12px;padding:8px 12px;margin:0 0 12px;font-size:14px}
+.who b{direction:ltr;unicode-bidi:isolate}
+.q{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:12px 14px;margin:0 0 12px}
+.q h3{margin:0 0 4px;font-size:16px}.q h3 span{color:var(--acc)}
+.q ol{margin:6px 0 4px;padding-inline-start:22px}
+.q .lab{font-size:13px}
+.rules{font-size:13.5px;color:var(--mute);border-top:1px dashed var(--line);margin-top:16px;padding-top:10px}
+footer{color:var(--mute);font-size:12.5px;text-align:center;padding:26px 0 34px}
+@media print{header,.idbox,.lab,footer{display:none}body{background:#fff}.q{break-inside:avoid}}
+ol.ab{list-style:none;padding-inline-start:4px}
+</style>
+</head>
+<body>
+<header><div class="wrap">
+  <div class="crumbs"><a href="/">معامل الفيزياء الافتراضية</a> › <a id="crs" href="#"></a></div>
+  <h1 id="ttl">واجبي</h1>
+  <p>الأسئلة واحدة لكل الطلاب، لكن الأرقام خاصة بك وتُحسب من رقمك الجامعي.</p>
+</div></header>
+<main class="wrap">
+  <div class="idbox">
+    <label for="sid">اكتب رقمك الجامعي</label>
+    <div class="row"><input id="sid" inputmode="numeric" autocomplete="off" placeholder="مثل 444123456"><button id="go">اعرض واجبي</button></div>
+    <div class="msg" id="msg"></div>
+  </div>
+  <div id="out"></div>
+</main>
+<footer>بُني بالذكاء الاصطناعي تحت إشراف أ.د. نجم الحصيني · قسم الفيزياء، جامعة الطائف</footer>
+<script type="module">
+import { HW, cleanId, validId } from "/assets/hw-core.js";
+const $ = (i) => document.getElementById(i);
+const id = new URLSearchParams(location.search).get("hw") || "";
+const hw = HW[id];
+const COURSE = { laser: "فيزياء الليزر وتطبيقاته" };
+if (!hw) { $("out").innerHTML = "<p>لا يوجد واجب بهذا الاسم.</p>"; $("go").disabled = true; }
+else {
+  $("ttl").textContent = hw.title; document.title = hw.title + " · واجبي";
+  $("crs").textContent = COURSE[hw.course] || hw.course; $("crs").href = "/" + hw.course + "/" + hw.chapter;
+  try { const s = localStorage.getItem("vl_sid"); if (s) $("sid").value = s; } catch (e) {}
+}
+function show() {
+  const s = cleanId($("sid").value);
+  if (!validId(s)) { $("msg").textContent = "اكتب رقمك الجامعي كاملًا (أرقام فقط)."; return; }
+  $("msg").textContent = "";
+  try { localStorage.setItem("vl_sid", s); } catch (e) {}
+  const v = hw.values(s);
+  $("out").innerHTML = `<div class="who">هذا واجب الرقم الجامعي <b>${s}</b>. اكتب هذا الرقم في أعلى ورقة حلك؛ الأرقام في ورقتك يجب أن تطابقه.</div>` +
+    hw.questions.map((q, i) => `<div class="q"><h3><span>السؤال ${i + 1}</span> · ${q.title}</h3>${q.text(v)}` +
+      `<div class="lab"><a href="/${hw.course}/${hw.chapter}#lab-${q.tab}@ch${hw.chapter}">افتح المعمل المرتبط بهذا السؤال لتفهم الظاهرة ←</a></div></div>`).join("") +
+    `<div class="rules">الحل بخط يدك، مع كتابة القانون والتعويض والوحدات في كل خطوة. قد يُطلب منك شرح حلك شفهيًا في المحاضرة. يمكنك طباعة هذه الصفحة.</div>`;
+}
+$("go").addEventListener("click", show);
+$("sid").addEventListener("keydown", (e) => { if (e.key === "Enter") show(); });
+</script>
+</body>
+</html>

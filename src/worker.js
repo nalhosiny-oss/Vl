@@ -4,6 +4,24 @@
 // Per course (e.g. "laser", "laser/lab"): the same two numbers for that course.
 import { DurableObject } from "cloudflare:workers";
 import { EmailMessage } from "cloudflare:email";
+import { answerKey } from "./hw-answers.js";
+import { validId, cleanId } from "../public/assets/hw-core.js";
+
+// Personal homework answer key (instructor only): /admin/homework?key=<REPORT_KEY>
+async function handleHomeworkAdmin(request, env, url) {
+  const key = url.searchParams.get("key") || "";
+  if (!env.REPORT_KEY || key !== env.REPORT_KEY)
+    return new Response("<!doctype html><meta charset=utf-8><body dir=rtl style='font-family:Tahoma;padding:2em'>أضف مفتاح الصفحة إلى الرابط: /admin/homework?key=…</body>", { status: 403, headers: { "content-type": "text/html; charset=utf-8" } });
+  if (url.searchParams.get("data") === "1") {
+    const id = cleanId(url.searchParams.get("id"));
+    const k = validId(id) ? answerKey(url.searchParams.get("hw") || "", id) : null;
+    if (!k) return new Response("bad request", { status: 400 });
+    return Response.json(k, { headers: { "cache-control": "no-store" } });
+  }
+  const u = new URL(url); u.pathname = "/hw-key"; u.search = "";
+  const res = await env.ASSETS.fetch(new Request(u.toString()));
+  return new Response(res.body, { status: res.status, headers: { "content-type": "text/html; charset=utf-8", "cache-control": "no-store", "x-robots-tag": "noindex" } });
+}
 
 const COURSE_RE = /^[a-z0-9]{1,8}(\/lab)?$/;
 
@@ -384,6 +402,8 @@ export default {
     if (url.pathname === "/api/report") return handleReport(request, env, ctx, url);
     if (url.pathname === "/admin/reports") return handleAdmin(request, env, url);
     if (url.pathname === "/admin/usage") return handleUsageAdmin(request, env, url);
+    if (url.pathname === "/admin/homework") return handleHomeworkAdmin(request, env, url);
+    if (url.pathname === "/hw-key" || url.pathname === "/hw-key.html") return new Response("not found", { status: 404 });
     if (url.pathname === "/api/use") return handleUse(request, env);
     if (url.pathname === "/usage-report" || url.pathname === "/usage-report.html") return new Response("not found", { status: 404 });
 
