@@ -17,7 +17,84 @@ const H = 6.626e-34, E0 = 1.602e-19, KB = 1.381e-23, KEV = 8.617e-5, SIGMA = 5.6
 const deg = (x) => (x * 180 / Math.PI).toFixed(2) + "°";
 const region = (nm) => nm < 380 ? "فوق البنفسجية" : nm > 750 ? "تحت الحمراء" : "مرئي";
 
+const ME = 9.109e-31, R2D = 180 / Math.PI;
+const rad = (d) => d * Math.PI / 180;
+
+const OPTICS = {
+  "optics-1": (v) => {
+    const lam = v.q1.lam * 1e-9, f = C / lam, E = H * f;
+    const phi = v.q2.m[1], Eph = H * C / (v.q2.lam * 1e-9) / E0, K = Eph - phi, f0 = phi * E0 / H;
+    const KV = E0 * v.q3.V, p = Math.sqrt(2 * ME * KV);
+    const n = v.q4.n, t2 = Math.asin(Math.sin(rad(v.q4.t1)) / n);
+    return {
+      q1: [["f = c/λ", sci(f) + " Hz"], ["E = hf", sci(E) + " J = " + sci(E / E0) + " eV"], ["عدد الفوتونات = P/E", sci(1e-3 / E) + " فوتون/s"]],
+      q2: [["E = hc/λ", sci(Eph) + " eV"], ["K_max = E − φ", K > 0 ? sci(K) + " eV ؛ V₀ = " + sci(K) + " V" : "لا تنبعث إلكترونات (E < φ)"], ["f₀ = φ/h", sci(f0) + " Hz ؛ λ₀ = " + (C / f0 * 1e9).toFixed(0) + " nm"]],
+      q3: [["K = eV", sci(KV) + " J"], ["p = √(2mK)", sci(p) + " kg·m/s"], ["λ = h/p", sci(H / p * 1e9) + " nm"]],
+      q4: [["θ₂ = sin⁻¹(sinθ₁/n)", deg(t2)], ["v = c/n", sci(C / n) + " m/s"], ["λ' = λ/n", (v.q4.lam / n).toFixed(1) + " nm (يتفق مع هيجنز: الضوء أبطأ في الوسط)"]],
+    };
+  },
+  "optics-2": (v) => {
+    const w = 2 * Math.PI * v.q1.f, x = v.q1.A * Math.sin(w * v.q1.t + rad(v.q1.al));
+    const k = 2 * Math.PI / v.q2.lam, w2 = 2 * Math.PI * v.q2.f, dphi = k * v.q2.dx;
+    const I1 = v.q3.P / (4 * Math.PI * v.q3.r1 ** 2), I2 = v.q3.P / (4 * Math.PI * v.q3.r2 ** 2);
+    return {
+      q1: [["ω = 2πf", sci(w) + " rad/s"], ["T = 1/f", sci(1 / v.q1.f) + " s"], ["x(t)", x.toFixed(3) + " cm"], ["v_max = Aω", sci(v.q1.A * w) + " cm/s"]],
+      q2: [["v = fλ", sci(v.q2.f * v.q2.lam) + " m/s"], ["k = 2π/λ", sci(k) + " rad/m"], ["ω = 2πf", sci(w2) + " rad/s"], ["δ = 2πΔx/λ", sci(dphi) + " rad = " + (dphi * R2D).toFixed(1) + "°"]],
+      q3: [["I₁ = P/(4πr₁²)", sci(I1) + " W/m²"], ["I₂", sci(I2) + " W/m²"], ["a₁/a₂ = r₂/r₁", sci(v.q3.r2 / v.q3.r1)]],
+      q4: [["I = I₀e^(−βx)", sci(v.q4.I0 * Math.exp(-v.q4.b * v.q4.x)) + " W/m²"], ["x½ = ln2/β", sci(Math.LN2 / v.q4.b) + " cm"]],
+    };
+  },
+  "optics-3": (v) => {
+    const { a1, a2 } = v.q1, d = rad(v.q1.d), A = Math.sqrt(a1 * a1 + a2 * a2 + 2 * a1 * a2 * Math.cos(d)), th = Math.atan2(a2 * Math.sin(d), a1 + a2 * Math.cos(d));
+    const f2 = v.q2.f1 + v.q2.df, lam = 2 * v.q3.L / v.q3.n;
+    const dd = v.q4.d, shape = dd === 0 ? "خط مستقيم ميله +1 (y = x)" : dd === 180 ? "خط مستقيم ميله −1 (y = −x)" : dd === 90 ? "دائرة نصف قطرها a" : "قطع ناقص محوراه على الخطين y = ±x";
+    return {
+      q1: [["A = √(a₁² + a₂² + 2a₁a₂cosδ)", A.toFixed(3)], ["θ = tan⁻¹[a₂sinδ/(a₁ + a₂cosδ)]", (th * R2D).toFixed(1) + "°"], ["A² مقابل a₁² + a₂²", (A * A).toFixed(2) + " مقابل " + (a1 * a1 + a2 * a2).toFixed(2)]],
+      q2: [["f_b = |f₂ − f₁|", v.q2.df + " Hz"], ["f = (f₁ + f₂)/2", ((v.q2.f1 + f2) / 2).toFixed(1) + " Hz"], ["T_b = 1/f_b", sci(1 / v.q2.df) + " s"]],
+      q3: [["λ = 2L/n", sci(lam) + " m"], ["f = v/λ", sci(v.q3.v / lam) + " Hz"], ["المسافة بين عقدتين = λ/2", sci(lam / 2) + " m"], ["العقد / البطون", (v.q3.n + 1) + " / " + v.q3.n]],
+      q4: [["الشكل", shape], ["المعادلة", "x² + y² − 2xy cos(" + dd + "°) = a² sin²(" + dd + "°)"]],
+    };
+  },
+  "optics-4": (v) => {
+    const lam = v.q1.lam * 1e-9, d = v.q1.d * 1e-3, D = v.q1.D, beta = lam * D / d, n = v.q1.n;
+    const ref = []; for (let m = 0; m < 20; m++) { const l = 4 * v.q2.n * v.q2.t / (2 * m + 1); if (l >= 380 && l <= 750) ref.push(l.toFixed(0) + " nm (m = " + m + ")"); }
+    const r = Math.sqrt(v.q3.n * v.q3.R * v.q3.lam * 1e-9);
+    const dn = v.q4.N * v.q4.lam * 1e-9 / (v.q4.L * 1e-2);
+    return {
+      q1: [["β = λD/d", sci(beta * 1e3) + " mm"], ["y_n = nλD/d", sci(n * beta * 1e3) + " mm"], ["y = (n − ½)λD/d", sci((n - 0.5) * beta * 1e3) + " mm"]],
+      q2: [["2nt = (m + ½)λ", ref.length ? ref.join(" ، ") : "لا يوجد طول موجي مرئي"]],
+      q3: [["r_n = √(nRλ)", sci(r * 1e3) + " mm"], ["D_n = 2r_n", sci(2 * r * 1e3) + " mm"], ["مع الماء r = r_n/√1.33", sci(r / Math.sqrt(1.33) * 1e3) + " mm"]],
+      q4: [["n − 1 = Nλ/L", sci(dn)], ["n", (1 + dn).toFixed(6)]],
+    };
+  },
+  "optics-5": (v) => {
+    const b = v.q1.b * 1e-3, lam = v.q1.lam * 1e-9, th = Math.asin(lam / b);
+    const k = v.q2.k, miss = [1, 2, 3, 4].map((i) => i * k).join("، ");
+    const dg = 1e-3 / v.q3.g, s = v.q3.n * v.q3.lam * 1e-9 / dg;
+    const s1 = v.q4.lam / (2 * v.q4.d), s2 = 2 * s1;
+    return {
+      q1: [["sinθ = λ/b", deg(th)], ["W = 2fλ/b", sci(2 * v.q1.f * lam / b * 1e3) + " mm"]],
+      q2: [["d/b", String(k)], ["الرتب المفقودة m = k(d/b)", miss], ["الهدب داخل الغلاف المركزي = 2(d/b) − 1", String(2 * k - 1)]],
+      q3: [["d = 1/N", sci(dg * 1e6) + " µm"], ["θ = sin⁻¹(nλ/d)", s <= 1 ? deg(Math.asin(s)) : "غير موجودة"], ["n_max = ⌊d/λ⌋", String(Math.floor(dg / (v.q3.lam * 1e-9)))]],
+      q4: [["θ₁ = sin⁻¹(λ/2d)", deg(Math.asin(s1))], ["θ₂", s2 <= 1 ? deg(Math.asin(s2)) : "غير موجودة"], ["n_max = ⌊2d/λ⌋", String(Math.floor(2 * v.q4.d / v.q4.lam))]],
+    };
+  },
+  "optics-6": (v) => {
+    const I1 = v.q1.I0 / 2, I2 = I1 * Math.cos(rad(v.q1.a)) ** 2, I3 = I1 * Math.cos(rad(v.q1.a / 2)) ** 4;
+    const tb = Math.atan(v.q2.n);
+    const dn = v.q3.mat[1], lam = v.q3.lam * 1e-9;
+    const th = v.q4.S * v.q4.rho * v.q4.d;
+    return {
+      q1: [["I₁ = I₀/2", sci(I1) + " W/m²"], ["I₂ = I₁cos²θ", sci(I2) + " W/m²"], ["I₃ = I₁cos⁴(θ/2)", sci(I3) + " W/m²"]],
+      q2: [["θ_B = tan⁻¹n", deg(tb)], ["θ_t = 90° − θ_B", deg(Math.PI / 2 - tb)], ["θ_B + θ_t", "90°"]],
+      q3: [["d = λ/(4Δn)", sci(lam / (4 * dn) * 1e6) + " µm"], ["d = λ/(2Δn)", sci(lam / (2 * dn) * 1e6) + " µm"], ["النتيجة", "يخرج مستقطبًا دائريًا"]],
+      q4: [["θ = Sρd", th.toFixed(2) + "°"], ["ρ = θ/(Sd)", (10 / (v.q4.S * v.q4.d)).toFixed(3) + " g/mL"]],
+    };
+  },
+};
+
 export const ANSWERS = {
+  ...OPTICS,
   "laser-1": (v) => {
     const lam = v.q1.lam * 1e-9, f = C / lam, E = H * f;
     const m = 9.11e-31, vv = v.q2.v * 1e6, p = m * vv, dp = p * v.q2.dp / 100;

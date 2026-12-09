@@ -57,7 +57,7 @@ import { HW, cleanId, validId } from "/assets/hw-core.js";
 const $ = (i) => document.getElementById(i);
 const id = new URLSearchParams(location.search).get("hw") || "";
 const hw = HW[id];
-const COURSE = { laser: "فيزياء الليزر وتطبيقاته" };
+const COURSE = { laser: "فيزياء الليزر وتطبيقاته", optics: "البصريات الفيزيائية", gp1: "فيزياء عامة 1", p1: "Physics 1", p2: "Physics 2" };
 if (!hw) { $("out").innerHTML = "<p>لا يوجد واجب بهذا الاسم.</p>"; $("go").disabled = true; }
 else {
   $("ttl").textContent = hw.title; document.title = hw.title + " · واجبي";
