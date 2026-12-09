@@ -95,7 +95,7 @@ def main():
                                 if i not in [x[0] for x in seen]:
                                     seen.append([i, l])
                             tabs[url_of(rel)] = seen
-    data = json.dumps({"courses": courses, "titles": titles, "tabs": tabs}, ensure_ascii=False, separators=(",", ":"))
+    data = json.dumps({"courses": courses, "titles": titles, "tabs": tabs}, ensure_ascii=False, separators=(",", ":"), sort_keys=True)
     p = os.path.join(OUT, "titles.json")
     if (open(p, encoding="utf-8").read() if os.path.exists(p) else None) != data:
         changed.append("titles")
