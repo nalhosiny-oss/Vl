@@ -13,7 +13,103 @@ const sci = (x, d = 3) => {
   return m.toFixed(d - 1) + "×10" + String(e).replace(/-/g, "⁻").replace(/\d/g, (k) => "⁰¹²³⁴⁵⁶⁷⁸⁹"[k]);
 };
 
+const H = 6.626e-34, E0 = 1.602e-19, KB = 1.381e-23, KEV = 8.617e-5, SIGMA = 5.67e-8, WIEN = 2.898e-3, AMU = 1.661e-27;
+const deg = (x) => (x * 180 / Math.PI).toFixed(2) + "°";
+const region = (nm) => nm < 380 ? "فوق البنفسجية" : nm > 750 ? "تحت الحمراء" : "مرئي";
+
 export const ANSWERS = {
+  "laser-1": (v) => {
+    const lam = v.q1.lam * 1e-9, f = C / lam, E = H * f;
+    const m = 9.11e-31, vv = v.q2.v * 1e6, p = m * vv, dp = p * v.q2.dp / 100;
+    const n = v.q3.n, lam4 = v.q4.lam * 1e-9, d = v.q4.d * 1e-6;
+    return {
+      q1: [["f = c/λ", sci(f) + " Hz"], ["E = hf", sci(E) + " J = " + sci(E / E0) + " eV"], ["p = h/λ", sci(H / lam) + " kg·m/s"]],
+      q2: [["λ = h/(mv)", sci(H / p) + " m"], ["Δx ≥ h/(4πΔp)", sci(H / (4 * Math.PI * dp)) + " m"]],
+      q3: [["θ_B = tan⁻¹(n) (هواء ← زجاج)", deg(Math.atan(n))], ["θ_B = tan⁻¹(1/n) (زجاج ← هواء)", deg(Math.atan(1 / n))], ["θ_c = sin⁻¹(1/n)", deg(Math.asin(1 / n))]],
+      q4: [["m = 2d/λ", sci(2 * d / lam4) + " هدب"], ["d = 1000λ/2", sci(1000 * lam4 / 2 * 1e6) + " µm"]],
+    };
+  },
+  "laser-2": (v) => {
+    const f0 = C / (v.q1.lam * 1e-9), df = v.q1.df;
+    const th = 1.22 * v.q2.lam * 1e-9 / (v.q2.D * 1e-3), spot = v.q2.D * 1e-3 + 2 * th * v.q2.z;
+    const d = (v.q3.F / v.q3.D) * v.q3.lam * 1e-9, I = v.q3.P / (Math.PI * (d / 2) ** 2);
+    const B = v.q4.P * 1e-3 / (v.q4.S * 1e-6 * v.q4.O);
+    return {
+      q1: [["M = Δf/f₀", sci(df / f0)], ["Δt = 1/Δf", sci(1 / df) + " s"], ["L_c = c/Δf", sci(C / df) + " m"]],
+      q2: [["θ_d = βλ/D", sci(th) + " rad"], ["D + 2θ_d z", sci(spot) + " m"]],
+      q3: [["d = (F/D)λ", sci(d * 1e6) + " µm"], ["I = P/(π(d/2)²)", sci(I) + " W/m²"]],
+      q4: [["B = P/(SΩ)", sci(B) + " W/(m²·sr)"]],
+    };
+  },
+  "laser-3": (v) => {
+    const f = v.q1.E * E0 / H, lam = C / f * 1e9;
+    const ratio = Math.exp(-v.q2.E / (KEV * v.q2.T));
+    const x = H * C / (v.q3.lam * 1e-9) / (KB * v.q3.T), R = x > 700 ? Infinity : Math.expm1(x);
+    return {
+      q1: [["f = ΔE/h", sci(f) + " Hz"], ["λ = c/f", lam.toFixed(0) + " nm (" + region(lam) + ")"]],
+      q2: [["N₂/N₁ = e^(−ΔE/kT)", sci(ratio)], ["الانعكاس بالتسخين", "مستحيل: النسبة دائمًا أقل من 1"]],
+      q3: [["hν/kT", sci(x)], ["R = e^(hν/kT) − 1", R === Infinity ? "أكبر من 10³⁰⁰" : sci(R)], ["الغالب", R > 1 ? "التلقائي" : "المستحث"]],
+      q4: [["λ_max = b/T", sci(WIEN / v.q4.T * 1e9) + " nm"], ["M = σT⁴", sci(SIGMA * v.q4.T ** 4) + " W/m²"]],
+    };
+  },
+  "laser-5": (v) => {
+    const G1 = Math.exp(v.q1.g * v.q1.z);
+    const { R1, R2, L, g } = v.q2, G = R1 * R2 * Math.exp(2 * g * L), gth = -Math.log(R1 * R2) / (2 * L);
+    const W = v.q4.W;
+    return {
+      q1: [["I = I₀e^(gz)", sci(v.q1.I0 * G1) + " mW/cm²"], ["I/I₀", sci(G1)]],
+      q2: [["G = R₁R₂e^(2gL)", G.toFixed(3)], ["g_th = −ln(R₁R₂)/(2L)", sci(gth) + " cm⁻¹"], ["يعمل؟", G > 1 ? "نعم (g > g_th)" : "لا (g < g_th)"]],
+      q3: [["ΔN = g/σ", sci(v.q3.g / v.q3.s) + " cm⁻³"]],
+      q4: [["ثلاثي: (Wτ − 1)/(Wτ + 1)", ((W - 1) / (W + 1)).toFixed(3) + (W <= 1 ? " (لا يوجد انعكاس)" : "")], ["رباعي: Wτ/(1 + Wτ)", (W / (1 + W)).toFixed(3)]],
+    };
+  },
+  "laser-6": (v) => {
+    const L = v.q1.L / 100, T = 2 * L / C, df = C / (2 * L), N = Math.max(1, Math.floor(v.q1.bw * 1e9 / df));
+    const fR = Math.sqrt((v.q2.r - 1) / (v.q2.tc * 1e-9 * v.q2.t2 * 1e-6)) / (2 * Math.PI);
+    const n0 = v.q3.n0; let eta = 0.9; for (let i = 0; i < 200; i++) eta = 1 - Math.exp(-n0 * eta);
+    const nu = C / (v.q4.lam * 1e-9), dN = 1 / (2 * Math.PI * v.q4.tau * 1e-9), dD = 2 * nu / C * Math.sqrt(2 * KB * v.q4.T * Math.LN2 / (v.q4.M * AMU));
+    return {
+      q1: [["T = 2L/c", sci(T) + " s"], ["N = ⌊Δν_g/(c/2L)⌋", String(N)], ["τ_p = T/N", sci(T / N) + " s"]],
+      q2: [["f_R", sci(fR) + " Hz"], ["T_R = 1/f_R", sci(1 / fR) + " s"]],
+      q3: [["n₀ − 1 − ln n₀", (n0 - 1 - Math.log(n0)).toFixed(3)], ["η", (eta * 100).toFixed(1) + "%"]],
+      q4: [["Δν_N = 1/(2πτ)", sci(dN) + " Hz"], ["Δν_D", sci(dD) + " Hz"], ["الغالب", dD > dN ? "توسّع دوبلر" : "العرض الطبيعي"]],
+    };
+  },
+  "laser-7": (v) => {
+    const lam1 = 1240 / v.q1.Eg;
+    const lam = v.q2.lam * 1e-9, L = v.q2.L * 1e-6, n = v.q2.n;
+    const g = v.q3.E / 0.511, lfel = (v.q3.lu * 1e-2) / (2 * g * g) * (1 + v.q3.K ** 2 / 2);
+    const eq = v.q4.lp / v.q4.ll;
+    return {
+      q1: [["λ = 1240/E_g", lam1.toFixed(0) + " nm (" + region(lam1) + ")"]],
+      q2: [["Δλ = λ²/(2nL)", sci(lam * lam / (2 * n * L) * 1e9) + " nm"], ["Δν = c/(2nL)", sci(C / (2 * n * L)) + " Hz"]],
+      q3: [["γ = E/0.511 MeV", sci(g)], ["λ = (λ_u/2γ²)(1 + K²/2)", sci(lfel) + " m"]],
+      q4: [["η_q = λ_p/λ_l", eq.toFixed(3)], ["P_max = η_q P_p", (eq * v.q4.Pp).toFixed(1) + " W"], ["الحرارة ≥ (1 − η_q)P_p", ((1 - eq) * v.q4.Pp).toFixed(1) + " W"]],
+    };
+  },
+  "laser-8": (v) => {
+    const n1 = v.q2.n1, n2 = +(n1 - v.q2.d).toFixed(3), NA = Math.sqrt(n1 * n1 - n2 * n2);
+    const s = v.q3.s / 100, W = v.q3.W * Math.PI / 180 / 3600, df = 4 * s * s * W / (632.8e-9 * 4 * s);
+    const I = v.q4.P / (Math.PI * (v.q4.d * 1e-6) ** 2 / 4);
+    return {
+      q1: [["d = ct/2", sci(C * v.q1.t * 1e-6 / 2) + " m"], ["Δd = cτ/2", sci(C * v.q1.tp * 1e-9 / 2) + " m"]],
+      q2: [["θ_c = sin⁻¹(n₂/n₁)", deg(Math.asin(n2 / n1))], ["NA = √(n₁² − n₂²)", NA.toFixed(3)], ["θ_a = sin⁻¹(NA)", deg(Math.asin(NA))]],
+      q3: [["Δf = 4AΩ/(λP)", sci(df) + " Hz"]],
+      q4: [["I = P/(πd²/4)", sci(I) + " W/m² = " + sci(I / 1e4) + " W/cm²"], ["الاستخدام", I > 1e10 ? "تكفي للقطع والحفر" : I > 1e8 ? "تكفي للحام والتسخين" : "أقل من عتبة معالجة المعادن"]],
+    };
+  },
+  "laser-9": (v) => {
+    const P = v.q1.P, cls = P < 0.39 ? "1" : P < 1 ? "2" : P <= 5 ? "3R" : P <= 500 ? "3B" : "4";
+    const Ic = v.q2.P * 1e-3 / (Math.PI * (v.q2.dp * 1e-3) ** 2 / 4), Ir = v.q2.P * 1e-3 / (Math.PI * (v.q2.ds * 1e-6) ** 2 / 4);
+    const OD = Math.log10(v.q3.H / v.q3.M);
+    const p4 = v.q4.P * 1e-3, nohd = (Math.sqrt(4 * p4 / (Math.PI * v.q4.M)) - v.q4.a * 1e-3) / (v.q4.phi * 1e-3);
+    return {
+      q1: [["الفئة", cls]],
+      q2: [["I القرنية", sci(Ic) + " W/m²"], ["I الشبكية", sci(Ir) + " W/m²"], ["التضخيم (d_p/d_s)²", sci(Ir / Ic)]],
+      q3: [["OD = log₁₀(H/MPE)", OD.toFixed(2)], ["أقل قيمة صحيحة", String(Math.max(0, Math.ceil(OD)))]],
+      q4: [["NOHD", nohd > 0 ? sci(nohd) + " m" : "صفر: الشعاع دون MPE منذ خروجه"]],
+    };
+  },
   "laser-4": (v) => {
     const a = {};
     { // Q1 longitudinal modes
