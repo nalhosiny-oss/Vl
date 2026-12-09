@@ -93,8 +93,301 @@ const OPTICS = {
   },
 };
 
+const G = 9.8, KE = 8.99e9, MP = 1.673e-27;
+const ang = (x, y) => { let a = Math.atan2(y, x) * R2D; if (a < 0) a += 360; return a.toFixed(1) + "°"; };
+// mirror / lens: 1/f = 1/u + 1/v (real-is-positive), f < 0 for convex mirror
+function image(f, u) {
+  if (Math.abs(u - f) < 1e-9) return [["v", "∞ (الجسم في البؤرة: لا تتكون صورة)"]];
+  const v = 1 / (1 / f - 1 / u), m = -v / u;
+  return [["v = 1/(1/f − 1/u)", v.toFixed(1) + " cm"], ["m = −v/u", m.toFixed(2)],
+    ["الصورة", (v > 0 ? "حقيقية" : "تقديرية") + "، " + (m < 0 ? "مقلوبة" : "معتدلة") + "، " + (Math.abs(m) > 1 ? "مكبرة" : "مصغرة")]];
+}
+
+const GP1 = {
+  "gp1-1": (v) => {
+    const t = rad(v.q1.th), ax = rad(v.q2.a), bx = rad(v.q2.b);
+    const Rx = v.q2.A * Math.cos(ax) + v.q2.B * Math.cos(bx), Ry = v.q2.A * Math.sin(ax) + v.q2.B * Math.sin(bx);
+    return {
+      q1: [["A_x = A cosθ", (v.q1.A * Math.cos(t)).toFixed(2)], ["A_y = A sinθ", (v.q1.A * Math.sin(t)).toFixed(2)]],
+      q2: [["R_x, R_y", Rx.toFixed(2) + " , " + Ry.toFixed(2) + " m"], ["|R|", Math.hypot(Rx, Ry).toFixed(2) + " m"], ["الاتجاه", ang(Rx, Ry)]],
+      q3: [["A·B = AB cosθ", (v.q3.A * v.q3.B * Math.cos(rad(v.q3.th))).toFixed(2)], ["|A×B| = AB sinθ", (v.q3.A * v.q3.B * Math.sin(rad(v.q3.th))).toFixed(2)]],
+      q4: [["r = √(x² + y²)", Math.hypot(v.q4.x, v.q4.y).toFixed(2) + " m"], ["θ", ang(v.q4.x, v.q4.y)]],
+    };
+  },
+  "gp1-2": (v) => {
+    const a = (v.q1.v - v.q1.v0) / v.q1.t;
+    return {
+      q1: [["a = (v − v₀)/t", a.toFixed(2) + " m/s²"], ["x = (v₀ + v)t/2", ((v.q1.v0 + v.q1.v) * v.q1.t / 2).toFixed(1) + " m"]],
+      q2: [["t = √(2h/g)", Math.sqrt(2 * v.q2.h / G).toFixed(2) + " s"], ["v = √(2gh)", Math.sqrt(2 * G * v.q2.h).toFixed(2) + " m/s"]],
+      q3: [["h_max = v₀²/2g", (v.q3.v0 ** 2 / (2 * G)).toFixed(2) + " m"], ["t = 2v₀/g", (2 * v.q3.v0 / G).toFixed(2) + " s"]],
+      q4: [["t = v₀/a", (v.q4.v0 / v.q4.a).toFixed(2) + " s"], ["x = v₀²/2a", (v.q4.v0 ** 2 / (2 * v.q4.a)).toFixed(1) + " m"]],
+    };
+  },
+  "gp1-3": (v) => {
+    const f = v.q1.mu * v.q1.m * G, a1 = Math.max(0, (v.q1.F - f) / v.q1.m);
+    const { m1, m2 } = v.q3, a3 = (m2 - m1) * G / (m1 + m2), T = 2 * m1 * m2 * G / (m1 + m2);
+    const W = v.q4.m * (G + (v.q4.up ? 1 : -1) * v.q4.a);
+    return {
+      q1: [["f = μmg", f.toFixed(1) + " N"], ["a = (F − f)/m", v.q1.F > f ? a1.toFixed(2) + " m/s²" : "F ≤ f: لا يتسارع الصندوق (إن كان ساكنًا يبقى ساكنًا)"]],
+      q2: [["N = mg cosθ", (v.q2.m * G * Math.cos(rad(v.q2.th))).toFixed(1) + " N"], ["a = g sinθ", (G * Math.sin(rad(v.q2.th))).toFixed(2) + " m/s²"]],
+      q3: [["a = (m₂ − m₁)g/(m₁ + m₂)", a3.toFixed(2) + " m/s²"], ["T = 2m₁m₂g/(m₁ + m₂)", T.toFixed(1) + " N"]],
+      q4: [["القراءة = m(g ± a)", W.toFixed(0) + " N"], ["الوزن الحقيقي mg", (v.q4.m * G).toFixed(0) + " N"]],
+    };
+  },
+  "gp1-4": (v) => {
+    const U = 0.5 * v.q2.k * v.q2.x ** 2, P = v.q4.m * G * v.q4.h / v.q4.t;
+    return {
+      q1: [["W = Fd cosθ", (v.q1.F * v.q1.d * Math.cos(rad(v.q1.th))).toFixed(1) + " J"]],
+      q2: [["U = ½kx²", U.toFixed(2) + " J"], ["v = √(2U/m)", Math.sqrt(2 * U / v.q2.m).toFixed(2) + " m/s"]],
+      q3: [["v = √(2gh)", Math.sqrt(2 * G * v.q3.h).toFixed(2) + " m/s (لا تعتمد على الكتلة)"]],
+      q4: [["W = mgh", sci(v.q4.m * G * v.q4.h) + " J"], ["P = W/t", P.toFixed(0) + " W = " + (P / 746).toFixed(2) + " hp"]],
+    };
+  },
+  "gp1-5": (v) => {
+    const dL = v.q2.mat[1] * v.q2.L * v.q2.dT;
+    const Tf = (v.q3.m1 * v.q3.T1 + v.q3.m2 * v.q3.T2) / (v.q3.m1 + v.q3.m2);
+    const Q = v.q4.m * 3.33e5 + v.q4.m * 4186 * v.q4.T;
+    return {
+      q1: [["F = 9C/5 + 32", (v.q1.C * 9 / 5 + 32).toFixed(1) + " °F"], ["K = C + 273.15", (v.q1.C + 273.15).toFixed(2) + " K"]],
+      q2: [["ΔL = αLΔT", sci(dL * 1000) + " mm"], ["L النهائي", (v.q2.L + dL).toFixed(5) + " m"]],
+      q3: [["T_f = (m₁T₁ + m₂T₂)/(m₁ + m₂)", Tf.toFixed(1) + " °C"]],
+      q4: [["Q = mL_f + mcΔT", sci(Q) + " J"]],
+    };
+  },
+  "gp1-6": (v) => {
+    const F = KE * v.q1.q1 * 1e-6 * Math.abs(v.q1.q2) * 1e-6 / (v.q1.r / 100) ** 2;
+    const E = KE * v.q2.q * 1e-9 / (v.q2.r / 100) ** 2;
+    const k = v.q3.k, x = v.q3.d / (1 + Math.sqrt(k));
+    const a = E0 * v.q4.E / ME, t = Math.sqrt(2 * v.q4.d / 100 / a);
+    return {
+      q1: [["F = k|q₁q₂|/r²", sci(F) + " N"], ["النوع", v.q1.q2 > 0 ? "تنافر" : "تجاذب"]],
+      q2: [["E = kq/r²", sci(E) + " N/C"], ["F = eE", sci(E0 * E) + " N"]],
+      q3: [["x = d/(1 + √(q₂/q₁)) من q₁", x.toFixed(3) + " m"]],
+      q4: [["a = eE/m", sci(a) + " m/s²"], ["t = √(2d/a)", sci(t) + " s"], ["v = at", sci(a * t) + " m/s"]],
+    };
+  },
+  "gp1-7": (v) => {
+    const V = KE * (v.q1.q1 * 1e-9 / (v.q1.r1 / 100) + v.q1.q2 * 1e-9 / (v.q1.r2 / 100));
+    const W = v.q2.q * 1e-6 * (v.q2.VA - v.q2.VB);
+    const E = v.q3.V / (v.q3.d / 100);
+    const K = E0 * v.q4.V;
+    return {
+      q1: [["V = k(q₁/r₁ + q₂/r₂)", sci(V) + " V"]],
+      q2: [["W = q(V_A − V_B)", sci(W) + " J"], ["ΔU = −W", sci(-W) + " J"]],
+      q3: [["E = V/d", sci(E) + " V/m"], ["F = eE", sci(E0 * E) + " N"], ["a = F/m_p", sci(E0 * E / MP) + " m/s²"]],
+      q4: [["K = eV", sci(K) + " J = " + v.q4.V + " eV"], ["v = √(2K/m)", sci(Math.sqrt(2 * K / ME)) + " m/s"]],
+    };
+  },
+  "gp1-8": (v) => {
+    const A1 = Math.PI * (v.q1.d * 1e-3 / 2) ** 2, vd = v.q1.I / (8.5e28 * E0 * A1);
+    const A2 = Math.PI * (v.q2.d * 1e-3 / 2) ** 2, R = v.q2.mat[1] * v.q2.L / A2;
+    const RT = v.q3.R0 * (1 + 3.92e-3 * (v.q3.T - 20));
+    const Rp = v.q4.R2 * v.q4.R3 / (v.q4.R2 + v.q4.R3), Req = v.q4.R1 + Rp, I = v.q4.V / Req;
+    return {
+      q1: [["v_d = I/(neA)", sci(vd * 1000) + " mm/s"]],
+      q2: [["R = ρL/A", sci(R) + " Ω"]],
+      q3: [["R = R₀[1 + α(T − T₀)]", RT.toFixed(1) + " Ω"]],
+      q4: [["R_eq = R₁ + R₂R₃/(R₂ + R₃)", Req.toFixed(2) + " Ω"], ["I = V/R_eq", I.toFixed(3) + " A"], ["P₁ = I²R₁", (I * I * v.q4.R1).toFixed(2) + " W"]],
+    };
+  },
+  "gp1-9": (v) => {
+    const n = v.q1.n, f2 = v.q2.cv ? v.q2.f : -v.q2.f;
+    return {
+      q1: [["θ₂ = sin⁻¹(sinθ₁/n)", deg(Math.asin(Math.sin(rad(v.q1.th)) / n))], ["θ_c = sin⁻¹(1/n)", deg(Math.asin(1 / n))]],
+      q2: image(f2, v.q2.u),
+      q3: image(v.q3.f, v.q3.u),
+      q4: [["d' = d/n", (v.q4.d / v.q4.n).toFixed(2) + " m"]],
+    };
+  },
+};
+
+const MU0 = 4 * Math.PI * 1e-7, EPS0 = 8.85e-12;
+function imageEn(f, u) {
+  if (Math.abs(u - f) < 1e-9) return [["v", "∞ (object at the focal point: no image)"]];
+  const v = 1 / (1 / f - 1 / u), m = -v / u;
+  return [["v = 1/(1/f − 1/u)", v.toFixed(1) + " cm"], ["m = −v/u", m.toFixed(2)],
+    ["image", (v > 0 ? "real" : "virtual") + ", " + (m < 0 ? "inverted" : "upright") + ", " + (Math.abs(m) > 1 ? "enlarged" : "diminished")]];
+}
+
+const P1 = {
+  "p1-1": (v) => {
+    const t = rad(v.q1.th), Rx = v.q1.d1 + v.q1.d2 * Math.cos(t), Ry = v.q1.d2 * Math.sin(t);
+    const Cx = v.q3.Ax - v.q3.Bx, Cy = v.q3.Ay - v.q3.By, A = Math.hypot(v.q4.x, v.q4.y);
+    return {
+      q1: [["R_x, R_y", Rx.toFixed(1) + " , " + Ry.toFixed(1) + " m"], ["|R|", Math.hypot(Rx, Ry).toFixed(1) + " m"], ["direction", (Math.atan2(Ry, Rx) * R2D).toFixed(1) + "° N of E"]],
+      q2: [["v", (v.q2.v / 3.6).toFixed(2) + " m/s"], ["area", sci(v.q2.A * 1e4) + " cm² = " + sci(v.q2.A * 1e6) + " mm²"]],
+      q3: [["C", Cx + " i + " + Cy + " j"], ["|C|", Math.hypot(Cx, Cy).toFixed(2)], ["direction", ang(Cx, Cy)]],
+      q4: [["cA", (v.q4.c * v.q4.x) + " i + " + (v.q4.c * v.q4.y) + " j"], ["|cA|", (Math.abs(v.q4.c) * A).toFixed(2)], ["Â = A/|A|", (v.q4.x / A).toFixed(3) + " i + " + (v.q4.y / A).toFixed(3) + " j"]],
+    };
+  },
+  "p1-2": (v) => {
+    const t1 = v.q1.d / v.q1.v1, t2 = v.q1.d / v.q1.v2, t = v.q2.D / (v.q2.va + v.q2.vb);
+    const a = G / 2, b = v.q3.v0, c = -v.q3.h, tf = (-b + Math.sqrt(b * b - 4 * a * c)) / (2 * a);
+    const vm = v.q4.a * v.q4.t1;
+    return {
+      q1: [["average speed = 2d/(t₁ + t₂)", (2 * v.q1.d / (t1 + t2)).toFixed(1) + " km/h"], ["average velocity", "0 (displacement is zero)"]],
+      q2: [["t = D/(v_a + v_b)", t.toFixed(2) + " s"], ["x = v_a t", (v.q2.va * t).toFixed(1) + " m"]],
+      q3: [["h = v₀t + ½gt²", tf.toFixed(2) + " s"], ["v = v₀ + gt", (v.q3.v0 + G * tf).toFixed(2) + " m/s"]],
+      q4: [["v_max = at₁", vm.toFixed(1) + " m/s"], ["x = ½at₁² + v_max t₂", (0.5 * v.q4.a * v.q4.t1 ** 2 + vm * v.q4.t2).toFixed(1) + " m"]],
+    };
+  },
+  "p1-3": (v) => {
+    const { m1, m2, F, mu } = v.q1, fr = mu * (m1 + m2) * G, a = (F - fr) / (m1 + m2), T = m1 * a + mu * m1 * G;
+    const th = rad(v.q3.th), slides = Math.tan(th) > v.q3.mus, a3 = G * (Math.sin(th) - v.q3.muk * Math.cos(th));
+    const al = rad(v.q4.a), be = rad(v.q4.b), T1 = v.q4.W * Math.cos(be) / Math.sin(al + be), T2 = v.q4.W * Math.cos(al) / Math.sin(al + be);
+    return {
+      q1: [["a = (F − μ(m₁+m₂)g)/(m₁+m₂)", a > 0 ? a.toFixed(2) + " m/s²" : "F too small: no motion"], ["T = m₁a + μm₁g", a > 0 ? T.toFixed(1) + " N" : "—"]],
+      q2: [["W_Earth", (v.q2.m * G).toFixed(1) + " N"], ["W_Moon", (v.q2.m * 1.62).toFixed(1) + " N"], ["mass", "unchanged"]],
+      q3: [["slides if tanθ > μ_s", "tanθ = " + Math.tan(th).toFixed(3) + " → " + (slides ? "slides" : "stays at rest")], ["a = g(sinθ − μ_k cosθ)", slides ? a3.toFixed(2) + " m/s²" : "—"]],
+      q4: [["T₁ (cable at " + v.q4.a + "°)", T1.toFixed(1) + " N"], ["T₂ (cable at " + v.q4.b + "°)", T2.toFixed(1) + " N"]],
+    };
+  },
+  "p1-4": (v) => {
+    const { m, F, mu, d } = v.q1, W = (F - mu * m * G) * d;
+    const Ws = 0.5 * v.q2.k * (v.q2.x2 ** 2 - v.q2.x1 ** 2);
+    const vB = Math.sqrt(v.q3.v0 ** 2 + 2 * G * (v.q3.h1 - v.q3.h2)), P = v.q4.F * v.q4.v;
+    return {
+      q1: [["W_net = (F − μmg)d", W.toFixed(1) + " J"], ["v = √(2W_net/m)", W > 0 ? Math.sqrt(2 * W / m).toFixed(2) + " m/s" : "does not move"]],
+      q2: [["W = ½k(x₂² − x₁²)", Ws.toFixed(2) + " J"]],
+      q3: [["v_B = √(v_A² + 2g(h_A − h_B))", vB.toFixed(2) + " m/s"]],
+      q4: [["P = Fv", (P / 1000).toFixed(2) + " kW = " + (P / 746).toFixed(1) + " hp"]],
+    };
+  },
+  "p1-5": (v) => {
+    const dV = (1.1e-3 - 2.7e-5) * v.q2.V * v.q2.dT;
+    const Tf = v.q3.Tw + 4, c = v.q3.mw * 4186 * (Tf - v.q3.Tw) / (v.q3.mm * (v.q3.Tm - Tf));
+    const Q = v.q4.m * 4186 * (100 - v.q4.T) + v.q4.m * 2.26e6;
+    return {
+      q1: [["C = 5(F − 32)/9", ((v.q1.F - 32) * 5 / 9).toFixed(1) + " °C"], ["K", ((v.q1.F - 32) * 5 / 9 + 273.15).toFixed(1) + " K"], ["C = F at", "−40°"]],
+      q2: [["ΔV = (β_eth − β_glass)V ΔT", sci(dV * 1000) + " mL"]],
+      q3: [["c = m_w c_w ΔT_w / (m_m ΔT_m)", c.toFixed(0) + " J/kg·°C"]],
+      q4: [["Q = mcΔT + mL_v", sci(Q) + " J"]],
+    };
+  },
+  "p1-6": (v) => {
+    const a = v.q1.a / 100, b = v.q1.b / 100, q2 = v.q1.q2 * 1e-6;
+    const Fx = KE * q2 * (v.q1.q1 * 1e-6 / (a * a) - v.q1.q3 * 1e-6 / (b * b));
+    const r = Math.hypot(v.q2.x, v.q2.y) / 100, E = KE * v.q2.q * 1e-9 / (r * r);
+    const Fp = E0 * v.q3.E * 1e4;
+    const t = v.q4.L / 100 / (v.q4.v * 1e6), ay = E0 * v.q4.E / ME;
+    return {
+      q1: [["F_x on q₂", sci(Math.abs(Fx)) + " N, toward " + (Fx > 0 ? "+x" : "−x")]],
+      q2: [["E = kq/r²", sci(E) + " N/C"], ["direction", ang(v.q2.x, v.q2.y) + " (away from q)"]],
+      q3: [["F = eE", sci(Fp) + " N"], ["a = F/m_p", sci(Fp / MP) + " m/s²"], ["F/(m_p g)", sci(Fp / (MP * G))]],
+      q4: [["t = L/v", sci(t) + " s"], ["y = ½(eE/m)t²", sci(0.5 * ay * t * t * 1000) + " mm (downward)"]],
+    };
+  },
+  "p1-7": (v) => {
+    const U = KE * v.q1.q1 * 1e-6 * v.q1.q2 * 1e-6 / (v.q1.r / 100);
+    const dV = -v.q2.E * v.q2.d / 100;
+    const K = E0 * v.q3.V, r = v.q4.a / 100 / Math.SQRT2;
+    return {
+      q1: [["U = kq₁q₂/r", sci(U) + " J"], ["W_external = U", sci(U) + " J"]],
+      q2: [["V_B − V_A = −Ed", sci(dV) + " V"], ["ΔU (electron) = −e ΔV", sci(-E0 * dV) + " J"]],
+      q3: [["K = eV", sci(K) + " J = " + v.q3.V + " eV"], ["v = √(2K/m_p)", sci(Math.sqrt(2 * K / MP)) + " m/s"]],
+      q4: [["V = 4kq/(a/√2)", sci(4 * KE * v.q4.q * 1e-9 / r) + " V"], ["E", "0 (by symmetry)"]],
+    };
+  },
+  "p1-8": (v) => {
+    const I = v.q1.Q / v.q1.t, R = v.q2.V / v.q2.I, A = Math.PI * (v.q2.d * 1e-3 / 2) ** 2;
+    const I3 = v.q3.P / v.q3.V, cost = v.q3.P / 1000 * v.q3.h * 30 * v.q3.c;
+    const Rs = v.q4.R1 + v.q4.R2, Req = Rs * v.q4.R3 / (Rs + v.q4.R3);
+    return {
+      q1: [["I = Q/t", I.toFixed(3) + " A"], ["electrons per second = I/e", sci(I / E0)]],
+      q2: [["R = V/I", R.toFixed(2) + " Ω"], ["ρ = RA/L", sci(R * A / v.q2.L) + " Ω·m"]],
+      q3: [["I = P/V", I3.toFixed(2) + " A"], ["R = V²/P", (v.q3.V ** 2 / v.q3.P).toFixed(1) + " Ω"], ["cost (30 days)", cost.toFixed(1) + " SAR"]],
+      q4: [["R_eq", Req.toFixed(2) + " Ω"], ["I = V/R_eq", (v.q4.V / Req).toFixed(3) + " A"], ["I₃ = V/R₃", (v.q4.V / v.q4.R3).toFixed(3) + " A"]],
+    };
+  },
+  "p1-9": (v) => {
+    const n = v.q4.n, s45 = Math.sin(rad(45));
+    return {
+      q1: [["distance to image", (2 * v.q1.d).toFixed(1) + " m"], ["minimum mirror height = H/2", (v.q1.h / 2).toFixed(3) + " m"]],
+      q2: imageEn(v.q2.f, v.q2.u),
+      q3: imageEn(-v.q3.f, v.q3.u),
+      q4: [["θ_c = sin⁻¹(1/n)", deg(Math.asin(1 / n))], ["45°", 45 > Math.asin(1 / n) * R2D ? "totally reflected" : "partly refracted out"], ["in water θ_c = sin⁻¹(1.33/n)", 1.33 < n ? deg(Math.asin(1.33 / n)) : "none"]],
+    };
+  },
+};
+
+const P2 = {
+  "p2-1": (v) => {
+    const Q = v.q1.Q * 1e-9, a = v.q1.a / 100, x = v.q1.x / 100, E1 = KE * Q * x / (a * a + x * x) ** 1.5;
+    const Q2 = v.q2.Q * 1e-9, L = v.q2.L / 100, d = v.q2.d / 100;
+    const s = v.q3.s * 1e-6, R = v.q3.R / 100, x3 = v.q3.x / 100, E3 = s / (2 * EPS0) * (1 - x3 / Math.sqrt(x3 * x3 + R * R));
+    const vv = v.q4.v * 1e6, acc = E0 * v.q4.E / ME;
+    return {
+      q1: [["E = kQx/(x² + a²)^{3/2}", sci(E1) + " N/C"], ["E_max at x = a/√2", (v.q1.a / Math.SQRT2).toFixed(2) + " cm"]],
+      q2: [["E = kQ/[d(L + d)]", sci(KE * Q2 / (d * (L + d))) + " N/C"]],
+      q3: [["E = (σ/2ε₀)[1 − x/√(x² + R²)]", sci(E3) + " N/C"], ["σ/2ε₀", sci(s / (2 * EPS0)) + " N/C"]],
+      q4: [["d = v²/(2a)", sci(vv * vv / (2 * acc) * 100) + " cm"], ["t = v/a", sci(vv / acc) + " s"]],
+    };
+  },
+  "p2-2": (v) => {
+    const Phi = v.q1.E * 1e3 * v.q1.A * Math.cos(rad(v.q1.th)), q = v.q2.q * 1e-9;
+    const Q = v.q3.Q * 1e-9, R = v.q3.R / 100, Eout = (r) => KE * Q / (r * r), Ein = (r) => KE * Q * r / R ** 3;
+    return {
+      q1: [["Φ = EA cosθ", sci(Phi) + " N·m²/C"]],
+      q2: [["Φ = q/ε₀", sci(q / EPS0) + " N·m²/C"], ["one face = q/6ε₀", sci(q / (6 * EPS0)) + " N·m²/C"]],
+      q3: [["r = R/2: E = kQr/R³", sci(Ein(R / 2)) + " N/C"], ["r = R", sci(Eout(R)) + " N/C"], ["r = 2R: E = kQ/r²", sci(Eout(2 * R)) + " N/C"]],
+      q4: [["E = λ/(2πε₀r)", sci(v.q4.lam * 1e-9 / (2 * Math.PI * EPS0 * v.q4.r / 100)) + " N/C"]],
+    };
+  },
+  "p2-3": (v) => {
+    const F1 = E0 * v.q1.v * 1e6 * v.q1.B * Math.sin(rad(v.q1.th));
+    const F2 = v.q2.I * v.q2.L * v.q2.B * Math.sin(rad(v.q2.th));
+    const mu = v.q3.N * v.q3.I * (v.q3.a / 100) * (v.q3.b / 100);
+    const vp = Math.sqrt(2 * E0 * v.q4.V / MP), r = MP * vp / (E0 * v.q4.B);
+    return {
+      q1: [["F = qvB sinθ", sci(F1) + " N"], ["a = F/m_p", sci(F1 / MP) + " m/s²"]],
+      q2: [["F = ILB sinθ", sci(F2) + " N"]],
+      q3: [["μ = NIA", sci(mu) + " A·m²"], ["τ_max = μB", sci(mu * v.q3.B) + " N·m"]],
+      q4: [["v = √(2eV/m)", sci(vp) + " m/s"], ["r = mv/(eB)", sci(r * 100) + " cm"], ["T = 2πm/(eB)", sci(2 * Math.PI * MP / (E0 * v.q4.B)) + " s"]],
+    };
+  },
+  "p2-4": (v) => {
+    const B1 = MU0 * v.q1.I / (2 * Math.PI * v.q1.r / 100);
+    const B2 = v.q2.N * MU0 * v.q2.I / (2 * v.q2.R / 100);
+    const F = MU0 * v.q3.I1 * v.q3.I2 / (2 * Math.PI * v.q3.d / 100);
+    const B4 = MU0 * (v.q4.n / (v.q4.L / 100)) * v.q4.I;
+    return {
+      q1: [["B = μ₀I/(2πr)", sci(B1) + " T"], ["B/B_Earth", sci(B1 / 5e-5)]],
+      q2: [["B = Nμ₀I/(2R)", sci(B2) + " T"]],
+      q3: [["F/L = μ₀I₁I₂/(2πd)", sci(F) + " N/m"], ["type", v.q3.same ? "attractive" : "repulsive"]],
+      q4: [["B = μ₀nI", sci(B4) + " T"], ["Φ = BA", sci(B4 * Math.PI * 0.015 ** 2) + " Wb"]],
+    };
+  },
+  "p2-5": (v) => {
+    const emf1 = v.q1.N * v.q1.A * 1e-4 * (v.q1.B2 - v.q1.B1) / v.q1.t;
+    const e2 = v.q2.B * v.q2.L * v.q2.v, I2 = e2 / v.q2.R;
+    const em = v.q3.N * v.q3.A * 1e-4 * v.q3.B * 2 * Math.PI * v.q3.f;
+    return {
+      q1: [["ε = NAΔB/Δt", sci(emf1) + " V"]],
+      q2: [["ε = BLv", sci(e2) + " V"], ["I = ε/R", sci(I2) + " A"], ["F = ILB", sci(I2 * v.q2.L * v.q2.B) + " N"], ["P = Fv", sci(I2 * v.q2.L * v.q2.B * v.q2.v) + " W"]],
+      q3: [["ε_max = NABω", sci(em) + " V"], ["ε_rms = ε_max/√2", sci(em / Math.SQRT2) + " V"]],
+      q4: [["Φ = BA cosθ", sci(v.q4.B * v.q4.A * 1e-4 * Math.cos(rad(v.q4.th))) + " Wb"], ["max / zero", "θ = 0° / θ = 90°"]],
+    };
+  },
+  "p2-6": (v) => {
+    const w1 = 2 * Math.PI * v.q1.f;
+    const w = 2 * Math.PI * v.q2.f, XL = w * v.q2.L * 1e-3, XC = 1 / (w * v.q2.C * 1e-6);
+    const Z = Math.hypot(v.q2.R, XL - XC), I = v.q2.V / Z, ph = Math.atan2(XL - XC, v.q2.R) * R2D;
+    const Z3 = Math.hypot(v.q3.R, XL - XC), I3 = v.q2.V / Z3;
+    const f0 = 1 / (2 * Math.PI * Math.sqrt(v.q4.L * 1e-3 * v.q4.C * 1e-6));
+    return {
+      q1: [["X_L = 2πfL", sci(w1 * v.q1.L * 1e-3) + " Ω"], ["X_C = 1/(2πfC)", sci(1 / (w1 * v.q1.C * 1e-6)) + " Ω"]],
+      q2: [["X_L, X_C", XL.toFixed(1) + " Ω , " + XC.toFixed(1) + " Ω"], ["Z", Z.toFixed(1) + " Ω"], ["I_rms = V/Z", I.toFixed(3) + " A"], ["φ", ph.toFixed(1) + "°"]],
+      q3: [["cosφ = R/Z", (v.q3.R / Z3).toFixed(3)], ["P_avg = I²R", (I3 * I3 * v.q3.R).toFixed(1) + " W"]],
+      q4: [["f₀ = 1/(2π√LC)", sci(f0) + " Hz"], ["I = V/R", (v.q4.V / v.q4.R).toFixed(2) + " A"]],
+    };
+  },
+};
+
 export const ANSWERS = {
   ...OPTICS,
+  ...GP1,
+  ...P1,
+  ...P2,
   "laser-1": (v) => {
     const lam = v.q1.lam * 1e-9, f = C / lam, E = H * f;
     const m = 9.11e-31, vv = v.q2.v * 1e6, p = m * vv, dp = p * v.q2.dp / 100;

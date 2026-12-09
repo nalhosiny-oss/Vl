@@ -60,20 +60,33 @@ const hw = HW[id];
 const COURSE = { laser: "فيزياء الليزر وتطبيقاته", optics: "البصريات الفيزيائية", gp1: "فيزياء عامة 1", p1: "Physics 1", p2: "Physics 2" };
 if (!hw) { $("out").innerHTML = "<p>لا يوجد واجب بهذا الاسم.</p>"; $("go").disabled = true; }
 else {
-  $("ttl").textContent = hw.title; document.title = hw.title + " · واجبي";
+  if (hw.lang === "en") {
+    document.documentElement.lang = "en"; document.documentElement.dir = "ltr"; document.body.dir = "ltr";
+    document.querySelector("header p").textContent = "Everyone gets the same questions, but the numbers are yours: they are generated from your university ID.";
+    document.querySelector(".idbox label").textContent = "Enter your university ID";
+    $("go").textContent = "Show my homework"; $("sid").placeholder = "e.g. 444123456";
+    document.querySelector(".crumbs a").textContent = "Virtual Physics Labs";
+    document.querySelector("footer").textContent = "Built with AI under the supervision of Prof. Najm Al-Hosiny · Physics Department, Taif University";
+  }
+  $("ttl").textContent = hw.title; document.title = hw.title;
   $("crs").textContent = COURSE[hw.course] || hw.course; $("crs").href = "/" + hw.course + "/" + hw.chapter;
   try { const s = localStorage.getItem("vl_sid"); if (s) $("sid").value = s; } catch (e) {}
 }
 function show() {
   const s = cleanId($("sid").value);
-  if (!validId(s)) { $("msg").textContent = "اكتب رقمك الجامعي كاملًا (أرقام فقط)."; return; }
+  const en = hw.lang === "en";
+  if (!validId(s)) { $("msg").textContent = en ? "Enter your full university ID (digits only)." : "اكتب رقمك الجامعي كاملًا (أرقام فقط)."; return; }
   $("msg").textContent = "";
   try { localStorage.setItem("vl_sid", s); } catch (e) {}
   const v = hw.values(s);
-  $("out").innerHTML = `<div class="who">هذا واجب الرقم الجامعي <b>${s}</b>. اكتب هذا الرقم في أعلى ورقة حلك؛ الأرقام في ورقتك يجب أن تطابقه.</div>` +
-    hw.questions.map((q, i) => `<div class="q"><h3><span>السؤال ${i + 1}</span> · ${q.title}</h3>${q.text(v)}` +
-      `<div class="lab"><a href="/${hw.course}/${hw.chapter}#lab-${q.tab}@ch${hw.chapter}">افتح المعمل المرتبط بهذا السؤال لتفهم الظاهرة ←</a></div></div>`).join("") +
-    `<div class="rules">الحل بخط يدك، مع كتابة القانون والتعويض والوحدات في كل خطوة. قد يُطلب منك شرح حلك شفهيًا في المحاضرة. يمكنك طباعة هذه الصفحة.</div>`;
+  const T = en ? { who: `This is the homework for university ID <b>${s}</b>. Write this ID at the top of your answer sheet; the numbers on your sheet must match it.`, q: "Question", lab: "Open the related lab to understand the phenomenon →",
+      rules: "Solve by hand, writing the law, the substitution and the units in every step. You may be asked to explain your solution orally in class. You can print this page." }
+    : { who: `هذا واجب الرقم الجامعي <b>${s}</b>. اكتب هذا الرقم في أعلى ورقة حلك؛ الأرقام في ورقتك يجب أن تطابقه.`, q: "السؤال", lab: "افتح المعمل المرتبط بهذا السؤال لتفهم الظاهرة ←",
+      rules: "الحل بخط يدك، مع كتابة القانون والتعويض والوحدات في كل خطوة. قد يُطلب منك شرح حلك شفهيًا في المحاضرة. يمكنك طباعة هذه الصفحة." };
+  $("out").innerHTML = `<div class="who">${T.who}</div>` +
+    hw.questions.map((q, i) => `<div class="q"><h3><span>${T.q} ${i + 1}</span> · ${q.title}</h3>${q.text(v)}` +
+      `<div class="lab"><a href="/${hw.course}/${hw.chapter}#lab-${q.tab}@ch${hw.chapter}">${T.lab}</a></div></div>`).join("") +
+    `<div class="rules">${T.rules}</div>`;
 }
 $("go").addEventListener("click", show);
 $("sid").addEventListener("keydown", (e) => { if (e.key === "Enter") show(); });

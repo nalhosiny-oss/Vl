@@ -46,7 +46,7 @@ async function show() {
   if (!r.ok) { $("msg").textContent = "تعذّر جلب الإجابات (تحقق من مفتاح الصفحة)."; return; }
   const d = await r.json(), hw = HW[h];
   $("out").innerHTML = `<div class="who">الرقم الجامعي <b>${s}</b> · ${d.title}</div>` +
-    hw.questions.map((q, i) => `<div class="q"><h3>السؤال ${i + 1} · ${q.title}</h3><div class="t">${q.text(d.values)}</div><table>` +
+    hw.questions.map((q, i) => `<div class="q"><h3>السؤال ${i + 1} · ${q.title}</h3><div class="t" dir="${hw.lang === "en" ? "ltr" : "rtl"}">${q.text(d.values)}</div><table>` +
       d.answers["q" + (i + 1)].map((a) => `<tr><td>${a[0]}</td><td>${a[1]}</td></tr>`).join("") + `</table></div>`).join("");
 }
 $("go").addEventListener("click", show);
