@@ -194,7 +194,7 @@ function lab1(){const g=ctx('c1');const I=sl('i1i','o1i',x=>x.toFixed(1)),a=sl('
 /* ---------- 2. Loop on its axis ---------- */
 function lab2(){const g=ctx('c2');const I=sl('i2i','o2i',x=>x.toFixed(1)),R=sl('i2r','o2r',x=>x.toFixed(1))/100,N=sl('i2n','o2n'),x=sl('i2x','o2x',x=>x.toFixed(1))/100;
  const f=t=>N*MU0*I*R*R/(2*Math.pow(R*R+t*t,1.5)),B=f(x),B0=f(0);
- $('r2a').textContent='B = Nμ₀IR²/2(R²+x²)^(3/2) = '+sci(B,3)+' T';$('r2b').textContent='At the centre: Nμ₀I/2R = '+sci(B0,3)+' T';
+ $('r2a').textContent='B = Nμ₀IR²/2(R²+x²)^(3/2) = '+sci(B,3)+' T';$('r2b').textContent='At the center: Nμ₀I/2R = '+sci(B0,3)+' T';
  $('r2c').textContent=x>3*R?'Far away B ≈ μ₀(NIπR²)/2πx³: it falls as 1/x³, like a dipole.':'B points along the axis (right-hand rule).';
  const cx=200,cy=300,ry=150,rx=ry*0.36;g.strokeStyle=css('--o');g.lineWidth=7;g.beginPath();g.ellipse(cx,cy,rx,ry,0,0,7);g.stroke();
  seg(g,40,cy,600,cy,css('--muted'),1.5,[6,6]);arrow(g,cx+rx+2,cy-40,cx+rx-2,cy+40,css('--ink'),3);text(g,'I',cx+rx+16,cy+10,css('--ink'),'left',22,true);
@@ -235,8 +235,8 @@ function lab4(){const g=ctx('c4');const I=sl('i4i','o4i'),R=sl('i4R','o4R',x=>x.
 /* ---------- 5. Solenoid ---------- */
 function lab5(){const g=ctx('c5');const N=sl('i5n','o5n'),l=sl('i5l','o5l')/100,R=sl('i5r','o5r',x=>x.toFixed(1))/100,I=sl('i5i','o5i',x=>x.toFixed(1));
  const n=N/l,Bi=MU0*n*I,f=x=>MU0*n*I/2*((x+l/2)/Math.sqrt((x+l/2)**2+R*R)-(x-l/2)/Math.sqrt((x-l/2)**2+R*R));
- $('r5a').textContent='n = N/ℓ = '+sci(n,3)+' turns/m;  ideal B = μ₀nI = '+sci(Bi,3)+' T';$('r5b').textContent='Finite solenoid: B(centre) = '+sci(f(0),3)+' T,  B(end) = '+sci(f(l/2),3)+' T';
- $('r5c').textContent=f(0)/Bi>0.95?'Long and thin: B(centre) = '+(f(0)/Bi*100).toFixed(0)+'% of μ₀nI, about half of that at the ends.':'Short and fat: B(centre) is only '+(f(0)/Bi*100).toFixed(0)+'% of μ₀nI and the field is not uniform.';
+ $('r5a').textContent='n = N/ℓ = '+sci(n,3)+' turns/m;  ideal B = μ₀nI = '+sci(Bi,3)+' T';$('r5b').textContent='Finite solenoid: B(center) = '+sci(f(0),3)+' T,  B(end) = '+sci(f(l/2),3)+' T';
+ $('r5c').textContent=f(0)/Bi>0.95?'Long and thin: B(center) = '+(f(0)/Bi*100).toFixed(0)+'% of μ₀nI, about half of that at the ends.':'Short and fat: B(center) is only '+(f(0)/Bi*100).toFixed(0)+'% of μ₀nI and the field is not uniform.';
  const W=480,sx=W/Math.max(l,4*R),Lp=l*sx,Rp=Math.min(R*sx,150),cx=290,cy=300,k=Math.min(28,Math.max(6,Math.round(N/20)));
  for(let i=0;i<k;i++){const x=cx-Lp/2+(i+.5)*Lp/k;osym(g,x,cy-Rp,Math.min(9,Lp/k/2.4),css('--o'),2);xsym(g,x,cy+Rp,Math.min(9,Lp/k/2.4),css('--o'),2);}
  for(let j=-2;j<=2;j++){const y=cy+j*Rp*0.35;arrow(g,cx-Lp/2-40,y,cx+Lp/2+40,y,css('--b'),2);}text(g,'B',cx-Lp/2-48,cy+6,css('--b'),'right',24,true);

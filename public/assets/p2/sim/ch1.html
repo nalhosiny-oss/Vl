@@ -89,9 +89,9 @@ html.vl-solo #vlFS,html.vl-solo #vlLaunch{display:none!important}
 <section class="lab on" id="t1" role="tabpanel"><canvas id="c1" width="1200" height="600" aria-label="A charged rod divided into elements, and the field each element produces at point P"></canvas><div class="ctrl">
 <label><span>Total charge Q (μC)</span> <b id="o1q"></b></label><input id="i1q" type="range" min="-50" max="50" step="0.5" value="22">
 <label><span>Rod length L (cm)</span> <b id="o1L"></b></label><input id="i1L" type="range" min="2" max="40" step="0.5" value="14">
-<label><span>Distance of P from rod centre d (cm)</span> <b id="o1d"></b></label><input id="i1d" type="range" min="1" max="100" step="0.5" value="36">
+<label><span>Distance of P from rod center d (cm)</span> <b id="o1d"></b></label><input id="i1d" type="range" min="1" max="100" step="0.5" value="36">
 <label><span>Number of elements N</span> <b id="o1n"></b></label><input id="i1n" type="range" min="1" max="60" step="1" value="8">
-<div class="row"><button class="btn" type="button" id="p1">Exercise values (−22 μC, 14 cm, 36 cm)</button></div>
+<div class="row"><button class="btn" type="button" id="p1">Exercise values (+22 μC, 14 cm, 36 cm)</button></div>
 <div class="readout"><span class="eq" id="r1a"></span><span class="eq" id="r1b"></span><span class="eq" id="r1c"></span><span id="r1d"></span></div>
 <div class="task"><h3>Question</h3>Increase N from 1 to 60. Why does the sum of the elements approach the exact integral? Now make d much larger than L: which simple formula does E approach, and why?</div></div></section>
 
@@ -102,7 +102,7 @@ html.vl-solo #vlFS,html.vl-solo #vlLaunch{display:none!important}
 <div class="row"><button class="btn" type="button" data-x2="1">x = 1 cm</button><button class="btn" type="button" data-x2="5">5 cm</button><button class="btn" type="button" data-x2="30">30 cm</button><button class="btn" type="button" data-x2="100">100 cm</button></div>
 <div class="row"><button class="btn" type="button" id="p2">Exercise values (75 μC, 10 cm)</button><button class="btn" type="button" id="p2m">Go to the maximum</button></div>
 <div class="readout"><span class="eq" id="r2a"></span><span class="eq" id="r2b"></span><span id="r2c"></span></div>
-<div class="task"><h3>Question</h3>Why is the field zero at the centre of the ring (x = 0)? It is also nearly zero far away, so where must it be largest? Check with the button.</div></div></section>
+<div class="task"><h3>Question</h3>Why is the field zero at the center of the ring (x = 0)? It is also nearly zero far away, so where must it be largest? Check with the button.</div></div></section>
 
 <section class="lab" id="t3" role="tabpanel"><canvas id="c3" width="1200" height="600" aria-label="A charged disk and a log-log graph comparing its field with an infinite plane and a point charge"></canvas><div class="ctrl">
 <label><span>Surface density σ (×10⁻³ C/m²)</span> <b id="o3s"></b></label><input id="i3s" type="range" min="0.5" max="10" step="0.1" value="7.9">
@@ -159,7 +159,7 @@ function axes(g,x0,y0,x1,y1){seg(g,x0,y1,x1,y1,css('--muted'),2);seg(g,x0,y0,x0,
 const ke=8.99e9,PI=Math.PI;
 
 /* ---------- 1. Charged rod ---------- */
-$('p1').onclick=()=>{$('i1q').value=-22;$('i1L').value=14;$('i1d').value=36;};
+$('p1').onclick=()=>{$('i1q').value=22;$('i1L').value=14;$('i1d').value=36;};
 function NICE(v){v=Math.abs(v);if(!(v>0)||!isFinite(v))return 1;const e=Math.pow(10,Math.floor(Math.log10(v))),m=v/e;return (m<=1?1:m<=2?2:m<=5?5:10)*e;}
 function gauge(g,x,y,w,lab,v,lo,hi,col){const p=t=>x+(Math.max(lo,Math.min(hi,t))-lo)/(hi-lo)*w;seg(g,x,y,x+w,y,css('--muted'),2);for(let e=Math.ceil(lo);e<=hi;e++){seg(g,p(e),y-5,p(e),y+5,css('--muted'),1.5);text(g,'10'+String(e).replace('-','⁻').split('').map(c=>'⁰¹²³⁴⁵⁶⁷⁸⁹'['0123456789'.indexOf(c)]||c).join(''),p(e),y+22,css('--muted'),'center',13);}const lv=v>0?Math.log10(v):lo;dot(g,p(lv),y,8,col||css('--o'));text(g,lab+' = '+sci(v,3),x,y-12,col||css('--o'),'left',16);}
 function lab1(){const g=ctx('c1');const Qu=sl('i1q','o1q',v=>v.toFixed(1)),Lc=sl('i1L','o1L',v=>v.toFixed(1)),N=sl('i1n','o1n');
@@ -180,7 +180,7 @@ function lab1(){const g=ctx('c1');const Qu=sl('i1q','o1q',v=>v.toFixed(1)),Lc=sl
  text(g,'r = d − x',(X(xh)+cP)/2,yR+98,css('--o'),'center',20);text(g,'dq = λ dx',X(xh),yR+128,css('--o'),'center',20);
  const tot=Math.abs(Es)||1,len=Math.min(320,1180-cP-10),s=Q>=0?1:-1;let xs=cP;
  if(Q!==0)for(let i=0;i<N;i++){const l=Math.abs(parts[i])/tot*len,hue=200+160*i/Math.max(1,N-1);g.strokeStyle='hsl('+hue+',65%,'+(i===hi?'40%':'55%')+')';g.lineWidth=i===hi?16:10;g.beginPath();g.moveTo(xs,yR-60);g.lineTo(xs+s*l,yR-60);g.stroke();xs+=s*l;}
- if(Q!==0){arrow(g,cP,yR-90,cP+s*len,yR-90,css('--ink'),3);text(g,'E (each colour = one element dE)',cP+s*len/2,yR-108,css('--ink'),'center',18);}
+ if(Q!==0){arrow(g,cP,yR-90,cP+s*len,yR-90,css('--ink'),3);text(g,'E (each color = one element dE)',cP+s*len/2,yR-108,css('--ink'),'center',18);}
  seg(g,X(0),yR+170,cP,yR+170,css('--muted'),1.5);seg(g,X(0),yR+160,X(0),yR+180,css('--muted'),2);seg(g,cP,yR+160,cP,yR+180,css('--muted'),2);text(g,'d',(X(0)+cP)/2,yR+200,css('--muted'),'center',22);
  seg(g,X(-L/2),yR+230,X(L/2),yR+230,css('--muted'),1.5);text(g,'L',X(0),yR+262,css('--muted'),'center',22);
  text(g,'Nearer elements contribute more (dE ∝ 1/r²)',1180,40,css('--muted'),'right',20);}
@@ -193,7 +193,7 @@ function lab2(){const g=ctx('c2');const Qu=sl('i2q','o2q',v=>v.toFixed(0)),ac=sl
  const Q=Qu*1e-6,a=ac/100,x=xc/100,E=ke*Q*x/((x*x+a*a)**1.5),xm=a/Math.SQRT2,Em=ke*Q*xm/((xm*xm+a*a)**1.5);
  $('r2a').textContent='E = kQx / (x² + a²)^(3/2) = '+sci(Math.abs(E))+' N/C';
  $('r2b').textContent='Maximum at x = a/√2 = '+(ac/Math.SQRT2).toFixed(2)+' cm: E = '+sci(Math.abs(Em))+' N/C';
- $('r2c').textContent=E===0?(xc===0?'At the centre all contributions cancel: E = 0.':'No charge.'):(Q>0?'Direction: along the axis, away from the ring.':'Direction: along the axis, toward the ring.');
+ $('r2c').textContent=E===0?(xc===0?'At the center all contributions cancel: E = 0.':'No charge.'):(Q>0?'Direction: along the axis, away from the ring.':'Direction: along the axis, toward the ring.');
  // diagram
  const cx=170,cy=300,s=150/a,k=0.38,xpx=Math.min(x*s,330),P=[cx+xpx,cy];
  seg(g,30,cy,640,cy,css('--muted'),1.5,[5,6]);
@@ -293,11 +293,11 @@ function lab5(now){const g=ctx('c5');const E=sl('i5e','o5e'),q=pt==='e'?-1.6e-19
   const tt=l/vi,y=0.5*a*tt*tt,vy=a*tt,hit=y>gap/2,th=Math.atan2(vy,vi)*180/PI;let xh=l;if(hit){xh=vi*Math.sqrt(gap/a);}
   $('r5a').textContent='a = |q|E/m = '+sci(a)+' m/s²';$('r5b').textContent='t = ℓ/vᵢ = '+sci(tt)+' s';
   $('r5c').textContent=hit?'Hits the plate at x = '+sci(xh*100)+' cm':'Deflection y = ½at² = '+sci(y*100)+' cm';
-  $('r5d').textContent=hit?'(the gap is only '+(gap*100).toFixed(1)+' cm)':'Exit angle = '+th.toFixed(1)+'° '+(pt==='e'?'above the axis (toward the + plate)':'below the axis (toward the − plate)');
-  const X0=200,X1=1000,Yt=110,Yb=490,cy=300,sx=(X1-X0)/l,sy=(Yb-Yt)/gap,up=pt==='e'?-1:1; // + plate top, E downward; electron goes up
-  g.fillStyle=css('--r');g.fillRect(X0,Yt-14,X1-X0,14);g.fillStyle=css('--b');g.fillRect(X0,Yb,X1-X0,14);
-  text(g,'+ + + + + + + + +',600,Yt-24,css('--r'),'center',22);text(g,'− − − − − − − − −',600,Yb+44,css('--b'),'center',22);
-  for(let xx=260;xx<=940;xx+=170)arrow(g,xx,160,xx,230,css('--muted'),2);text(g,'E',X1+40,200,css('--muted'),'center',24,true);
+  $('r5d').textContent=hit?'(the gap is only '+(gap*100).toFixed(1)+' cm)':'Exit angle = '+th.toFixed(1)+'° '+(pt==='e'?'below the axis (toward the + plate)':'above the axis (toward the − plate)');
+  const X0=200,X1=1000,Yt=110,Yb=490,cy=300,sx=(X1-X0)/l,sy=(Yb-Yt)/gap,up=pt==='e'?1:-1; // + plate at the bottom, E upward (as in Example 23.11); electron goes down
+  g.fillStyle=css('--b');g.fillRect(X0,Yt-14,X1-X0,14);g.fillStyle=css('--r');g.fillRect(X0,Yb,X1-X0,14);
+  text(g,'− − − − − − − − −',600,Yt-24,css('--b'),'center',22);text(g,'+ + + + + + + + +',600,Yb+44,css('--r'),'center',22);
+  for(let xx=260;xx<=940;xx+=170)arrow(g,xx,230,xx,160,css('--muted'),2);text(g,'E',X1+40,200,css('--muted'),'center',24,true);
   seg(g,40,cy,X0,cy,css('--o'),3);g.strokeStyle=css('--o');g.lineWidth=3;g.beginPath();g.moveTo(X0,cy);const xe=hit?xh:l;
   for(let i=1;i<=200;i++){const xx=xe*i/200,tc=xx/vi,yy=0.5*a*tc*tc;g.lineTo(X0+xx*sx,cy+up*yy*sy);}g.stroke();
   if(!hit){const ye=cy+up*y*sy;g.setLineDash([8,6]);g.beginPath();g.moveTo(X1,ye);g.lineTo(1180,ye+up*(vy/vi)*(sy/sx)*180);g.stroke();g.setLineDash([]);}

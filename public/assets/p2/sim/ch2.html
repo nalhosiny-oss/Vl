@@ -110,7 +110,7 @@ html.vl-solo #vlFS,html.vl-solo #vlLaunch{display:none!important}
 <label><span>Charge position x (fraction of L/2)</span> <b id="o3x"></b></label><input id="i3x" type="range" min="-0.95" max="0.95" step="0.01" value="0">
 <label><span>Charge position y</span> <b id="o3y"></b></label><input id="i3y" type="range" min="-0.95" max="0.95" step="0.01" value="0">
 <label><span>Charge position z</span> <b id="o3z"></b></label><input id="i3z" type="range" min="-0.95" max="0.95" step="0.01" value="0">
-<div class="row"><button class="btn" type="button" id="p3">Exercise values (170 μC, 80.0 cm, centre)</button><button class="btn" type="button" id="p3c">Back to the centre</button></div>
+<div class="row"><button class="btn" type="button" id="p3">Exercise values (170 μC, 80.0 cm, center)</button><button class="btn" type="button" id="p3c">Back to the center</button></div>
 <div class="readout"><span class="eq" id="r3a"></span><span class="eq" id="r3b"></span><span id="r3c"></span></div>
 <div class="task"><h3>Question</h3>Move the charge toward one face. Which face fluxes change, and which number never changes? Explain with Gauss's law.</div></div></section>
 
@@ -207,8 +207,8 @@ function lab3(){const g=ctx('c3');const Qu=sl('i3q','o3q',v=>v.toFixed(0)),Lc=sl
  const F={Right:k*omega(-h-py,h-py,-h-pz,h-pz,h-px),Left:k*omega(-h-py,h-py,-h-pz,h-pz,h+px),Top:k*omega(-h-px,h-px,-h-pz,h-pz,h-py),Bottom:k*omega(-h-px,h-px,-h-pz,h-pz,h+py),Front:k*omega(-h-px,h-px,-h-py,h-py,h-pz),Back:k*omega(-h-px,h-px,-h-py,h-py,h+pz)};
  const tot=Object.values(F).reduce((a,b)=>a+b,0);
  $('r3a').textContent='Sum of six faces = '+sci(tot,3)+' N·m²/C;  Q/ε₀ = '+sci(Q/EPS,3);
- $('r3b').textContent='Charge at the centre: each face Q/6ε₀ = '+sci(Q/(6*EPS),3)+' N·m²/C';
- $('r3c').textContent=(fx||fy||fz)?'Off-centre: the faces share the flux unequally, but the total does not change.':'At the centre all six faces are equal by symmetry.';
+ $('r3b').textContent='Charge at the center: each face Q/6ε₀ = '+sci(Q/(6*EPS),3)+' N·m²/C';
+ $('r3c').textContent=(fx||fy||fz)?'Off-center: the faces share the flux unequally, but the total does not change.':'At the center all six faces are equal by symmetry.';
  // cube
  const S=165,cx=270,cy=320,P=(x,y,z)=>[cx+S*(x-0.45*z),cy-S*(y-0.32*z)];
  const V=[[-h,-h,-h],[h,-h,-h],[h,h,-h],[-h,h,-h],[-h,-h,h],[h,-h,h],[h,h,h],[-h,h,h]].map(v=>P(...v));

@@ -191,7 +191,7 @@ const G4=[{n:'He-Ne (ذري)',lam:632.8,Ep:20.61,act:'0.1%',top:22,
   note:'النيتروجين يُثار بالتفريغ وينقل طاقته إلى CO₂، والهيليوم يبرّد الغاز ويفرغ المستويات السفلى.'}];
 let K4=0;Npick('[data-g4]',b=>{K4=+b.dataset.g4;});
 function lab4(){const g=Ng('c4'),d=G4[K4],Eph=1239.84/d.lam,eq=Eph/d.Ep,ink=Nc('--ink'),mu=Nc('--muted'),ph=Nnow()*8,Y=E=>540-E/d.top*470;
- Nro('r4a',d.n+': λ = '+Nlam(d.lam)+(d.las2?' و 9.4 μm':'')+' ، طاقة الفوتون = '+Nsci(Eph,3)+' eV');
+ Nro('r4a',d.n+': λ = '+Nlam(d.lam)+(d.las2?' و 9.6 μm':'')+' ، طاقة الفوتون = '+Nsci(Eph,3)+' eV');
  Nro('r4b','الحد الأعلى للكفاءة الكمية = E_ph/E_exc = '+Nsci(Eph,3)+' / '+Nsci(d.Ep,3)+' = '+(eq*100).toFixed(1)+'% ؛ الكفاءة الفعلية النموذجية '+d.act);
  Nro('r4c',d.note);
  d.L.forEach(l=>{Nlev(g,Y(l.E),l.x,l.x+200,ink,3);Ntx(g,l.t,l.x-10,Y(l.E)+6+(l.dy||0),mu,'right',16);});d.R.forEach(l=>{Nlev(g,Y(l.E),l.x,l.x+220,ink,3);Ntx(g,l.t,l.x+230,Y(l.E)+6+(l.dy||0),mu,'left',16);});
