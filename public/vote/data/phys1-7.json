@@ -20,12 +20,12 @@
    "label": "Q2",
    "type": "tf",
    "kind": "True or false",
-   "text": "The electron volt (eV) is a unit of potential.",
+   "text": "The electron volt (eV) is a unit of energy.",
    "options": [
     "True",
     "False"
    ],
-   "correct": 1
+   "correct": 0
   },
   {
    "id": "s3",
@@ -46,12 +46,12 @@
    "kind": "Predict",
    "text": "Parallel plates are kept at a fixed ΔV. We double their separation d. What happens to the field E?",
    "options": [
-    "It halves",
     "It doubles",
+    "It halves",
     "It stays the same",
     "It falls to one quarter"
    ],
-   "correct": 0
+   "correct": 1
   },
   {
    "id": "s5",
@@ -73,7 +73,7 @@
    "type": "text",
    "kind": "Before we leave",
    "text": "End of the first lecture of this chapter",
-   "q1": "What is the most important idea you learned today?",
+   "q1": "A battery stays connected while the distance between two plates is doubled. What happens to E?",
    "q2": "What is still the muddiest point for you?"
   },
   {
@@ -81,14 +81,14 @@
    "label": "Q6",
    "type": "mc",
    "kind": "Predict",
-   "text": "Charges +q and −q are a distance d apart. What is the electric potential at the midpoint?",
+   "text": "A charge q₁ = +2 μC is at the origin and q₂ = −2 μC is at (0, 3 m). Point P moves out along the +x axis. What is the sign of the potential at P?",
    "options": [
-    "Zero",
-    "Twice the potential of one charge",
-    "Infinite",
-    "It depends on the test charge"
+    "Zero everywhere on the axis",
+    "Negative everywhere on the axis",
+    "Positive everywhere on the axis",
+    "Positive near q₁, negative far away"
    ],
-   "correct": 0
+   "correct": 2
   },
   {
    "id": "s7",
@@ -97,12 +97,12 @@
    "kind": "Bank question",
    "text": "(a) Can the electric field be zero at a point where the potential is not zero? (b) Can the potential be zero at a point where the field is not zero? Give an example for each.",
    "options": [
-    "(a) Yes   (b) Yes",
     "(a) Yes   (b) No",
+    "(a) Yes   (b) Yes",
     "(a) No   (b) Yes",
     "(a) No   (b) No"
    ],
-   "correct": 0
+   "correct": 1
   },
   {
    "id": "m2",
@@ -110,7 +110,7 @@
    "type": "text",
    "kind": "Before we leave",
    "text": "End of Chapter 7",
-   "q1": "What is the most important idea you learned today?",
+   "q1": "Can V be zero at a point where E is not zero? Give an example.",
    "q2": "What is still the muddiest point for you?"
   }
  ]

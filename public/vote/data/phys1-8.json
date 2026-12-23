@@ -22,24 +22,24 @@
    "kind": "Predict",
    "text": "A copper wire carries a few amperes. Roughly how fast do the electrons drift?",
    "options": [
-    "Less than a millimetre per second",
     "About 1 m/s",
+    "Less than a millimeter per second",
     "About 1000 km/s",
     "Near the speed of light"
    ],
-   "correct": 0
+   "correct": 1
   },
   {
    "id": "s3",
    "label": "Q3",
    "type": "tf",
    "kind": "True or false",
-   "text": "Resistance and resistivity mean the same thing.",
+   "text": "A long copper wire and a short one have the same resistivity.",
    "options": [
     "True",
     "False"
    ],
-   "correct": 1
+   "correct": 0
   },
   {
    "id": "s4",
@@ -73,7 +73,7 @@
    "type": "text",
    "kind": "Before we leave",
    "text": "End of the first lecture of this chapter",
-   "q1": "What is the most important idea you learned today?",
+   "q1": "A wire is replaced by one of the same metal that is twice as long. What happens to R, and what happens to ρ?",
    "q2": "What is still the muddiest point for you?"
   },
   {
@@ -83,12 +83,12 @@
    "kind": "Predict",
    "text": "Two identical bulbs are in parallel across a battery. We unscrew one. What happens to the other?",
    "options": [
-    "Same brightness",
-    "It gets brighter",
     "It gets dimmer",
+    "It gets brighter",
+    "Same brightness",
     "It goes out"
    ],
-   "correct": 0
+   "correct": 2
   },
   {
    "id": "s7",
@@ -97,12 +97,12 @@
    "kind": "Bank question",
    "text": "A 60 W bulb and a 100 W bulb, both rated for 120 V, are connected in series across a 120 V supply. Which one glows brighter? (Assume their resistances do not change.)",
    "options": [
-    "The 60 W bulb",
+    "Neither lights",
     "The 100 W bulb",
     "Both the same",
-    "Neither lights"
+    "The 60 W bulb"
    ],
-   "correct": 0
+   "correct": 3
   },
   {
    "id": "m2",
@@ -110,7 +110,7 @@
    "type": "text",
    "kind": "Before we leave",
    "text": "End of Chapter 8",
-   "q1": "What is the most important idea you learned today?",
+   "q1": "One bulb in a parallel pair burns out. What happens to the other bulb, and to the total current?",
    "q2": "What is still the muddiest point for you?"
   }
  ]

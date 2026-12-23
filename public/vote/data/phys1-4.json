@@ -22,12 +22,12 @@
    "kind": "Predict",
    "text": "A box is pulled a fixed distance by a force of fixed size. We raise the force's angle from 0° to 90°. What happens to the work?",
    "options": [
-    "It decreases to zero",
     "It increases",
+    "It decreases to zero",
     "It stays the same",
     "It decreases, then becomes negative"
    ],
-   "correct": 0
+   "correct": 1
   },
   {
    "id": "m1",
@@ -35,7 +35,7 @@
    "type": "text",
    "kind": "Before we leave",
    "text": "End of the first lecture of this chapter",
-   "q1": "What is the most important idea you learned today?",
+   "q1": "You carry a heavy bag along a level corridor at constant velocity. How much work do you do on it against gravity?",
    "q2": "What is still the muddiest point for you?"
   },
   {
@@ -43,12 +43,12 @@
    "label": "Q3",
    "type": "tf",
    "kind": "True or false",
-   "text": "K is negative when an object moves in the −x direction.",
+   "text": "An object moving in the −x direction has a positive kinetic energy.",
    "options": [
     "True",
     "False"
    ],
-   "correct": 1
+   "correct": 0
   },
   {
    "id": "s4",
@@ -69,14 +69,14 @@
    "label": "Q5",
    "type": "mc",
    "kind": "Predict",
-   "text": "A book is lifted 1.5 m, once straight up and once along a zigzag path. Which gives the larger change in Ug?",
+   "text": "A book is lifted from the floor to a shelf. We repeat the calculation after moving only the reference level (y = 0) from the floor to the table. What happens to ΔUg?",
    "options": [
-    "They are equal",
-    "The zigzag path",
-    "The straight path",
-    "It depends on the lifting speed"
+    "It decreases",
+    "It increases",
+    "It does not change",
+    "It becomes zero"
    ],
-   "correct": 0
+   "correct": 2
   },
   {
    "id": "s6",
@@ -97,12 +97,12 @@
    "kind": "Bank question",
    "text": "You lift a box 1 m, once slowly and once quickly. Both times it starts and ends at rest. Is the work you do the same? If so, what is different?",
    "options": [
-    "Same work; different power",
+    "Same power; different work",
     "More work when fast",
     "More work when slow",
-    "Same power; different work"
+    "Same work; different power"
    ],
-   "correct": 0
+   "correct": 3
   },
   {
    "id": "m2",
@@ -110,7 +110,7 @@
    "type": "text",
    "kind": "Before we leave",
    "text": "End of Chapter 4",
-   "q1": "What is the most important idea you learned today?",
+   "q1": "Lift a box twice as fast: what happens to W, and what happens to P?",
    "q2": "What is still the muddiest point for you?"
   }
  ]

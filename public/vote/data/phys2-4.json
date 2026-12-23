@@ -20,26 +20,26 @@
    "label": "Q2",
    "type": "mc",
    "kind": "Predict",
-   "text": "A long straight wire carries current I; at distance r the field is B. What is the field at 2r?",
+   "text": "A long straight wire carries a steady current I. At distance r from it the field is B. What is the field at distance 2r?",
    "options": [
-    "B/2",
-    "B/4",
     "B",
+    "B/4",
+    "B/2",
     "2B"
    ],
-   "correct": 0
+   "correct": 2
   },
   {
    "id": "s3",
    "label": "Q3",
    "type": "tf",
    "kind": "True or false",
-   "text": "Two wires carrying currents in the same direction repel each other, as like charges do.",
+   "text": "Two parallel wires carrying currents in the same direction attract each other.",
    "options": [
     "True",
     "False"
    ],
-   "correct": 1
+   "correct": 0
   },
   {
    "id": "s4",
@@ -48,12 +48,12 @@
    "kind": "Bank question",
    "text": "A very long straight wire lies along the axis of a circular loop. Both carry currents.  What is the magnetic force of the wire on the loop?",
    "options": [
-    "Zero",
     "It pulls the loop toward the wire",
+    "Zero",
     "It pushes the loop away",
     "It twists the loop"
    ],
-   "correct": 0
+   "correct": 1
   },
   {
    "id": "m1",
@@ -61,7 +61,7 @@
    "type": "text",
    "kind": "Before we leave",
    "text": "End of the first lecture of this unit",
-   "q1": "What is the most important idea you learned today?",
+   "q1": "Two parallel wires carry currents in opposite directions. Do they attract or repel, and why?",
    "q2": "What is still the muddiest point for you?"
   },
   {
@@ -71,12 +71,21 @@
    "kind": "Predict",
    "text": "A thick wire of radius R carries a uniform current. How does B at r = R/2 compare with B at the surface?",
    "options": [
-    "Half as large",
-    "The same",
     "One quarter",
+    "The same",
+    "Half as large",
     "Zero"
    ],
-   "correct": 0
+   "correct": 2
+  },
+  {
+   "id": "m2",
+   "label": "Muddiest point 2",
+   "type": "text",
+   "kind": "Before we leave",
+   "text": "End of the first lecture of this unit",
+   "q1": "Inside a thick wire, why does B grow with r?",
+   "q2": "What is still the muddiest point for you?"
   },
   {
    "id": "s6",
@@ -97,7 +106,7 @@
    "label": "Q7",
    "type": "tf",
    "kind": "True or false",
-   "text": "If you cut a bar magnet in half, you get a separate N pole and a separate S pole.",
+   "text": "The net magnetic flux through a closed surface around the N pole of a magnet is positive.",
    "options": [
     "True",
     "False"
@@ -105,12 +114,12 @@
    "correct": 1
   },
   {
-   "id": "m2",
-   "label": "Muddiest point 2",
+   "id": "m3",
+   "label": "Muddiest point 3",
    "type": "text",
    "kind": "Before we leave",
    "text": "End of Unit 4",
-   "q1": "What is the most important idea you learned today?",
+   "q1": "A solenoid is cut in half and carries the same current. What happens to the field inside, and why?",
    "q2": "What is still the muddiest point for you?"
   }
  ]

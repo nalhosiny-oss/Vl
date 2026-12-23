@@ -10,12 +10,12 @@
    "kind": "Predict",
    "text": "Equal masses of water at 80 °C and 20 °C are mixed in an insulated cup. Final temperature?",
    "options": [
-    "50 °C",
+    "100 °C",
     "80 °C",
     "20 °C",
-    "100 °C"
+    "50 °C"
    ],
-   "correct": 0
+   "correct": 3
   },
   {
    "id": "s2",
@@ -47,12 +47,26 @@
    "type": "text",
    "kind": "Before we leave",
    "text": "End of the first lecture of this chapter",
-   "q1": "What is the most important idea you learned today?",
+   "q1": "A cup of tea at 80 °C is left in a room at 25 °C. Which way does the energy flow, and when does it stop?",
    "q2": "What is still the muddiest point for you?"
   },
   {
    "id": "s4",
    "label": "Q4",
+   "type": "mc",
+   "kind": "Predict",
+   "text": "Each side of a metal cube gets 0.1% longer when heated. By what percentage does its volume grow?",
+   "options": [
+    "About 0.2%",
+    "About 0.1%",
+    "About 0.3%",
+    "About 1%"
+   ],
+   "correct": 2
+  },
+  {
+   "id": "s5",
+   "label": "Q5",
    "type": "mc",
    "kind": "Bank question",
    "text": "A steel ring has a narrow cut, leaving a small gap. When the ring is heated, does the gap get wider or narrower?",
@@ -65,42 +79,28 @@
    "correct": 0
   },
   {
-   "id": "s5",
-   "label": "Q5",
+   "id": "s6",
+   "label": "Q6",
    "type": "mc",
    "kind": "Bank question",
    "text": "A metal lid is stuck tight on a glass jar. Running hot water over the lid usually loosens it. Why? Use Table 19.1.",
    "options": [
-    "The metal lid expands more than the glass",
     "The glass expands more than the lid",
+    "The metal lid expands more than the glass",
     "Hot water makes the lid lighter",
     "Hot water lubricates the thread"
-   ],
-   "correct": 0
-  },
-  {
-   "id": "s6",
-   "label": "Q6",
-   "type": "tf",
-   "kind": "True or false",
-   "text": "Water is densest at 0 °C, like other liquids that contract as they cool.",
-   "options": [
-    "True",
-    "False"
    ],
    "correct": 1
   },
   {
    "id": "s7",
    "label": "Q7",
-   "type": "mc",
-   "kind": "Predict",
-   "text": "Each side of a metal cube gets 0.1% longer when heated. By what percentage does its volume grow?",
+   "type": "tf",
+   "kind": "True or false",
+   "text": "Water is denser at 4 °C than at 0 °C.",
    "options": [
-    "About 0.3%",
-    "About 0.1%",
-    "About 0.2%",
-    "About 1%"
+    "True",
+    "False"
    ],
    "correct": 0
   },
@@ -110,7 +110,7 @@
    "type": "text",
    "kind": "Before we leave",
    "text": "End of Chapter 5",
-   "q1": "What is the most important idea you learned today?",
+   "q1": "Why do engineers leave small gaps between bridge sections?",
    "q2": "What is still the muddiest point for you?"
   }
  ]

@@ -10,12 +10,12 @@
    "kind": "Predict",
    "text": "A car moves from x = 0 to x = 50 m, then turns back to x = 20 m. Distance and displacement?",
    "options": [
-    "d = 80 m, Δx = +20 m",
-    "d = 20 m, Δx = +80 m",
     "d = 70 m, Δx = +70 m",
+    "d = 20 m, Δx = +80 m",
+    "d = 80 m, Δx = +20 m",
     "d = 80 m, Δx = −30 m"
    ],
-   "correct": 0
+   "correct": 2
   },
   {
    "id": "s2",
@@ -24,33 +24,24 @@
    "kind": "Predict",
    "text": "We shrink Δt around one instant. What happens to the average velocity?",
    "options": [
-    "It approaches a fixed value: the instantaneous velocity",
     "It goes to zero",
+    "It approaches a fixed value: the instantaneous velocity",
     "It grows without limit",
     "It jumps around randomly"
    ],
-   "correct": 0
-  },
-  {
-   "id": "m1",
-   "label": "Muddiest point 1",
-   "type": "text",
-   "kind": "Before we leave",
-   "text": "End of the first lecture of this chapter",
-   "q1": "What is the most important idea you learned today?",
-   "q2": "What is still the muddiest point for you?"
+   "correct": 1
   },
   {
    "id": "s3",
    "label": "Q3",
    "type": "tf",
    "kind": "True or false",
-   "text": "A negative acceleration always means the object is slowing down.",
+   "text": "An object with a negative acceleration can be speeding up.",
    "options": [
     "True",
     "False"
    ],
-   "correct": 1
+   "correct": 0
   },
   {
    "id": "s4",
@@ -71,12 +62,21 @@
    "kind": "Bank question",
    "text": "The position–time graph of a car is a parabola that opens downward. Is there any time at which the car's speed is increasing?",
    "options": [
-    "Yes: after the top of the curve",
-    "No: a falling curve always means slowing down",
     "Only at the very top",
+    "No: a falling curve always means slowing down",
+    "Yes: after the top of the curve",
     "No: the speed is constant"
    ],
-   "correct": 0
+   "correct": 2
+  },
+  {
+   "id": "m1",
+   "label": "Muddiest point 1",
+   "type": "text",
+   "kind": "Before we leave",
+   "text": "End of the first lecture of this chapter",
+   "q1": "You return to your starting point after 10 minutes. What is your average velocity?",
+   "q2": "What is still the muddiest point for you?"
   },
   {
    "id": "s6",
@@ -97,12 +97,12 @@
    "kind": "Bank question",
    "text": "A stone dropped from rest takes a time t to fall a height h. How long does it take to fall the first half of the height, h/2? Is it t/2?",
    "options": [
-    "No: t/√2 ≈ 0.71 t",
+    "No: about 0.29 t",
     "Yes: exactly t/2",
     "No: t/4",
-    "No: about 0.29 t"
+    "No: t/√2 ≈ 0.71 t"
    ],
-   "correct": 0
+   "correct": 3
   },
   {
    "id": "s8",
@@ -124,7 +124,7 @@
    "type": "text",
    "kind": "Before we leave",
    "text": "End of Chapter 2",
-   "q1": "What is the most important idea you learned today?",
+   "q1": "A ball is at the top of its flight. What is its velocity, and what is its acceleration?",
    "q2": "What is still the muddiest point for you?"
   }
  ]

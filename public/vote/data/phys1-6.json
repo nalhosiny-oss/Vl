@@ -8,7 +8,7 @@
    "label": "Q1",
    "type": "tf",
    "kind": "True or false",
-   "text": "Rubbing a balloon on hair creates electric charge.",
+   "text": "An object can carry a charge of 2.0 × 10−19 C.",
    "options": [
     "True",
     "False"
@@ -22,24 +22,24 @@
    "kind": "Predict",
    "text": "A negative rod is brought near a neutral sphere; the sphere is grounded, the wire removed, then the rod taken away. Final charge?",
    "options": [
-    "Positive",
+    "Half positive, half negative",
     "Negative",
     "Neutral",
-    "Half positive, half negative"
+    "Positive"
    ],
-   "correct": 0
+   "correct": 3
   },
   {
    "id": "s3",
    "label": "Q3",
    "type": "tf",
    "kind": "True or false",
-   "text": "A charged rod can attract only objects that are charged.",
+   "text": "A charged rod can attract a neutral object.",
    "options": [
     "True",
     "False"
    ],
-   "correct": 1
+   "correct": 0
   },
   {
    "id": "s4",
@@ -62,12 +62,12 @@
    "kind": "Bank question",
    "text": "Two equal positive charges +q sit 1.0 m apart. Where on the line between them can a third charge be placed so that the net electric force on it is zero? Does the answer change if the third charge is negative?",
    "options": [
-    "At the midpoint, for either sign",
+    "Only outside the pair",
     "At the midpoint, only if it is positive",
     "Nowhere between them",
-    "Only outside the pair"
+    "At the midpoint, for either sign"
    ],
-   "correct": 0
+   "correct": 3
   },
   {
    "id": "m1",
@@ -75,7 +75,7 @@
    "type": "text",
    "kind": "Before we leave",
    "text": "End of the first lecture of this chapter",
-   "q1": "What is the most important idea you learned today?",
+   "q1": "Two charges are moved to three times their separation. What happens to the force between them?",
    "q2": "What is still the muddiest point for you?"
   },
   {
@@ -111,12 +111,12 @@
    "kind": "Predict",
    "text": "An electron enters horizontally between parallel plates; the upper plate is positive. Shape of its path?",
    "options": [
-    "A parabola bending toward the positive plate",
-    "A straight line",
     "A parabola bending toward the negative plate",
+    "A straight line",
+    "A parabola bending toward the positive plate",
     "A circle"
    ],
-   "correct": 0
+   "correct": 2
   },
   {
    "id": "m2",
@@ -124,7 +124,7 @@
    "type": "text",
    "kind": "Before we leave",
    "text": "End of Chapter 6",
-   "q1": "What is the most important idea you learned today?",
+   "q1": "An electron is released from rest in a uniform field that points right. Which way does it move?",
    "q2": "What is still the muddiest point for you?"
   }
  ]

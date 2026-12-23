@@ -8,40 +8,40 @@
    "label": "Q1",
    "type": "mc",
    "kind": "Predict",
-   "text": "A rod of length ℓ carries charge Q. Point P is on its axis at a distance d ≫ ℓ. What is the field at P, approximately?",
+   "text": "A rod of length ℓ carries a total charge Q. Point P is on its axis, at a distance a from the nearer end, and a is much larger than ℓ. What is the field at P, approximately?",
    "options": [
-    "kₑQ/d², like a point charge",
     "Zero",
-    "kₑQ/(dℓ)",
+    "kₑQ/a², like a point charge",
+    "kₑQ/(aℓ)",
     "kₑQ/ℓ²"
    ],
-   "correct": 0
+   "correct": 1
   },
   {
    "id": "s2",
    "label": "Q2",
    "type": "mc",
    "kind": "Bank question",
-   "text": "At the centre of a charged ring the field is zero. Very far along the axis it is almost zero too. So somewhere on the axis the field must be largest. Is that point closer to the ring than its radius a, at a, or farther than a?",
+   "text": "On the axis of a charged ring (radius a) the field is zero at the center and almost zero very far away. At which distance x from the center is it largest?",
    "options": [
-    "Closer than a",
-    "Exactly at a",
-    "Farther than a",
-    "At the centre"
+    "It depends on the charge Q",
+    "x = a",
+    "x > a",
+    "x < a"
    ],
-   "correct": 0
+   "correct": 3
   },
   {
    "id": "s3",
    "label": "Q3",
    "type": "tf",
    "kind": "True or false",
-   "text": "The field of a large charged plate gets weaker as 1/r² when you move away from it.",
+   "text": "Close to a large charged plate, the field does not depend on the distance.",
    "options": [
     "True",
     "False"
    ],
-   "correct": 1
+   "correct": 0
   },
   {
    "id": "m1",
@@ -49,7 +49,7 @@
    "type": "text",
    "kind": "Before we leave",
    "text": "End of the first lecture of this unit",
-   "q1": "What is the most important idea you learned today?",
+   "q1": "A ring carries a uniform charge. What is the field at its center, and why?",
    "q2": "What is still the muddiest point for you?"
   },
   {
@@ -95,14 +95,14 @@
    "label": "Q7",
    "type": "mc",
    "kind": "Predict",
-   "text": "An electron is released from rest between parallel plates; the upper plate is positive. How does it move?",
+   "text": "An electron is released from rest between two parallel vertical plates. The left plate is positive and the right plate is negative. How does it move?",
    "options": [
-    "Straight up toward the + plate, speeding up",
-    "Straight down toward the − plate",
     "Along a parabola",
+    "Straight toward the − plate, speeding up",
+    "Straight toward the + plate, speeding up",
     "It stays at rest"
    ],
-   "correct": 0
+   "correct": 2
   },
   {
    "id": "m2",
@@ -110,7 +110,7 @@
    "type": "text",
    "kind": "Before we leave",
    "text": "End of Unit 1",
-   "q1": "What is the most important idea you learned today?",
+   "q1": "An electron enters between two charged plates moving parallel to them. What is the shape of its path, and why?",
    "q2": "What is still the muddiest point for you?"
   }
  ]

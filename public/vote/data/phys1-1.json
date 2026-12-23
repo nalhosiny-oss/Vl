@@ -8,12 +8,12 @@
    "label": "Q1",
    "type": "mc",
    "kind": "Predict",
-   "text": "A point has Cartesian coordinates (−2.0, 3.0) m. What is its polar angle θ, measured from the +x axis?",
+   "text": "Point P is at (−2.0, 3.0) m and point Q is at (2.0, −3.0) m. We enter tan⁻¹(y/x) for each point. What does the calculator show?",
    "options": [
-    "123.7°",
-    "−56.3°",
-    "56.3°",
-    "236.3°"
+    "The same angle for both points",
+    "Two angles that differ by 180°",
+    "Two angles with opposite signs",
+    "An error for point P"
    ],
    "correct": 0
   },
@@ -48,12 +48,12 @@
    "kind": "Predict",
    "text": "A vector A is multiplied by the scalar m = −2. How does −2A compare with A?",
    "options": [
-    "Twice as long, opposite direction",
-    "Twice as long, same direction",
     "Half as long, opposite direction",
+    "Twice as long, same direction",
+    "Twice as long, opposite direction",
     "Same length, opposite direction"
    ],
-   "correct": 0
+   "correct": 2
   },
   {
    "id": "s5",
@@ -62,12 +62,12 @@
    "kind": "Bank question",
    "text": "Three vectors have magnitudes 3, 4 and 8 units. Can you arrange their directions so that their sum is zero?",
    "options": [
-    "No: 3 + 4 = 7 is less than 8",
+    "Only if two of them are equal",
     "Yes: arrange them in a triangle",
     "Yes: if all three are parallel",
-    "Only if two of them are equal"
+    "No: 3 + 4 = 7 is less than 8"
    ],
-   "correct": 0
+   "correct": 3
   },
   {
    "id": "m1",
@@ -75,7 +75,7 @@
    "type": "text",
    "kind": "Before we leave",
    "text": "End of the first lecture of this chapter",
-   "q1": "What is the most important idea you learned today?",
+   "q1": "Two vectors have magnitudes 6 and 8 units. What is the smallest possible magnitude of their sum, and when?",
    "q2": "What is still the muddiest point for you?"
   },
   {
@@ -97,12 +97,12 @@
    "label": "Q7",
    "type": "tf",
    "kind": "True or false",
-   "text": "The unit vector î is measured in metres.",
+   "text": "The unit vector î has no unit.",
    "options": [
     "True",
     "False"
    ],
-   "correct": 1
+   "correct": 0
   },
   {
    "id": "s8",
@@ -111,12 +111,12 @@
    "kind": "Bank question",
    "text": "Two non-zero vectors satisfy |A + B| = |A − B|. What is the angle between A and B?",
    "options": [
-    "90°: the vectors are perpendicular",
+    "45°",
     "0°: the vectors are parallel",
     "180°: opposite directions",
-    "45°"
+    "90°: the vectors are perpendicular"
    ],
-   "correct": 0
+   "correct": 3
   },
   {
    "id": "m2",
@@ -124,7 +124,7 @@
    "type": "text",
    "kind": "Before we leave",
    "text": "End of Chapter 1",
-   "q1": "What is the most important idea you learned today?",
+   "q1": "A vector has a negative x component and a positive y component. In which quadrant is it?",
    "q2": "What is still the muddiest point for you?"
   }
  ]

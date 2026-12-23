@@ -10,24 +10,24 @@
    "kind": "Predict",
    "text": "A puck slides at 3 m/s on frictionless ice; no horizontal force acts. What happens to its speed?",
    "options": [
-    "It stays the same",
     "It decreases until the puck stops",
+    "It stays the same",
     "It slowly increases",
     "It decreases, then levels off"
    ],
-   "correct": 0
+   "correct": 1
   },
   {
    "id": "s2",
    "label": "Q2",
    "type": "tf",
    "kind": "True or false",
-   "text": "A force is needed to keep an object moving, so F = mv.",
+   "text": "An object can keep moving with no net force on it.",
    "options": [
     "True",
     "False"
    ],
-   "correct": 1
+   "correct": 0
   },
   {
    "id": "s3",
@@ -36,21 +36,12 @@
    "kind": "Predict",
    "text": "We double the net force on an object and halve its mass. What happens to its acceleration?",
    "options": [
-    "It becomes four times larger",
+    "It halves",
     "It doubles",
     "It does not change",
-    "It halves"
+    "It becomes four times larger"
    ],
-   "correct": 0
-  },
-  {
-   "id": "m1",
-   "label": "Muddiest point 1",
-   "type": "text",
-   "kind": "Before we leave",
-   "text": "End of the first lecture of this chapter",
-   "q1": "What is the most important idea you learned today?",
-   "q2": "What is still the muddiest point for you?"
+   "correct": 3
   },
   {
    "id": "s4",
@@ -59,12 +50,21 @@
    "kind": "Bank question",
    "text": "Two students pull on the two ends of a spring scale, each with a force of 100 N. The scale does not move. What does the scale read: 0 N, 100 N or 200 N?",
    "options": [
-    "100 N",
     "200 N",
+    "100 N",
     "0 N",
     "50 N"
    ],
-   "correct": 0
+   "correct": 1
+  },
+  {
+   "id": "m1",
+   "label": "Muddiest point 1",
+   "type": "text",
+   "kind": "Before we leave",
+   "text": "End of the first lecture of this chapter",
+   "q1": "You pull a 2 kg box and it moves at constant velocity. What is the net force on it?",
+   "q2": "What is still the muddiest point for you?"
   },
   {
    "id": "s5",
@@ -73,12 +73,12 @@
    "kind": "Bank question",
    "text": "A bird stands in a closed, airtight box that sits on a scale. The bird takes off and hovers at a fixed height inside the box. Does the scale reading go up, go down or stay the same?",
    "options": [
-    "It stays the same",
-    "It goes up",
     "It goes down",
+    "It goes up",
+    "It stays the same",
     "It drops by the bird's weight"
    ],
-   "correct": 0
+   "correct": 2
   },
   {
    "id": "s6",
@@ -124,7 +124,7 @@
    "type": "text",
    "kind": "Before we leave",
    "text": "End of Chapter 3",
-   "q1": "What is the most important idea you learned today?",
+   "q1": "You push a heavy crate with 30 N and it does not move. How large is the friction force?",
    "q2": "What is still the muddiest point for you?"
   }
  ]

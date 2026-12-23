@@ -6,6 +6,20 @@
   {
    "id": "s1",
    "label": "Q1",
+   "type": "mc",
+   "kind": "Predict",
+   "text": "A strong magnet is held at rest inside a coil connected to a sensitive meter. What does the meter read?",
+   "options": [
+    "A current that keeps growing",
+    "A steady current",
+    "Zero",
+    "A current that reverses"
+   ],
+   "correct": 2
+  },
+  {
+   "id": "s2",
+   "label": "Q2",
    "type": "tf",
    "kind": "True or false",
    "text": "A loop that moves through a uniform magnetic field always has an emf induced in it.",
@@ -16,30 +30,16 @@
    "correct": 1
   },
   {
-   "id": "s2",
-   "label": "Q2",
-   "type": "mc",
-   "kind": "Predict",
-   "text": "A strong magnet is held at rest inside a coil connected to a sensitive meter. What does the meter read?",
-   "options": [
-    "Zero",
-    "A steady current",
-    "A current that keeps growing",
-    "A current that reverses"
-   ],
-   "correct": 0
-  },
-  {
    "id": "s3",
    "label": "Q3",
    "type": "mc",
    "kind": "Bank question",
-   "text": "Two identical loops. Loop A sits in a very strong field of 5 T that never changes. Loop B sits in a weak field of only 0.01 T, but the field doubles every second. In which loop is an emf induced? Why?",
+   "text": "Two identical loops. In 1 s the field through loop A grows from 5.0 T to 5.1 T. In the same 1 s the field through loop B grows from 0 to 0.5 T. In which loop is the induced emf larger? Why?",
    "options": [
-    "Only in loop B",
-    "Only in loop A",
-    "In both loops",
-    "In neither loop"
+    "Loop B",
+    "Loop A",
+    "The same in both loops",
+    "No emf in either loop"
    ],
    "correct": 0
   },
@@ -50,24 +50,24 @@
    "kind": "Predict",
    "text": "A bar slides at speed v on rails in a uniform B. We double its speed. What happens to the emf?",
    "options": [
-    "It doubles",
     "It stays the same",
+    "It doubles",
     "It quadruples",
     "It halves"
    ],
-   "correct": 0
+   "correct": 1
   },
   {
    "id": "s5",
    "label": "Q5",
    "type": "tf",
    "kind": "True or false",
-   "text": "A transformer also works with a steady (DC) current.",
+   "text": "A transformer works with AC but not with a steady (DC) current.",
    "options": [
     "True",
     "False"
    ],
-   "correct": 1
+   "correct": 0
   },
   {
    "id": "m1",
@@ -75,7 +75,7 @@
    "type": "text",
    "kind": "Before we leave",
    "text": "End of the first lecture of this unit",
-   "q1": "What is the most important idea you learned today?",
+   "q1": "A coil sits in a very strong, constant magnetic field. Is there an emf in it? Why?",
    "q2": "What is still the muddiest point for you?"
   },
   {
@@ -95,14 +95,14 @@
    "label": "Q7",
    "type": "mc",
    "kind": "Predict",
-   "text": "A bar magnet falls through a horizontal copper ring. While it passes, how does its acceleration compare with g?",
+   "text": "A bar magnet falls vertically through a horizontal copper ring. While it approaches the ring, and while it leaves it, how does its acceleration compare with g?",
    "options": [
-    "Less than g",
+    "Zero",
     "Equal to g",
     "Greater than g",
-    "Zero"
+    "Less than g"
    ],
-   "correct": 0
+   "correct": 3
   },
   {
    "id": "s8",
@@ -111,12 +111,12 @@
    "kind": "Bank question",
    "text": "The same strong magnet is dropped from the same height through two vertical pipes of the same size. One pipe is copper, the other is plastic. Neither material is magnetic. Which magnet reaches the bottom first? Explain using Lenz's law.",
    "options": [
-    "The magnet in the plastic pipe",
-    "The magnet in the copper pipe",
     "Both at the same time",
+    "The magnet in the copper pipe",
+    "The magnet in the plastic pipe",
     "It depends on which pole is down"
    ],
-   "correct": 0
+   "correct": 2
   },
   {
    "id": "m2",
@@ -124,7 +124,7 @@
    "type": "text",
    "kind": "Before we leave",
    "text": "End of Unit 5",
-   "q1": "What is the most important idea you learned today?",
+   "q1": "The N pole of a magnet moves away from a loop. Does the loop attract it or repel it, and why?",
    "q2": "What is still the muddiest point for you?"
   }
  ]

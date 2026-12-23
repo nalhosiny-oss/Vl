@@ -33,7 +33,7 @@
    "type": "text",
    "kind": "Before we leave",
    "text": "End of the first lecture of this chapter",
-   "q1": "What is the most important idea you learned today?",
+   "q1": "A scale reads 52.1347 g every time, but the true mass is 50 g. Is it precise, accurate, or both?",
    "q2": "What is still the muddiest point for you?"
   },
   {
@@ -55,26 +55,26 @@
    "label": "Q4",
    "type": "tf",
    "kind": "True or false",
-   "text": "To convert km/h to m/s, multiply by 3.6.",
+   "text": "To convert km/h to m/s, divide by 3.6.",
    "options": [
     "True",
     "False"
    ],
-   "correct": 1
+   "correct": 0
   },
   {
    "id": "s5",
    "label": "Q5",
    "type": "mc",
    "kind": "Bank question",
-   "text": "Someone claims that human hair grows 1 nm every second. Is that plausible? Convert the claim into centimetres per month (one month ≈ 30 days), then compare with your own haircuts.",
+   "text": "Someone claims that human hair grows 1 nm every second. Is that plausible? Convert the claim into centimeters per month (one month ≈ 30 days), then compare with your own haircuts.",
    "options": [
-    "Too slow: only about 0.26 cm per month",
     "Plausible: about 1 cm per month",
+    "Too slow: only about 0.26 cm per month",
     "Too fast: about 1 m per month",
     "It cannot be estimated"
    ],
-   "correct": 0
+   "correct": 1
   },
   {
    "id": "s6",
@@ -83,12 +83,12 @@
    "kind": "Bank question",
    "text": "The period T of a simple pendulum could depend on the mass m of the bob, the length L of the string and the free-fall acceleration g. Using dimensions only, find how T depends on them. Can the mass appear?",
    "options": [
-    "T = k√(L/g); the mass cannot appear",
-    "T = k√(mL/g)",
     "T = kL/g",
+    "T = k√(mL/g)",
+    "T = k√(L/g); the mass cannot appear",
     "T = k√(g/L)"
    ],
-   "correct": 0
+   "correct": 2
   },
   {
    "id": "m2",
@@ -96,7 +96,7 @@
    "type": "text",
    "kind": "Before we leave",
    "text": "End of Chapter 0",
-   "q1": "What is the most important idea you learned today?",
+   "q1": "Why must the factor be cubed when we convert a volume?",
    "q2": "What is still the muddiest point for you?"
   }
  ]
