@@ -95,18 +95,6 @@
   {
    "id": "s7",
    "label": "Q7",
-   "type": "tf",
-   "kind": "True or false",
-   "text": "A larger contact area always gives a larger friction force.",
-   "options": [
-    "True",
-    "False"
-   ],
-   "correct": 1
-  },
-  {
-   "id": "s8",
-   "label": "Q8",
    "type": "mc",
    "kind": "Predict",
    "text": "We increase the push F slowly on a resting box. How does friction change before it moves?",
@@ -117,6 +105,18 @@
     "It decreases as F grows"
    ],
    "correct": 0
+  },
+  {
+   "id": "s8",
+   "label": "Q8",
+   "type": "tf",
+   "kind": "True or false",
+   "text": "A larger contact area always gives a larger friction force.",
+   "options": [
+    "True",
+    "False"
+   ],
+   "correct": 1
   },
   {
    "id": "m2",

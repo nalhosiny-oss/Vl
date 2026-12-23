@@ -69,7 +69,7 @@
    "label": "Q5",
    "type": "mc",
    "kind": "Predict",
-   "text": "A thick wire of radius R carries a uniform current. How does B at r = R/2 compare with B at the surface?",
+   "text": "A thick wire of radius R carries a current spread uniformly over its cross-section. How does B at r = R/2 compare with B at the surface?",
    "options": [
     "One quarter",
     "The same",
@@ -83,7 +83,7 @@
    "label": "Muddiest point 2",
    "type": "text",
    "kind": "Before we leave",
-   "text": "End of the first lecture of this unit",
+   "text": "End of the second lecture of this unit",
    "q1": "Inside a thick wire, why does B grow with r?",
    "q2": "What is still the muddiest point for you?"
   },

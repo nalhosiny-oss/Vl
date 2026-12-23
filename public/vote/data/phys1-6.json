@@ -8,7 +8,7 @@
    "label": "Q1",
    "type": "tf",
    "kind": "True or false",
-   "text": "An object can carry a charge of 2.0 × 10−19 C.",
+   "text": "An object can carry a charge of 2.0 × 10⁻¹⁹ C.",
    "options": [
     "True",
     "False"
@@ -94,20 +94,6 @@
    "id": "s7",
    "label": "Q7",
    "type": "mc",
-   "kind": "Bank question",
-   "text": "An electron and a proton are released from rest in the same uniform electric field. Compare (a) the magnitudes of the forces on them, (b) the directions of the forces, and (c) the magnitudes of their accelerations.",
-   "options": [
-    "Same force size, opposite directions; the electron's a is 1836× larger",
-    "Same force and same acceleration",
-    "The proton feels the larger force",
-    "The electron feels the larger force"
-   ],
-   "correct": 0
-  },
-  {
-   "id": "s8",
-   "label": "Q8",
-   "type": "mc",
    "kind": "Predict",
    "text": "An electron enters horizontally between parallel plates; the upper plate is positive. Shape of its path?",
    "options": [
@@ -117,6 +103,20 @@
     "A circle"
    ],
    "correct": 2
+  },
+  {
+   "id": "s8",
+   "label": "Q8",
+   "type": "mc",
+   "kind": "Bank question",
+   "text": "An electron and a proton are released from rest in the same uniform electric field. Compare (a) the magnitudes of the forces on them, (b) the directions of the forces, and (c) the magnitudes of their accelerations.",
+   "options": [
+    "Same force size, opposite directions; the electron's a is 1836× larger",
+    "Same force and same acceleration",
+    "The proton feels the larger force",
+    "The electron feels the larger force"
+   ],
+   "correct": 0
   },
   {
    "id": "m2",

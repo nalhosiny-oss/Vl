@@ -6,18 +6,6 @@
   {
    "id": "s1",
    "label": "Q1",
-   "type": "tf",
-   "kind": "True or false",
-   "text": "Work is a vector because force and displacement are vectors.",
-   "options": [
-    "True",
-    "False"
-   ],
-   "correct": 1
-  },
-  {
-   "id": "s2",
-   "label": "Q2",
    "type": "mc",
    "kind": "Predict",
    "text": "A box is pulled a fixed distance by a force of fixed size. We raise the force's angle from 0° to 90°. What happens to the work?",
@@ -26,6 +14,18 @@
     "It decreases to zero",
     "It stays the same",
     "It decreases, then becomes negative"
+   ],
+   "correct": 1
+  },
+  {
+   "id": "s2",
+   "label": "Q2",
+   "type": "tf",
+   "kind": "True or false",
+   "text": "Work is a vector because force and displacement are vectors.",
+   "options": [
+    "True",
+    "False"
    ],
    "correct": 1
   },
