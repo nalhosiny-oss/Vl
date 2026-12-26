@@ -16,4 +16,5 @@
   for (var k in t) s.setProperty('--' + k, t[k]);
   var mc = document.querySelector('meta[name="theme-color"]'); if (mc) mc.setAttribute('content', t.bg);
   window.VOTE_THEME = t;
+  window.VOTE_THEMES = T;
 })();

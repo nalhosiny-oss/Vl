@@ -23,6 +23,7 @@ function render(box) {
     (key ? `<div class="tp-g">
       <a class="tp-b" href="/admin/homework?key=${k}">🔑 مفتاح إجابات الواجبات</a>
       <a class="tp-b" href="/admin/usage?key=${k}">📊 تقرير الاستخدام</a>
+      <a class="tp-b" href="/assets/vote-report.html">🗳 تقرير التقييم</a>
       <a class="tp-b" href="/admin/reports?key=${k}">⚠ بلاغات الأخطاء</a>
       <a class="tp-b" href="/concepts">🔗 فهرس المفاهيم</a></div>`
     : `<div class="tp-k">اكتب مفتاح الصفحات الخاصة مرة واحدة (مفتاح صفحة البلاغات)، ويُحفظ على هذا الجهاز فقط:

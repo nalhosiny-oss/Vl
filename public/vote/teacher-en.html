@@ -70,7 +70,7 @@ main{padding:20px 28px}
 (function(){
 var m=location.pathname.match(/^\/vote\/([a-z0-9]+)\/([0-9]+)/);
 var C=m[1],N=m[2],API='/api/vote/'+C+'/'+N+'/',LET=['A','B','C','D','E','F'];
-var root=document.getElementById('root'),data,qs={},rep=null,key='',view=0,showTexts=false;
+var root=document.getElementById('root'),data,qs={},rep=null,key='',view=0,showTexts=false,peek='';
 try{key=localStorage.getItem('vote_key')||''}catch(e){}
 function esc(s){return String(s==null?'':s).replace(/[&<>"]/g,function(c){return{'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]})}
 function bidi(s){return esc(s).replace(/([A-Za-z0-9ΔλθβΩμ₀₁₂¹²³⁻⁰-⁹][A-Za-z0-9ΔλθβΩμ₀₁₂¹²³⁻⁰-⁹ .,:\/=≈×+−\-()]*[A-Za-z0-9ΔλθβΩμ₀₁₂¹²³⁻⁰-⁹)]|[A-Za-z0-9ΔλθβΩμ₀₁₂¹²³⁻⁰-⁹])/g,'<span class="ltr">$1</span>')}
@@ -98,7 +98,7 @@ function render(){
   h+='<div class="join"><img src="/vote/qr/'+C+'-'+N+'.png" alt="QR"><div>'+esc(location.host)+'/vote/'+C+'/'+N+'</div></div></aside><main>';
   var q=qs[live?cur:(showQ||'')];
   if(!live&&!q){h+='<div class="empty">Past session: choose a question from the list to see its results.</div>'}
-  if(!q&&live)h+='<div class="empty">Choose a question from the list to show it on students' phones.</div>';
+  if(!q&&live)h+='<div class="empty">Choose a question from the list to show it on students’ phones.</div>';
   if(q){
     h+='<div><span class="badge">'+esc(q.label)+'</span><span class="kind">'+esc(q.kind)+(q.type!=='text'&&live&&st.round===2?' · second round':'')+'</span></div>';
     h+='<div class="q">'+bidi(q.text)+'</div>';
@@ -121,13 +121,16 @@ function render(){
       if(showTexts||!live){h+='<div class="texts">'+(tx.length?tx.map(function(t){return '<div class="tx">'+(t.a1?'<p><b>Key idea:</b> '+esc(t.a1)+'</p>':'')+(t.a2?'<p><b>Muddiest:</b> '+esc(t.a2)+'</p>':'')+'</div>'}).join(''):'<div class="empty">No answers yet.</div>')+'</div>'}
     }else{
       var c=rep.counts[q.id]||{},r1=c[1]||{},r2=c[2]||{},t1=sum(r1),t2=sum(r2),showCorrect=!live||st.reveal;
+      // While a vote is running the board may be on the hall screen: show no percentages until it is closed (or the teacher asks).
+      var pk=st.run+'|'+q.id+'|'+st.round,seen=!live||(!st.open&&(st.show||st.reveal)),bars=seen||peek===pk;
       h+='<div class="bars">';
       q.options.forEach(function(o,k){
-        h+='<div class="row'+(showCorrect&&q.correct===k?' ok':'')+'"><div class="lab"><span class="l">'+(q.type==='tf'?(k===0?'✓':'✗'):LET[k])+'</span><span>'+bidi(o)+'</span></div><div class="track">';
-        h+='<div class="b r1"><i style="width:'+pct(r1[k]||0,t1)+'%"></i><span>'+pct(r1[k]||0,t1)+'% ('+(r1[k]||0)+')</span></div>';
-        if(t2)h+='<div class="b r2"><i style="width:'+pct(r2[k]||0,t2)+'%"></i><span>'+pct(r2[k]||0,t2)+'% ('+(r2[k]||0)+')</span></div>';
-        h+='</div></div>'});
-      h+='</div><div class="legend"><span><i style="background:var(--red)"></i>First round ('+t1+')</span>'+(t2?'<span><i style="background:var(--gold)"></i>Second round ('+t2+')</span>':'')+'</div>';
+        h+='<div class="row'+(showCorrect&&q.correct===k?' ok':'')+'"><div class="lab"><span class="l">'+(q.type==='tf'?(k===0?'✓':'✗'):LET[k])+'</span><span>'+bidi(o)+'</span></div>'+(bars?'<div class="track">':'');
+        if(bars)h+='<div class="b r1"><i style="width:'+pct(r1[k]||0,t1)+'%"></i><span>'+pct(r1[k]||0,t1)+'% ('+(r1[k]||0)+')</span></div>';
+        if(bars&&t2)h+='<div class="b r2"><i style="width:'+pct(r2[k]||0,t2)+'%"></i><span>'+pct(r2[k]||0,t2)+'% ('+(r2[k]||0)+')</span></div>';
+        h+=(bars?'</div>':'')+'</div>'});
+      if(!seen)h+='</div><div class="ctr" style="margin-top:14px"><button id="peek" data-pk="'+pk+'">'+(bars?'Hide percentages':'Show percentages on board')+'</button></div><div class="legend">Percentages stay hidden until you close voting, so students are not swayed by the majority.</div><div>';
+      if(!bars)h+='</div>';else h+='</div><div class="legend"><span><i style="background:var(--red)"></i>First round ('+t1+')</span>'+(t2?'<span><i style="background:var(--gold)"></i>Second round ('+t2+')</span>':'')+'</div>';
     }
   }
   h+='</main></div>';
@@ -135,6 +138,7 @@ function render(){
   Array.prototype.forEach.call(root.querySelectorAll('.qb'),function(b){b.onclick=function(){var id=b.getAttribute('data-q');if(live){showTexts=false;act('set',{q:id})}}});
   Array.prototype.forEach.call(root.querySelectorAll('[data-a]'),function(b){b.onclick=function(){act(b.getAttribute('data-a'))}});
   var t=document.getElementById('tgl');if(t)t.onclick=function(){showTexts=!showTexts;render()};
+  var pe=document.getElementById('peek');if(pe)pe.onclick=function(){var k=this.getAttribute('data-pk');peek=peek===k?'':k;render()};
   document.getElementById('runSel').onchange=function(){view=+this.value;showQ='';if(view===rep.state.run)view=0;load()};
   document.getElementById('newRun').onclick=function(){var l=prompt('Name of the new session (e.g. Section 1 · Sunday)','');if(l===null)return;act('newrun',{label:l})};
   if(!live)Array.prototype.forEach.call(root.querySelectorAll('.qb'),function(b){b.disabled=false;b.onclick=function(){showQ=b.getAttribute('data-q');render()}});
