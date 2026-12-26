@@ -46,7 +46,7 @@ if(!COURSES.some(function(c){return c[0]===cur}))cur='laser';
 function esc(s){return String(s==null?'':s).replace(/[&<>"]/g,function(c){return{'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]})}
 function bidi(s){return esc(s).replace(/ ([−+=×≈]) /g,'\u00a0$1\u00a0').replace(/([A-Za-z0-9ΔλθβΩμ₀₁₂¹²³⁻⁰-⁹][A-Za-z0-9ΔλθβΩμ₀₁₂¹²³⁻⁰-⁹ .,:\/=≈×+−\-()]*[A-Za-z0-9ΔλθβΩμ₀₁₂¹²³⁻⁰-⁹)]|[A-Za-z0-9ΔλθβΩμ₀₁₂¹²³⁻⁰-⁹])/g,'<span class="ltr">$1</span>')}
 function sum(o){var t=0;for(var k in o||{})t+=o[k];return t}
-function section(l){return (l||'').split(/[·|\-–]/)[0].trim()||'بلا اسم'}
+function section(l){return (l||'').split('·')[0].trim()||'بلا اسم'}
 function p(x){return x==null?'—':Math.round(x)+'%'}
 function diff(x){if(x==null)return '—';var r=Math.round(x);return '<bdi dir="ltr">'+(r>0?'+':r<0?'−':'')+Math.abs(r)+'</bdi>'}
 function pk(r){return 'vote_present:'+r.course+'-'+r.ch+'-'+r.run}

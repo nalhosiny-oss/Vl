@@ -80,8 +80,36 @@ function askKey(msg){
   var go=function(){key=document.getElementById('k').value.trim();try{localStorage.setItem('vote_key',key)}catch(e){};if(pendingFirst){var f=pendingFirst;pendingFirst=null;f()}else load()};
   document.getElementById('kb').onclick=go;document.getElementById('k').onkeydown=function(e){if(e.key==='Enter')go()};
 }
+// Every lecture is saved as its own session: section + date + time. Asked again when the current session is over 90 minutes old.
+var gating=false,passed=false,SPAN=90*60e3,CK='vote_cont:'+C+'-'+N;
+function labelOf(r){var x=(r.runs||[]).filter(function(y){return y.run===r.state.run})[0];return x&&x.label||''}
+function fresh(r){
+  var m=labelOf(r).match(/(\d{4})-(\d\d)-(\d\d) (\d\d):(\d\d)/),now=Date.now();
+  if(m&&Math.abs(now-new Date(+m[1],m[2]-1,+m[3],+m[4],+m[5]).getTime())<SPAN)return true;
+  try{var k=JSON.parse(localStorage.getItem(CK));return !!k&&k.run===r.state.run&&now-k.t<SPAN}catch(e){return false}
+}
+function gate(r,done,manual){
+  gating=true;var cur=labelOf(r),secs=[],SK='vote_secs:'+C;
+  try{secs=JSON.parse(localStorage.getItem(SK))||[]}catch(e){}
+  (r.runs||[]).forEach(function(x){var v=(x.label||'').split('·')[0].trim();if(v&&secs.indexOf(v)<0)secs.push(v)});
+  root.innerHTML='<div class="key"><h2>Start a voting session</h2><div>Choose the section. The date and time are added automatically.</div><div class="ctr" id="gs" style="justify-content:center;margin:14px 0 0">'+secs.slice(-8).map(function(v,i){return '<button data-i="'+i+'">'+esc(v)+'</button>'}).join('')+'</div><input id="gi" maxlength="40" placeholder="Section name, e.g. Section 1"><div class="err" id="ge"></div><button id="gb">Start session</button>'+(manual||cur?'<div class="ctr" style="justify-content:center;margin:14px 0 0"><button id="gc">'+(manual?'Cancel':'Continue current session: '+esc(cur))+'</button></div>':'')+'</div>';
+  var busy=false,list=secs.slice(-8);
+  function start(v){
+    v=v.replace(/·/g,' ').trim();if(!v){document.getElementById('ge').textContent='Enter the section name first.';return}
+    if(busy)return;busy=true;
+    var d=new Date(),p=function(x){return('0'+x).slice(-2)};
+    call({action:'newrun',label:v+' · '+d.getFullYear()+'-'+p(d.getMonth()+1)+'-'+p(d.getDate())+' '+p(d.getHours())+':'+p(d.getMinutes())}).then(function(){
+      secs=secs.filter(function(x){return x!==v});secs.push(v);try{localStorage.setItem(SK,JSON.stringify(secs))}catch(e){}
+      gating=false;view=0;lastSig='';done()
+    }).catch(function(e){busy=false;if(e==='key'){gating=false;pendingFirst=done;askKey('Wrong key')}else document.getElementById('ge').textContent='Could not connect. Please try again.'})
+  }
+  Array.prototype.forEach.call(root.querySelectorAll('[data-i]'),function(b){b.onclick=function(){start(list[+b.getAttribute('data-i')])}});
+  document.getElementById('gb').onclick=function(){start(document.getElementById('gi').value)};
+  document.getElementById('gi').onkeydown=function(e){if(e.key==='Enter')start(this.value)};
+  var c=document.getElementById('gc');if(c)c.onclick=function(){if(!manual)try{localStorage.setItem(CK,JSON.stringify({run:r.state.run,t:Date.now()}))}catch(e){}gating=false;lastSig='';done()};
+}
 var lastSig='';
-function load(){call({action:'report',run:view}).then(function(r){var g=JSON.stringify(r);if(g===lastSig&&document.getElementById('runSel'))return;lastSig=g;rep=r;render()}).catch(function(e){if(e==='key')askKey(key?'Wrong key':'')})}
+function load(){if(gating)return;call({action:'report',run:view}).then(function(r){if(gating)return;var g=JSON.stringify(r);if(g===lastSig&&document.getElementById('runSel'))return;lastSig=g;rep=r;render()}).catch(function(e){if(e==='key')askKey(key?'Wrong key':'')})}
 function act(a,extra){var b={action:a};for(var k in extra)b[k]=extra[k];call(b).then(function(r){rep=r;view=0;render()}).catch(function(e){if(e==='key')askKey('Wrong key')})}
 function pct(n,t){return t?Math.round(100*n/t):0}
 function sum(o){var t=0;for(var k in o||{})t+=o[k];return t}
@@ -140,7 +168,7 @@ function render(){
   var t=document.getElementById('tgl');if(t)t.onclick=function(){showTexts=!showTexts;render()};
   var pe=document.getElementById('peek');if(pe)pe.onclick=function(){var k=this.getAttribute('data-pk');peek=peek===k?'':k;render()};
   document.getElementById('runSel').onchange=function(){view=+this.value;showQ='';if(view===rep.state.run)view=0;load()};
-  document.getElementById('newRun').onclick=function(){var l=prompt('Name of the new session (e.g. Section 1 · Sunday)','');if(l===null)return;act('newrun',{label:l})};
+  document.getElementById('newRun').onclick=function(){gate(rep,load,true)};
   if(!live)Array.prototype.forEach.call(root.querySelectorAll('.qb'),function(b){b.disabled=false;b.onclick=function(){showQ=b.getAttribute('data-q');render()}});
 }
 var showQ='',pendingFirst=null;
@@ -151,6 +179,10 @@ fetch('/vote/data/'+C+'-'+N+'.json',{cache:'no-store'}).then(function(r){return 
   if(wantQ&&!qs[wantQ])wantQ=null;
   if(wantQ)history.replaceState(null,'',location.pathname);
   var first=function(){
+    if(!passed){
+      call({action:'report'}).then(function(r){var go=function(){passed=true;first()};if(fresh(r))go();else gate(r,go)})
+        .catch(function(e){if(e==='key'){pendingFirst=first;askKey(key?'Wrong key':'')}else root.innerHTML='<div class="empty">Could not connect. Please try again.</div>'});
+      return}
     if(!wantQ){load();return}
     call({action:'report'}).then(function(r){
       var st=r.state,q=wantQ;wantQ=null;
