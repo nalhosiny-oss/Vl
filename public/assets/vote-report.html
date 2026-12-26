@@ -91,7 +91,7 @@ function kpis(rs){var g=gain(rs),pt=part(rs),tx=0;rs.forEach(function(r){tx+=r.t
   '<div class="kpi"><span class="muted">التحسن بعد النقاش</span><b>'+diff(g.v)+'</b><span class="muted">نقطة مئوية · عدد الأسئلة: '+g.n+'</span></div>'+
   '<div class="kpi"><span class="muted">الجلسات</span><b>'+rs.length+'</b><span class="muted">إجابات النقاط الغامضة: '+tx+'</span></div>'}
 function render(){
-  var h='<h1>تقرير التقييم</h1><div class="muted">نتائج التصويت المحفوظة. هذه الصفحة للقراءة فقط، والتصويت بلا أسماء.</div>';
+  var h='<h1>تقرير التقييم</h1><div class="muted">نتائج التصويت وأسئلة المعامل. هذه الصفحة للقراءة فقط، والبيانات بلا أسماء.</div>';
   h+='<div class="bar"><label>المقرر<select id="c">'+COURSES.map(function(c){return '<option value="'+c[0]+'"'+(c[0]===cur?' selected':'')+'>'+c[1]+'</option>'}).join('')+'</select></label>';
   if(rows){var ss=[];rows.forEach(function(r){if(ss.indexOf(r.sec)<0)ss.push(r.sec)});
     h+='<label>الشعبة<select id="s"><option value="">كل الشعب</option>'+ss.map(function(x){return '<option'+(x===sec?' selected':'')+'>'+esc(x)+'</option>'}).join('')+'</select></label>';
@@ -100,25 +100,71 @@ function render(){
   if(!rows){root.innerHTML=h+'<p>جارٍ جمع النتائج…</p>';wire();return}
   if(failed.length)h+='<p class="err">تعذّر تحميل الفصول: '+failed.join('، ')+'. أعد فتح الصفحة قبل اعتماد الأرقام.</p>';
   var rs=shown();
-  if(!rs.length){root.innerHTML=h+'<p>لا توجد نتائج تصويت محفوظة لهذا المقرر بعد.</p>';wire();return}
+  if(!rs.length){root.innerHTML=h+'<p>لا توجد نتائج تصويت محفوظة لهذا المقرر بعد.</p>';wire();labs();return}
   h+='<div class="kpis" id="kp">'+kpis(rs)+'</div><h2>الجلسات</h2><div class="tw"><table><tr><th>الفصل</th><th>الجلسة</th><th>الحاضرون</th><th>المصوّتون</th><th>المشاركة</th><th>التحسن</th></tr>';
-  rs.forEach(function(r,i){h+='<tr><td class="n">'+r.ch+'</td><td>'+esc(r.label||'جلسة '+r.run)+'</td><td><input type="number" min="0" inputmode="numeric" aria-label="عدد الحاضرين" data-i="'+i+'" value="'+(present(r)||'')+'"></td><td class="n">'+r.voters+'</td><td class="n" id="p'+i+'">'+p(part([r]))+'</td><td class="n">'+diff(gain([r]).v)+'</td></tr>'});
+  rs.forEach(function(r,i){h+='<tr><td class="n">'+r.ch+'</td><td>'+bidi(r.label||'جلسة '+r.run)+'</td><td><input type="number" min="0" inputmode="numeric" aria-label="عدد الحاضرين" data-i="'+i+'" value="'+(present(r)||'')+'"></td><td class="n">'+r.voters+'</td><td class="n" id="p'+i+'">'+p(part([r]))+'</td><td class="n">'+diff(gain([r]).v)+'</td></tr>'});
   h+='</table></div><p class="muted">عدد الحاضرين يُحفظ على هذا الجهاز فقط. المصوّتون: أعلى عدد أصوات لسؤال واحد في الجلسة.</p>';
   h+='<h2>الأسئلة ذات الجولتين</h2>';
   var q2='';rs.forEach(function(r){r.qs.forEach(function(q){if(q.d==null)return;q2+='<tr><td class="n">'+r.ch+'</td><td class="n">'+esc(r.sec)+'</td><td class="qt">'+bidi(q.text)+(q.p1>80?' <span class="tag">سهل، لا يدخل في المتوسط</span>':'')+'</td><td class="n">'+p(q.p1)+' <span class="muted">('+q.n1+')</span></td><td class="n">'+p(q.p2)+' <span class="muted">('+q.n2+')</span></td><td class="n">'+diff(q.d)+'</td></tr>'})});
   h+=q2?'<div class="tw"><table><tr><th>الفصل</th><th>الشعبة</th><th>السؤال</th><th>الجولة الأولى</th><th>الجولة الثانية</th><th>الفرق</th></tr>'+q2+'</table></div><p class="muted">النسبة هي الإجابات الصحيحة، وبين القوسين عدد الأصوات.</p>':'<p>لا يوجد سؤال من جولتين بعد.</p>';
   h+='<h2>النقاط الغامضة كما كتبها الطلاب</h2>';
-  var tx='';rs.forEach(function(r){if(r.texts.length)tx+='<details><summary>الفصل '+r.ch+' · '+esc(r.label||'جلسة '+r.run)+' ('+r.texts.length+')</summary><ul>'+r.texts.map(function(t){return '<li>'+esc(t)+'</li>'}).join('')+'</ul></details>'});
-  root.innerHTML=h+(tx||'<p>لا إجابات بعد.</p>');wire();
+  var tx='';rs.forEach(function(r){if(r.texts.length)tx+='<details><summary>الفصل '+r.ch+' · '+bidi(r.label||'جلسة '+r.run)+' ('+r.texts.length+')</summary><ul>'+r.texts.map(function(t){return '<li>'+esc(t)+'</li>'}).join('')+'</ul></details>'});
+  root.innerHTML=h+(tx||'<p>لا إجابات بعد.</p>');wire();labs();
+}
+function save(L,name){
+  function c(v){v=v==null?'':String(v);if(/^[=+\-@\t\r]/.test(v)&&isNaN(v))v="'"+v;return '"'+v.replace(/"/g,'""')+'"'}
+  var a=document.createElement('a');a.href=URL.createObjectURL(new Blob(['\ufeff'+L.map(function(x){return x.map(c).join(',')}).join('\r\n')],{type:'text/csv;charset=utf-8'}));a.download=name;a.click();
 }
 function csv(){
-  function c(v){v=v==null?'':String(v);if(/^[=+\-@\t\r]/.test(v)&&isNaN(v))v="'"+v;return '"'+v.replace(/"/g,'""')+'"'}
   function r1(x){return x==null?'':Math.round(x*10)/10}
   var L=[['المقرر','الفصل','الجلسة','الشعبة','الحاضرون','المصوتون','السؤال','نسبة الصحيح في الجولة الأولى','أصوات الجولة الأولى','نسبة الصحيح في الجولة الثانية','أصوات الجولة الثانية','الفرق','النقطة الغامضة']],name=COURSES.filter(function(c){return c[0]===cur})[0][1];
   shown().forEach(function(r){var b=[name,r.ch,r.label||'جلسة '+r.run,r.sec,present(r)||'',r.voters];
     r.qs.forEach(function(q){L.push(b.concat([q.text,r1(q.p1),q.n1,r1(q.p2),q.n2,r1(q.d),'']))});
     r.texts.forEach(function(t){L.push(b.concat(['','','','','','',t]))})});
-  var a=document.createElement('a');a.href=URL.createObjectURL(new Blob(['\ufeff'+L.map(function(x){return x.map(c).join(',')}).join('\r\n')],{type:'text/csv;charset=utf-8'}));a.download='vote-report-'+cur+'.csv';a.click();
+  save(L,'vote-report-'+cur+'.csv');
+}
+var AS={phys1:'p1',phys2:'p2'},labCache={},labFrom='';
+try{labFrom=localStorage.getItem('lab_from')||''}catch(e){}
+function usage(from){ // the site's private usage data: opened with the private-pages key, or the board key where it is the same
+  var ks=[];try{ks.push(localStorage.getItem('vl_key'))}catch(e){}ks.push(key);
+  ks=ks.filter(function(x,i){return x&&ks.indexOf(x)===i});
+  return ks.reduce(function(pr,k){return pr.then(function(d){return d||fetch('/admin/usage?data=1&key='+encodeURIComponent(k)+(from?'&from='+from:''),{cache:'no-store'}).then(function(r){if(r.status===403)return null;if(!r.ok)throw 0;return r.json()})})},Promise.resolve(null)).then(function(d){if(!d)throw 'pkey';return d});
+}
+function plain(h){return new DOMParser().parseFromString(h||'','text/html').body.textContent}
+function labs(){ // pre-lab, predict and post-lab answers: anonymous totals of first answers
+  var course=cur,a=AS[cur]||cur,C=COURSES.filter(function(c){return c[0]===cur})[0],box=document.createElement('div');
+  box.innerHTML='<h2>أسئلة المعامل</h2><div class="bar"><label>من شهر<input type="month" id="lf" value="'+esc(labFrom)+'"></label><button id="lx" disabled>تنزيل نتائج المعامل</button></div><div id="lt">جارٍ جمع النتائج…</div>';
+  root.appendChild(box);
+  box.querySelector('#lf').onchange=function(){labFrom=this.value;try{localStorage.setItem('lab_from',labFrom)}catch(e){}box.remove();labs()};
+  var k=a+'|'+labFrom,out=box.querySelector('#lt');
+  (labCache[k]||(labCache[k]=usage(labFrom).then(function(u){
+    var j={rows:[],opens:0},chs=[];
+    u.rows.forEach(function(x){
+      if(!x.t)return;
+      if(x.p.indexOf('/assets/'+a+'/sim/')===0){j.opens+=x.n;return}
+      var m=x.p.match(/^\/assets\/(\w+)\/pp\/ch(\d+)$/),t=x.t.match(/^(pre|poe|post)-(\d+)-(\d+)(-s)?$/);
+      if(m&&t&&m[1]===a)j.rows.push({ch:+m[2],p:t[1],i:+t[2],v:+t[3],s:t[4]?1:0,n:x.n})});
+j.rows.forEach(function(x){if(chs.indexOf(x.ch)<0)chs.push(x.ch)});chs.sort(function(x,y){return x-y});
+    return Promise.all(chs.map(function(ch){return fetch('/assets/'+a+'/pp/ch'+ch+'.html').then(function(r){return r.text()}).then(function(t){
+      var D=JSON.parse(t.match(/const D=(\{.*\});?\s*\n/)[1]),qs=[];
+      ['pre','poe','post'].forEach(function(p){(D[p]||[]).forEach(function(q,i){
+        var n=0,ok=0,st=0;j.rows.forEach(function(x){if(x.ch!==ch||x.p!==p||x.i!==i)return;n+=x.n;if(x.v===(p==='post'?1:q.a))ok+=x.n;if(x.s)st+=x.n});
+        if(n)qs.push({p:p,i:i,text:plain(q.q),n:n,ok:ok,st:st})})});
+      return {ch:ch,qs:qs}})})).then(function(L){L.opens=j.opens;return L})}))).then(function(L){
+    if(cur!==course)return;
+    var op='<p>فتح تبويبات المعامل: <b>'+L.opens+'</b> <span class="muted">(كل زوار الموقع)</span></p>';
+    if(!L.length){out.innerHTML=op+'<p>لا توجد إجابات مسجّلة بعد.</p>';return}
+    var NAME={pre:'قبل المعمل',poe:'توقّع ثم جرّب',post:'بعد المعمل'};
+    function tot(c,p){var n=0,ok=0;c.qs.forEach(function(q){if(q.p===p){n+=q.n;ok+=q.ok}});return n?p_(ok,n):'—'}
+    function p_(ok,n){return Math.round(100*ok/n)+'% <span class="muted">('+n+')</span>'}
+    out.innerHTML=op+'<div class="tw"><table><tr><th>الفصل</th><th>قبل المعمل: صحيح</th><th>توقّع ثم جرّب: صحيح</th><th>بعد المعمل: كتب إجابة</th></tr>'+L.map(function(c){return '<tr><td class="n">'+c.ch+'</td><td class="n">'+tot(c,'pre')+'</td><td class="n">'+tot(c,'poe')+'</td><td class="n">'+tot(c,'post')+'</td></tr>'}).join('')+'</table></div><p class="muted">أول إجابة من كل جهاز، وبين القوسين عدد الإجابات. تشمل كل زوار الموقع، و«من أجهزة صوّتت» تعني أجهزة شاركت في تصويت المحاضرات.</p>'+
+      L.map(function(c){return '<details><summary>أسئلة الفصل '+c.ch+'</summary><div class="tw"><table><tr><th>القسم</th><th>السؤال</th><th>النسبة</th><th>من أجهزة صوّتت</th></tr>'+c.qs.map(function(q){return '<tr><td class="n">'+NAME[q.p]+'</td><td class="qt">'+bidi(q.text)+'</td><td class="n">'+p_(q.ok,q.n)+'</td><td class="n">'+q.st+'</td></tr>'}).join('')+'</table></div></details>'}).join('');
+    var x=box.querySelector('#lx');x.disabled=false;x.onclick=function(){var R=[['المقرر','الفصل','القسم','السؤال','عدد الإجابات','صحيح أو كتب إجابة','من أجهزة صوتت']];L.forEach(function(c){c.qs.forEach(function(q){R.push([C[1],c.ch,NAME[q.p],q.text,q.n,q.ok,q.st])})});save(R,'lab-report-'+cur+'.csv')};
+  }).catch(function(e){delete labCache[k];
+    if(e==='pkey'){
+      out.innerHTML='<p>اكتب مفتاح الصفحات الخاصة (مفتاح تقرير الاستخدام) مرة واحدة على هذا الجهاز.</p><div class="bar"><input id="pk" type="password" aria-label="مفتاح الصفحات الخاصة" autocomplete="off"><button class="main" id="pb">عرض</button></div>';
+      out.querySelector('#pb').onclick=function(){try{localStorage.setItem('vl_key',out.querySelector('#pk').value.trim())}catch(x){}box.remove();labs()};return}
+    out.textContent='تعذّر تحميل نتائج المعامل. أعد فتح الصفحة.'});
 }
 function wire(){
   document.getElementById('c').onchange=function(){cur=this.value;try{localStorage.setItem('vote_rep_course',cur)}catch(e){}load()};
