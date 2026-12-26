@@ -57,6 +57,10 @@ main{padding:20px 28px}
 .key input{width:100%;font:inherit;font-size:1.1rem;padding:10px;border-radius:10px;border:1px solid var(--line);background:var(--panel);color:var(--ink);margin:12px 0;text-align:center}
 .key button{font:inherit;font-weight:700;background:var(--gold);color:var(--ongold);border:0;border-radius:10px;padding:10px 24px;cursor:pointer}
 .err{color:var(--errink);min-height:1.4em}
+.lob{text-align:center;padding:3vh 0}
+.lob img{width:min(52vh,80vw);height:auto;border-radius:16px;background:var(--qrbg);padding:14px}
+.lob h2{font-size:clamp(1.4rem,3vw,2.4rem);margin:18px 0 4px}
+.lob p{margin:2px 0;color:var(--muted);font-size:clamp(1rem,1.6vw,1.3rem)}
 .runs{display:flex;gap:8px;align-items:center;font-size:.85rem}
 .runs select,.runs button{font:inherit;font-size:.85rem;background:var(--panel);color:var(--ink);border:1px solid var(--line);border-radius:8px;padding:4px 8px}
 .ltr{direction:ltr;unicode-bidi:isolate}
@@ -80,14 +84,16 @@ function askKey(msg){
   var go=function(){key=document.getElementById('k').value.trim();try{localStorage.setItem('vote_key',key)}catch(e){};if(pendingFirst){var f=pendingFirst;pendingFirst=null;f()}else load()};
   document.getElementById('kb').onclick=go;document.getElementById('k').onkeydown=function(e){if(e.key==='Enter')go()};
 }
-// Every lecture is saved as its own session: section + date + time. Asked again when the current session is over 90 minutes old.
-var gating=false,passed=false,SPAN=90*60e3,CK='vote_cont:'+C+'-'+N;
+// Every lecture is saved as its own session: section + date + time. Asked again when the current session is over 150 minutes old.
+var gating=false,passed=false,SPAN=150*60e3,CK='vote_cont:'+C+'-'+N;
 function labelOf(r){var x=(r.runs||[]).filter(function(y){return y.run===r.state.run})[0];return x&&x.label||''}
 function fresh(r){
+  if(r.state.q==='end')return false;
   var m=labelOf(r).match(/(\d{4})-(\d\d)-(\d\d) (\d\d):(\d\d)/),now=Date.now();
   if(m&&Math.abs(now-new Date(+m[1],m[2]-1,+m[3],+m[4],+m[5]).getTime())<SPAN)return true;
   try{var k=JSON.parse(localStorage.getItem(CK));return !!k&&k.run===r.state.run&&now-k.t<SPAN}catch(e){return false}
 }
+function justBegan(r){var x=(r.runs||[]).filter(function(y){return y.run===r.state.run})[0];return !!(x&&x.t&&Date.now()-x.t<10*60e3)}
 function gate(r,done,manual){
   gating=true;var cur=labelOf(r),secs=[],SK='vote_secs:'+C;
   try{secs=JSON.parse(localStorage.getItem(SK))||[]}catch(e){}
@@ -108,7 +114,7 @@ function gate(r,done,manual){
   document.getElementById('gi').onkeydown=function(e){if(e.key==='Enter')start(this.value)};
   var c=document.getElementById('gc');if(c)c.onclick=function(){if(!manual)try{localStorage.setItem(CK,JSON.stringify({run:r.state.run,t:Date.now()}))}catch(e){}gating=false;lastSig='';done()};
 }
-var lastSig='';
+var lastSig='',endAsk=0;
 function load(){if(gating)return;call({action:'report',run:view}).then(function(r){if(gating)return;var g=JSON.stringify(r);if(g===lastSig&&document.getElementById('runSel'))return;lastSig=g;rep=r;render()}).catch(function(e){if(e==='key')askKey(key?'المفتاح غير صحيح':'')})}
 function act(a,extra){var b={action:a};for(var k in extra)b[k]=extra[k];call(b).then(function(r){rep=r;view=0;render()}).catch(function(e){if(e==='key')askKey('المفتاح غير صحيح')})}
 function pct(n,t){return t?Math.round(100*n/t):0}
@@ -119,14 +125,15 @@ function render(){
   h+='<div class="runs">الجلسة: <select id="runSel">';
   var runs=rep.runs.slice();if(!runs.some(function(r){return r.run===st.run}))runs.push({run:st.run,label:''});
   runs.forEach(function(r){h+='<option value="'+r.run+'"'+(r.run===run?' selected':'')+'>'+r.run+(r.label?' · '+esc(r.label):'')+(r.run===st.run?' (الحالية)':'')+'</option>'});
-  h+='</select><button id="newRun">جلسة جديدة</button></div></div><div class="grid"><aside>';
+  h+='</select>'+(live&&cur!=='end'?'<button id="endL">'+(Date.now()<endAsk?'تأكيد الإنهاء؟':'إنهاء المحاضرة')+'</button>':'')+'<button id="newRun">جلسة جديدة</button></div></div><div class="grid"><aside>';
   data.questions.forEach(function(q){
     var c=(rep.counts[q.id]||{}),n=q.type==='text'?((rep.texts[q.id]||[]).length):Math.max(sum(c[1]),sum(c[2]));
-    h+='<button class="qb'+(q.id===cur?' cur':'')+'" data-q="'+q.id+'"'+(live?'':' disabled')+'><span><b>'+esc(q.label)+'</b><span class="k">'+esc(q.kind)+'</span></span><span class="n">'+(n||'')+'</span></button>'});
+    h+='<button class="qb'+(q.id===cur?' cur':'')+'" data-q="'+q.id+'"'+(live?'':' disabled')+'><span><b>'+esc(q.label)+'</b><span class="k">'+esc(q.kind)+(q.slide?' · الشريحة '+q.slide:'')+'</span></span><span class="n">'+(n||'')+'</span></button>'});
   h+='<div class="join"><img src="/vote/qr/'+C+'-'+N+'.png" alt="QR"><div>'+esc(location.host)+'/vote/'+C+'/'+N+'</div></div></aside><main>';
   var q=qs[live?cur:(showQ||'')];
   if(!live&&!q){h+='<div class="empty">جلسة سابقة: اختر سؤالًا من القائمة لعرض نتائجه.</div>'}
-  if(!q&&live)h+='<div class="empty">اختر سؤالًا من القائمة لعرضه على جوالات الطلاب.</div>';
+  if(live&&cur==='end')h+='<div class="lob"><h2>انتهت المحاضرة</h2><p>حُفظت النتائج. عند المحاضرة التالية تسألك اللوحة عن الشعبة من جديد.</p></div>';
+  else if(!q&&live)h+='<div class="lob"><img src="/vote/qr/'+C+'-'+N+'.png" alt="QR"><h2>امسح الرمز وأبقِ الصفحة مفتوحة</h2><p>ستظهر الأسئلة على جوالك تباعًا أثناء المحاضرة</p><p class="ltr">'+esc(location.host)+'/vote/'+C+'/'+N+'</p></div>';
   if(q){
     h+='<div><span class="badge">'+esc(q.label)+'</span><span class="kind">'+esc(q.kind)+(q.type!=='text'&&live&&st.round===2?' · الجولة الثانية':'')+'</span></div>';
     h+='<div class="q">'+bidi(q.text)+'</div>';
@@ -142,7 +149,7 @@ function render(){
         h+='<button class="red" data-a="reveal"'+(st.reveal?' disabled':'')+'>إظهار الإجابة الصحيحة</button>';
         h+='<button data-a="hide">إخفاء النتيجة عن الطلاب</button>';
       }
-      h+='</div>';
+      h+='<button id="toWait">عودة إلى الشرح (شاشة الانتظار)</button></div>';
     }
     if(q.type==='text'){
       var tx=rep.texts[q.id]||[];
@@ -168,6 +175,11 @@ function render(){
   var t=document.getElementById('tgl');if(t)t.onclick=function(){showTexts=!showTexts;render()};
   var pe=document.getElementById('peek');if(pe)pe.onclick=function(){var k=this.getAttribute('data-pk');peek=peek===k?'':k;render()};
   document.getElementById('runSel').onchange=function(){view=+this.value;showQ='';if(view===rep.state.run)view=0;load()};
+  var bw=document.getElementById('toWait');if(bw)bw.onclick=function(){showTexts=false;act('set',{q:''})};
+  var be=document.getElementById('endL');if(be)be.onclick=function(){
+    if(Date.now()<endAsk){endAsk=0;showTexts=false;
+      call({action:'set',q:'end'}).then(function(r){return r.state.q==='end'?r:call({action:'set',q:''})}).then(function(r){rep=r;view=0;render()}).catch(function(e){if(e==='key')askKey('')});return}
+    endAsk=Date.now()+5000;render();setTimeout(function(){if(endAsk&&Date.now()>=endAsk){endAsk=0;if(!gating)render()}},5100)};
   document.getElementById('newRun').onclick=function(){gate(rep,load,true)};
   if(!live)Array.prototype.forEach.call(root.querySelectorAll('.qb'),function(b){b.disabled=false;b.onclick=function(){showQ=b.getAttribute('data-q');render()}});
 }
@@ -175,17 +187,23 @@ var showQ='',pendingFirst=null;
 fetch('/vote/data/'+C+'-'+N+'.json',{cache:'no-store'}).then(function(r){return r.json()}).then(function(d){
   data=d;d.questions.forEach(function(q){qs[q.id]=q});
   // Link from a PowerPoint slide: /teacher?q=s2&open=1 → show that question and open voting.
-  var P=new URLSearchParams(location.search),wantQ=P.get('q'),wantOpen=P.get('open')==='1';
+  var P=new URLSearchParams(location.search),wantQ=P.get('q'),wantOpen=P.get('open')==='1',wantStart=P.get('start')==='1';
   if(wantQ&&!qs[wantQ])wantQ=null;
-  if(wantQ)history.replaceState(null,'',location.pathname);
+  if(wantQ||wantStart)history.replaceState(null,'',location.pathname);
   var first=function(){
     if(!passed){
-      call({action:'report'}).then(function(r){var go=function(){passed=true;first()};if(fresh(r))go();else gate(r,go)})
+      call({action:'report'}).then(function(r){var go=function(){passed=true;first()};if(fresh(r)&&!(wantStart&&!justBegan(r)))go();else gate(r,go)})
         .catch(function(e){if(e==='key'){pendingFirst=first;askKey(key?'المفتاح غير صحيح':'')}else root.innerHTML='<div class="empty">تعذّر الاتصال. حاول مرة أخرى.</div>'});
       return}
-    if(!wantQ){load();return}
+    if(!wantQ){
+      call({action:'report'}).then(function(r){
+        var clear=r.state.q&&(wantStart||r.state.q==='end');wantStart=false;
+        return clear?call({action:'set',q:''}):null}).then(function(){load()}).catch(function(e){if(e==='key'){pendingFirst=first;askKey('')}else load()});
+      return}
     call({action:'report'}).then(function(r){
       var st=r.state,q=wantQ;wantQ=null;
+      // Already voted on in this session: show it, but do not reopen the first round by itself.
+      if(Object.keys(r.counts[q]||{}).length||(r.texts[q]||[]).length)wantOpen=false;
       if(st.q===q){rep=r;render();return}          // already on this question: leave it as it is
       call({action:'set',q:q}).then(function(){return wantOpen?call({action:'open'}):null}).then(function(){load()});
     }).catch(function(e){if(e==='key'){pendingFirst=first;askKey(key?'المفتاح غير صحيح':'')}});

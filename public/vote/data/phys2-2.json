@@ -15,7 +15,8 @@
     "It stays the same",
     "It doubles"
    ],
-   "correct": 1
+   "correct": 1,
+   "slide": 15
   },
   {
    "id": "s2",
@@ -27,7 +28,8 @@
     "True",
     "False"
    ],
-   "correct": 1
+   "correct": 1,
+   "slide": 19
   },
   {
    "id": "s3",
@@ -41,7 +43,8 @@
     "The flux stays the same; the field changes",
     "The flux changes; the field does not"
    ],
-   "correct": 2
+   "correct": 2,
+   "slide": 32
   },
   {
    "id": "s4",
@@ -55,7 +58,8 @@
     "2q/ε₀",
     "It depends on the size of the surface"
    ],
-   "correct": 1
+   "correct": 1,
+   "slide": 34
   },
   {
    "id": "m1",
@@ -64,7 +68,8 @@
    "kind": "Before we leave",
    "text": "End of the first lecture of this unit",
    "q1": "A closed surface contains +3q and −q, and a charge +5q sits just outside it. What is the net flux through the surface?",
-   "q2": "What is still the muddiest point for you?"
+   "q2": "What is still the muddiest point for you?",
+   "slide": 39
   },
   {
    "id": "s5",
@@ -76,7 +81,8 @@
     "True",
     "False"
    ],
-   "correct": 1
+   "correct": 1,
+   "slide": 43
   },
   {
    "id": "s6",
@@ -88,7 +94,8 @@
     "True",
     "False"
    ],
-   "correct": 0
+   "correct": 0,
+   "slide": 46
   },
   {
    "id": "s7",
@@ -102,7 +109,8 @@
     "Air screens the point charge",
     "Its field lines never spread out"
    ],
-   "correct": 3
+   "correct": 3,
+   "slide": 53
   },
   {
    "id": "m2",
@@ -111,7 +119,8 @@
    "kind": "Before we leave",
    "text": "End of Unit 2",
    "q1": "Why can Gauss’s law not give the field of a charged disk, although it is true for it?",
-   "q2": "What is still the muddiest point for you?"
+   "q2": "What is still the muddiest point for you?",
+   "slide": 64
   }
  ]
 }

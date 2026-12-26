@@ -13,7 +13,8 @@
     "True",
     "False"
    ],
-   "correct": 1
+   "correct": 1,
+   "slide": 8
   },
   {
    "id": "s2",
@@ -25,7 +26,8 @@
     "True",
     "False"
    ],
-   "correct": 0
+   "correct": 0,
+   "slide": 10
   },
   {
    "id": "s3",
@@ -37,7 +39,8 @@
     "True",
     "False"
    ],
-   "correct": 1
+   "correct": 1,
+   "slide": 17
   },
   {
    "id": "s4",
@@ -51,7 +54,8 @@
     "It stays the same",
     "It falls to one quarter"
    ],
-   "correct": 1
+   "correct": 1,
+   "slide": 22
   },
   {
    "id": "s5",
@@ -65,7 +69,8 @@
     "Same K and same speed",
     "The electron gains more K"
    ],
-   "correct": 0
+   "correct": 0,
+   "slide": 31
   },
   {
    "id": "m1",
@@ -74,7 +79,8 @@
    "kind": "Before we leave",
    "text": "End of the first lecture of this chapter",
    "q1": "A battery stays connected while the distance between two plates is doubled. What happens to E?",
-   "q2": "What is still the muddiest point for you?"
+   "q2": "What is still the muddiest point for you?",
+   "slide": 33
   },
   {
    "id": "s6",
@@ -88,7 +94,8 @@
     "Positive everywhere on the axis",
     "Positive near q₁, negative far away"
    ],
-   "correct": 2
+   "correct": 2,
+   "slide": 44
   },
   {
    "id": "s7",
@@ -102,7 +109,8 @@
     "(a) No   (b) Yes",
     "(a) No   (b) No"
    ],
-   "correct": 1
+   "correct": 1,
+   "slide": 51
   },
   {
    "id": "m2",
@@ -111,7 +119,8 @@
    "kind": "Before we leave",
    "text": "End of Chapter 7",
    "q1": "Can V be zero at a point where E is not zero? Give an example.",
-   "q2": "What is still the muddiest point for you?"
+   "q2": "What is still the muddiest point for you?",
+   "slide": 56
   }
  ]
 }

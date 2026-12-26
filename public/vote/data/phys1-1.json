@@ -15,7 +15,8 @@
     "Two angles with opposite signs",
     "An error for point P"
    ],
-   "correct": 0
+   "correct": 0,
+   "slide": 8
   },
   {
    "id": "s2",
@@ -27,7 +28,8 @@
     "True",
     "False"
    ],
-   "correct": 1
+   "correct": 1,
+   "slide": 16
   },
   {
    "id": "s3",
@@ -39,7 +41,8 @@
     "True",
     "False"
    ],
-   "correct": 1
+   "correct": 1,
+   "slide": 21
   },
   {
    "id": "s4",
@@ -53,7 +56,8 @@
     "Twice as long, opposite direction",
     "Same length, opposite direction"
    ],
-   "correct": 2
+   "correct": 2,
+   "slide": 22
   },
   {
    "id": "s5",
@@ -67,7 +71,8 @@
     "Yes: if all three are parallel",
     "No: 3 + 4 = 7 is less than 8"
    ],
-   "correct": 3
+   "correct": 3,
+   "slide": 33
   },
   {
    "id": "m1",
@@ -76,7 +81,8 @@
    "kind": "Before we leave",
    "text": "End of the first lecture of this chapter",
    "q1": "Two vectors have magnitudes 6 and 8 units. What is the smallest possible magnitude of their sum, and when?",
-   "q2": "What is still the muddiest point for you?"
+   "q2": "What is still the muddiest point for you?",
+   "slide": 35
   },
   {
    "id": "s6",
@@ -90,7 +96,8 @@
     "Ax negative, Ay positive",
     "Both positive"
    ],
-   "correct": 0
+   "correct": 0,
+   "slide": 40
   },
   {
    "id": "s7",
@@ -102,7 +109,8 @@
     "True",
     "False"
    ],
-   "correct": 0
+   "correct": 0,
+   "slide": 47
   },
   {
    "id": "s8",
@@ -116,7 +124,8 @@
     "180°: opposite directions",
     "90°: the vectors are perpendicular"
    ],
-   "correct": 3
+   "correct": 3,
+   "slide": 53
   },
   {
    "id": "m2",
@@ -125,7 +134,8 @@
    "kind": "Before we leave",
    "text": "End of Chapter 1",
    "q1": "A vector has a negative x component and a positive y component. In which quadrant is it?",
-   "q2": "What is still the muddiest point for you?"
+   "q2": "What is still the muddiest point for you?",
+   "slide": 63
   }
  ]
 }

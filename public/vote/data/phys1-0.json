@@ -13,7 +13,8 @@
     "True",
     "False"
    ],
-   "correct": 1
+   "correct": 1,
+   "slide": 8
   },
   {
    "id": "s2",
@@ -25,7 +26,8 @@
     "True",
     "False"
    ],
-   "correct": 1
+   "correct": 1,
+   "slide": 17
   },
   {
    "id": "m1",
@@ -34,7 +36,8 @@
    "kind": "Before we leave",
    "text": "End of the first lecture of this chapter",
    "q1": "A scale reads 52.1347 g every time, but the true mass is 50 g. Is it precise, accurate, or both?",
-   "q2": "What is still the muddiest point for you?"
+   "q2": "What is still the muddiest point for you?",
+   "slide": 21
   },
   {
    "id": "s3",
@@ -48,7 +51,8 @@
     "10³",
     "10⁴"
    ],
-   "correct": 0
+   "correct": 0,
+   "slide": 25
   },
   {
    "id": "s4",
@@ -60,7 +64,8 @@
     "True",
     "False"
    ],
-   "correct": 0
+   "correct": 0,
+   "slide": 33
   },
   {
    "id": "s5",
@@ -74,7 +79,8 @@
     "Too fast: about 1 m per month",
     "It cannot be estimated"
    ],
-   "correct": 1
+   "correct": 1,
+   "slide": 36
   },
   {
    "id": "s6",
@@ -88,7 +94,8 @@
     "T = k√(L/g); the mass cannot appear",
     "T = k√(g/L)"
    ],
-   "correct": 2
+   "correct": 2,
+   "slide": 40
   },
   {
    "id": "m2",
@@ -97,7 +104,8 @@
    "kind": "Before we leave",
    "text": "End of Chapter 0",
    "q1": "Why must the factor be cubed when we convert a volume?",
-   "q2": "What is still the muddiest point for you?"
+   "q2": "What is still the muddiest point for you?",
+   "slide": 45
   }
  ]
 }

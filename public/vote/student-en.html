@@ -32,6 +32,9 @@ header small{display:block;color:var(--muted);font-size:.78rem;font-weight:400}
 .opt .pc span{display:block;font-size:.72rem;color:var(--errink);font-weight:500}
 .msg{margin-top:14px;padding:12px 14px;border-radius:12px;background:var(--panel);border:1px dashed var(--line);color:var(--muted);font-size:.95rem}
 .msg.ok{color:var(--ink);border-style:solid;border-color:var(--gold)}
+.enter{margin-top:22px}
+.wait .where{color:var(--gold);font-weight:700;margin:0 0 14px}
+.wait p{margin:6px 0}
 .wait{text-align:center;padding:48px 10px;color:var(--muted)}
 .wait .big{font-size:1.25rem;color:var(--ink);margin-bottom:6px}
 .pulse{width:14px;height:14px;border-radius:50%;background:var(--red);margin:0 auto 18px;animation:p 1.4s infinite}
@@ -65,10 +68,31 @@ function esc(s){return String(s).replace(/[&<>"]/g,function(c){return{'&':'&amp;
 function bidi(s){return esc(s).replace(/([A-Za-z0-9ΔλθβΩμ₀₁₂¹²³⁻⁰-⁹][A-Za-z0-9ΔλθβΩμ₀₁₂¹²³⁻⁰-⁹ .,:\/=≈×+−\-()]*[A-Za-z0-9ΔλθβΩμ₀₁₂¹²³⁻⁰-⁹)]|[A-Za-z0-9ΔλθβΩμ₀₁₂¹²³⁻⁰-⁹])/g,'<span class="ltr">$1</span>')}
 function post(kind,b){return fetch(API+kind,{method:'POST',headers:{'content-type':'application/json'},body:JSON.stringify(b)}).then(function(r){return r.json()})}
 function pct(n,t){return t?Math.round(100*n/t):0}
+// A phone that has just joined always sees the welcome screen first, never a question left over from an earlier lecture.
+// It follows the teacher from the first change after joining. Two hours without any change brings the welcome screen back.
+var IDLE=2*3600e3,LK='vote_live:'+C+'-'+N,live=false,seen='',last=Date.now(),polled=last,run0=0;
+function mark(s){return [s.run,s.q,s.round,s.open,s.show,s.reveal].join('|')}
+function keep(){try{sessionStorage.setItem(LK,JSON.stringify({run:st.run,t:last}))}catch(e){}}
+function follow(s){
+  var k=mark(s),now=Date.now();
+  if(!seen){try{var m=JSON.parse(sessionStorage.getItem(LK));if(m&&m.run===s.run&&now-m.t<IDLE){live=true;last=m.t}}catch(e){}}
+  else if(now-polled>IDLE||s.run!==run0||(live&&k===seen&&now-last>IDLE))live=false; // long sleep, new session, or nothing happening
+  else if(k!==seen){last=now;if(s.q&&s.q!=='end')live=true}
+  if(!live)try{sessionStorage.removeItem(LK)}catch(e){}
+  var changed=k!==seen;seen=k;run0=s.run;polled=now;return changed;
+}
+function lobby(){
+  var canEnter=st.open&&qs[st.q],T=data.title.split(' · ');
+  app.setAttribute('data-q','');
+  app.innerHTML='<div class="wait"><div class="pulse"></div><div class="big">Welcome ✓</div><div class="where">'+bidi(T[T.length-1])+'</div><p>Questions will appear here one by one during the lecture.</p><p>Keep this page open. You do not need to scan the code again.</p>'+(canEnter?'<div class="msg enter">A question is open for voting now.</div><button class="send" id="enter">Go to the question</button>':'')+'</div>';
+  var b=document.getElementById('enter');if(b)b.onclick=function(){live=true;last=Date.now();keep();render()};
+}
 function render(){
   if(!st)return;
+  if(!live){lobby();return}
   var q=qs[st.q];
-  if(!st.q||!q){app.innerHTML='<div class="wait"><div class="pulse"></div><div class="big">You are connected ✓</div>Wait for the teacher to open the next question. Keep this page open.</div>';return}
+  if(st.q==='end'){app.setAttribute('data-q','');app.innerHTML='<div class="wait"><div class="big">The lecture has ended</div>Thank you for taking part.</div>';return}
+  if(!st.q||!q){app.setAttribute('data-q','');app.innerHTML='<div class="wait"><div class="pulse"></div><div class="big">Back to the lecture</div>The next question will appear here. Keep this page open.</div>';return}
   var h='<div><span class="badge">'+esc(q.label)+'</span><span class="kind">'+esc(q.kind)+(q.type!=='text'&&st.round===2?' · second round':'')+'</span></div>';
   if(q.type==='text'){
     if(document.getElementById('a1')&&app.getAttribute('data-q')===q.id){ // don't wipe what the student is typing
@@ -114,7 +138,7 @@ function tick(){
   if(document.hidden)return;
   fetch(API+'state?d='+encodeURIComponent(dev),{cache:'no-store'}).then(function(r){return r.json()}).then(function(s){
     var g=JSON.stringify([s.run,s.q,s.round,s.open,s.show,s.reveal,s.mine,s.sent,s.counts]);
-    st=s;if(g!==sig){sig=g;render()}}).catch(function(){});
+    st=s;var was=live;if(follow(s)&&live)keep();if(g!==sig||was!==live){sig=g;render()}}).catch(function(){});
 }
 fetch('/vote/data/'+C+'-'+N+'.json',{cache:'no-store'}).then(function(r){return r.json()}).then(function(d){
   data=d;d.questions.forEach(function(q){qs[q.id]=q});document.getElementById('title').textContent=d.title;
